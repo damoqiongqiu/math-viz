@@ -25,7 +25,7 @@
 | 内容 / 行为模块 | 171 个 `ContentPageDefinition` 数据模块、197 个行为模块（`run()`） |
 | 公共运行时 | `src/components/content/`（`ContentNodes`、`ContentLessonPage`、`createContentPage`、`props.ts`、`shared-scripts.ts`、`content-page.css`） |
 | URL 方案 | 全英文 slug：`ordinary/<catalog-id>.html`、`boost/<english-topic>.html`、`games/<english-game>.html`、`catalog.html`、`index.html` |
-| 校验入口 | `npm run check`（25 条 React 测试 + 93 页/279 题 + 93 页直接操作契约 + 16 组游戏断言 + 构建 + 产物校验） |
+| 校验入口 | `npm run check`（27 条 React 测试 + 93 页/279 题 + 93 页直接操作契约 + 16 组游戏断言 + 构建 + 产物校验） |
 
 ## 2. 工具链与命令
 
@@ -51,7 +51,7 @@ node -v && npm -v   # v24.22.1 / 11.19.1
 | `npm run watch` | 持续生产构建写 `dist/` | 生成可发布产物 |
 | `npm run build` | 单次生产构建 | 检查构建/产物前 |
 | `npm run typecheck` | `tsc --noEmit` | 任何 TS/TSX 改动 |
-| `npm run test:react` | `tests/lessons/*.test.mjs`（4 文件 25 条） | 模型/内容/路径改动 |
+| `npm run test:react` | `tests/lessons/*.test.mjs`（5 文件 27 条） | 模型/内容/路径改动 |
 | `npm run test:content` | 93 页 279 题内容回归 + 93 页直接操作契约 | 页面/内容/行为/校验脚本改动 |
 | `npm run test:games` | 16 组游戏断言 | 游戏行为/游戏断言改动 |
 | `npm run verify:pages` | 校验 `dist/` 结构、URL、资源、ASCII 路径 | 构建后或改路径/静态资源后 |
@@ -166,6 +166,7 @@ src/
 - 页面内链使用相对路径（同级页面 `hub.html`、`sum-multiple-problems.html`；总目录 `../catalog.html`）；资源路径相对页面目录（`../assets/...`、`assets/<slug>/...`）。
 - `boost-practice-coach.js` 的 `clues` 以**页面文件名**为键（76 个），与 `boost/<slug>.html` 一一对应；改名必须同步。
 - 拔高大厅与游戏大厅的链接映射分别在 `src/content/behaviors/boost/page-001-0.ts`、`src/content/behaviors/games/page-003-0.ts`；改名必须同步。
+- 学习进度统一由 `src/data/learning-progress.ts` 负责（localStorage 键 `math-viz:last-lesson`，旧键 `math-viz:last-react-lesson` 仅读取兼容）：内容树页面由 `ContentLessonPage` 的 `useEffect` 记录，手写普通页由 `CourseLessonLayout` 记录，手写拔高页 `page-026` 自行调用 `rememberLesson`；新增页面必须接入同一套记录，不要另建存储键。
 
 ### 5.6 图标与第三方资源
 
@@ -223,7 +224,7 @@ src/
 | --- | --- | --- |
 | 依赖锁定 | 19 个直接依赖、Node/npm 版本、`.npmrc` | `scripts/check-dependencies.mjs` |
 | 类型检查 | 全部 TS/TSX | `tsc --noEmit` |
-| React 课程测试 | 模型、随机、三关、迁移守卫、注释、英文路径 | `tests/lessons/*.test.mjs`（4 文件 25 条） |
+| React 课程测试 | 模型、随机、三关、迁移守卫、注释、英文路径 | `tests/lessons/*.test.mjs`（5 文件 27 条） |
 | 普通区内容回归 | 93 页、279 题答案顺序、`requiredTopics`、资源与脚本语法 | `scripts/verify_ordinary_refactor.mjs` |
 | 直接操作契约 | 93 页操作标记、交互契约、防答案泄露 | `scripts/verify_direct_manipulation.mjs` |
 | 游戏断言 | 16 组出题器/ported 逻辑/内容一致性 | `tests/games/verify_*.mjs` |
@@ -232,7 +233,7 @@ src/
 ### 7.2 数量硬约束（改动时需同步）
 
 - 181 页（ordinary 93 / boost 77 / games 11）；171 个内容树模块；197 个行为模块；10 个手写页；209 个 `.tsx` 组件文件。
-- 普通区 93 页 × 3 题 = 279 道挑战题；16 组游戏断言；当前 25 条 React 测试。
+- 普通区 93 页 × 3 题 = 279 道挑战题；16 组游戏断言；当前 27 条 React 测试。
 - `verify:pages` 期望产物目录 `assets/`、`ordinary/`、`boost/`、`games/` 及 181 个 `assets/chunks/*.js`。
 
 ### 7.3 浏览器与 iPad 验收

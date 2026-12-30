@@ -36,3 +36,22 @@
 .timeline-marks{display:flex;justify-content:space-between}.timeline-marks span{position:relative;color:var(--ink-soft);font:700 .76rem Georgia,serif}.timeline-marks span::after{content:"";position:absolute;left:50%;top:27px;width:2px;height:16px;background:var(--forest)}
 .duration-blocks{display:flex;flex-wrap:wrap;gap:5px}.duration-block{min-width:42px;padding:10px 7px;background:#e5eedb;border:1px solid var(--green);color:var(--forest);font-size:.72rem;font-weight:900;text-align:center}.duration-block.remainder{background:#ffe5d6;border-color:var(--accent);color:var(--accent)}
 @media(max-width:680px){.clock-model{grid-template-columns:1fr}.clock-face{width:min(290px,100%);margin:auto}.clock-number{transform:rotate(var(--angle)) translateY(-98px) rotate(calc(-1 * var(--angle)))}.cash-tray{grid-template-columns:repeat(3,1fr)}.balance-beam{grid-template-columns:1fr 48px 1fr}.unit-ladder{gap:3px}.unit-step{font-size:.9rem;padding:5px 2px}.ruler-scene{padding-inline:10px}}
+.analog-clock{display:block;width:min(320px,100%);height:auto;aspect-ratio:1;margin:4px auto;filter:drop-shadow(0 16px 24px rgba(32,56,74,.18));touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.analog-clock.dragging{cursor:grabbing}
+.analog-bezel{fill:#204a3c}
+.analog-bezel-ring{fill:none;stroke:var(--gold);stroke-width:2.5;opacity:.9}
+.analog-dial{fill:url(#clockDialFill);stroke:#d6c6a5;stroke-width:1.5}
+.analog-tick{stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+.analog-tick.major{stroke-width:4.5}
+.analog-number{font:900 30px Georgia,"Times New Roman",serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.analog-minute-number{font:700 11px "Trebuchet MS",Verdana,sans-serif;fill:#a68b5b;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.analog-hand{transform-box:view-box;transform-origin:160px 160px;transform:rotate(var(--hand-angle,0deg));transition:transform .22s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.analog-clock.dragging .analog-hand{transition:none}
+.analog-hand line{fill:none;stroke-linecap:round}
+.analog-hand.hour line{stroke:var(--forest);stroke-width:13}
+.analog-hand.minute line{stroke:var(--blue);stroke-width:8}
+.analog-hand.second line{stroke:var(--accent);stroke-width:3.2}
+.analog-second-weight{fill:var(--accent);stroke:none}
+.analog-pin{fill:var(--gold);stroke:var(--forest);stroke-width:3.5}
+.analog-pin-dot{fill:var(--forest)}
+@media(max-width:680px){.analog-clock{width:min(290px,100%)}}

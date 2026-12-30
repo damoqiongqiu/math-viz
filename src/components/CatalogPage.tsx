@@ -21,11 +21,16 @@ import {
   GRADE_THEMES,
   catalog,
   groupByGrade,
-  groupByUnit,
-  readLastLesson,
-  rememberLesson
+  groupByUnit
 } from "../data/catalog";
 import type { CatalogItem, Grade } from "../data/catalog";
+import {
+  lessonFromCatalogItem,
+  readLastLesson,
+  readLegacyLessonId,
+  rememberLesson
+} from "../data/learning-progress";
+import type { LastLesson } from "../data/learning-progress";
 
 type GradeFilter = Grade | "全部";
 
@@ -40,6 +45,15 @@ const GRADE_ICONS: Record<Grade, typeof SmileOutlined> = {
 };
 
 const fractionLesson = catalog.find(item => item.id === "frac-intro") ?? catalog[0]!;
+
+/** 读取上次学习记录：优先新键，其次兼容旧版只存 id 的键并映射回目录条目。 */
+function initialLastLesson(): LastLesson | null {
+  const stored = readLastLesson();
+  if (stored) return stored;
+  const legacyId = readLegacyLessonId();
+  const item = legacyId ? catalog.find(entry => entry.id === legacyId) : undefined;
+  return item ? { ...lessonFromCatalogItem(item), visitedAt: 0 } : null;
+}
 
 function matchingGrades(query: string, gradeFilter: GradeFilter): string[] {
   const keyword = query.trim().toLocaleLowerCase("zh-CN");
@@ -57,7 +71,7 @@ function matchingGrades(query: string, gradeFilter: GradeFilter): string[] {
 }
 
 export function CatalogPage() {
-  const [lastLesson, setLastLesson] = useState<CatalogItem | null>(readLastLesson);
+  const [lastLesson, setLastLesson] = useState<LastLesson | null>(initialLastLesson);
   const [query, setQuery] = useState("");
   const [selectedGrade, setSelectedGrade] = useState<GradeFilter>(lastLesson?.grade ?? "一年级");
   const [activeKeys, setActiveKeys] = useState<string[]>([lastLesson?.grade ?? "一年级"]);
@@ -107,8 +121,7 @@ export function CatalogPage() {
   };
 
   const openLesson = (item: CatalogItem) => {
-    rememberLesson(item);
-    setLastLesson(item);
+    setLastLesson(rememberLesson(lessonFromCatalogItem(item)));
   };
 
   const collapseItems: CollapseProps["items"] = GRADES.filter(grade => grouped.has(grade)).map(grade => {
@@ -180,8 +193,7 @@ export function CatalogPage() {
             人教版小学数学 · 1–6 年级
           </p>
           <h1 id="home-title">
-            把数学，
-            <span>看见。</span>
+            看得见的<span>数学</span>
           </h1>
           <p className="hero-lead">不只记住答案。切分数、摆小棒、转立体图形，让每个概念都能亲手验证。</p>
           <div className="hero-search">
@@ -206,12 +218,10 @@ export function CatalogPage() {
             <b>学习入口</b>
           </div>
           {lastLesson ? (
-            <a className="desk-feature" href={lastLesson.href} onClick={() => openLesson(lastLesson)}>
+            <a className="desk-feature" href={lastLesson.href}>
               <small>继续上次学习</small>
               <strong>{lastLesson.title}</strong>
-              <span>
-                {lastLesson.grade} · {lastLesson.unit}
-              </span>
+              <span>{lastLesson.subtitle}</span>
             </a>
           ) : (
             <a className="desk-feature" href={fractionLesson.href} onClick={() => openLesson(fractionLesson)}>
@@ -280,12 +290,6 @@ export function CatalogPage() {
               </button>
             );
           })}
-          <div className="rail-note">
-            <span aria-hidden="true">
-              <BulbOutlined />
-            </span>
-            <p>每课都有一张能直接操作的数学模型，以及三道由看懂到会用的挑战。</p>
-          </div>
         </aside>
 
         <div className="catalog-content">

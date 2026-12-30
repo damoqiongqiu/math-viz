@@ -59,21 +59,3 @@ export function groupByUnit(items: CatalogItem[]): Array<{ key: string; volume: 
   return [...groups.values()];
 }
 
-const LAST_LESSON_KEY = "math-viz:last-react-lesson";
-
-export function readLastLesson(): CatalogItem | null {
-  try {
-    const id = window.localStorage.getItem(LAST_LESSON_KEY);
-    return catalog.find(item => item.id === id) ?? null;
-  } catch {
-    return null;
-  }
-}
-
-export function rememberLesson(item: CatalogItem): void {
-  try {
-    window.localStorage.setItem(LAST_LESSON_KEY, item.id);
-  } catch {
-    // 本地存储不可用时不影响跳转。
-  }
-}

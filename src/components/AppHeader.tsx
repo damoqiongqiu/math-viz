@@ -1,5 +1,5 @@
 /**
- * 应用顶部导航组件：在“学习目录 / 实验台”等入口之间切换，窄屏时收起为抽屉菜单。
+ * 应用顶部导航组件：在“小学数学全部 / 可视化实验台”等入口之间切换，窄屏时收起为抽屉菜单。
  */
 import { useState } from "react";
 import { Button, Drawer } from "antd";
@@ -15,10 +15,24 @@ interface AppHeaderProps {
   route: string;
 }
 
-const destinations = [
-  { href: "#/", label: "学习目录", route: "/", icon: <HomeOutlined aria-hidden="true" /> },
-  { href: "#/lab", label: "可视化实验台", route: "/lab", icon: <ExperimentOutlined aria-hidden="true" /> }
-];
+const homeDestination = {
+  href: "#/",
+  label: "小学数学全部",
+  route: "/",
+  icon: <HomeOutlined aria-hidden="true" />
+} as const;
+
+const labDestination = {
+  href: "#/lab",
+  label: "可视化实验台",
+  route: "/lab",
+  icon: <ExperimentOutlined aria-hidden="true" />
+} as const;
+
+const resourceDestinations = [
+  { href: "boost/hub.html", label: "拔高专题", icon: <RocketOutlined aria-hidden="true" /> },
+  { href: "games/hub.html", label: "思维训练营", icon: <BulbOutlined aria-hidden="true" /> }
+] as const;
 
 export function AppHeader({ route }: AppHeaderProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -40,22 +54,25 @@ export function AppHeader({ route }: AppHeaderProps) {
           </a>
 
           <nav className="desktop-nav" aria-label="主导航">
-            {destinations.map(item => (
-              <Button
-                key={item.route}
-                href={item.href}
-                type={route === item.route ? "primary" : "text"}
-                icon={item.icon}
-              >
+            <Button
+              href={homeDestination.href}
+              type={route === homeDestination.route ? "primary" : "text"}
+              icon={homeDestination.icon}
+            >
+              {homeDestination.label}
+            </Button>
+            <span className="nav-divider" aria-hidden="true" />
+            {resourceDestinations.map(item => (
+              <Button key={item.href} type="text" href={item.href} icon={item.icon}>
                 {item.label}
               </Button>
             ))}
-            <span className="nav-divider" aria-hidden="true" />
-            <Button type="text" href="boost/hub.html" icon={<RocketOutlined aria-hidden="true" />}>
-              拔高专题
-            </Button>
-            <Button type="text" href="games/hub.html" icon={<BulbOutlined aria-hidden="true" />}>
-              思维训练营
+            <Button
+              href={labDestination.href}
+              type={route === labDestination.route ? "primary" : "text"}
+              icon={labDestination.icon}
+            >
+              {labDestination.label}
             </Button>
           </nav>
 
@@ -77,11 +94,19 @@ export function AppHeader({ route }: AppHeaderProps) {
         onClose={() => setDrawerOpen(false)}
       >
         <nav className="drawer-nav" aria-label="移动端主导航">
-          {destinations.map(item => (
+          <Button
+            href={homeDestination.href}
+            type={route === homeDestination.route ? "primary" : "default"}
+            icon={homeDestination.icon}
+            block
+            onClick={() => setDrawerOpen(false)}
+          >
+            {homeDestination.label}
+          </Button>
+          {resourceDestinations.map(item => (
             <Button
-              key={item.route}
+              key={item.href}
               href={item.href}
-              type={route === item.route ? "primary" : "default"}
               icon={item.icon}
               block
               onClick={() => setDrawerOpen(false)}
@@ -89,11 +114,14 @@ export function AppHeader({ route }: AppHeaderProps) {
               {item.label}
             </Button>
           ))}
-          <Button href="boost/hub.html" icon={<RocketOutlined aria-hidden="true" />} block onClick={() => setDrawerOpen(false)}>
-            拔高专题
-          </Button>
-          <Button href="games/hub.html" icon={<BulbOutlined aria-hidden="true" />} block onClick={() => setDrawerOpen(false)}>
-            思维训练营
+          <Button
+            href={labDestination.href}
+            type={route === labDestination.route ? "primary" : "default"}
+            icon={labDestination.icon}
+            block
+            onClick={() => setDrawerOpen(false)}
+          >
+            {labDestination.label}
           </Button>
         </nav>
       </Drawer>

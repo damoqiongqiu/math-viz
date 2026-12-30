@@ -1,8 +1,11 @@
 /**
  * 普通区课程骨架组件：LessonHero（课头）、LessonSection（章节标题）、OrdinaryLessonLayout（本课外壳）与 CourseLessonLayout（课程侧栏 + 本课外壳）。
  */
+import { useEffect } from "react";
 import type { ReactNode } from "react";
 import { BulbOutlined } from "@ant-design/icons";
+import { catalog } from "../../data/catalog";
+import { lessonFromCatalogItem, rememberLesson } from "../../data/learning-progress";
 import "../../static/site/assets/ordinary-lesson.css";
 import "./LessonLayout.css";
 import { CourseSidebar } from "./CourseSidebar";
@@ -108,6 +111,11 @@ export interface CourseLessonLayoutProps extends OrdinaryLessonLayoutProps {
 
 /** 普通区整页骨架：课程侧栏 + 本课外壳。 */
 export function CourseLessonLayout({ currentId, ...lesson }: CourseLessonLayoutProps) {
+  useEffect(() => {
+    const item = catalog.find(entry => entry.id === currentId);
+    if (item) rememberLesson(lessonFromCatalogItem(item));
+  }, [currentId]);
+
   return (
     <div className="course-layout">
       <CourseSidebar currentId={currentId} />

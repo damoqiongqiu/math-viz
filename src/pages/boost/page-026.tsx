@@ -3,6 +3,7 @@
  * 学习内容：已知两数之和与差，用条形图补差成两大数或去差成两小数，推导大数=(和+差)÷2、小数=(和-差)÷2，并处理和差变式。
  * 主要功能：渲染条形对齐台（补差求大数 / 去差求小数 / 和差变式三种模式，滑杆调节和与差）与三关练习。
  */
+import { useEffect } from "react";
 import { QuizDeck } from "../../components/lesson/QuizDeck";
 import type { QuizQuestion } from "../../components/lesson/QuizDeck";
 import { SumDifferenceLab } from "../../features/algebra/SumDifferenceLab";
@@ -11,6 +12,7 @@ import {
   formatMathNumber
 } from "../../features/algebra/sum-difference-model";
 import { useSumDifferenceLab } from "../../features/algebra/useSumDifferenceLab";
+import { rememberLesson } from "../../data/learning-progress";
 import "../../features/algebra/SumDifferenceLesson.css";
 
 const questions: readonly QuizQuestion[] = SUM_DIFFERENCE_QUIZ.map(question => ({
@@ -29,6 +31,16 @@ const questions: readonly QuizQuestion[] = SUM_DIFFERENCE_QUIZ.map(question => (
 
 export default function SumDifferenceLesson() {
   const lab = useSumDifferenceLab();
+
+  useEffect(() => {
+    rememberLesson({
+      id: "boost/sum-difference-problems",
+      kind: "boost",
+      title: "和差问题",
+      href: "boost/sum-difference-problems.html",
+      subtitle: "拔高专题"
+    });
+  }, []);
 
   return (
     <>

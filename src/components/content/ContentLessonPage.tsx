@@ -1,8 +1,14 @@
 /**
  * 结构化内容页公共外壳：渲染页面样式引用与内联样式，用 ContentNodes 渲染内容树，并在挂载后按原顺序执行共享脚本与页面行为模块；普通区页面统一复用共享课程侧栏 CourseSidebar。
  */
-import { useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import type { ContentPageDefinition } from "../../types/content";
+import { catalog } from "../../data/catalog";
+import {
+  displayLessonTitle,
+  lessonFromCatalogItem,
+  rememberLesson
+} from "../../data/learning-progress";
 import { CourseSidebar } from "../lesson/CourseSidebar";
 import { ContentNodes } from "./ContentNodes";
 import { runSharedScript } from "./shared-scripts";
@@ -33,6 +39,33 @@ export function ContentLessonPage({ page, behaviors = NO_BEHAVIORS }: ContentLes
     }
     // page 与 behaviors 都是模块级常量，只在挂载时运行一次。
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page]);
+
+  // 进入任意课程页即记录“上次学到哪里”，供首页“继续上次学习”直接跳回。
+  useEffect(() => {
+    if (page.id.startsWith("ordinary/")) {
+      const item = catalog.find(entry => entry.href === page.sourcePath);
+      if (item) {
+        rememberLesson(lessonFromCatalogItem(item));
+        return;
+      }
+      rememberLesson({
+        id: page.id,
+        kind: "ordinary",
+        title: displayLessonTitle(page.title),
+        href: page.sourcePath,
+        subtitle: "普通区"
+      });
+      return;
+    }
+    const kind = page.id.startsWith("boost/") ? "boost" : "games";
+    rememberLesson({
+      id: page.id,
+      kind,
+      title: displayLessonTitle(page.title),
+      href: page.sourcePath,
+      subtitle: kind === "boost" ? "拔高专题" : "思维训练营"
+    });
   }, [page]);
 
   const content = (

@@ -581,26 +581,6 @@ input:focus-visible,
   letter-spacing: 0.03em;
 }
 
-.rail-note {
-  margin: 18px 4px 0;
-  padding: 15px 14px;
-  border-left: 3px solid var(--coral);
-  border-radius: 0 10px 10px 0;
-  color: var(--ink-soft);
-  background: #fff0ea;
-}
-
-.rail-note span {
-  color: var(--coral);
-  font-size: 0.9rem;
-}
-
-.rail-note p {
-  margin: 6px 0 0;
-  font-size: 0.78rem;
-  line-height: 1.65;
-}
-
 .catalog-content {
   min-width: 0;
 }
@@ -1324,10 +1304,6 @@ input:focus-visible,
   .rail-heading {
     min-width: 120px;
     padding: 8px 10px 0 2px;
-  }
-
-  .rail-note {
-    display: none;
   }
 
   .grade-filter {
