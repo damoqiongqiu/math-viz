@@ -1,0 +1,8 @@
+/* 各页共享脚本原先在行内写的布局补丁，统一收进公共实验台组件。 */
+.step-tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 6px;
+  margin-top: 12px;
+}

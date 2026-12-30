@@ -1,0 +1,9 @@
+// @ts-nocheck
+// 页面行为模块：从 boost/cow-grazing-problems.html 的原始内联脚本 #0 转换而来；请保持起止标记之间的代码可执行。
+export function run(): void {
+// <<<PAGE_BEHAVIOR_START>>>
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let mode='static';const s=$('#s'),g=$('#g'),n=$('#n'),fmt=x=>+x.toFixed(2);function render(){const S=+s.value,G=+g.value,N=+n.value;let growth=mode==='static'?0:G,net=N-growth,days=fmt(S/net);$('#outS').value=S;$('#outG').value=G;$('#outN').value=N;if(mode==='records'){const n2=N+4,t1=days,t2=fmt(S/(n2-G));$('#hint').textContent='两组记录对应同一原有草量';$('#given').textContent=`${N}牛${t1}天；${n2}牛${t2}天`;$('#result').innerHTML=`生长量固定为 <b>${G}</b> 头牛每天的食量。`}else{$('#hint').textContent=mode==='static'?'只计算原有库存':'每天先扣除新长草量';$('#given').textContent=mode==='static'?`${S}÷${N}`:`${S}÷（${N}－${G}）`;$('#result').innerHTML=`${S}÷${net}＝<b>${days} 天</b>`}$('#growth').textContent=growth;$('#net').textContent=net;$('#days').textContent=days;$('#timeline').innerHTML=Array.from({length:5},(_,i)=>`<div class="day"><b>第${i+1}天</b><i style="--g:${Math.max(8,90-i*18)}%"></i></div>`).join('')}$$('.tab').forEach(x=>x.onclick=()=>{mode=x.dataset.mode;$$('.tab').forEach(y=>y.classList.toggle('active',y===x));render()});[s,g,n].forEach(x=>x.oninput=render);$('#random').onclick=()=>{s.value=(2+Math.floor(Math.random()*9))*12;g.value=1+Math.floor(Math.random()*5);n.value=6+Math.floor(Math.random()*11);render()};let solved=new Set();$$('.question').forEach((q,i)=>q.querySelector('button').onclick=()=>{const input=q.querySelector('input'),f=q.querySelector('.feedback');if(Math.abs(+input.value-(+q.dataset.answer))<.001){q.classList.add('correct');f.textContent='正确！';solved.add(i)}else{q.classList.remove('correct');f.textContent='区分原有草与每天新长的草。';solved.delete(i)}$('#score').textContent=solved.size});$('#resetQuiz').onclick=()=>location.reload();render();
+
+// <<<PAGE_BEHAVIOR_END>>>
+}

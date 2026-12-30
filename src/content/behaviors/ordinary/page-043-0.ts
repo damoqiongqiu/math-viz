@@ -1,0 +1,7 @@
+// @ts-nocheck
+// 页面行为模块：从 ordinary/angle-measure.html 的原始内联脚本 #0 转换而来；请保持起止标记之间的代码可执行。
+export function run(): void {
+// <<<PAGE_BEHAVIOR_START>>>
+(()=>{"use strict";const $=id=>document.getElementById(id),board=$("angleDrawingBoard"),ray=$("drawRay"),handle=$("drawHandle");let angle=65,dragging=false;function typeOf(value){return value===0?"零角":value<90?"锐角":value===90?"直角":value<180?"钝角":"平角"}function render(){ray.style.setProperty("--draw-angle",`${angle}deg`);$("drawAngleStage").textContent=`当前 ${angle}°`;$("outerReading").textContent=`${angle}°`;$("innerReading").textContent=`${180-angle}°`;$("drawAngleType").textContent=typeOf(angle);$("drawAngleMessage").textContent=`外圈${angle}°，内圈${180-angle}°，这是${typeOf(angle)}。`}function setFromPointer(event){const rect=board.getBoundingClientRect(),cx=rect.left+rect.width*.12,cy=rect.bottom-40,value=Math.atan2(cy-event.clientY,event.clientX-cx)*180/Math.PI;angle=Math.max(0,Math.min(180,Math.round(value)));render()}board.addEventListener("pointerdown",event=>{dragging=true;board.setPointerCapture(event.pointerId);setFromPointer(event)});board.addEventListener("pointermove",event=>{if(dragging)setFromPointer(event)});board.addEventListener("pointerup",()=>dragging=false);board.addEventListener("pointercancel",()=>dragging=false);handle.addEventListener("keydown",event=>{if(!["ArrowLeft","ArrowRight"].includes(event.key))return;event.preventDefault();angle=Math.max(0,Math.min(180,angle+(event.key==="ArrowLeft"?1:-1)));render()});render()})();
+// <<<PAGE_BEHAVIOR_END>>>
+}

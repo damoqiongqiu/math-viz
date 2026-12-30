@@ -1,0 +1,7 @@
+// @ts-nocheck
+// 页面行为模块：从 ordinary/combos-2.html 的原始内联脚本 #0 转换而来；请保持起止标记之间的代码可执行。
+export function run(): void {
+// <<<PAGE_BEHAVIOR_START>>>
+(()=>{"use strict";const $=id=>document.getElementById(id),digits=[1,2,3];let current=[],found=new Set();function render(){const done=found.size===6;$('digitCards').innerHTML=digits.map(d=>`<button type="button" class="digit-card ${current.includes(d)?"used":""}" data-digit-card="${d}" ${current.includes(d)?"disabled":""}>${d}</button>`).join("");$('numberSlots').innerHTML=Array.from({length:3},(_,i)=>`<div class="number-slot ${i<current.length?"done":""}">${current[i]??'？'}</div>`).join("");$('permutationAlbum').innerHTML=[...found].map(n=>`<div class="permutation">${n}</div>`).join("")||'<div class="permutation">排列册为空</div>';$('stageLabel').textContent=`已找到 ${found.size} / 6`;$('permutationResult').textContent=done?6:"？";$('selectedStat').textContent=`${current.length}张`;$('foundStat').textContent=`${found.size}个`;$('doneStat').textContent=done?"是":"否";$('stageMessage').className=`stage-message ${done?"success":""}`;$('stageMessage').textContent=done?"123的6种排列全部找到。":current.length?`继续选择第${current.length+1}位数字。`:"先选择百位数字。"}$('digitCards').addEventListener('click',event=>{const button=event.target.closest('[data-digit-card]');if(!button)return;current.push(Number(button.dataset.digitCard));if(current.length===3){found.add(current.join(''));current=[]}render()});$('resetLab').addEventListener('click',()=>{current=[];found=new Set();render()});render()})();
+// <<<PAGE_BEHAVIOR_END>>>
+}

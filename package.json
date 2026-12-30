@@ -1,0 +1,45 @@
+{
+  "name": "xiaoxue-math-viz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "看得见的数学：面向小学 1–6 年级的静态交互式数学可视化网站",
+  "scripts": {
+    "start": "webpack serve --config webpack.config.cjs --mode development",
+    "watch": "webpack --watch --config webpack.config.cjs --mode production",
+    "build": "webpack --config webpack.config.cjs --mode production",
+    "check:deps": "node scripts/check-dependencies.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:react": "node --test tests/lessons/*.test.mjs",
+    "test:content": "node scripts/verify_ordinary_refactor.mjs && node scripts/verify_direct_manipulation.mjs",
+    "test:games": "node scripts/run-game-tests.mjs",
+    "verify:pages": "node scripts/verify-pages-build.mjs",
+    "check": "npm run check:deps && npm run typecheck && npm run test:react && npm run test:content && npm run test:games && npm run build && npm run verify:pages"
+  },
+  "engines": {
+    "node": "24.22.1"
+  },
+  "packageManager": "npm@11.19.1",
+  "dependencies": {
+    "@ant-design/icons": "6.3.4",
+    "antd": "6.7.5",
+    "echarts": "6.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.188.0",
+    "copy-webpack-plugin": "14.0.0",
+    "css-loader": "7.1.5",
+    "html-webpack-plugin": "5.6.8",
+    "mini-css-extract-plugin": "2.10.2",
+    "style-loader": "4.0.0",
+    "ts-loader": "10.0.1",
+    "typescript": "7.1.2",
+    "webpack": "5.114.5",
+    "webpack-cli": "8.0.0",
+    "webpack-dev-server": "6.4.1"
+  }
+}

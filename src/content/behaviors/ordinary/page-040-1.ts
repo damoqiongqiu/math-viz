@@ -1,0 +1,9 @@
+// @ts-nocheck
+// 页面行为模块：从 ordinary/set-venn.html 的原始内联脚本 #1 转换而来；请保持起止标记之间的代码可执行。
+export function run(): void {
+// <<<PAGE_BEHAVIOR_START>>>
+
+(()=>{"use strict";const $=id=>document.getElementById(id),numbers=Array.from({length:12},(_,i)=>i+1);let selected=null,placed=new Map();const zone=n=>n%2===0&&n%3===0?'both':n%2===0?'a':n%3===0?'b':'outside';function values(where){return numbers.filter(n=>placed.get(n)===where)}function render(){const done=placed.size===12;$('vennPool').innerHTML=numbers.map(n=>`<button type="button" class="venn-number ${selected===n?"selected":""} ${placed.has(n)?"placed":""}" data-venn-number="${n}">${n}</button>`).join("");[['zoneA','a'],['zoneBoth','both'],['zoneB','b'],['zoneOutside','outside']].forEach(([id,key])=>$(id).textContent=values(key).join('、'));$('stageLabel').textContent=`已放 ${placed.size} / 12`;$('intersectionResult').textContent=done?values('both').join('、'):"？";$('aStat').textContent=done?values('a').length:"？";$('bothStat').textContent=done?values('both').length:"？";$('bStat').textContent=done?values('b').length:"？";$('stageMessage').className=`stage-message ${done?"success":""}`;$('stageMessage').textContent=done?"1到12全部摆放正确，6和12同时属于两个集合。":selected!==null?`数字${selected}应该属于哪个区域？`:"先从上方点选一个数字。"}$('vennPool').addEventListener('click',event=>{const button=event.target.closest('[data-venn-number]');if(button&&!placed.has(Number(button.dataset.vennNumber))){selected=Number(button.dataset.vennNumber);render()}});$('vennBoard').addEventListener('click',event=>{const target=event.target.closest('[data-venn-zone]');if(!target||selected===null)return;if(zone(selected)===target.dataset.vennZone){placed.set(selected,target.dataset.vennZone);selected=null;render()}else $('stageMessage').textContent=`数字${selected}不属于这个区域，再检查两个倍数条件。`});$('resetLab').addEventListener('click',()=>{selected=null;placed=new Map();render()});render()})();
+
+// <<<PAGE_BEHAVIOR_END>>>
+}

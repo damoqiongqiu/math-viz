@@ -1,0 +1,1804 @@
+{
+  "pages": [
+    {
+      "id": "ordinary/page-001",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/addsub-100.html",
+      "outputPath": "ordinary/addsub-100.html",
+      "title": "100以内加减法（一）｜看得见的数学",
+      "description": "一年级100以内加减法一互动课件：个位和个位算，十位和十位算，理解不进位加法与不退位减法。",
+      "componentModule": "src/pages/ordinary/page-001.tsx"
+    },
+    {
+      "id": "ordinary/page-002",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/addsub-100b.html",
+      "outputPath": "ordinary/addsub-100b.html",
+      "title": "100以内加减法（二）｜看得见的数学",
+      "description": "二年级100以内加减法二互动课件：竖式数位对齐，个位满十进一，个位不够减就从十位退一。",
+      "componentModule": "src/pages/ordinary/page-002.tsx"
+    },
+    {
+      "id": "ordinary/page-003",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/num-100.html",
+      "outputPath": "ordinary/num-100.html",
+      "title": "100以内数的认识｜看得见的数学",
+      "description": "一年级100以内数的认识互动课件：用十捆小棒理解几十几，用百数表观察上下相差10、左右相差1。",
+      "componentModule": "src/pages/ordinary/page-003.tsx"
+    },
+    {
+      "id": "ordinary/page-004",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/num-11to20.html",
+      "outputPath": "ordinary/num-11to20.html",
+      "title": "11到20各数的认识｜看得见的数学",
+      "description": "一年级11到20各数互动课件：把10根小棒捆成一捆，理解十几由一个十和几个一组成。",
+      "componentModule": "src/pages/ordinary/page-004.tsx"
+    },
+    {
+      "id": "ordinary/page-005",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/num-1to5.html",
+      "outputPath": "ordinary/num-1to5.html",
+      "title": "1到5的认识和加减法｜看得见的数学",
+      "description": "一年级1到5的认识和加减法互动课件：数量与数字对应，加法是合起来，减法是拿走。",
+      "componentModule": "src/pages/ordinary/page-005.tsx"
+    },
+    {
+      "id": "ordinary/page-006",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/num-6to10.html",
+      "outputPath": "ordinary/num-6to10.html",
+      "title": "6到10的认识和加减法｜看得见的数学",
+      "description": "一年级6到10的认识互动课件：用十格阵看清5和几、还差几到10，并练习10以内加减法。",
+      "componentModule": "src/pages/ordinary/page-006.tsx"
+    },
+    {
+      "id": "ordinary/page-007",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/percent-2.html",
+      "outputPath": "ordinary/percent-2.html",
+      "title": "百分数（二）｜看得见的数学",
+      "description": "六年级百分数二互动课件：用百分格理解折扣、增长率和利率中的基数乘百分率。",
+      "componentModule": "src/pages/ordinary/page-007.tsx",
+      "dataModule": "src/content/pages/ordinary/page-007.ts"
+    },
+    {
+      "id": "ordinary/page-008",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/times-meaning.html",
+      "outputPath": "ordinary/times-meaning.html",
+      "title": "倍的认识｜看得见的数学",
+      "description": "二年级倍的认识互动课件：用单位带理解一个数的几倍、一个数是另一个数的几倍。",
+      "componentModule": "src/pages/ordinary/page-008.tsx",
+      "dataModule": "src/content/pages/ordinary/page-008.ts"
+    },
+    {
+      "id": "ordinary/page-009",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/ratio.html",
+      "outputPath": "ordinary/ratio.html",
+      "title": "比｜看得见的数学",
+      "description": "六年级比互动课件：比的意义、基本性质、化简比、求比值与按比分配。",
+      "componentModule": "src/pages/ordinary/page-009.tsx",
+      "dataModule": "src/content/pages/ordinary/page-009.ts"
+    },
+    {
+      "id": "ordinary/page-010",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/proportion.html",
+      "outputPath": "ordinary/proportion.html",
+      "title": "比例｜看得见的数学",
+      "description": "六年级比例互动课件：比例意义、交叉相乘、解比例、正反比例与比例尺。",
+      "componentModule": "src/pages/ordinary/page-010.tsx",
+      "dataModule": "src/content/pages/ordinary/page-010.ts"
+    },
+    {
+      "id": "ordinary/page-011",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/mult-2.html",
+      "outputPath": "ordinary/mult-2.html",
+      "title": "表内乘法（二）｜看得见的数学",
+      "description": "二年级表内乘法二互动课件：用口诀阶梯掌握7、8、9的乘法口诀。",
+      "componentModule": "src/pages/ordinary/page-011.tsx",
+      "dataModule": "src/content/pages/ordinary/page-011.ts"
+    },
+    {
+      "id": "ordinary/page-012",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/mult-1.html",
+      "outputPath": "ordinary/mult-1.html",
+      "title": "表内乘法（一）｜看得见的数学",
+      "description": "二年级表内乘法一互动课件：用点阵理解几个几，掌握2到6的乘法口诀。",
+      "componentModule": "src/pages/ordinary/page-012.tsx",
+      "dataModule": "src/content/pages/ordinary/page-012.ts"
+    },
+    {
+      "id": "ordinary/page-013",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/division-2.html",
+      "outputPath": "ordinary/division-2.html",
+      "title": "表内除法（二）｜看得见的数学",
+      "description": "二年级表内除法二互动课件：借助乘法口诀和算式家族求商。",
+      "componentModule": "src/pages/ordinary/page-013.tsx",
+      "dataModule": "src/content/pages/ordinary/page-013.ts"
+    },
+    {
+      "id": "ordinary/page-014",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/division-1.html",
+      "outputPath": "ordinary/division-1.html",
+      "title": "表内除法（一）｜看得见的数学",
+      "description": "二年级表内除法一互动课件：通过平均分理解除法的两种含义。",
+      "componentModule": "src/pages/ordinary/page-014.tsx",
+      "dataModule": "src/content/pages/ordinary/page-014.ts"
+    },
+    {
+      "id": "ordinary/page-015",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/measure-grade3.html",
+      "outputPath": "ordinary/measure-grade3.html",
+      "title": "测量｜看得见的数学",
+      "description": "三年级测量互动课件：在毫米、厘米、分米、米、千米单位阶梯上进行换算。",
+      "componentModule": "src/pages/ordinary/page-015.tsx",
+      "dataModule": "src/content/pages/ordinary/page-015.ts"
+    },
+    {
+      "id": "ordinary/page-016",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/division-2digit.html",
+      "outputPath": "ordinary/division-2digit.html",
+      "title": "除数是两位数的除法｜看得见的数学",
+      "description": "四年级除数是两位数的除法互动课件：用倍数试商尺理解估商、调商和余数。",
+      "componentModule": "src/pages/ordinary/page-016.tsx",
+      "dataModule": "src/content/pages/ordinary/page-016.ts"
+    },
+    {
+      "id": "ordinary/page-017",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/division-one-digit.html",
+      "outputPath": "ordinary/division-one-digit.html",
+      "title": "除数是一位数的除法｜看得见的数学",
+      "description": "三年级除数是一位数的除法互动课件：从高位起逐位除，理解余数接下一位。",
+      "componentModule": "src/pages/ordinary/page-017.tsx",
+      "dataModule": "src/content/pages/ordinary/page-017.ts"
+    },
+    {
+      "id": "ordinary/page-018",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/carry-add.html",
+      "outputPath": "ordinary/carry-add.html",
+      "title": "凑十法｜看得见的数学",
+      "description": "一年级20以内进位加法互动课件：从第二个加数分出一部分，把第一个加数凑成10。",
+      "componentModule": "src/pages/ordinary/page-018.tsx"
+    },
+    {
+      "id": "ordinary/page-019",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/combos.html",
+      "outputPath": "ordinary/combos.html",
+      "title": "搭配｜看得见的数学",
+      "description": "二年级搭配互动课件：逐一组合上装和下装，不重复不遗漏地找出所有搭配。",
+      "componentModule": "src/pages/ordinary/page-019.tsx",
+      "dataModule": "src/content/pages/ordinary/page-019.ts"
+    },
+    {
+      "id": "ordinary/page-020",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/combos-2.html",
+      "outputPath": "ordinary/combos-2.html",
+      "title": "搭配（二）｜看得见的数学",
+      "description": "三年级搭配二互动课件：用数字卡排列三位数，理解有顺序与无顺序问题。",
+      "componentModule": "src/pages/ordinary/page-020.tsx",
+      "dataModule": "src/content/pages/ordinary/page-020.ts"
+    },
+    {
+      "id": "ordinary/page-021",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/phone-call.html",
+      "outputPath": "ordinary/phone-call.html",
+      "title": "打电话｜看得见的数学",
+      "description": "五年级打电话互动课件：电话树、翻倍增长、最少时间与策略比较。",
+      "componentModule": "src/pages/ordinary/page-021.tsx",
+      "dataModule": "src/content/pages/ordinary/page-021.ts"
+    },
+    {
+      "id": "ordinary/page-022",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/big-number.html",
+      "outputPath": "ordinary/big-number.html",
+      "title": "大数的认识｜看得见的数学",
+      "description": "四年级大数的认识互动课件：每四位一级，认识个级、万级和亿级。",
+      "componentModule": "src/pages/ordinary/page-022.tsx",
+      "dataModule": "src/content/pages/ordinary/page-022.ts"
+    },
+    {
+      "id": "ordinary/page-023",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/polygon-area.html",
+      "outputPath": "ordinary/polygon-area.html",
+      "title": "多边形的面积｜看得见的数学",
+      "description": "五年级多边形面积互动课件：通过剪拼和公式推导理解平行四边形、三角形与梯形面积。",
+      "componentModule": "src/pages/ordinary/page-023.tsx",
+      "dataModule": "src/content/pages/ordinary/page-023.ts"
+    },
+    {
+      "id": "ordinary/page-024",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/mult-one-digit.html",
+      "outputPath": "ordinary/mult-one-digit.html",
+      "title": "多位数乘一位数｜看得见的数学",
+      "description": "三年级多位数乘一位数互动课件：按数位拆分多位数，用分配律理解部分积。",
+      "componentModule": "src/pages/ordinary/page-024.tsx",
+      "dataModule": "src/content/pages/ordinary/page-024.ts"
+    },
+    {
+      "id": "ordinary/page-025",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/classify.html",
+      "outputPath": "ordinary/classify.html",
+      "title": "分类与整理｜看得见的数学",
+      "description": "一年级分类与整理互动课件：亲手按颜色或形状整理物品并统计数量。",
+      "componentModule": "src/pages/ordinary/page-025.tsx",
+      "dataModule": "src/content/pages/ordinary/page-025.ts"
+    },
+    {
+      "id": "ordinary/page-026",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/frac-mul.html",
+      "outputPath": "ordinary/frac-mul.html",
+      "title": "分数乘法｜看得见的数学",
+      "description": "六年级分数乘法互动课件：用双向面积网格理解一部分的一部分。",
+      "componentModule": "src/pages/ordinary/page-026.tsx",
+      "dataModule": "src/content/pages/ordinary/page-026.ts"
+    },
+    {
+      "id": "ordinary/page-027",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/frac-div.html",
+      "outputPath": "ordinary/frac-div.html",
+      "title": "分数除法｜看得见的数学",
+      "description": "六年级分数除法互动课件：用倒数翻卡理解除以一个非零数等于乘它的倒数。",
+      "componentModule": "src/pages/ordinary/page-027.tsx",
+      "dataModule": "src/content/pages/ordinary/page-027.ts"
+    },
+    {
+      "id": "ordinary/page-028",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/frac-addsub.html",
+      "outputPath": "ordinary/frac-addsub.html",
+      "title": "分数的加法和减法｜看得见的数学",
+      "description": "五年级分数加减法互动课件：用通分尺理解异分母分数先统一分数单位。",
+      "componentModule": "src/pages/ordinary/page-028.tsx",
+      "dataModule": "src/content/pages/ordinary/page-028.ts"
+    },
+    {
+      "id": "ordinary/page-029",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/frac-meaning.html",
+      "outputPath": "ordinary/frac-meaning.html",
+      "title": "分数的意义和性质｜看得见的数学",
+      "description": "五年级分数意义和性质互动课件：用等值分数条理解分子分母同时乘除同一个数。",
+      "componentModule": "src/pages/ordinary/page-029.tsx",
+      "dataModule": "src/content/pages/ordinary/page-029.ts"
+    },
+    {
+      "id": "ordinary/page-030",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/frac-intro.html",
+      "outputPath": "ordinary/frac-intro.html",
+      "title": "分数是什么｜看得见的数学",
+      "description": "三年级分数初步认识互动课件：用平均分的分数条理解分子和分母。",
+      "componentModule": "src/pages/ordinary/page-030.tsx"
+    },
+    {
+      "id": "ordinary/page-031",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/negative.html",
+      "outputPath": "ordinary/negative.html",
+      "title": "负数｜看得见的数学",
+      "description": "六年级负数互动课件：在零点两侧数轴上理解正数、负数、相反数和大小比较。",
+      "componentModule": "src/pages/ordinary/page-031.tsx",
+      "dataModule": "src/content/pages/ordinary/page-031.ts"
+    },
+    {
+      "id": "ordinary/page-032",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/double-stat-table.html",
+      "outputPath": "ordinary/double-stat-table.html",
+      "title": "复式统计表｜看得见的数学",
+      "description": "三年级复式统计表互动课件：把两组数据逐格填入同一张表并进行横向纵向比较。",
+      "componentModule": "src/pages/ordinary/page-032.tsx",
+      "dataModule": "src/content/pages/ordinary/page-032.ts"
+    },
+    {
+      "id": "ordinary/page-033",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/pigeonhole.html",
+      "outputPath": "ordinary/pigeonhole.html",
+      "title": "鸽巢问题｜看得见的数学",
+      "description": "六年级鸽巢问题互动课件：亲手分配、尽量平均、保证数、反证法和生日问题。",
+      "componentModule": "src/pages/ordinary/page-033.tsx",
+      "dataModule": "src/content/pages/ordinary/page-033.ts"
+    },
+    {
+      "id": "ordinary/page-034",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/hectare-km2.html",
+      "outputPath": "ordinary/hectare-km2.html",
+      "title": "公顷和平方千米｜看得见的数学",
+      "description": "四年级公顷和平方千米互动课件：逐条铺出大面积单位，理解单位之间的进率。",
+      "componentModule": "src/pages/ordinary/page-034.tsx",
+      "dataModule": "src/content/pages/ordinary/page-034.ts"
+    },
+    {
+      "id": "ordinary/page-035",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/observe-2.html",
+      "outputPath": "ordinary/observe-2.html",
+      "title": "观察物体（二）｜看得见的数学",
+      "description": "四年级观察物体互动课件：从前面、上面和侧面逐一观察积木并记录投影。",
+      "componentModule": "src/pages/ordinary/page-035.tsx",
+      "dataModule": "src/content/pages/ordinary/page-035.ts"
+    },
+    {
+      "id": "ordinary/page-036",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/observe-3.html",
+      "outputPath": "ordinary/observe-3.html",
+      "title": "观察物体（三）｜看得见的数学",
+      "description": "五年级观察物体三互动课件：根据前视、侧视、上视搭建立体，并探索多种可能。",
+      "componentModule": "src/pages/ordinary/page-036.tsx",
+      "dataModule": "src/content/pages/ordinary/page-036.ts"
+    },
+    {
+      "id": "ordinary/page-037",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/observe-1.html",
+      "outputPath": "ordinary/observe-1.html",
+      "title": "观察物体（一）｜看得见的数学",
+      "description": "二年级观察物体一互动课件：从前面、上面和侧面观察积木组合。",
+      "componentModule": "src/pages/ordinary/page-037.tsx",
+      "dataModule": "src/content/pages/ordinary/page-037.ts"
+    },
+    {
+      "id": "ordinary/page-038",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/mixed-ops-2.html",
+      "outputPath": "ordinary/mixed-ops-2.html",
+      "title": "混合运算｜看得见的数学",
+      "description": "二年级混合运算互动课件：用运算指挥灯理解先乘除后加减、同级从左往右。",
+      "componentModule": "src/pages/ordinary/page-038.tsx",
+      "dataModule": "src/content/pages/ordinary/page-038.ts"
+    },
+    {
+      "id": "ordinary/page-039",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/chicken-rabbit.html",
+      "outputPath": "ordinary/chicken-rabbit.html",
+      "title": "鸡兔同笼｜看得见的数学",
+      "description": "四年级鸡兔同笼互动课件：点击动物切换鸡兔，用腿数验证假设。",
+      "componentModule": "src/pages/ordinary/page-039.tsx",
+      "dataModule": "src/content/pages/ordinary/page-039.ts"
+    },
+    {
+      "id": "ordinary/page-040",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/set-venn.html",
+      "outputPath": "ordinary/set-venn.html",
+      "title": "集合｜看得见的数学",
+      "description": "三年级集合互动课件：把1到12放进倍数集合，理解交集、并集和集合外。",
+      "componentModule": "src/pages/ordinary/page-040.tsx",
+      "dataModule": "src/content/pages/ordinary/page-040.ts"
+    },
+    {
+      "id": "ordinary/page-041",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/equation.html",
+      "outputPath": "ordinary/equation.html",
+      "title": "简易方程｜看得见的数学",
+      "description": "五年级简易方程互动课件：直接从天平两边同时拿走相同砝码。",
+      "componentModule": "src/pages/ordinary/page-041.tsx",
+      "dataModule": "src/content/pages/ordinary/page-041.ts"
+    },
+    {
+      "id": "ordinary/page-042",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/angle.html",
+      "outputPath": "ordinary/angle.html",
+      "title": "角的初步认识｜看得见的数学",
+      "description": "二年级角的初步认识互动课件：转动角的一条边，比较锐角、直角和钝角。",
+      "componentModule": "src/pages/ordinary/page-042.tsx",
+      "dataModule": "src/content/pages/ordinary/page-042.ts"
+    },
+    {
+      "id": "ordinary/page-043",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/angle-measure.html",
+      "outputPath": "ordinary/angle-measure.html",
+      "title": "角的度量｜看得见的数学",
+      "description": "四年级角的度量互动课件：在量角器刻度上选择角度，理解角的单位与分类。",
+      "componentModule": "src/pages/ordinary/page-043.tsx",
+      "dataModule": "src/content/pages/ordinary/page-043.ts"
+    },
+    {
+      "id": "ordinary/page-044",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/probability.html",
+      "outputPath": "ordinary/probability.html",
+      "title": "可能性｜看得见的数学",
+      "description": "五年级可能性互动课件：先预测再点击袋子摸球，用重复试验验证。",
+      "componentModule": "src/pages/ordinary/page-044.tsx",
+      "dataModule": "src/content/pages/ordinary/page-044.ts"
+    },
+    {
+      "id": "ordinary/page-045",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/gram-kg.html",
+      "outputPath": "ordinary/gram-kg.html",
+      "title": "克和千克｜看得见的数学",
+      "description": "二年级克和千克互动课件：用天平和砝码理解质量单位及1千克等于1000克。",
+      "componentModule": "src/pages/ordinary/page-045.tsx",
+      "dataModule": "src/content/pages/ordinary/page-045.ts"
+    },
+    {
+      "id": "ordinary/page-046",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/mult-two-digit.html",
+      "outputPath": "ordinary/mult-two-digit.html",
+      "title": "两位数乘两位数｜看得见的数学",
+      "description": "三年级两位数乘两位数互动课件：用四块面积模型理解两次部分积。",
+      "componentModule": "src/pages/ordinary/page-046.tsx",
+      "dataModule": "src/content/pages/ordinary/page-046.ts"
+    },
+    {
+      "id": "ordinary/page-047",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/area-intro.html",
+      "outputPath": "ordinary/area-intro.html",
+      "title": "面积｜看得见的数学",
+      "description": "三年级面积互动课件：逐格铺满长方形，理解面积单位和长乘宽。",
+      "componentModule": "src/pages/ordinary/page-047.tsx",
+      "dataModule": "src/content/pages/ordinary/page-047.ts"
+    },
+    {
+      "id": "ordinary/page-048",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/date-calendar.html",
+      "outputPath": "ordinary/date-calendar.html",
+      "title": "年、月、日｜看得见的数学",
+      "description": "三年级年月日互动课件：把12个月按天数分类，认识大月、小月和二月。",
+      "componentModule": "src/pages/ordinary/page-048.tsx",
+      "dataModule": "src/content/pages/ordinary/page-048.ts"
+    },
+    {
+      "id": "ordinary/page-049",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/average-chart.html",
+      "outputPath": "ordinary/average-chart.html",
+      "title": "平均数与条形统计图｜看得见的数学",
+      "description": "四年级平均数互动课件：直接搬动数据单位，理解移多补少。",
+      "componentModule": "src/pages/ordinary/page-049.tsx",
+      "dataModule": "src/content/pages/ordinary/page-049.ts"
+    },
+    {
+      "id": "ordinary/page-050",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/parallelogram-trapezoid.html",
+      "outputPath": "ordinary/parallelogram-trapezoid.html",
+      "title": "平行四边形和梯形｜看得见的数学",
+      "description": "四年级平行四边形和梯形互动课件：直接选择边配对，判断平行边组数。",
+      "componentModule": "src/pages/ordinary/page-050.tsx",
+      "dataModule": "src/content/pages/ordinary/page-050.ts"
+    },
+    {
+      "id": "ordinary/page-051",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/sub-borrow.html",
+      "outputPath": "ordinary/sub-borrow.html",
+      "title": "破十法｜看得见的数学",
+      "description": "一年级20以内退位减法互动课件：把十拆开先减去减数，再加回原来的个位。",
+      "componentModule": "src/pages/ordinary/page-051.tsx"
+    },
+    {
+      "id": "ordinary/page-052",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/money.html",
+      "outputPath": "ordinary/money.html",
+      "title": "认识人民币｜看得见的数学",
+      "description": "一年级认识人民币互动课件：通过收银托盘练习元角换算、凑钱和找零。",
+      "componentModule": "src/pages/ordinary/page-052.tsx",
+      "dataModule": "src/content/pages/ordinary/page-052.ts"
+    },
+    {
+      "id": "ordinary/page-053",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/time-hm.html",
+      "outputPath": "ordinary/time-hm.html",
+      "title": "认识时间｜看得见的数学",
+      "description": "一年级认识时间互动课件：通过五分刻度钟面读取几时几分。",
+      "componentModule": "src/pages/ordinary/page-053.tsx",
+      "dataModule": "src/content/pages/ordinary/page-053.ts"
+    },
+    {
+      "id": "ordinary/page-054",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/shapes-2.html",
+      "outputPath": "ordinary/shapes-2.html",
+      "title": "认识图形（二）｜看得见的数学",
+      "description": "一年级认识图形二互动课件：按边和角认识长方形、正方形、三角形、圆和平行四边形。",
+      "componentModule": "src/pages/ordinary/page-054.tsx",
+      "dataModule": "src/content/pages/ordinary/page-054.ts"
+    },
+    {
+      "id": "ordinary/page-055",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/shapes-1.html",
+      "outputPath": "ordinary/shapes-1.html",
+      "title": "认识图形（一）｜看得见的数学",
+      "description": "一年级认识图形一互动课件：通过摸、滚、搭认识长方体、正方体、圆柱和球。",
+      "componentModule": "src/pages/ordinary/page-055.tsx",
+      "dataModule": "src/content/pages/ordinary/page-055.ts"
+    },
+    {
+      "id": "ordinary/page-056",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/clock.html",
+      "outputPath": "ordinary/clock.html",
+      "title": "认识钟表｜看得见的数学",
+      "description": "一年级认识钟表互动课件：拨动整时和半时，观察分针与时针同步变化，练习读写时间。",
+      "componentModule": "src/pages/ordinary/page-056.tsx",
+      "dataModule": "src/content/pages/ordinary/page-056.ts"
+    },
+    {
+      "id": "ordinary/page-057",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/triangle.html",
+      "outputPath": "ordinary/triangle.html",
+      "title": "三角形｜看得见的数学",
+      "description": "四年级三角形互动课件：选择三根小棒搭三角形，验证三边关系并分类。",
+      "componentModule": "src/pages/ordinary/page-057.tsx",
+      "dataModule": "src/content/pages/ordinary/page-057.ts"
+    },
+    {
+      "id": "ordinary/page-058",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/mult-3x2.html",
+      "outputPath": "ordinary/mult-3x2.html",
+      "title": "三位数乘两位数｜看得见的数学",
+      "description": "四年级三位数乘两位数互动课件：逐步生成两个部分积并合并。",
+      "componentModule": "src/pages/ordinary/page-058.tsx",
+      "dataModule": "src/content/pages/ordinary/page-058.ts"
+    },
+    {
+      "id": "ordinary/page-059",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/pie-chart.html",
+      "outputPath": "ordinary/pie-chart.html",
+      "title": "扇形统计图｜看得见的数学",
+      "description": "六年级扇形统计图互动课件：整体与部分、百分比、圆心角和统计图选择。",
+      "componentModule": "src/pages/ordinary/page-059.tsx",
+      "dataModule": "src/content/pages/ordinary/page-059.ts"
+    },
+    {
+      "id": "ordinary/page-060",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/time-second.html",
+      "outputPath": "ordinary/time-second.html",
+      "title": "时、分、秒｜看得见的数学",
+      "description": "三年级时分秒互动课件：用时长轨道理解60秒等于1分、60分等于1时。",
+      "componentModule": "src/pages/ordinary/page-060.tsx",
+      "dataModule": "src/content/pages/ordinary/page-060.ts"
+    },
+    {
+      "id": "ordinary/page-061",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/data-collect.html",
+      "outputPath": "ordinary/data-collect.html",
+      "title": "数据收集整理｜看得见的数学",
+      "description": "二年级数据收集整理互动课件：逐张记录原始数据，用正字和条形比较数量。",
+      "componentModule": "src/pages/ordinary/page-061.tsx",
+      "dataModule": "src/content/pages/ordinary/page-061.ts"
+    },
+    {
+      "id": "ordinary/page-062",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/num-shape.html",
+      "outputPath": "ordinary/num-shape.html",
+      "title": "数与形｜看得见的数学",
+      "description": "六年级数与形互动课件：奇数和与正方形、三角形数、几何级数和数形结合。",
+      "componentModule": "src/pages/ordinary/page-062.tsx",
+      "dataModule": "src/content/pages/ordinary/page-062.ts"
+    },
+    {
+      "id": "ordinary/page-063",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/four-operations.html",
+      "outputPath": "ordinary/four-operations.html",
+      "title": "四则运算｜看得见的数学",
+      "description": "四年级四则运算互动课件：用层级树理解括号、乘除和加减的运算顺序。",
+      "componentModule": "src/pages/ordinary/page-063.tsx",
+      "dataModule": "src/content/pages/ordinary/page-063.ts"
+    },
+    {
+      "id": "ordinary/page-064",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/bar-chart.html",
+      "outputPath": "ordinary/bar-chart.html",
+      "title": "条形统计图｜看得见的数学",
+      "description": "四年级条形统计图互动课件：直接点击刻度搭出各类数据柱并比较数量。",
+      "componentModule": "src/pages/ordinary/page-064.tsx",
+      "dataModule": "src/content/pages/ordinary/page-064.ts"
+    },
+    {
+      "id": "ordinary/page-065",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/motion-2.html",
+      "outputPath": "ordinary/motion-2.html",
+      "title": "图形的运动（二）｜看得见的数学",
+      "description": "四年级图形运动互动课件：在方格纸上逐步平移和旋转图形。",
+      "componentModule": "src/pages/ordinary/page-065.tsx",
+      "dataModule": "src/content/pages/ordinary/page-065.ts"
+    },
+    {
+      "id": "ordinary/page-066",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/motion-3.html",
+      "outputPath": "ordinary/motion-3.html",
+      "title": "图形的运动（三）｜看得见的数学",
+      "description": "五年级图形的运动（三）互动课件：旋转中心、方向、角度、坐标和不变量。",
+      "componentModule": "src/pages/ordinary/page-066.tsx",
+      "dataModule": "src/content/pages/ordinary/page-066.ts"
+    },
+    {
+      "id": "ordinary/page-067",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/motion-1.html",
+      "outputPath": "ordinary/motion-1.html",
+      "title": "图形的运动（一）｜看得见的数学",
+      "description": "二年级图形的运动一互动课件：比较轴对称、平移和旋转三种运动。",
+      "componentModule": "src/pages/ordinary/page-067.tsx",
+      "dataModule": "src/content/pages/ordinary/page-067.ts"
+    },
+    {
+      "id": "ordinary/page-068",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/reasoning.html",
+      "outputPath": "ordinary/reasoning.html",
+      "title": "推理｜看得见的数学",
+      "description": "二年级推理互动课件：根据线索在逻辑表中逐格排除，找到唯一对应关系。",
+      "componentModule": "src/pages/ordinary/page-068.tsx",
+      "dataModule": "src/content/pages/ordinary/page-068.ts"
+    },
+    {
+      "id": "ordinary/page-069",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/addsub-10000b.html",
+      "outputPath": "ordinary/addsub-10000b.html",
+      "title": "万以内加减法（二）｜看得见的数学",
+      "description": "三年级万以内加减法二互动课件：在数位工位上理解三位数竖式的进位与退位。",
+      "componentModule": "src/pages/ordinary/page-069.tsx",
+      "dataModule": "src/content/pages/ordinary/page-069.ts"
+    },
+    {
+      "id": "ordinary/page-070",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/addsub-10000a.html",
+      "outputPath": "ordinary/addsub-10000a.html",
+      "title": "万以内加减法（一）｜看得见的数学",
+      "description": "三年级万以内加减法一互动课件：用整百整十跳跃数轴理解口算与估算。",
+      "componentModule": "src/pages/ordinary/page-070.tsx",
+      "dataModule": "src/content/pages/ordinary/page-070.ts"
+    },
+    {
+      "id": "ordinary/page-071",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/num-10000.html",
+      "outputPath": "ordinary/num-10000.html",
+      "title": "万以内数的认识｜看得见的数学",
+      "description": "二年级万以内数的认识互动课件：用千百十个数位仓理解数的组成、读写和位值。",
+      "componentModule": "src/pages/ordinary/page-071.tsx",
+      "dataModule": "src/content/pages/ordinary/page-071.ts"
+    },
+    {
+      "id": "ordinary/page-072",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/position.html",
+      "outputPath": "ordinary/position.html",
+      "title": "位置｜看得见的数学",
+      "description": "一年级位置互动课件：用书架认识上下，用俯视机器人认识前后左右，并完成三道递进挑战。",
+      "componentModule": "src/pages/ordinary/page-072.tsx",
+      "dataModule": "src/content/pages/ordinary/page-072.ts"
+    },
+    {
+      "id": "ordinary/page-073",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/position-pair.html",
+      "outputPath": "ordinary/position-pair.html",
+      "title": "位置（数对）｜看得见的数学",
+      "description": "五年级位置与数对互动课件：直接在坐标格中依次标出指定位置。",
+      "componentModule": "src/pages/ordinary/page-073.tsx",
+      "dataModule": "src/content/pages/ordinary/page-073.ts"
+    },
+    {
+      "id": "ordinary/page-074",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/position-dir-2.html",
+      "outputPath": "ordinary/position-dir-2.html",
+      "title": "位置与方向（二）｜看得见的数学",
+      "description": "六年级位置与方向（二）互动课件：方向基准、偏转角、距离、标点读点和相对位置。",
+      "componentModule": "src/pages/ordinary/page-074.tsx",
+      "dataModule": "src/content/pages/ordinary/page-074.ts"
+    },
+    {
+      "id": "ordinary/page-075",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/direction-1.html",
+      "outputPath": "ordinary/direction-1.html",
+      "title": "位置与方向（一）｜看得见的数学",
+      "description": "三年级位置与方向互动课件：用东南西北方向键按路线移动机器人。",
+      "componentModule": "src/pages/ordinary/page-075.tsx",
+      "dataModule": "src/content/pages/ordinary/page-075.ts"
+    },
+    {
+      "id": "ordinary/page-076",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/dec-mul.html",
+      "outputPath": "ordinary/dec-mul.html",
+      "title": "小数乘法｜看得见的数学",
+      "description": "五年级小数乘法互动课件：先按整数乘法算，再按小数位数定位积的小数点。",
+      "componentModule": "src/pages/ordinary/page-076.tsx",
+      "dataModule": "src/content/pages/ordinary/page-076.ts"
+    },
+    {
+      "id": "ordinary/page-077",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/dec-div.html",
+      "outputPath": "ordinary/dec-div.html",
+      "title": "小数除法｜看得见的数学",
+      "description": "五年级小数除法互动课件：被除数和除数同步移动小数点，把除数变成整数。",
+      "componentModule": "src/pages/ordinary/page-077.tsx",
+      "dataModule": "src/content/pages/ordinary/page-077.ts"
+    },
+    {
+      "id": "ordinary/page-078",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/decimal-intro.html",
+      "outputPath": "ordinary/decimal-intro.html",
+      "title": "小数的初步认识｜看得见的数学",
+      "description": "三年级小数初步认识互动课件：用十分格理解零点几就是十分之几。",
+      "componentModule": "src/pages/ordinary/page-078.tsx",
+      "dataModule": "src/content/pages/ordinary/page-078.ts"
+    },
+    {
+      "id": "ordinary/page-079",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/decimal-meaning.html",
+      "outputPath": "ordinary/decimal-meaning.html",
+      "title": "小数的意义和性质｜看得见的数学",
+      "description": "四年级小数意义和性质互动课件：用数位显微镜认识十分位、百分位、千分位和末尾0。",
+      "componentModule": "src/pages/ordinary/page-079.tsx",
+      "dataModule": "src/content/pages/ordinary/page-079.ts"
+    },
+    {
+      "id": "ordinary/page-080",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/decimal-add-sub.html",
+      "outputPath": "ordinary/decimal-add-sub.html",
+      "title": "小数加减法｜看得见的数学",
+      "description": "四年级小数加减法互动课件：用数位对齐板理解小数点对齐和末尾补0。",
+      "componentModule": "src/pages/ordinary/page-080.tsx",
+      "dataModule": "src/content/pages/ordinary/page-080.ts"
+    },
+    {
+      "id": "ordinary/page-081",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/factor-multiple.html",
+      "outputPath": "ordinary/factor-multiple.html",
+      "title": "因数与倍数｜看得见的数学",
+      "description": "五年级因数与倍数互动课件：因数对、倍数特征、质数合数和百数表。",
+      "componentModule": "src/pages/ordinary/page-081.tsx",
+      "dataModule": "src/content/pages/ordinary/page-081.ts"
+    },
+    {
+      "id": "ordinary/page-082",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/optimize.html",
+      "outputPath": "ordinary/optimize.html",
+      "title": "优化｜看得见的数学",
+      "description": "四年级优化互动课件：尝试不同服务顺序，比较总等待时间并找到最优方案。",
+      "componentModule": "src/pages/ordinary/page-082.tsx",
+      "dataModule": "src/content/pages/ordinary/page-082.ts"
+    },
+    {
+      "id": "ordinary/page-083",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/division-remainder.html",
+      "outputPath": "ordinary/division-remainder.html",
+      "title": "有余数的除法｜看得见的数学",
+      "description": "二年级有余数的除法互动课件：用完整小组和余数围栏理解商、余数及余数必须小于除数。",
+      "componentModule": "src/pages/ordinary/page-083.tsx",
+      "dataModule": "src/content/pages/ordinary/page-083.ts"
+    },
+    {
+      "id": "ordinary/page-084",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/circle.html",
+      "outputPath": "ordinary/circle.html",
+      "title": "圆｜看得见的数学",
+      "description": "六年级圆互动课件：圆心半径直径、滚动周长、圆周率与切拼面积。",
+      "componentModule": "src/pages/ordinary/page-084.tsx",
+      "dataModule": "src/content/pages/ordinary/page-084.ts"
+    },
+    {
+      "id": "ordinary/page-085",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/cylinder-cone.html",
+      "outputPath": "ordinary/cylinder-cone.html",
+      "title": "圆柱与圆锥｜看得见的数学",
+      "description": "六年级圆柱与圆锥互动课件：侧面展开、表面积、体积填层与圆锥三次倒满。",
+      "componentModule": "src/pages/ordinary/page-085.tsx",
+      "dataModule": "src/content/pages/ordinary/page-085.ts"
+    },
+    {
+      "id": "ordinary/page-086",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/operation-laws.html",
+      "outputPath": "ordinary/operation-laws.html",
+      "title": "运算定律｜看得见的数学",
+      "description": "四年级运算定律互动课件：用平衡模型理解交换律、结合律和乘法分配律。",
+      "componentModule": "src/pages/ordinary/page-086.tsx",
+      "dataModule": "src/content/pages/ordinary/page-086.ts"
+    },
+    {
+      "id": "ordinary/page-087",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/length-unit.html",
+      "outputPath": "ordinary/length-unit.html",
+      "title": "长度单位｜看得见的数学",
+      "description": "二年级长度单位互动课件：从零刻度起量，理解厘米、米及端点相减。",
+      "componentModule": "src/pages/ordinary/page-087.tsx",
+      "dataModule": "src/content/pages/ordinary/page-087.ts"
+    },
+    {
+      "id": "ordinary/page-088",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/cuboid.html",
+      "outputPath": "ordinary/cuboid.html",
+      "title": "长方体和正方体｜看得见的数学",
+      "description": "五年级长方体和正方体互动课件：特征、展开图、表面积、体积与容积单位。",
+      "componentModule": "src/pages/ordinary/page-088.tsx",
+      "dataModule": "src/content/pages/ordinary/page-088.ts"
+    },
+    {
+      "id": "ordinary/page-089",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/rectangle-square.html",
+      "outputPath": "ordinary/rectangle-square.html",
+      "title": "长方形和正方形｜看得见的数学",
+      "description": "三年级长方形和正方形互动课件：改变长宽，观察边的性质和周长计算。",
+      "componentModule": "src/pages/ordinary/page-089.tsx",
+      "dataModule": "src/content/pages/ordinary/page-089.ts"
+    },
+    {
+      "id": "ordinary/page-090",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/pattern.html",
+      "outputPath": "ordinary/pattern.html",
+      "title": "找规律｜看得见的数学",
+      "description": "一年级找规律互动课件：观察重复或递增规律，逐项补全序列。",
+      "componentModule": "src/pages/ordinary/page-090.tsx",
+      "dataModule": "src/content/pages/ordinary/page-090.ts"
+    },
+    {
+      "id": "ordinary/page-091",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/line-chart.html",
+      "outputPath": "ordinary/line-chart.html",
+      "title": "折线统计图｜看得见的数学",
+      "description": "五年级折线统计图互动课件：描点连线、趋势判断、单式与复式折线图。",
+      "componentModule": "src/pages/ordinary/page-091.tsx",
+      "dataModule": "src/content/pages/ordinary/page-091.ts"
+    },
+    {
+      "id": "ordinary/page-092",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/plant-tree.html",
+      "outputPath": "ordinary/plant-tree.html",
+      "title": "植树问题｜看得见的数学",
+      "description": "五年级植树问题互动课件：比较两端种、一端种、两端不种和封闭路线。",
+      "componentModule": "src/pages/ordinary/page-092.tsx",
+      "dataModule": "src/content/pages/ordinary/page-092.ts"
+    },
+    {
+      "id": "ordinary/page-093",
+      "kind": "ordinary",
+      "sourcePath": "ordinary/prep-count.html",
+      "outputPath": "ordinary/prep-count.html",
+      "title": "数一数 · 比多少｜看得见的数学",
+      "description": "一年级准备课互动课件：逐个点数、一一对应比较多少，并完成三道递进挑战。",
+      "componentModule": "src/pages/ordinary/page-093.tsx",
+      "dataModule": "src/content/pages/ordinary/page-093.ts"
+    },
+    {
+      "id": "boost/page-001",
+      "kind": "boost",
+      "sourcePath": "boost/hub.html",
+      "outputPath": "boost/hub.html",
+      "title": "拔高区 · 图解小学数学思维训练题",
+      "description": "",
+      "componentModule": "src/pages/boost/page-001.tsx",
+      "dataModule": "src/content/pages/boost/page-001.ts"
+    },
+    {
+      "id": "boost/page-002",
+      "kind": "boost",
+      "sourcePath": "boost/proportional-allocation.html",
+      "outputPath": "boost/proportional-allocation.html",
+      "title": "按比例分配 · 拔高区",
+      "description": "按比例分配互动专题：把总量画成一条分份色带，总份数＝各比之和，每份＝总量÷总份数，某量＝每份×它的份数。",
+      "componentModule": "src/pages/boost/page-002.tsx",
+      "dataModule": "src/content/pages/boost/page-002.ts"
+    },
+    {
+      "id": "boost/page-003",
+      "kind": "boost",
+      "sourcePath": "boost/inclusion-exclusion.html",
+      "outputPath": "boost/inclusion-exclusion.html",
+      "title": "包含与排除 · 拔高区",
+      "description": "包含与排除互动专题：两集合、三集合与补集计算。",
+      "componentModule": "src/pages/boost/page-003.tsx",
+      "dataModule": "src/content/pages/boost/page-003.ts"
+    },
+    {
+      "id": "boost/page-004",
+      "kind": "boost",
+      "sourcePath": "boost/multiple-problems.html",
+      "outputPath": "boost/multiple-problems.html",
+      "title": "倍数问题 · 拔高区",
+      "description": "",
+      "componentModule": "src/pages/boost/page-004.tsx",
+      "dataModule": "src/content/pages/boost/page-004.ts"
+    },
+    {
+      "id": "boost/page-005",
+      "kind": "boost",
+      "sourcePath": "boost/comparing-lengths.html",
+      "outputPath": "boost/comparing-lengths.html",
+      "title": "比较长短 · 拔高区",
+      "description": "小学数学比较长短互动专题：对齐起点、统一单位测量、折线分段相加，建立可靠的长度比较方法。",
+      "componentModule": "src/pages/boost/page-005.tsx",
+      "dataModule": "src/content/pages/boost/page-005.ts"
+    },
+    {
+      "id": "boost/page-006",
+      "kind": "boost",
+      "sourcePath": "boost/irregular-volume.html",
+      "outputPath": "boost/irregular-volume.html",
+      "title": "不规则物体体积 · 拔高区",
+      "description": "不规则物体体积互动实验：水面上升、量筒读数差和溢水法。",
+      "componentModule": "src/pages/boost/page-006.tsx",
+      "dataModule": "src/content/pages/boost/page-006.ts"
+    },
+    {
+      "id": "boost/page-007",
+      "kind": "boost",
+      "sourcePath": "boost/difference-multiple-problems.html",
+      "outputPath": "boost/difference-multiple-problems.html",
+      "title": "差倍问题 · 拔高区",
+      "description": "差倍问题互动专题：求两数、先求大数、连续差倍，用刻度尺看清差÷(倍数−1)＝一份。",
+      "componentModule": "src/pages/boost/page-007.tsx",
+      "dataModule": "src/content/pages/boost/page-007.ts"
+    },
+    {
+      "id": "boost/page-008",
+      "kind": "boost",
+      "sourcePath": "boost/cuboid-surface-area.html",
+      "outputPath": "boost/cuboid-surface-area.html",
+      "title": "长方体与正方体表面积 · 拔高区",
+      "description": "长方体与正方体表面积互动专题：封闭包装、无盖容器和正方体展开计算。",
+      "componentModule": "src/pages/boost/page-008.tsx",
+      "dataModule": "src/content/pages/boost/page-008.ts"
+    },
+    {
+      "id": "boost/page-009",
+      "kind": "boost",
+      "sourcePath": "boost/overlap-problems.html",
+      "outputPath": "boost/overlap-problems.html",
+      "title": "重叠问题 · 拔高区",
+      "description": "小学数学重叠问题互动专题：集合重叠、队列两端计数和区间拼接中的重复部分。",
+      "componentModule": "src/pages/boost/page-009.tsx",
+      "dataModule": "src/content/pages/boost/page-009.ts"
+    },
+    {
+      "id": "boost/page-010",
+      "kind": "boost",
+      "sourcePath": "boost/combination-problems.html",
+      "outputPath": "boost/combination-problems.html",
+      "title": "搭配的学问 · 拔高区",
+      "description": "小学数学搭配问题互动专题：固定第一类选择、逐项连线、生成完整搭配清单，理解乘法原理。",
+      "componentModule": "src/pages/boost/page-010.tsx",
+      "dataModule": "src/content/pages/boost/page-010.ts"
+    },
+    {
+      "id": "boost/page-011",
+      "kind": "boost",
+      "sourcePath": "boost/arithmetic-series-sum.html",
+      "outputPath": "boost/arithmetic-series-sum.html",
+      "title": "等差求和 · 拔高区",
+      "description": "小学数学等差求和互动专题：用首尾配对、倒序叠加和奇数项中点理解等差数列求和。",
+      "componentModule": "src/pages/boost/page-011.tsx",
+      "dataModule": "src/content/pages/boost/page-011.ts"
+    },
+    {
+      "id": "boost/page-012",
+      "kind": "boost",
+      "sourcePath": "boost/equal-substitution.html",
+      "outputPath": "boost/equal-substitution.html",
+      "title": "等量代换 · 拔高区",
+      "description": "小学数学等量代换互动专题：用天平理解单个替换、分组代换和对应消去。",
+      "componentModule": "src/pages/boost/page-012.tsx",
+      "dataModule": "src/content/pages/boost/page-012.ts"
+    },
+    {
+      "id": "boost/page-013",
+      "kind": "boost",
+      "sourcePath": "boost/new-operations.html",
+      "outputPath": "boost/new-operations.html",
+      "title": "定义新运算 · 拔高区",
+      "description": "小学数学定义新运算互动专题：把陌生符号翻译成题目规则，完成直接代入、嵌套运算和逆向求解。",
+      "componentModule": "src/pages/boost/page-013.tsx",
+      "dataModule": "src/content/pages/boost/page-013.ts"
+    },
+    {
+      "id": "boost/page-014",
+      "kind": "boost",
+      "sourcePath": "boost/polygon-angle-sum.html",
+      "outputPath": "boost/polygon-angle-sum.html",
+      "title": "多边形内角和 · 拔高区",
+      "description": "小学数学多边形内角和互动专题：三角形分割、正多边形内角和外角。",
+      "componentModule": "src/pages/boost/page-014.tsx",
+      "dataModule": "src/content/pages/boost/page-014.ts"
+    },
+    {
+      "id": "boost/page-015",
+      "kind": "boost",
+      "sourcePath": "boost/equation-problems.html",
+      "outputPath": "boost/equation-problems.html",
+      "title": "方程问题 · 拔高区",
+      "description": "小学数学方程互动专题：设未知数、建立等量关系、等式两边同步变换并检验。",
+      "componentModule": "src/pages/boost/page-015.tsx",
+      "dataModule": "src/content/pages/boost/page-015.ts"
+    },
+    {
+      "id": "boost/page-016",
+      "kind": "boost",
+      "sourcePath": "boost/square-formation-problems.html",
+      "outputPath": "boost/square-formation-problems.html",
+      "title": "小方阵与方阵问题 · 拔高区",
+      "description": "小学数学方阵问题互动专题：观察实心方阵与空心方阵，理解边长、行列和总数之间的关系。",
+      "componentModule": "src/pages/boost/page-016.tsx",
+      "dataModule": "src/content/pages/boost/page-016.ts"
+    },
+    {
+      "id": "boost/page-017",
+      "kind": "boost",
+      "sourcePath": "boost/casework-enumeration.html",
+      "outputPath": "boost/casework-enumeration.html",
+      "title": "分类列举 · 拔高区",
+      "description": "分类列举互动专题：先定分类标准，再用表格、数对和金额方案有序列全所有可能。",
+      "componentModule": "src/pages/boost/page-017.tsx",
+      "dataModule": "src/content/pages/boost/page-017.ts"
+    },
+    {
+      "id": "boost/page-018",
+      "kind": "boost",
+      "sourcePath": "boost/classification-and-tallying.html",
+      "outputPath": "boost/classification-and-tallying.html",
+      "title": "分类整理 · 拔高区",
+      "description": "小学数学分类整理互动专题：换一种标准重新分类，用记录表检查不重复、不遗漏。",
+      "componentModule": "src/pages/boost/page-018.tsx",
+      "dataModule": "src/content/pages/boost/page-018.ts"
+    },
+    {
+      "id": "boost/page-019",
+      "kind": "boost",
+      "sourcePath": "boost/fraction-shortcuts.html",
+      "outputPath": "boost/fraction-shortcuts.html",
+      "title": "分数的巧算 · 拔高区",
+      "description": "小学数学分数巧算互动专题：通分与交叉相乘比较、乘法交叉约分、单位分数裂项消去。",
+      "componentModule": "src/pages/boost/page-019.tsx",
+      "dataModule": "src/content/pages/boost/page-019.ts"
+    },
+    {
+      "id": "boost/page-020",
+      "kind": "boost",
+      "sourcePath": "boost/fraction-word-problems.html",
+      "outputPath": "boost/fraction-word-problems.html",
+      "title": "分数应用题 · 拔高区",
+      "description": "分数应用题互动专题：单位1标尺——求部分量、反求单位1、剩下多少，把整条标尺按分率分段高亮。",
+      "componentModule": "src/pages/boost/page-020.tsx",
+      "dataModule": "src/content/pages/boost/page-020.ts"
+    },
+    {
+      "id": "boost/page-021",
+      "kind": "boost",
+      "sourcePath": "boost/advanced-fraction-word-problems.html",
+      "outputPath": "boost/advanced-fraction-word-problems.html",
+      "title": "较复杂的分数应用题 · 拔高区",
+      "description": "较复杂的分数应用题互动专题：单位1会切换，两三步连续取分率。一条会二次分割的条形，逐步高亮每一步以谁为单位1，看清连续分率相乘与增减型甲=乙×(1±几分之几)。",
+      "componentModule": "src/pages/boost/page-021.tsx",
+      "dataModule": "src/content/pages/boost/page-021.ts"
+    },
+    {
+      "id": "boost/page-022",
+      "kind": "boost",
+      "sourcePath": "boost/advanced-work-problems.html",
+      "outputPath": "boost/advanced-work-problems.html",
+      "title": "复杂工程问题 · 拔高区",
+      "description": "复杂工程问题互动专题：分阶段接力、效率变化和轮流施工。",
+      "componentModule": "src/pages/boost/page-022.tsx",
+      "dataModule": "src/content/pages/boost/page-022.ts"
+    },
+    {
+      "id": "boost/page-023",
+      "kind": "boost",
+      "sourcePath": "boost/work-problems.html",
+      "outputPath": "boost/work-problems.html",
+      "title": "工程问题 · 拔高区",
+      "description": "工程问题互动专题：工作效率、合作时间和剩余工程。",
+      "componentModule": "src/pages/boost/page-023.tsx",
+      "dataModule": "src/content/pages/boost/page-023.ts"
+    },
+    {
+      "id": "boost/page-024",
+      "kind": "boost",
+      "sourcePath": "boost/estimation.html",
+      "outputPath": "boost/estimation.html",
+      "title": "估算 · 拔高区",
+      "description": "小学数学估算互动专题：取接近的整十整百、判断数量级，并用误差雷达检查答案合理性。",
+      "componentModule": "src/pages/boost/page-024.tsx",
+      "dataModule": "src/content/pages/boost/page-024.ts"
+    },
+    {
+      "id": "boost/page-025",
+      "kind": "boost",
+      "sourcePath": "boost/sum-multiple-problems.html",
+      "outputPath": "boost/sum-multiple-problems.html",
+      "title": "和倍问题 · 拔高区",
+      "description": "和倍问题互动专题：求两数、先求大数、三量和倍，用份数积木看清和÷总份数＝一份。",
+      "componentModule": "src/pages/boost/page-025.tsx",
+      "dataModule": "src/content/pages/boost/page-025.ts"
+    },
+    {
+      "id": "boost/page-026",
+      "kind": "boost",
+      "sourcePath": "boost/sum-difference-problems.html",
+      "outputPath": "boost/sum-difference-problems.html",
+      "title": "和差问题 · 拔高区",
+      "description": "和差问题互动专题：补成两大数、去差平分、和差变式，用条形图看清大数=(和+差)÷2、小数=(和-差)÷2。",
+      "componentModule": "src/pages/boost/page-026.tsx"
+    },
+    {
+      "id": "boost/page-027",
+      "kind": "boost",
+      "sourcePath": "boost/equal-sum-expressions.html",
+      "outputPath": "boost/equal-sum-expressions.html",
+      "title": "和相等的式子 · 拔高区",
+      "description": "小学数学和相等的式子互动专题：用等式天平理解等号、补偿变换和未知加数。",
+      "componentModule": "src/pages/boost/page-027.tsx",
+      "dataModule": "src/content/pages/boost/page-027.ts"
+    },
+    {
+      "id": "boost/page-028",
+      "kind": "boost",
+      "sourcePath": "boost/reverse-problems.html",
+      "outputPath": "boost/reverse-problems.html",
+      "title": "还原问题 · 拔高区",
+      "description": "小学数学还原问题互动专题：从结果倒推，把运算顺序反过来并使用逆运算。",
+      "componentModule": "src/pages/boost/page-028.tsx",
+      "dataModule": "src/content/pages/boost/page-028.ts"
+    },
+    {
+      "id": "boost/page-029",
+      "kind": "boost",
+      "sourcePath": "boost/ordinal-and-cardinal.html",
+      "outputPath": "boost/ordinal-and-cardinal.html",
+      "title": "几和第几 · 拔高区",
+      "description": "小学数学几和第几互动专题：在队伍中区分总数量与位置，学会从不同方向确定第几个。",
+      "componentModule": "src/pages/boost/page-029.tsx",
+      "dataModule": "src/content/pages/boost/page-029.ts"
+    },
+    {
+      "id": "boost/page-030",
+      "kind": "boost",
+      "sourcePath": "boost/time-calculation.html",
+      "outputPath": "boost/time-calculation.html",
+      "title": "计算时间的学问 · 拔高区",
+      "description": "小学数学计算时间互动专题：分清时刻与经过时间，用时间线处理跨整点、推算结束时刻和倒推开始时刻。",
+      "componentModule": "src/pages/boost/page-030.tsx",
+      "dataModule": "src/content/pages/boost/page-030.ts"
+    },
+    {
+      "id": "boost/page-031",
+      "kind": "boost",
+      "sourcePath": "boost/chickens-and-rabbits.html",
+      "outputPath": "boost/chickens-and-rabbits.html",
+      "title": "鸡兔同笼 · 拔高区",
+      "description": "鸡兔同笼互动专题：假设法、抬腿法和反求鸡兔数量。",
+      "componentModule": "src/pages/boost/page-031.tsx",
+      "dataModule": "src/content/pages/boost/page-031.ts"
+    },
+    {
+      "id": "boost/page-032",
+      "kind": "boost",
+      "sourcePath": "boost/addition-and-multiplication-principles.html",
+      "outputPath": "boost/addition-and-multiplication-principles.html",
+      "title": "加法原理与乘法原理 · 拔高区",
+      "description": "加法原理与乘法原理互动专题：分步用搭配网格与路径树相乘，分类各类相加，学会判断分步还是分类。",
+      "componentModule": "src/pages/boost/page-032.tsx",
+      "dataModule": "src/content/pages/boost/page-032.ts"
+    },
+    {
+      "id": "boost/page-033",
+      "kind": "boost",
+      "sourcePath": "boost/assumption-method.html",
+      "outputPath": "boost/assumption-method.html",
+      "title": "假设解题 · 拔高区",
+      "description": "小学数学假设法互动专题：鸡兔同笼与票价问题中的全体假设、差额修正。",
+      "componentModule": "src/pages/boost/page-033.tsx",
+      "dataModule": "src/content/pages/boost/page-033.ts"
+    },
+    {
+      "id": "boost/page-034",
+      "kind": "boost",
+      "sourcePath": "boost/simple-digit-shift.html",
+      "outputPath": "boost/simple-digit-shift.html",
+      "title": "简单移位 · 拔高区",
+      "description": "简单移位互动专题：用座位轨道理解前后位置、移动格数以及插入删除造成的序号变化。",
+      "componentModule": "src/pages/boost/page-034.tsx",
+      "dataModule": "src/content/pages/boost/page-034.ts"
+    },
+    {
+      "id": "boost/page-035",
+      "kind": "boost",
+      "sourcePath": "boost/angle-calculation.html",
+      "outputPath": "boost/angle-calculation.html",
+      "title": "角度的计算 · 拔高区",
+      "description": "角度计算互动专题：平角补角、周角分割和三角形缺角。",
+      "componentModule": "src/pages/boost/page-035.tsx",
+      "dataModule": "src/content/pages/boost/page-035.ts"
+    },
+    {
+      "id": "boost/page-036",
+      "kind": "boost",
+      "sourcePath": "boost/counting-solid-blocks.html",
+      "outputPath": "boost/counting-solid-blocks.html",
+      "title": "数方块与数立体图形 · 拔高区",
+      "description": "小学数学数方块互动专题：旋转立体图、读取每格柱高、按层拆分统计，理解被遮挡的小方块。",
+      "componentModule": "src/pages/boost/page-036.tsx",
+      "dataModule": "src/content/pages/boost/page-036.ts"
+    },
+    {
+      "id": "boost/page-037",
+      "kind": "boost",
+      "sourcePath": "boost/train-crossing-bridge.html",
+      "outputPath": "boost/train-crossing-bridge.html",
+      "title": "列车过桥问题 · 拔高区",
+      "description": "列车过桥问题互动专题：过电线杆、过桥梁、两车错车，用侧视蓝图看清总路程＝车长＋桥长。",
+      "componentModule": "src/pages/boost/page-037.tsx",
+      "dataModule": "src/content/pages/boost/page-037.ts"
+    },
+    {
+      "id": "boost/page-038",
+      "kind": "boost",
+      "sourcePath": "boost/boat-and-river-problems.html",
+      "outputPath": "boost/boat-and-river-problems.html",
+      "title": "流水行船问题 · 拔高区",
+      "description": "流水行船问题互动专题：顺水航行、逆水航行、往返求静水速，看清顺水＝船速＋水速、逆水＝船速−水速。",
+      "componentModule": "src/pages/boost/page-038.tsx",
+      "dataModule": "src/content/pages/boost/page-038.ts"
+    },
+    {
+      "id": "boost/page-039",
+      "kind": "boost",
+      "sourcePath": "boost/logic-reasoning.html",
+      "outputPath": "boost/logic-reasoning.html",
+      "title": "逻辑推理 · 拔高区",
+      "description": "小学数学逻辑推理互动专题：排序、真假话与对应关系中的线索整理和排除。",
+      "componentModule": "src/pages/boost/page-039.tsx",
+      "dataModule": "src/content/pages/boost/page-039.ts"
+    },
+    {
+      "id": "boost/page-040",
+      "kind": "boost",
+      "sourcePath": "boost/age-problems.html",
+      "outputPath": "boost/age-problems.html",
+      "title": "年龄问题 · 拔高区",
+      "description": "年龄问题互动专题：年龄差不变、几年后成几倍、由差与倍求年龄，用时间轴看清岁月里差恒定。",
+      "componentModule": "src/pages/boost/page-040.tsx",
+      "dataModule": "src/content/pages/boost/page-040.ts"
+    },
+    {
+      "id": "boost/page-041",
+      "kind": "boost",
+      "sourcePath": "boost/cow-grazing-problems.html",
+      "outputPath": "boost/cow-grazing-problems.html",
+      "title": "牛吃草问题 · 拔高区",
+      "description": "牛吃草问题互动专题：原有草量、每日生长量与牛群消耗速度。",
+      "componentModule": "src/pages/boost/page-041.tsx",
+      "dataModule": "src/content/pages/boost/page-041.ts"
+    },
+    {
+      "id": "boost/page-042",
+      "kind": "boost",
+      "sourcePath": "boost/average-problems.html",
+      "outputPath": "boost/average-problems.html",
+      "title": "平均数问题 · 拔高区",
+      "description": "小学数学平均数问题互动专题：基础平均、新增数据与两组合并加权平均。",
+      "componentModule": "src/pages/boost/page-042.tsx",
+      "dataModule": "src/content/pages/boost/page-042.ts"
+    },
+    {
+      "id": "boost/page-043",
+      "kind": "boost",
+      "sourcePath": "boost/parity-analysis.html",
+      "outputPath": "boost/parity-analysis.html",
+      "title": "奇偶性分析 · 拔高区",
+      "description": "奇偶性分析互动专题：看一个数、两数加减、一串数求和，用两两配对格看清偶数配对成双、奇数落单一个。",
+      "componentModule": "src/pages/boost/page-043.tsx",
+      "dataModule": "src/content/pages/boost/page-043.ts"
+    },
+    {
+      "id": "boost/page-044",
+      "kind": "boost",
+      "sourcePath": "boost/area-shortcuts.html",
+      "outputPath": "boost/area-shortcuts.html",
+      "title": "巧求面积 · 拔高区",
+      "description": "巧求面积互动专题：割补法、平移等积、组合图形加减，用剪拼把不规则图形变成会算的长方形。",
+      "componentModule": "src/pages/boost/page-044.tsx",
+      "dataModule": "src/content/pages/boost/page-044.ts"
+    },
+    {
+      "id": "boost/page-045",
+      "kind": "boost",
+      "sourcePath": "boost/perimeter-shortcuts.html",
+      "outputPath": "boost/perimeter-shortcuts.html",
+      "title": "巧求周长 · 拔高区",
+      "description": "巧求周长互动专题：平移成矩形、凹凸周长不变、组合图形周长，用方格纸看清周长怎么拼齐。",
+      "componentModule": "src/pages/boost/page-045.tsx",
+      "dataModule": "src/content/pages/boost/page-045.ts"
+    },
+    {
+      "id": "boost/page-046",
+      "kind": "boost",
+      "sourcePath": "boost/make-24-game.html",
+      "outputPath": "boost/make-24-game.html",
+      "title": "巧算24点 · 拔高区",
+      "description": "小学数学巧算24点互动专题：从24的因数对出发，用四个数和加减乘除自动搜索、分步展示解法。",
+      "componentModule": "src/pages/boost/page-046.tsx",
+      "dataModule": "src/content/pages/boost/page-046.ts"
+    },
+    {
+      "id": "boost/page-047",
+      "kind": "boost",
+      "sourcePath": "boost/multiplication-division-shortcuts.html",
+      "outputPath": "boost/multiplication-division-shortcuts.html",
+      "title": "乘除巧算 · 拔高区",
+      "description": "小学数学乘除巧算互动专题：拆因数、配成整十整百、连续除法结合及小数同步扩大。",
+      "componentModule": "src/pages/boost/page-047.tsx",
+      "dataModule": "src/content/pages/boost/page-047.ts"
+    },
+    {
+      "id": "boost/page-048",
+      "kind": "boost",
+      "sourcePath": "boost/addition-subtraction-shortcuts.html",
+      "outputPath": "boost/addition-subtraction-shortcuts.html",
+      "title": "加减巧算 · 拔高区",
+      "description": "小学数学加减巧算互动专题：通过凑整、同增同减、配对与小数凑整理解运算中的不变量。",
+      "componentModule": "src/pages/boost/page-048.tsx",
+      "dataModule": "src/content/pages/boost/page-048.ts"
+    },
+    {
+      "id": "boost/page-049",
+      "kind": "boost",
+      "sourcePath": "boost/cutting-watermelon.html",
+      "outputPath": "boost/cutting-watermelon.html",
+      "title": "切西瓜 · 拔高区",
+      "description": "小学数学切西瓜互动专题：区分平面切分、立体切分和重新叠放，观察每一刀新增的块数。",
+      "componentModule": "src/pages/boost/page-049.tsx",
+      "dataModule": "src/content/pages/boost/page-049.ts"
+    },
+    {
+      "id": "boost/page-050",
+      "kind": "boost",
+      "sourcePath": "boost/winning-strategies.html",
+      "outputPath": "boost/winning-strategies.html",
+      "title": "取胜妙策 · 拔高区",
+      "description": "取胜妙策（巴什博弈/抢数游戏）互动专题：找安全位置——让剩余数是 (每次最多取数+1) 的倍数就必胜，用棋子对弈台看清必胜策略与先手第一步取法。",
+      "componentModule": "src/pages/boost/page-050.tsx",
+      "dataModule": "src/content/pages/boost/page-050.ts"
+    },
+    {
+      "id": "boost/page-051",
+      "kind": "boost",
+      "sourcePath": "boost/coloring-problems.html",
+      "outputPath": "boost/coloring-problems.html",
+      "title": "染色问题 · 拔高区",
+      "description": "染色问题互动专题：棋盘黑白相间，n×n 黑白各半，用染色数颜色证明多米诺覆盖何时不可能。",
+      "componentModule": "src/pages/boost/page-051.tsx",
+      "dataModule": "src/content/pages/boost/page-051.ts"
+    },
+    {
+      "id": "boost/page-052",
+      "kind": "boost",
+      "sourcePath": "boost/solutions-and-concentration.html",
+      "outputPath": "boost/solutions-and-concentration.html",
+      "title": "溶液与浓度 · 拔高区",
+      "description": "溶液与浓度互动专题：浓度计算、加水稀释和混合配液。",
+      "componentModule": "src/pages/boost/page-052.tsx",
+      "dataModule": "src/content/pages/boost/page-052.ts"
+    },
+    {
+      "id": "boost/page-053",
+      "kind": "boost",
+      "sourcePath": "boost/triangle-area.html",
+      "outputPath": "boost/triangle-area.html",
+      "title": "三角形的面积 · 拔高区",
+      "description": "三角形的面积互动专题：两三角拼平行四边形、割补成长方形、等底等高等积变形，看清面积＝底×高÷2。",
+      "componentModule": "src/pages/boost/page-053.tsx",
+      "dataModule": "src/content/pages/boost/page-053.ts"
+    },
+    {
+      "id": "boost/page-054",
+      "kind": "boost",
+      "sourcePath": "boost/business-math.html",
+      "outputPath": "boost/business-math.html",
+      "title": "商业中的数学 · 拔高区",
+      "description": "商业中的数学互动专题：成本、售价、利润、加价与折扣的价签收银台。",
+      "componentModule": "src/pages/boost/page-054.tsx",
+      "dataModule": "src/content/pages/boost/page-054.ts"
+    },
+    {
+      "id": "boost/page-055",
+      "kind": "boost",
+      "sourcePath": "boost/vertical-arithmetic-puzzles.html",
+      "outputPath": "boost/vertical-arithmetic-puzzles.html",
+      "title": "竖式谜 · 拔高区",
+      "description": "小学数学竖式谜互动专题：从个位、进位和退位线索逐列推理，解决缺失数字与重复符号。",
+      "componentModule": "src/pages/boost/page-055.tsx",
+      "dataModule": "src/content/pages/boost/page-055.ts"
+    },
+    {
+      "id": "boost/page-056",
+      "kind": "boost",
+      "sourcePath": "boost/number-array-puzzles.html",
+      "outputPath": "boost/number-array-puzzles.html",
+      "title": "简单数阵与数阵图 · 拔高区",
+      "description": "小学数学数阵图互动专题：通过十字数阵理解目标和、中心数与对称位置的关系。",
+      "componentModule": "src/pages/boost/page-056.tsx",
+      "dataModule": "src/content/pages/boost/page-056.ts"
+    },
+    {
+      "id": "boost/page-057",
+      "kind": "boost",
+      "sourcePath": "boost/pipe-problems.html",
+      "outputPath": "boost/pipe-problems.html",
+      "title": "水管问题 · 拔高区",
+      "description": "水管问题互动专题：双管注水、进排水净效率和延时开管。",
+      "componentModule": "src/pages/boost/page-057.tsx",
+      "dataModule": "src/content/pages/boost/page-057.ts"
+    },
+    {
+      "id": "boost/page-058",
+      "kind": "boost",
+      "sourcePath": "boost/arithmetic-puzzles.html",
+      "outputPath": "boost/arithmetic-puzzles.html",
+      "title": "算式谜 · 拔高区",
+      "description": "小学数学算式谜互动专题：用逆运算、双条件交叉和数字排列排除法破解未知数字。",
+      "componentModule": "src/pages/boost/page-058.tsx",
+      "dataModule": "src/content/pages/boost/page-058.ts"
+    },
+    {
+      "id": "boost/page-059",
+      "kind": "boost",
+      "sourcePath": "boost/fill-operation-signs.html",
+      "outputPath": "boost/fill-operation-signs.html",
+      "title": "填运算符号 · 拔高区",
+      "description": "小学数学填运算符号互动专题：根据目标数判断运算方向，系统试算加减乘除，并理解混合运算顺序。",
+      "componentModule": "src/pages/boost/page-059.tsx",
+      "dataModule": "src/content/pages/boost/page-059.ts"
+    },
+    {
+      "id": "boost/page-060",
+      "kind": "boost",
+      "sourcePath": "boost/picture-equations.html",
+      "outputPath": "boost/picture-equations.html",
+      "title": "图文算式 · 拔高区",
+      "description": "小学数学图文算式互动专题：从同图同数、最简算式到代入与消去，逐步破解图形代表的数。",
+      "componentModule": "src/pages/boost/page-060.tsx",
+      "dataModule": "src/content/pages/boost/page-060.ts"
+    },
+    {
+      "id": "boost/page-061",
+      "kind": "boost",
+      "sourcePath": "boost/shape-transformations.html",
+      "outputPath": "boost/shape-transformations.html",
+      "title": "图形变换 · 拔高区",
+      "description": "图形变换互动专题：坐标网格中的平移、旋转和轴对称。",
+      "componentModule": "src/pages/boost/page-061.tsx",
+      "dataModule": "src/content/pages/boost/page-061.ts"
+    },
+    {
+      "id": "boost/page-062",
+      "kind": "boost",
+      "sourcePath": "boost/counting-segments-and-shapes.html",
+      "outputPath": "boost/counting-segments-and-shapes.html",
+      "title": "数线段与巧数图形 · 拔高区",
+      "description": "小学数学图形计数互动专题：按长度数线段，按大小数正方形，用分层记录避免重复遗漏。",
+      "componentModule": "src/pages/boost/page-062.tsx",
+      "dataModule": "src/content/pages/boost/page-062.ts"
+    },
+    {
+      "id": "boost/page-063",
+      "kind": "boost",
+      "sourcePath": "boost/shape-composition-and-splitting.html",
+      "outputPath": "boost/shape-composition-and-splitting.html",
+      "title": "图形的组合与分割 · 拔高区",
+      "description": "小学数学图形组合与分割互动专题：观察切线、拉开碎片、拖动旋转三角形并重新拼合。",
+      "componentModule": "src/pages/boost/page-063.tsx",
+      "dataModule": "src/content/pages/boost/page-063.ts"
+    },
+    {
+      "id": "boost/page-064",
+      "kind": "boost",
+      "sourcePath": "boost/meeting-problems.html",
+      "outputPath": "boost/meeting-problems.html",
+      "title": "相遇问题 · 拔高区",
+      "description": "相遇问题互动专题：同时相向、错时出发、相遇后继续，用双车逼近看清速度和×时间。",
+      "componentModule": "src/pages/boost/page-064.tsx",
+      "dataModule": "src/content/pages/boost/page-064.ts"
+    },
+    {
+      "id": "boost/page-065",
+      "kind": "boost",
+      "sourcePath": "boost/leveling-data.html",
+      "outputPath": "boost/leveling-data.html",
+      "title": "移多补少 · 拔高区",
+      "description": "小学数学移多补少互动专题：用差的一半和平均数理解两堆、转移后与三堆均衡。",
+      "componentModule": "src/pages/boost/page-065.tsx",
+      "dataModule": "src/content/pages/boost/page-065.ts"
+    },
+    {
+      "id": "boost/page-066",
+      "kind": "boost",
+      "sourcePath": "boost/surplus-deficit-problems.html",
+      "outputPath": "boost/surplus-deficit-problems.html",
+      "title": "盈亏问题 · 拔高区",
+      "description": "小学数学盈亏问题互动专题：通过两次分配的总差和每份差求份数与总量。",
+      "componentModule": "src/pages/boost/page-066.tsx",
+      "dataModule": "src/content/pages/boost/page-066.ts"
+    },
+    {
+      "id": "boost/page-067",
+      "kind": "boost",
+      "sourcePath": "boost/division-with-remainder.html",
+      "outputPath": "boost/division-with-remainder.html",
+      "title": "有余数的除法 · 拔高区",
+      "description": "有余数除法互动专题：分组、验算和余数范围。",
+      "componentModule": "src/pages/boost/page-067.tsx",
+      "dataModule": "src/content/pages/boost/page-067.ts"
+    },
+    {
+      "id": "boost/page-068",
+      "kind": "boost",
+      "sourcePath": "boost/circle-and-sector-area.html",
+      "outputPath": "boost/circle-and-sector-area.html",
+      "title": "圆与扇形面积 · 拔高区",
+      "description": "圆与扇形面积互动专题：整圆、扇形和圆环面积。",
+      "componentModule": "src/pages/boost/page-068.tsx",
+      "dataModule": "src/content/pages/boost/page-068.ts"
+    },
+    {
+      "id": "boost/page-069",
+      "kind": "boost",
+      "sourcePath": "boost/circumference-and-arc-length.html",
+      "outputPath": "boost/circumference-and-arc-length.html",
+      "title": "圆周长与弧长 · 拔高区",
+      "description": "圆周长与弧长互动专题：半径、直径与圆心角决定的弧长。",
+      "componentModule": "src/pages/boost/page-069.tsx",
+      "dataModule": "src/content/pages/boost/page-069.ts"
+    },
+    {
+      "id": "boost/page-070",
+      "kind": "boost",
+      "sourcePath": "boost/cylinder-and-cone.html",
+      "outputPath": "boost/cylinder-and-cone.html",
+      "title": "圆柱与圆锥 · 拔高区",
+      "description": "圆柱与圆锥互动专题：圆柱体积、圆柱表面积和圆锥体积。",
+      "componentModule": "src/pages/boost/page-070.tsx",
+      "dataModule": "src/content/pages/boost/page-070.ts"
+    },
+    {
+      "id": "boost/page-071",
+      "kind": "boost",
+      "sourcePath": "boost/pattern-finding.html",
+      "outputPath": "boost/pattern-finding.html",
+      "title": "找规律 · 拔高区",
+      "description": "小学数学找规律互动专题：观察相邻变化、隔项双轨与图形循环，并用回代检查规律。",
+      "componentModule": "src/pages/boost/page-071.tsx",
+      "dataModule": "src/content/pages/boost/page-071.ts"
+    },
+    {
+      "id": "boost/page-072",
+      "kind": "boost",
+      "sourcePath": "boost/direct-inverse-proportion-problems.html",
+      "outputPath": "boost/direct-inverse-proportion-problems.html",
+      "title": "正、反比例应用题 · 拔高区",
+      "description": "正反比例应用题互动专题：正比例 y/x=k 过原点直线，反比例 x·y=k 双曲线，先判断关系再列式。",
+      "componentModule": "src/pages/boost/page-072.tsx",
+      "dataModule": "src/content/pages/boost/page-072.ts"
+    },
+    {
+      "id": "boost/page-073",
+      "kind": "boost",
+      "sourcePath": "boost/tree-planting-problems.html",
+      "outputPath": "boost/tree-planting-problems.html",
+      "title": "植树问题 · 拔高区",
+      "description": "小学数学植树问题互动专题：两端都种、一端种和两端不种时棵数与间隔数的关系。",
+      "componentModule": "src/pages/boost/page-073.tsx",
+      "dataModule": "src/content/pages/boost/page-073.ts"
+    },
+    {
+      "id": "boost/page-074",
+      "kind": "boost",
+      "sourcePath": "boost/periodicity-problems.html",
+      "outputPath": "boost/periodicity-problems.html",
+      "title": "周期问题 · 拔高区",
+      "description": "周期问题互动专题：先找重复的一组（周期T），第N个用N÷T的余数定位——余r是第r个，余0是最后一个。",
+      "componentModule": "src/pages/boost/page-074.tsx",
+      "dataModule": "src/content/pages/boost/page-074.ts"
+    },
+    {
+      "id": "boost/page-075",
+      "kind": "boost",
+      "sourcePath": "boost/pursuit-problems.html",
+      "outputPath": "boost/pursuit-problems.html",
+      "title": "追及问题 · 拔高区",
+      "description": "追及问题互动专题：同地同时、相距一段、延迟出发，用赛道追逐看清速度差×时间。",
+      "componentModule": "src/pages/boost/page-075.tsx",
+      "dataModule": "src/content/pages/boost/page-075.ts"
+    },
+    {
+      "id": "boost/page-076",
+      "kind": "boost",
+      "sourcePath": "boost/composite-shape-area.html",
+      "outputPath": "boost/composite-shape-area.html",
+      "title": "组合图形的面积 · 拔高区",
+      "description": "组合图形的面积互动专题：分割相加、添补相减、平移重组，把 L 形户型拆成会算的长方形。",
+      "componentModule": "src/pages/boost/page-076.tsx",
+      "dataModule": "src/content/pages/boost/page-076.ts"
+    },
+    {
+      "id": "boost/page-077",
+      "kind": "boost",
+      "sourcePath": "boost/shortest-path.html",
+      "outputPath": "boost/shortest-path.html",
+      "title": "最短路线 · 拔高区",
+      "description": "小学数学最短路线互动专题：网格最少步数、最短路线计数和障碍绕行的标数法。",
+      "componentModule": "src/pages/boost/page-077.tsx",
+      "dataModule": "src/content/pages/boost/page-077.ts"
+    },
+    {
+      "id": "games/page-001",
+      "kind": "games",
+      "sourcePath": "games/guess-number.html",
+      "outputPath": "games/guess-number.html",
+      "title": "猜数字 · 范围缩小 · 思维训练营",
+      "description": "",
+      "componentModule": "src/pages/games/page-001.tsx",
+      "dataModule": "src/content/pages/games/page-001.ts"
+    },
+    {
+      "id": "games/page-002",
+      "kind": "games",
+      "sourcePath": "games/make-24.html",
+      "outputPath": "games/make-24.html",
+      "title": "凑24点 · 数感训练 · 思维训练营",
+      "description": "",
+      "componentModule": "src/pages/games/page-002.tsx",
+      "dataModule": "src/content/pages/games/page-002.ts"
+    },
+    {
+      "id": "games/page-003",
+      "kind": "games",
+      "sourcePath": "games/hub.html",
+      "outputPath": "games/hub.html",
+      "title": "思维训练营 · 选择训练",
+      "description": "",
+      "componentModule": "src/pages/games/page-003.tsx",
+      "dataModule": "src/content/pages/games/page-003.ts"
+    },
+    {
+      "id": "games/page-004",
+      "kind": "games",
+      "sourcePath": "games/block-counting.html",
+      "outputPath": "games/block-counting.html",
+      "title": "方块计数 · 鼠标检视 · 思维训练营",
+      "description": "",
+      "componentModule": "src/pages/games/page-004.tsx",
+      "dataModule": "src/content/pages/games/page-004.ts"
+    },
+    {
+      "id": "games/page-005",
+      "kind": "games",
+      "sourcePath": "games/logic-reasoning.html",
+      "outputPath": "games/logic-reasoning.html",
+      "title": "逻辑推理 · 排除法闯关 · 思维训练营",
+      "description": "",
+      "componentModule": "src/pages/games/page-005.tsx",
+      "dataModule": "src/content/pages/games/page-005.ts"
+    },
+    {
+      "id": "games/page-006",
+      "kind": "games",
+      "sourcePath": "games/sudoku.html",
+      "outputPath": "games/sudoku.html",
+      "title": "数独 · 唯一解闯关 · 思维训练营",
+      "description": "",
+      "componentModule": "src/pages/games/page-006.tsx",
+      "dataModule": "src/content/pages/games/page-006.ts"
+    },
+    {
+      "id": "games/page-007",
+      "kind": "games",
+      "sourcePath": "games/kenken.html",
+      "outputPath": "games/kenken.html",
+      "title": "KenKen 数学数独 · 思维训练营",
+      "description": "",
+      "componentModule": "src/pages/games/page-007.tsx",
+      "dataModule": "src/content/pages/games/page-007.ts"
+    },
+    {
+      "id": "games/page-008",
+      "kind": "games",
+      "sourcePath": "games/folding-nets.html",
+      "outputPath": "games/folding-nets.html",
+      "title": "展开图推演 · 空间想象 · 思维训练营",
+      "description": "",
+      "componentModule": "src/pages/games/page-008.tsx",
+      "dataModule": "src/content/pages/games/page-008.ts"
+    },
+    {
+      "id": "games/page-009",
+      "kind": "games",
+      "sourcePath": "games/sokoban.html",
+      "outputPath": "games/sokoban.html",
+      "title": "推箱子 · 死角预判 · 思维训练营",
+      "description": "",
+      "componentModule": "src/pages/games/page-009.tsx",
+      "dataModule": "src/content/pages/games/page-009.ts"
+    },
+    {
+      "id": "games/page-010",
+      "kind": "games",
+      "sourcePath": "games/euler-path.html",
+      "outputPath": "games/euler-path.html",
+      "title": "一笔画 · 欧拉路径闯关 · 思维训练营",
+      "description": "",
+      "componentModule": "src/pages/games/page-010.tsx",
+      "dataModule": "src/content/pages/games/page-010.ts"
+    },
+    {
+      "id": "games/page-011",
+      "kind": "games",
+      "sourcePath": "games/pattern.html",
+      "outputPath": "games/pattern.html",
+      "title": "找规律 · 接下来是哪个 · 思维训练营",
+      "description": "",
+      "componentModule": "src/pages/games/page-011.tsx",
+      "dataModule": "src/content/pages/games/page-011.ts"
+    }
+  ]
+}

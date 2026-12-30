@@ -1,0 +1,9 @@
+// @ts-nocheck
+// 页面行为模块：从 boost/work-problems.html 的原始内联脚本 #0 转换而来；请保持起止标记之间的代码可执行。
+export function run(): void {
+// <<<PAGE_BEHAVIOR_START>>>
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let mode='together';const a=$('#a'),b=$('#b'),t=$('#t'),fmt=n=>+n.toFixed(2);function render(){const A=+a.value,B=+b.value,T=+t.value,rate=1/A+1/B;let val=fmt(1/rate),pct=100;if(mode==='done'){val=fmt(Math.min(1,T*rate));pct=val*100;$('#hint').textContent='效率×时间＝已完成量';$('#given').textContent=`${T}×（1/${A}＋1/${B}）`;$('#value').textContent=val}else if(mode==='stage'){const remain=Math.max(0,1-T/A);val=fmt(remain/rate);pct=(1-remain)*100;$('#hint').textContent='先扣除甲完成量，再合作';$('#given').textContent=`（1－${T}/${A}）÷合作效率`;$('#value').textContent=`${val} 天`}else{$('#hint').textContent='效率相加后求时间';$('#given').textContent=`1/${A}＋1/${B}`;$('#value').textContent=`${val} 天`}$('#oa').value=A;$('#ob').value=B;$('#ot').value=T;$('#ra').textContent=`1/${A}`;$('#rb').textContent=`1/${B}`;$('#fill').style.setProperty('--w',`${Math.min(100,pct)}%`);$('#result').innerHTML=`计算结果＝<b>${val}${mode==='done'?'':' 天'}</b>`;$$('.tab').forEach(x=>x.classList.toggle('active',x.dataset.mode===mode))}$$('.tab').forEach(x=>x.onclick=()=>{mode=x.dataset.mode;render()});[a,b,t].forEach(x=>x.oninput=render);$('#random').onclick=()=>{a.value=4+Math.floor(Math.random()*17);b.value=5+Math.floor(Math.random()*20);t.value=1+Math.floor(Math.random()*8);render()};let solved=new Set();$$('.question').forEach((q,i)=>q.querySelector('button').onclick=()=>{const input=q.querySelector('input'),f=q.querySelector('.feedback');if(Math.abs(+input.value-(+q.dataset.answer))<.01){q.classList.add('correct');f.textContent='正确！';solved.add(i)}else{q.classList.remove('correct');f.textContent='先把工程量看作 1。';solved.delete(i)}$('#score').textContent=solved.size});$('#resetQuiz').onclick=()=>location.reload();render();
+
+// <<<PAGE_BEHAVIOR_END>>>
+}

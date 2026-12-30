@@ -1,0 +1,9 @@
+// @ts-nocheck
+// 页面行为模块：从 boost/pipe-problems.html 的原始内联脚本 #0 转换而来；请保持起止标记之间的代码可执行。
+export function run(): void {
+// <<<PAGE_BEHAVIOR_START>>>
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let mode='inlets';const a=$('#a'),b=$('#b'),t=$('#t'),fmt=n=>+n.toFixed(2);function render(){const A=+a.value,B=+b.value,T=+t.value;let rate=1/A+1/B,val=fmt(1/rate),pct=70;if(mode==='drain'){const drain=Math.max(B,A+1);rate=1/A-1/drain;val=rate>0?fmt(1/rate):'无法注满';$('#hint').textContent='进水效率减排水效率';$('#given').textContent=`1/${A}－1/${drain}`;$('#rb').textContent=`1/${drain}`}else if(mode==='delay'){const first=Math.min(.9,T/A),remain=1-first;val=fmt(remain/rate);pct=first*100;$('#hint').textContent='先算单管注入，再算剩余';$('#given').textContent=`（1－${T}/${A}）÷合效率`;$('#rb').textContent=`1/${B}`}else{$('#hint').textContent='两根进水管效率相加';$('#given').textContent=`1/${A}＋1/${B}`;$('#rb').textContent=`1/${B}`}$('#oa').value=A;$('#ob').value=B;$('#ot').value=T;$('#ra').textContent=`1/${A}`;$('#value').textContent=val;$('#level').style.setProperty('--level',`${pct}%`);$('#result').innerHTML=`计算结果＝<b>${val}${typeof val==='number'?' 小时':''}</b>`;$$('.tab').forEach(x=>x.classList.toggle('active',x.dataset.mode===mode))}$$('.tab').forEach(x=>x.onclick=()=>{mode=x.dataset.mode;render()});[a,b,t].forEach(x=>x.oninput=render);$('#random').onclick=()=>{a.value=3+Math.floor(Math.random()*13);b.value=3+Math.floor(Math.random()*16);t.value=1+Math.floor(Math.random()*12);render()};let solved=new Set();$$('.question').forEach((q,i)=>q.querySelector('button').onclick=()=>{const input=q.querySelector('input'),f=q.querySelector('.feedback');if(Math.abs(+input.value-(+q.dataset.answer))<.01){q.classList.add('correct');f.textContent='正确！';solved.add(i)}else{q.classList.remove('correct');f.textContent='检查水流方向和净效率。';solved.delete(i)}$('#score').textContent=solved.size});$('#resetQuiz').onclick=()=>location.reload();render();
+
+// <<<PAGE_BEHAVIOR_END>>>
+}

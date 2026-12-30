@@ -1,0 +1,278 @@
+/* 1～5 和 6～10 的认识：五格阵 / 十格阵实验台样式（由原页行内样式收拢）。 */
+
+/* 1～5 的认识和加减法 */
+.number-show {
+  width: min(620px, 100%);
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 22px;
+  align-items: center;
+}
+
+.big-digit {
+  height: 210px;
+  display: grid;
+  place-items: center;
+  background: var(--forest);
+  color: var(--gold);
+  font: 900 8rem Georgia, serif;
+  box-shadow: 12px 12px 0 var(--paper-deep);
+}
+
+.five-frame {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  padding: 12px;
+  border: 2px solid var(--forest);
+  background: white;
+}
+
+.frame-cell {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  background: white;
+  cursor: pointer;
+}
+
+.frame-cell:hover,
+.frame-cell:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+  background: #fff7df;
+}
+
+.frame-dot {
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: inset -5px -6px 0 rgba(32, 56, 74, 0.14);
+  pointer-events: none;
+}
+
+.frame-dot.orange {
+  background: var(--accent);
+}
+
+.frame-dot.ghost {
+  opacity: 0.15;
+}
+
+.calc-board {
+  width: min(650px, 100%);
+  display: grid;
+  gap: 18px;
+}
+
+.group-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.dot-group {
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 14px;
+  border: 1px dashed var(--line);
+  background: white;
+  cursor: copy;
+}
+
+.dot-group:hover {
+  background: #fffaf0;
+}
+
+.calc-dot {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--blue);
+  cursor: pointer;
+  transition: transform 0.16s, opacity 0.16s;
+}
+
+.calc-dot:hover {
+  transform: scale(0.88);
+}
+
+.calc-dot.orange {
+  background: var(--accent);
+}
+
+.calc-dot.taken {
+  opacity: 0.25;
+  text-decoration: line-through;
+  outline: 3px solid var(--gold);
+}
+
+.math-sign {
+  font: 900 2rem Georgia, serif;
+  color: var(--accent);
+}
+
+.result-box {
+  min-width: 72px;
+  padding: 18px;
+  text-align: center;
+  background: var(--forest);
+  color: white;
+  font: 900 2rem Georgia, serif;
+}
+
+.mode-fields {
+  display: grid;
+  gap: 8px;
+}
+
+.field-line {
+  display: grid;
+  grid-template-columns: 1fr 70px;
+  gap: 8px;
+  align-items: center;
+  color: #e7efe9;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.field-line input {
+  width: 70px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: #fffaf0;
+  color: var(--ink);
+  text-align: center;
+  font-weight: 900;
+}
+
+@media (max-width: 620px) {
+  .number-show {
+    grid-template-columns: 1fr;
+  }
+
+  .big-digit {
+    height: 150px;
+    font-size: 6rem;
+  }
+
+  .group-row {
+    grid-template-columns: 1fr;
+  }
+
+  .math-sign {
+    text-align: center;
+  }
+
+  .result-box {
+    width: 100%;
+  }
+}
+
+/* 6～10 的认识和加减法 */
+.ten-board {
+  width: min(680px, 100%);
+  display: grid;
+  gap: 18px;
+}
+
+.ten-frame {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 9px;
+  padding: 14px;
+  border: 3px solid var(--forest);
+  background: white;
+}
+
+.ten-cell {
+  aspect-ratio: 1.15;
+  padding: 0;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  background: white;
+  cursor: pointer;
+}
+
+.ten-cell:hover,
+.ten-cell:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+  background: #fff7df;
+}
+
+.counter {
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: inset -6px -7px 0 rgba(32, 56, 74, 0.14);
+  pointer-events: none;
+}
+
+.counter.extra {
+  background: var(--accent);
+}
+
+.counter.empty {
+  background: transparent;
+  border: 2px dashed var(--line);
+  box-shadow: none;
+}
+
+.five-split {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.split-box {
+  padding: 18px;
+  text-align: center;
+  background: white;
+  border: 1px solid var(--line);
+}
+
+.split-box b {
+  display: block;
+  color: var(--accent);
+  font: 900 2rem Georgia, serif;
+}
+
+.split-plus {
+  font: 900 2rem Georgia, serif;
+}
+
+.quick-numbers {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.quick-numbers button {
+  min-height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.quick-numbers button.active,
+.quick-numbers button:hover {
+  background: var(--gold);
+  color: var(--forest);
+}

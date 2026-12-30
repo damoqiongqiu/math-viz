@@ -1,16 +1,9 @@
 # 本地工具配置（含个人设置，绝不公开）
 .claude/
+.workbuddy/
 
 # 开发时的侧边栏调试截图（与成品无关）
 sidebar-*.png
-
-# 历史遗留的死文件（确认无 HTML 引用后排除）
-小学/三年级互动.js
-小学/三年级核心.css
-小学/四年级互动.js
-小学/深度互动.js
-小学/深度互动.css
-小学/补全互动.js
 
 # 系统/编辑器杂项
 .DS_Store
@@ -18,5 +11,7 @@ Thumbs.db
 desktop.ini
 *.log
 node_modules/
+dist/
+coverage/
 .vscode/
 .idea/

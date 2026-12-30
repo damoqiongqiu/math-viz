@@ -1,0 +1,9 @@
+// @ts-nocheck
+// 页面行为模块：从 boost/advanced-work-problems.html 的原始内联脚本 #0 转换而来；请保持起止标记之间的代码可执行。
+export function run(): void {
+// <<<PAGE_BEHAVIOR_START>>>
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let mode='relay';const a=$('#a'),b=$('#b'),t=$('#t'),fmt=n=>+n.toFixed(2);function render(){const A=+a.value,B=+b.value,T=+t.value;let first=Math.min(.95,T/A),remain=1-first,val=fmt(T+remain*B),text='';if(mode==='speed'){const fast=2/A;val=fmt(T+remain/fast);text=`正常 ${T} 天后效率加倍`;$('#hint').textContent='提速前后分别计算'}else if(mode==='alternate'){const cycle=1/A+1/B;val=fmt(1/cycle*2);first=1/A;remain=1-first;text=`两天一个轮换周期`;$('#hint').textContent='先求每两天完成量'}else{$('#hint').textContent='甲先做，乙完成剩余';text=`甲 ${T} 天 → 乙`}$('#oa').value=A;$('#ob').value=B;$('#ot').value=T;$('#given').textContent=text;$('#first').textContent=fmt(first);$('#remain').textContent=fmt(remain);$('#value').textContent=val;$('#phases').innerHTML=Array.from({length:6},(_,i)=>`<i class="phase">阶段 ${i+1}<br>${mode==='alternate'?(i%2?'乙':'甲'):i<T?'甲':'乙'}</i>`).join('');$('#result').innerHTML=`调度结果＝<b>${val}</b>`;$$('.tab').forEach(x=>x.classList.toggle('active',x.dataset.mode===mode))}$$('.tab').forEach(x=>x.onclick=()=>{mode=x.dataset.mode;render()});[a,b,t].forEach(x=>x.oninput=render);$('#random').onclick=()=>{a.value=4+Math.floor(Math.random()*17);b.value=5+Math.floor(Math.random()*20);t.value=1+Math.floor(Math.random()*8);render()};let solved=new Set();$$('.question').forEach((q,i)=>q.querySelector('button').onclick=()=>{const input=q.querySelector('input'),f=q.querySelector('.feedback');if(Math.abs(+input.value-(+q.dataset.answer))<.001){q.classList.add('correct');f.textContent='正确！';solved.add(i)}else{q.classList.remove('correct');f.textContent='按时间轴逐段核算。';solved.delete(i)}$('#score').textContent=solved.size});$('#resetQuiz').onclick=()=>location.reload();render();
+
+// <<<PAGE_BEHAVIOR_END>>>
+}
