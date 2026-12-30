@@ -193,6 +193,7 @@ export function run(): void {
   let touchStart=null;
   $("board").addEventListener("pointerdown",e=>{ touchStart={x:e.clientX,y:e.clientY}; });
   $("board").addEventListener("pointerup",e=>{ if(!touchStart) return; const dx=e.clientX-touchStart.x,dy=e.clientY-touchStart.y; touchStart=null; if(Math.max(Math.abs(dx),Math.abs(dy))<24) return; move(Math.abs(dx)>Math.abs(dy)?(dx>0?"R":"L"):(dy>0?"D":"U")); });
+  $("board").addEventListener("pointercancel",()=>{ touchStart=null; });
   window.__SOKOBAN__={LEVELS,DIRS,state,load,deadBoxes,legalPushes,computeDeadSquares,won};
   newLevel();
 })();

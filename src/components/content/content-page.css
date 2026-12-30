@@ -15,3 +15,68 @@
   max-width: 100%;
   height: auto;
 }
+/* ===== 触控交互通用增强：鼠标、触控笔、手指统一使用 Pointer / 原生控件 ===== */
+.page-root .signed-axis,
+.page-root .timeline,
+.page-root .clock-face,
+.page-root .analog-clock,
+.page-root .shape-tile.direct,
+.page-root .solid-object,
+.page-root .motion-piece,
+.page-root .measured-object,
+.page-root .grid-rectangle,
+.page-root .size-handle,
+.page-root .angle-handle,
+.page-root .angle-drawing-board,
+.page-root .ordinary-cube-canvas,
+.page-root .cube-canvas,
+.page-root .direction-map,
+.page-root .target-block,
+.page-root .tri {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  /* 拖动类控件必须关闭浏览器默认的滚动/缩放手势，否则触控拖动会被 pointercancel 打断 */
+  touch-action: none;
+}
+
+@media (pointer: coarse) {
+  .page-root button,
+  .page-root a,
+  .page-root summary,
+  .page-root select,
+  .page-root input:not([type="range"]) {
+    touch-action: manipulation;
+  }
+
+  /* iOS 聚焦输入框时字号小于 16px 会自动放大页面，统一兜底为 16px */
+  .page-root input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+  .page-root select,
+  .page-root textarea {
+    font-size: 16px;
+  }
+
+  /* 滑杆、答题与切换按钮在触控设备上放大热区 */
+  .page-root input[type="range"] {
+    min-height: 44px;
+  }
+
+  .page-root .hint-toggle,
+  .page-root .check-answer,
+  .page-root .reset-quiz,
+  .page-root .control-action,
+  .page-root .micro-actions button,
+  .page-root .control-tabs button,
+  .page-root .tab {
+    min-height: 44px;
+  }
+
+  .page-root .hint-toggle {
+    padding: 10px 2px;
+  }
+
+  /* 认识钟表页的透明拖动热区加宽，手指更容易抓住指针 */
+  .page-root .clock-hit {
+    stroke-width: 44px;
+  }
+}

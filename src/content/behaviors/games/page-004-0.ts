@@ -231,8 +231,17 @@ export function run(): void {
   window.__CUBES__ = { makePuzzle, TIERS, cubeCount };
   renderKeypad();
   const canvas=$("cubeCanvas");
-  canvas.addEventListener("pointerdown",e=>{ state.view.dragging=true; state.view.lastX=e.clientX; state.view.lastY=e.clientY; canvas.setPointerCapture(e.pointerId); });
+  const activePointers=new Map(); let pinch=null;
+  const pinchDistance=()=>{const pts=[...activePointers.values()];return pts.length<2?0:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)||1;};
+  canvas.addEventListener("pointerdown",e=>{
+    activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    canvas.setPointerCapture(e.pointerId);
+    if(activePointers.size===2){ pinch={dist:pinchDistance(),zoom:state.view.zoom}; state.view.dragging=false; return; }
+    state.view.dragging=true; state.view.lastX=e.clientX; state.view.lastY=e.clientY;
+  });
   canvas.addEventListener("pointermove",e=>{
+    if(activePointers.has(e.pointerId)) activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pinch && activePointers.size>=2){ state.view.zoom=Math.max(0.72,Math.min(1.55,pinch.zoom*pinchDistance()/pinch.dist)); renderScene(state.pz.H); return; }
     if(!state.view.dragging) return;
     const dx=e.clientX-state.view.lastX, dy=e.clientY-state.view.lastY;
     state.view.lastX=e.clientX; state.view.lastY=e.clientY;
@@ -240,8 +249,9 @@ export function run(): void {
     state.view.pitch=Math.max(0.12,Math.min(1.28,state.view.pitch+dy*0.008));
     renderScene(state.pz.H);
   });
-  canvas.addEventListener("pointerup",e=>{ state.view.dragging=false; try{canvas.releasePointerCapture(e.pointerId);}catch(_){} });
-  canvas.addEventListener("pointercancel",()=>{ state.view.dragging=false; });
+  function endViewPointer(e){ activePointers.delete(e.pointerId); if(activePointers.size<2) pinch=null; state.view.dragging=false; try{canvas.releasePointerCapture(e.pointerId);}catch(_){} }
+  canvas.addEventListener("pointerup",endViewPointer);
+  canvas.addEventListener("pointercancel",endViewPointer);
   canvas.addEventListener("wheel",e=>{
     e.preventDefault();
     state.view.zoom=Math.max(.72,Math.min(1.55,state.view.zoom+(e.deltaY<0 ? .08 : -.08)));

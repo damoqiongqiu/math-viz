@@ -1,5 +1,7 @@
 # 看得见的数学 · 小学数学可视化
 
+**🔗 在线访问**：<https://damoqiongqiu.github.io/xiaoxue-math-viz/>
+
 > **【特别声明】**
 > 本项目 fork 自开源工程 [userheyy/xiaoxue-math-viz](https://github.com/userheyy/xiaoxue-math-viz)（原作者 [userheyy](https://github.com/userheyy)，原版在线地址：<https://userheyy.github.io/xiaoxue-math-viz/>）。
 > 课程的选题体系、教学文案、交互设计与美术风格均来自原作者；当前仓库（<https://github.com/damoqiongqiu/xiaoxue-math-viz>）在此基础上完成了全站 React 化、英文工程路径、共享组件抽取、自动化校验与 iPad 响应式适配等重构，重构部分由本仓库维护者负责。

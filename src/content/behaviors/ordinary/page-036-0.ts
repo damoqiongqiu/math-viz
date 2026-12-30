@@ -73,9 +73,34 @@ $("heightGrid").addEventListener("click",event=>{const button=event.target.close
 $("clearCubeBuild").addEventListener("click",()=>{heights=[0,0,0,0,0,0];shownLayer=0;document.querySelectorAll("[data-cube-layer]").forEach(button=>button.classList.toggle("active",button.dataset.cubeLayer==="0"));render();$("cubeBuildMessage").textContent="已经清空。点击高度表，从地面开始重新搭。"});
 document.querySelectorAll("[data-cube-layer]").forEach(button=>button.addEventListener("click",()=>{shownLayer=Number(button.dataset.cubeLayer);document.querySelectorAll("[data-cube-layer]").forEach(item=>item.classList.toggle("active",item===button));renderCubeScene();$("cubeBuildMessage").textContent=shownLayer?`现在只看第${shownLayer}层：这一层有${heights.filter(value=>value>=shownLayer).length}块。`:`现在查看完整立体，共${heights.reduce((a,b)=>a+b,0)}块。`;}));
 document.querySelectorAll("[data-cube-view]").forEach(button=>button.addEventListener("click",()=>{const[yaw,pitch]=viewAngles[button.dataset.cubeView];camera.yaw=yaw;camera.pitch=pitch;document.querySelectorAll("[data-cube-view]").forEach(item=>item.classList.toggle("active",item===button));renderCubeScene();$("cubeBuildMessage").textContent=`已切换到${button.textContent}，也可以继续拖动立体。`;}));
-canvas.addEventListener("pointerdown",event=>{camera.dragging=true;camera.x=event.clientX;camera.y=event.clientY;canvas.setPointerCapture(event.pointerId);canvas.classList.add("dragging")});
-canvas.addEventListener("pointermove",event=>{if(!camera.dragging)return;camera.yaw+=(event.clientX-camera.x)*.012;camera.pitch=Math.max(.12,Math.min(1.48,camera.pitch-(event.clientY-camera.y)*.009));camera.x=event.clientX;camera.y=event.clientY;document.querySelectorAll("[data-cube-view]").forEach(item=>item.classList.remove("active"));renderCubeScene()});
-canvas.addEventListener("pointerup",event=>{camera.dragging=false;canvas.releasePointerCapture(event.pointerId);canvas.classList.remove("dragging");$("cubeBuildMessage").textContent="方向已经转动。试着把眼前轮廓和前视、侧视对应起来。"});
+const activePointers=new Map();let pinch=null;
+const pinchDistance=()=>{const pts=[...activePointers.values()];return pts.length<2?0:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)||1};
+canvas.addEventListener("pointerdown",event=>{
+  activePointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+  canvas.setPointerCapture(event.pointerId);
+  if(activePointers.size===2){pinch={dist:pinchDistance(),zoom:camera.zoom};camera.dragging=false;canvas.classList.remove("dragging");return}
+  camera.dragging=true;camera.x=event.clientX;camera.y=event.clientY;canvas.classList.add("dragging");
+});
+canvas.addEventListener("pointermove",event=>{
+  if(activePointers.has(event.pointerId))activePointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+  if(pinch&&activePointers.size>=2){camera.zoom=Math.max(.72,Math.min(1.35,pinch.zoom*pinchDistance()/pinch.dist));renderCubeScene();return}
+  if(!camera.dragging)return;
+  camera.yaw+=(event.clientX-camera.x)*.012;
+  camera.pitch=Math.max(.12,Math.min(1.48,camera.pitch-(event.clientY-camera.y)*.009));
+  camera.x=event.clientX;camera.y=event.clientY;
+  document.querySelectorAll("[data-cube-view]").forEach(item=>item.classList.remove("active"));
+  renderCubeScene();
+});
+function endCubePointer(event){
+  activePointers.delete(event.pointerId);
+  if(activePointers.size<2)pinch=null;
+  camera.dragging=false;
+  if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);
+  canvas.classList.remove("dragging");
+  if(event.type==="pointerup")$("cubeBuildMessage").textContent="方向已经转动。试着把眼前轮廓和前视、侧视对应起来。";
+}
+canvas.addEventListener("pointerup",endCubePointer);
+canvas.addEventListener("pointercancel",endCubePointer);
 canvas.addEventListener("wheel",event=>{event.preventDefault();camera.zoom=Math.max(.72,Math.min(1.35,camera.zoom+(event.deltaY<0?.08:-.08)));renderCubeScene()},{passive:false});
 new ResizeObserver(renderCubeScene).observe(canvas);
 $("ambiguityBuilds").addEventListener("click",event=>{const button=event.target.closest("[data-build]");if(!button)return;const[name,,count]=button.dataset.build.split(",");document.querySelectorAll("[data-build]").forEach(item=>item.classList.toggle("active",item===button));$("ambiguityStage").textContent=`搭法${name}`;$("ambiguityCubes").textContent=count;$("ambiguityMessage").textContent=`搭法${name}仍满足相同前视和上视，但用了${count}块。`});

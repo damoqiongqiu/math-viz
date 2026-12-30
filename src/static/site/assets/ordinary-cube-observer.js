@@ -58,9 +58,30 @@ function create(canvas,options={}){
     return{rows,cols,values:heights.map(value=>value>0?1:0)};
   }
 
-  canvas.addEventListener("pointerdown",event=>{camera.dragging=true;camera.x=event.clientX;camera.y=event.clientY;canvas.setPointerCapture(event.pointerId);canvas.classList.add("dragging")});
-  canvas.addEventListener("pointermove",event=>{if(!camera.dragging)return;camera.yaw+=(event.clientX-camera.x)*.012;camera.pitch=Math.max(.08,Math.min(1.5,camera.pitch-(event.clientY-camera.y)*.009));camera.x=event.clientX;camera.y=event.clientY;currentView="free";render();options.onFreeRotate?.()});
-  const endDrag=event=>{if(!camera.dragging)return;camera.dragging=false;if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);canvas.classList.remove("dragging");options.onRotateEnd?.()};
+  const activePointers=new Map();let pinch=null;
+  const pinchDistance=()=>{const pts=[...activePointers.values()];return pts.length<2?0:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)||1};
+  canvas.addEventListener("pointerdown",event=>{
+    activePointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    canvas.setPointerCapture(event.pointerId);
+    if(activePointers.size===2){pinch={dist:pinchDistance(),zoom:camera.zoom};camera.dragging=false;canvas.classList.remove("dragging");return}
+    camera.dragging=true;camera.x=event.clientX;camera.y=event.clientY;canvas.classList.add("dragging");
+  });
+  canvas.addEventListener("pointermove",event=>{
+    if(activePointers.has(event.pointerId))activePointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    if(pinch&&activePointers.size>=2){camera.zoom=Math.max(.72,Math.min(1.35,pinch.zoom*pinchDistance()/pinch.dist));currentView="free";render();options.onFreeRotate?.();return}
+    if(!camera.dragging)return;
+    camera.yaw+=(event.clientX-camera.x)*.012;
+    camera.pitch=Math.max(.08,Math.min(1.5,camera.pitch-(event.clientY-camera.y)*.009));
+    camera.x=event.clientX;camera.y=event.clientY;currentView="free";render();options.onFreeRotate?.();
+  });
+  const endDrag=event=>{
+    activePointers.delete(event.pointerId);
+    if(activePointers.size<2)pinch=null;
+    camera.dragging=false;
+    if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);
+    canvas.classList.remove("dragging");
+    if(event.type==="pointerup")options.onRotateEnd?.();
+  };
   canvas.addEventListener("pointerup",endDrag);canvas.addEventListener("pointercancel",endDrag);
   canvas.addEventListener("wheel",event=>{event.preventDefault();camera.zoom=Math.max(.72,Math.min(1.35,camera.zoom+(event.deltaY<0?.08:-.08)));render()},{passive:false});
   const observer=new ResizeObserver(render);observer.observe(canvas);
