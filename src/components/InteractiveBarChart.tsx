@@ -1,8 +1,10 @@
 /**
- * ECharts 柱状图组件：监听容器尺寸与数据变化自适应重绘，为实验台提供可交互的统计图演示。
+ * ECharts 柱状图组件：监听容器尺寸、数据与主题变化自适应重绘，为实验台提供可交互的统计图演示。
+ * 坐标轴、刻度与数值标签颜色随 dark / light 主题切换，保证深色舞台上文字清晰可读。
  */
 import { useEffect, useRef } from "react";
 import * as echarts from "echarts";
+import { useTheme } from "./ThemeProvider";
 
 export interface BarDatum {
   label: string;
@@ -16,7 +18,25 @@ interface InteractiveBarChartProps {
   ariaLabel: string;
 }
 
+const CHART_PALETTES = {
+  light: {
+    axisLine: "#aebdc3",
+    axisLabel: "#526575",
+    valueLabel: "#778794",
+    splitLine: "#dfe5e2",
+    barLabel: "#193047"
+  },
+  dark: {
+    axisLine: "#3a475c",
+    axisLabel: "#b9c6d9",
+    valueLabel: "#95a3b8",
+    splitLine: "#2a3444",
+    barLabel: "#e8edf6"
+  }
+} as const;
+
 export function InteractiveBarChart({ data, max, ariaLabel }: InteractiveBarChartProps) {
+  const { mode } = useTheme();
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<echarts.ECharts | null>(null);
 
@@ -39,6 +59,7 @@ export function InteractiveBarChart({ data, max, ariaLabel }: InteractiveBarChar
     const chart = chartRef.current;
     if (!chart) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const palette = CHART_PALETTES[mode];
 
     chart.setOption({
       animation: !reducedMotion,
@@ -58,16 +79,16 @@ export function InteractiveBarChart({ data, max, ariaLabel }: InteractiveBarChar
         type: "category",
         data: data.map(item => item.label),
         axisTick: { show: false },
-        axisLine: { lineStyle: { color: "#aebdc3" } },
-        axisLabel: { color: "#526575", fontSize: 13, fontWeight: 700 }
+        axisLine: { lineStyle: { color: palette.axisLine } },
+        axisLabel: { color: palette.axisLabel, fontSize: 13, fontWeight: 700 }
       },
       yAxis: {
         type: "value",
         min: 0,
         max,
         interval: Math.max(1, max / 5),
-        axisLabel: { color: "#778794" },
-        splitLine: { lineStyle: { color: "#dfe5e2", type: "dashed" } }
+        axisLabel: { color: palette.valueLabel },
+        splitLine: { lineStyle: { color: palette.splitLine, type: "dashed" } }
       },
       series: [
         {
@@ -83,14 +104,14 @@ export function InteractiveBarChart({ data, max, ariaLabel }: InteractiveBarChar
           label: {
             show: true,
             position: "top",
-            color: "#193047",
+            color: palette.barLabel,
             fontWeight: 800,
             formatter: "{c} 人"
           }
         }
       ]
     });
-  }, [ariaLabel, data, max]);
+  }, [ariaLabel, data, max, mode]);
 
   return <div className="bar-chart" ref={containerRef} role="img" aria-label={ariaLabel} />;
 }

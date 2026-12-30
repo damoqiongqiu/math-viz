@@ -9,7 +9,7 @@ import {
   LabWorkbench
 } from "../../components/lesson/LabWorkbench";
 import { RangeControl } from "../../components/lesson/RangeControl";
-import "../../static/site/assets/ordinary-fraction-lab.css";
+import "../../static/site/assets/renjiao-fraction-lab.css";
 import type { FractionStripSnapshot } from "./fraction-strip-model";
 import { MAX_DENOMINATOR, MIN_DENOMINATOR } from "./fraction-strip-model";
 

@@ -1,5 +1,5 @@
 /**
- * 三关答题组件：普通区与拔高区共用的题目卡、答案判定、提示展开、得分与重置逻辑，并负责渲染题目模型小图。
+ * 三关答题组件：课程页与拔高区共用的题目卡、答案判定、提示展开、得分与重置逻辑，并负责渲染题目模型小图。
  */
 import { useId, useMemo, useState } from "react";
 import { StarFilled, StarOutlined } from "@ant-design/icons";
@@ -26,7 +26,7 @@ export interface QuizQuestion {
 
 export interface QuizDeckProps {
   readonly questions: readonly QuizQuestion[];
-  readonly variant?: "ordinary" | "boost";
+  readonly variant?: "renjiao" | "boost";
   readonly scoreLabel?: string;
   readonly scoreHint?: string | ((score: number, total: number) => string);
   readonly resetLabel?: string;
@@ -56,12 +56,12 @@ export function isQuizAnswerAccepted(question: QuizQuestion, rawValue: string): 
 
 export function QuizDeck({
   questions,
-  variant = "ordinary",
+  variant = "renjiao",
   scoreLabel = "本页得分：",
   scoreHint,
   resetLabel = "重新作答",
   checkLabel = "判断",
-  showHints = variant === "ordinary"
+  showHints = variant === "renjiao"
 }: QuizDeckProps) {
   const id = useId().replace(/:/g, "");
   const [values, setValues] = useState<Record<string, string>>({});
@@ -97,11 +97,11 @@ export function QuizDeck({
 
   const resolvedHint =
     typeof scoreHint === "function" ? scoreHint(score, questions.length) : scoreHint;
-  const cardClassName = variant === "ordinary" ? "challenge-card" : "question";
-  const gridClassName = variant === "ordinary" ? "challenge-grid" : "practice";
-  const scoreClassName = variant === "ordinary" ? "score-bar" : "score";
-  const answerClassName = variant === "ordinary" ? "answer-row" : "answer";
-  const feedbackClassName = variant === "ordinary" ? "answer-feedback" : "feedback";
+  const cardClassName = variant === "renjiao" ? "challenge-card" : "question";
+  const gridClassName = variant === "renjiao" ? "challenge-grid" : "practice";
+  const scoreClassName = variant === "renjiao" ? "score-bar" : "score";
+  const answerClassName = variant === "renjiao" ? "answer-row" : "answer";
+  const feedbackClassName = variant === "renjiao" ? "answer-feedback" : "feedback";
 
   return (
     <div className={`quiz-deck quiz-deck-${variant}`}>
@@ -114,11 +114,11 @@ export function QuizDeck({
           const hintId = `${inputId}-hint`;
           const feedback =
             outcome === "correct"
-              ? variant === "ordinary"
+              ? variant === "renjiao"
                 ? `答对了。${question.explanation}`
                 : `答对了！${question.question} → ${question.answerText ?? question.answers[0]}`
               : outcome === "wrong"
-                ? variant === "ordinary"
+                ? variant === "renjiao"
                   ? "再看一眼画面。可以打开提示，只看下一步。"
                   : `再想想：${question.hint}`
                 : variant === "boost"
@@ -130,7 +130,7 @@ export function QuizDeck({
               className={[
                 cardClassName,
                 outcome ?? "",
-                outcome === "correct" && variant === "ordinary" ? "just-solved" : ""
+                outcome === "correct" && variant === "renjiao" ? "just-solved" : ""
               ]
                 .filter(Boolean)
                 .join(" ")}
@@ -138,7 +138,7 @@ export function QuizDeck({
               data-solved={outcome === "correct" ? "true" : undefined}
               key={question.id}
             >
-              <span className={variant === "ordinary" ? "challenge-level" : "qtag"}>
+              <span className={variant === "renjiao" ? "challenge-level" : "qtag"}>
                 {question.tag}
               </span>
               <h3>{question.question}</h3>
@@ -161,7 +161,7 @@ export function QuizDeck({
                   }}
                 />
                 <button
-                  className={variant === "ordinary" ? "check-answer" : undefined}
+                  className={variant === "renjiao" ? "check-answer" : undefined}
                   type="button"
                   onClick={() => judge(question)}
                 >
@@ -171,7 +171,7 @@ export function QuizDeck({
               <div
                 className={[
                   feedbackClassName,
-                  variant === "ordinary" && outcome ? (outcome === "correct" ? "good" : "bad") : "",
+                  variant === "renjiao" && outcome ? (outcome === "correct" ? "good" : "bad") : "",
                   variant === "boost" && outcome ? (outcome === "correct" ? "ok" : "bad") : ""
                 ]
                   .filter(Boolean)
@@ -201,7 +201,7 @@ export function QuizDeck({
                   </div>
                 </>
               ) : null}
-              {outcome === "correct" && variant === "ordinary" ? (
+              {outcome === "correct" && variant === "renjiao" ? (
                 <span className="solve-stars" aria-hidden="true">
                   <i><StarFilled /></i>
                   <i><StarFilled /></i>
@@ -218,14 +218,14 @@ export function QuizDeck({
           {scoreLabel}
           <b>{score}</b> / {questions.length}
         </strong>
-        {variant === "ordinary" ? (
+        {variant === "renjiao" ? (
           <span className="stars" aria-hidden="true">
             {questions.map((question, index) =>
               index < score ? <StarFilled key={question.id} /> : <StarOutlined key={question.id} />
             )}
           </span>
         ) : null}
-        <span className={variant === "ordinary" ? undefined : "hint"}>
+        <span className={variant === "renjiao" ? undefined : "hint"}>
           {resolvedHint ??
             (score === questions.length
               ? "三关通过，已经会用了。"
@@ -233,7 +233,7 @@ export function QuizDeck({
                 ? "继续，把方法用到下一关。"
                 : "先观察，再动手作答。")}
         </span>
-        <button className={variant === "ordinary" ? "reset-quiz" : undefined} type="button" onClick={reset}>
+        <button className={variant === "renjiao" ? "reset-quiz" : undefined} type="button" onClick={reset}>
           {resetLabel}
         </button>
       </div>

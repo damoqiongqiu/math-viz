@@ -16,7 +16,7 @@ import {
 } from "./place-value-blocks-model";
 import type { PlaceValuePlace } from "./place-value-blocks-model";
 import { usePlaceValueBlocks } from "./usePlaceValueBlocks";
-import "../../static/site/assets/ordinary-place-value.css";
+import "../../static/site/assets/renjiao-place-value.css";
 
 interface BlockProps {
   readonly kind: "ten" | "one";

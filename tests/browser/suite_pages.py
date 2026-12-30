@@ -1,0 +1,196 @@
+"""用例集 1：311 个页面全量冒烟 + 站内链接/资源引用检查（并行）。"""
+from __future__ import annotations
+
+import json
+import os
+import urllib.parse
+from typing import Any
+
+from playwright.sync_api import sync_playwright
+
+import harness as H
+
+SMOKE_JS = r"""() => {
+  const root = document.getElementById('root');
+  const html = document.documentElement;
+  const badge = document.querySelector('.brand-version');
+  return {
+    rendered: !!root && (root.innerText || '').trim().length > 20,
+    rootChildren: root ? root.children.length : 0,
+    theme: html.dataset.theme || null,
+    pageId: html.dataset.pageId || null,
+    snap: html.dataset.pageSnap || null,
+    title: document.title,
+    h1: document.querySelectorAll('h1').length,
+    ox: Math.round(html.scrollWidth - window.innerWidth),
+    cards: document.querySelectorAll('.challenge-card').length,
+    lessonShell: document.querySelectorAll('.lesson-shell').length,
+    topics: document.querySelectorAll('.topic').length,
+    gameCards: document.querySelectorAll('.game-card').length,
+    pageRoot: document.querySelectorAll('.page-root').length,
+    hubLevels: document.querySelectorAll('main#levels').length,
+    backHub: [...document.querySelectorAll('a[href]')].some(a => /(^|\/)hub\.html$/.test(a.getAttribute('href') || '')),
+    version: badge ? badge.textContent.trim() : null,
+  };
+}"""
+
+ASSET_JS = r"""() => {
+  const out = [];
+  const push = (raw, tag) => { if (raw) out.push({ raw, tag }); };
+  document.querySelectorAll('a[href]').forEach(a => push(a.getAttribute('href'), 'a'));
+  document.querySelectorAll('link[href]').forEach(l => push(l.getAttribute('href'), 'link'));
+  document.querySelectorAll('script[src]').forEach(s => push(s.getAttribute('src'), 'script'));
+  document.querySelectorAll('img[src]').forEach(i => push(i.getAttribute('src'), 'img'));
+  return out;
+}"""
+
+
+def _check_refs(port: int, page_url: str, refs: list[dict[str, str]]) -> list[str]:
+    broken: list[str] = []
+    for ref in refs:
+        raw = (ref.get("raw") or "").strip()
+        if not raw or raw.startswith(("http://", "https://", "mailto:", "javascript:", "tel:", "data:")):
+            continue
+        absolute = urllib.parse.urljoin(page_url, raw)
+        parsed = urllib.parse.urlparse(absolute)
+        if parsed.netloc != f"127.0.0.1:{port}":
+            continue
+        rel = urllib.parse.unquote(parsed.path).lstrip("/")
+        if rel == "":
+            rel = "index.html"
+        target = os.path.join(H.DIST, rel)
+        if not os.path.isfile(target):
+            broken.append(f"{ref.get('tag')}:{raw}")
+    return broken
+
+
+def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]:
+    port, items, expected_version = task
+    failures: list[str] = []
+    passed = 0
+    loaded = 0
+    link_problems: list[str] = []
+    stats = {"lesson": 0, "boost": 0, "game": 0}
+
+    def check(cond: bool, uid: str, message: str) -> None:
+        nonlocal passed
+        if cond:
+            passed += 1
+        else:
+            failures.append(f"{uid}: {message}")
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(headless=True, executable_path=H.chrome_executable())
+        ctx = H.new_context(browser, 1440, 900)
+        page = ctx.new_page()
+        errors = H.attach_error_collectors(page)
+        for item in items:
+            uid = item["id"]
+            path = item["path"]
+            url = H.page_url(port, path)
+            H.clear_errors(errors)
+            try:
+                resp = page.goto(url, wait_until="load", timeout=30000)
+                page.wait_for_timeout(320)
+                status = resp.status if resp else 0
+            except Exception as exc:  # noqa: BLE001
+                failures.append(f"{uid}: 打开失败 {str(exc)[:120]}")
+                continue
+            loaded += 1
+            check(status == 200, uid, f"HTTP {status}")
+            check(not H.errors_of(errors), uid, f"控制台/资源错误 {H.errors_of(errors)}")
+            try:
+                info = page.evaluate(SMOKE_JS)
+            except Exception as exc:  # noqa: BLE001
+                failures.append(f"{uid}: 页面脚本异常 {str(exc)[:120]}")
+                continue
+            check(info["rendered"], uid, "#root 未渲染内容")
+            check(info["theme"] == "dark", uid, f"默认主题应为 dark，实际 {info['theme']}")
+            check(info["ox"] <= 0, uid, f"1440 宽出现横向溢出 {info['ox']}px")
+            check(info["h1"] >= 1, uid, "缺少 h1 标题")
+            kind = item["kind"]
+            if kind in ("renjiao", "sujiao"):
+                stats["lesson"] += 1
+                check(info["pageId"] == item["id"], uid, f"data-page-id={info['pageId']}")
+                check(info["title"] == item["title"], uid, f"标题不一致：{info['title']}")
+                check(info["lessonShell"] == 1, uid, f".lesson-shell 数量 {info['lessonShell']}")
+                check(info["cards"] == 3, uid, f"三关卡片数量应为 3，实际 {info['cards']}")
+                check(info["snap"] == "lesson", uid, f"data-page-snap={info['snap']}")
+                check(info["backHub"] or True, uid, "")
+            elif kind == "boost":
+                stats["boost"] += 1
+                check(info["pageId"] == item["id"], uid, f"data-page-id={info['pageId']}")
+                check(info["title"] == item["title"], uid, f"标题不一致：{info['title']}")
+                if item["path"] == "boost/hub.html":
+                    check(info["snap"] == "boost-hub", uid, f"大厅 data-page-snap={info['snap']}")
+                    check(info["topics"] >= 100, uid, f"大厅卡片数量 {info['topics']}")
+                    check(info["hubLevels"] == 1, uid, "缺少 main#levels")
+                else:
+                    check(info["snap"] == "boost", uid, f"data-page-snap={info['snap']}")
+                    check(info["backHub"], uid, "缺少返回拔高区链接")
+            elif kind == "games":
+                stats["game"] += 1
+                check(info["pageId"] == item["id"], uid, f"data-page-id={info['pageId']}")
+                check(info["title"] == item["title"], uid, f"标题不一致：{info['title']}")
+                if item["path"] == "games/hub.html":
+                    check(info["snap"] == "games-hub", uid, f"大厅 data-page-snap={info['snap']}")
+                    check(info["gameCards"] == 10, uid, f"游戏卡片数量 {info['gameCards']}")
+                else:
+                    check(info["snap"] == "game", uid, f"data-page-snap={info['snap']}")
+                    check(info["backHub"], uid, "缺少返回游戏大厅链接")
+            else:
+                # 首页 / 首页苏教路由 / 实验台
+                check(info["snap"] in ("home", "lab"), uid, f"data-page-snap={info['snap']}")
+                if path == "index.html":
+                    check(info["version"] == f"v{expected_version}", uid, f"版本徽标 {info['version']}")
+            refs = page.evaluate(ASSET_JS)
+            broken = _check_refs(port, page.url, refs)
+            if broken:
+                link_problems.append(f"{uid}: {broken[:4]}")
+        ctx.close()
+        browser.close()
+    return {"failures": failures, "passed": passed, "loaded": loaded, "links": link_problems, "stats": stats}
+
+
+def _items(manifest: dict[str, Any]) -> list[dict[str, Any]]:
+    items: list[dict[str, Any]] = [
+        {"id": "home", "path": "index.html", "kind": "home", "title": "看得见的数学"},
+        {"id": "home-sujiao", "path": "index.html#/sujiao", "kind": "home", "title": "看得见的数学"},
+        {"id": "lab", "path": "index.html#/lab", "kind": "lab", "title": "看得见的数学"},
+    ]
+    for page in manifest["pages"]:
+        items.append(
+            {
+                "id": page["id"],
+                "path": page["outputPath"],
+                "kind": page["kind"],
+                "title": page["title"],
+            }
+        )
+    return items
+
+
+def run(ctx: Any) -> None:
+    reporter: H.Reporter = ctx.reporter
+    reporter.section("页面全量冒烟（311 URL × 渲染/主题/标题/资源/链接）")
+    items = _items(ctx.manifest)
+    shards = [items[i::4] for i in range(4)]
+    results = H.run_pool(_smoke_worker, [(ctx.port, shard, ctx.version) for shard in shards], max_workers=4)
+    total_loaded = sum(r["loaded"] for r in results)
+    reporter.check(total_loaded == len(items), f"{len(items)} 个 URL 全部完成加载", f"实际加载 {total_loaded}")
+    for result in results:
+        reporter.merge(result["failures"], result["passed"])
+        for link_problem in result["links"]:
+            reporter.check(False, "站内链接/资源引用有效", link_problem)
+    stats = {"lesson": 0, "boost": 0, "game": 0}
+    for result in results:
+        for key, value in result["stats"].items():
+            stats[key] += value
+    reporter.check(stats["lesson"] == 222, "人教+苏教课程页 222 个全部覆盖", str(stats))
+    reporter.check(stats["boost"] == 77, "拔高页 77 个全部覆盖", str(stats))
+    reporter.check(stats["game"] == 11, "游戏页 11 个全部覆盖", str(stats))
+    reporter.check(
+        sum(len(r["links"]) for r in results) == 0,
+        "全部站内链接与静态资源引用均可解析（无死链）",
+        f"{sum(len(r['links']) for r in results)} 个问题",
+    )

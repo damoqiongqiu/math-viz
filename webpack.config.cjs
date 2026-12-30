@@ -1,10 +1,15 @@
+const fs = require("node:fs");
 const path = require("node:path");
+const webpack = require("webpack");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const CopyWebpackPlugin = require("copy-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
+const packageJson = require("./package.json");
 const pageManifest = require("./src/generated/page-manifest.json");
 
 const root = __dirname;
+// 所有页面（首页 + 308 个课程页）首屏绘制前共用的主题引导脚本：默认 dark，读取首页开关写入的偏好。
+const themeBootScript = fs.readFileSync(path.resolve(root, "src/theme-boot.js"), "utf8").trim();
 
 function escapeHtml(value) {
   return String(value)
@@ -15,8 +20,9 @@ function escapeHtml(value) {
 }
 
 class PageManifestPlugin {
-  constructor(manifest) {
+  constructor(manifest, themeBoot) {
     this.manifest = manifest;
+    this.themeBoot = themeBoot;
   }
 
   apply(compiler) {
@@ -53,6 +59,8 @@ class PageManifestPlugin {
               `<meta name="description" content="${escapeHtml(page.description)}">`,
               `<title>${escapeHtml(page.title)}</title>`,
               '<style id="react-page-root-style">#root,.page-root{display:contents}</style>',
+              '<meta name="theme-color" content="#0f131b">',
+              `<script>${this.themeBoot.replaceAll("</script", "<\\/script")}</script>`,
               cssLinks,
               `<script defer src="${escapeHtml(scriptPath)}"></script>`,
               "</head>",
@@ -119,13 +127,18 @@ module.exports = (_env, argv) => {
       ]
     },
     plugins: [
+      // 版本号唯一来源是 package.json 的 version：构建时注入，页面不硬编码版本字符串。
+      new webpack.DefinePlugin({
+        __APP_VERSION__: JSON.stringify(packageJson.version)
+      }),
       new HtmlWebpackPlugin({
         template: path.resolve(root, "src/index.html"),
         favicon: path.resolve(root, "src/assets/favicon.svg"),
         chunks: ["app"],
+        themeBoot: themeBootScript,
         minify: isProduction
       }),
-      new PageManifestPlugin(pageManifest),
+      new PageManifestPlugin(pageManifest, themeBootScript),
       new CopyWebpackPlugin({
         patterns: [
           { from: path.resolve(root, "src/static/site"), to: "." },

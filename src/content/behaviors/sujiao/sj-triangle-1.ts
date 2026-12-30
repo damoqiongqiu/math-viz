@@ -1,0 +1,7 @@
+// @ts-nocheck
+// 页面行为模块（苏教版独立副本）：从 sujiao/sj-triangle.html 的原始内联脚本 #1 转换而来；请保持起止标记之间的代码可执行。
+export function run(): void {
+// <<<PAGE_BEHAVIOR_START>>>
+(()=>{"use strict";const $=id=>document.getElementById(id);$('joinAngles').addEventListener('click',()=>{$('angleRibbon').classList.add('joined');$('angleMessage').className='stage-message success';$('angleMessage').textContent='∠A＋∠B＋∠C＝180°，正好拼成平角。'});$('kindButtons').addEventListener('click',event=>{const button=event.target.closest('[data-triangle-kind]');if(!button)return;const [angle,side]=button.dataset.triangleKind.split('|');$('kindButtons').querySelectorAll('button').forEach(item=>item.classList.toggle('active',item===button));$('kindResult').textContent=`${angle}｜${side}`});$('baseButtons').addEventListener('click',event=>{const button=event.target.closest('[data-base]');if(!button)return;const base=button.dataset.base,rotations={BC:'0deg',CA:'120deg',AB:'-120deg'};$('baseButtons').querySelectorAll('button').forEach(item=>item.classList.toggle('active',item===button));$('heightLine').style.transform=`rotate(${rotations[base]})`;$('heightMessage').textContent=`当前：底 ${base}，高从对面顶点垂直落到底边。`});$('stabilityDemo').addEventListener('click',event=>{const shape=event.target.closest('[data-stability]');if(!shape)return;if(shape.dataset.stability==='quad'){shape.classList.toggle('pushed');$('stabilityMessage').textContent='四边形角度改变，框架被推斜了。'}else{$('stabilityMessage').className='stage-message success';$('stabilityMessage').textContent='三角形保持原样：三边确定后具有稳定性。'}})})();
+// <<<PAGE_BEHAVIOR_END>>>
+}

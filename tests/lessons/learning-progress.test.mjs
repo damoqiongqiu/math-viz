@@ -31,13 +31,13 @@ test("学习进度：进入课程后记录到 localStorage，并可读取与兼�
   const item = {
     id: "frac-intro",
     title: "分数是什么",
-    href: "ordinary/frac-intro.html",
+    href: "renjiao/frac-intro.html",
     grade: "三年级",
     unit: "分数的初步认识"
   };
   const saved = rememberLesson(lessonFromCatalogItem(item), storage);
-  assert.equal(saved.kind, "ordinary");
-  assert.equal(saved.href, "ordinary/frac-intro.html");
+  assert.equal(saved.kind, "renjiao");
+  assert.equal(saved.href, "renjiao/frac-intro.html");
   assert.equal(saved.subtitle, "三年级 · 分数的初步认识");
   assert.equal(typeof saved.visitedAt, "number");
   assert.ok(storage.dump()[LAST_LESSON_KEY]);
@@ -81,13 +81,13 @@ test("学习进度：非法存储被忽略，标题清理适配三类页面", ()
   assert.equal(parseLastLesson("{bad"), null);
   assert.equal(
     parseLastLesson(
-      JSON.stringify({ id: "x", kind: "ordinary", title: "x", subtitle: "x", href: "boost/x.html" })
+      JSON.stringify({ id: "x", kind: "renjiao", title: "x", subtitle: "x", href: "boost/x.html" })
     ),
     null
   );
   assert.equal(
     parseLastLesson(
-      JSON.stringify({ id: "x", kind: "other", title: "x", subtitle: "x", href: "ordinary/x.html" })
+      JSON.stringify({ id: "x", kind: "other", title: "x", subtitle: "x", href: "renjiao/x.html" })
     ),
     null
   );

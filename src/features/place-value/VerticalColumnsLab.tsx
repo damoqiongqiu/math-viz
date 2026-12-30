@@ -15,7 +15,7 @@ import {
   VERTICAL_STEPS
 } from "./vertical-columns-model";
 import { useVerticalColumns } from "./useVerticalColumns";
-import "../../static/site/assets/ordinary-place-value.css";
+import "../../static/site/assets/renjiao-place-value.css";
 
 export function VerticalColumnsLab() {
   const lab = useVerticalColumns();

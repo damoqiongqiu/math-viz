@@ -1,7 +1,0 @@
-// @ts-nocheck
-// 页面行为模块：从 ordinary/polygon-area.html 的原始内联脚本 #0 转换而来；请保持起止标记之间的代码可执行。
-export function run(): void {
-// <<<PAGE_BEHAVIOR_START>>>
-(()=>{"use strict";const $=id=>document.getElementById(id);$("polygonTransform").addEventListener("click",()=>{const done=$("polygonTransform").classList.toggle("transformed");$("polygonStage").textContent=done?"剪拼完成":"等待剪拼";$("polygonAfter").textContent=done?"长方形":"—";$("polygonArea").textContent=done?"6×4＝24":"—";$("polygonProof").innerHTML=done?"长方形<br>长6 · 宽4":"平行四边形<br>底6 · 高4";$("polygonMessage").classList.toggle("success",done);$("polygonMessage").textContent=done?"剪拼前后面积相等，所以平行四边形面积＝底×高。":"直接点击绿色平行四边形。"});$("resetPolygon").addEventListener("click",()=>{$("polygonTransform").classList.remove("transformed");$("polygonStage").textContent="等待剪拼";$("polygonAfter").textContent=$("polygonArea").textContent="—"});$("formulaCases").addEventListener("click",event=>{const button=event.target.closest("[data-formula]");if(!button)return;const[shape,expression,area]=button.dataset.formula.split(",");document.querySelectorAll("[data-formula]").forEach(item=>item.classList.toggle("active",item===button));$("formulaShape").textContent=shape;$("formulaExpression").textContent=expression;$("formulaArea").textContent=area;$("formulaStage").textContent=`${shape}面积＝${area}`;$("formulaProof").textContent=shape==="平行四边形"?"剪拼成长方形：底×高":`两个相同${shape}拼成平行四边形，所以要÷2`;$("formulaMessage").textContent=`${shape}的公式来自面积守恒。`})})();
-// <<<PAGE_BEHAVIOR_END>>>
-}

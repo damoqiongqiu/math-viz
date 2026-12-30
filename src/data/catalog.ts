@@ -1,44 +1,82 @@
 import rawCatalog from "./catalog.json";
+import rawSujiaoCatalog from "./catalog-sujiao.json";
 
 export interface CatalogItem {
-  id: string;
-  title: string;
-  grade: Grade;
-  volume: "上册" | "下册";
-  unit: string;
-  action: string;
-  href: string;
-  desc: string;
-  done: string;
+  readonly id: string;
+  readonly title: string;
+  readonly grade: Grade;
+  readonly volume: "上册" | "下册";
+  readonly unit: string;
+  readonly action: string;
+  readonly href: string;
+  readonly desc: string;
+  readonly done: string;
 }
 
 export type Grade = "一年级" | "二年级" | "三年级" | "四年级" | "五年级" | "六年级";
+export type Edition = "renjiao" | "sujiao";
 
 export interface GradeTheme {
   number: string;
+  /** 浅色主题下的主色（同时用作深色主题下的实心色块底色）。 */
   color: string;
+  /** 浅色主题下标签/图标的浅色底。 */
   soft: string;
+  /** 深色主题下用于文字/图标的同色相浅色，保证在暗底上的对比度。 */
+  darkInk: string;
+  /** 深色主题下标签/图标的深色底。 */
+  darkSoft: string;
+}
+
+export interface EditionMeta {
+  readonly id: Edition;
+  readonly label: string;
+  /** 首页路由 hash，例如 #/ 或 #/sujiao。 */
+  readonly hash: string;
+  /** 首页「学习入口」推荐的课程 id。 */
+  readonly featuredId: string;
 }
 
 export const GRADES: Grade[] = ["一年级", "二年级", "三年级", "四年级", "五年级", "六年级"];
 
 export const GRADE_THEMES: Record<Grade, GradeTheme> = {
-  一年级: { number: "01", color: "#16866b", soft: "#dff4ec" },
-  二年级: { number: "02", color: "#246bb0", soft: "#e0effc" },
-  三年级: { number: "03", color: "#bf7a09", soft: "#fff0c9" },
-  四年级: { number: "04", color: "#bd3c74", soft: "#fbe1ec" },
-  五年级: { number: "05", color: "#6b4bb0", soft: "#ece3f9" },
-  六年级: { number: "06", color: "#c54a2b", soft: "#fbe2d9" }
+  一年级: { number: "01", color: "#16866b", soft: "#dff4ec", darkInk: "#55ddb8", darkSoft: "#123a31" },
+  二年级: { number: "02", color: "#246bb0", soft: "#e0effc", darkInk: "#79bcff", darkSoft: "#152d47" },
+  三年级: { number: "03", color: "#bf7a09", soft: "#fff0c9", darkInk: "#f5c257", darkSoft: "#3b2d12" },
+  四年级: { number: "04", color: "#bd3c74", soft: "#fbe1ec", darkInk: "#ff93c3", darkSoft: "#3d1d2d" },
+  五年级: { number: "05", color: "#6b4bb0", soft: "#ece3f9", darkInk: "#bda6ff", darkSoft: "#2b2249" },
+  六年级: { number: "06", color: "#c54a2b", soft: "#fbe2d9", darkInk: "#ff9f80", darkSoft: "#3d2119" }
 };
 
+export const EDITIONS: readonly EditionMeta[] = [
+  { id: "renjiao", label: "人教版", hash: "#/", featuredId: "frac-intro" },
+  { id: "sujiao", label: "苏教版", hash: "#/sujiao", featuredId: "sj-frac-intro" }
+];
+
+/** 人教版 94 个知识点（默认教材版本，目录 renjiao/）。 */
 export const catalog = rawCatalog as CatalogItem[];
+
+/** 苏教版（2024 年审定，依据 2022 版课标修订）1–6 年级 12 册知识点。 */
+export const sujiaoCatalog = rawSujiaoCatalog as CatalogItem[];
+
+export function editionFromRoute(route: string): Edition {
+  return route === "/sujiao" ? "sujiao" : "renjiao";
+}
+
+export function getEditionMeta(edition: Edition): EditionMeta {
+  return EDITIONS.find(item => item.id === edition) ?? EDITIONS[0]!;
+}
+
+export function getCatalog(edition: Edition): readonly CatalogItem[] {
+  return edition === "sujiao" ? sujiaoCatalog : catalog;
+}
 
 export const gradeCounts = GRADES.map(grade => ({
   grade,
   count: catalog.filter(item => item.grade === grade).length
 }));
 
-export function groupByGrade(items: CatalogItem[]): Map<Grade, CatalogItem[]> {
+export function groupByGrade(items: readonly CatalogItem[]): Map<Grade, CatalogItem[]> {
   const groups = new Map<Grade, CatalogItem[]>();
   for (const item of items) {
     const list = groups.get(item.grade) ?? [];
@@ -48,7 +86,9 @@ export function groupByGrade(items: CatalogItem[]): Map<Grade, CatalogItem[]> {
   return groups;
 }
 
-export function groupByUnit(items: CatalogItem[]): Array<{ key: string; volume: string; unit: string; items: CatalogItem[] }> {
+export function groupByUnit(
+  items: readonly CatalogItem[]
+): Array<{ key: string; volume: string; unit: string; items: CatalogItem[] }> {
   const groups = new Map<string, { key: string; volume: string; unit: string; items: CatalogItem[] }>();
   for (const item of items) {
     const key = `${item.volume}::${item.unit}`;
@@ -58,4 +98,3 @@ export function groupByUnit(items: CatalogItem[]): Array<{ key: string; volume: 
   }
   return [...groups.values()];
 }
-

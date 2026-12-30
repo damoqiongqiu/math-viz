@@ -1,9 +1,0 @@
-// @ts-nocheck
-// 页面行为模块：从 ordinary/mult-1.html 的原始内联脚本 #0 转换而来；请保持起止标记之间的代码可执行。
-export function run(): void {
-// <<<PAGE_BEHAVIOR_START>>>
-
-(()=>{"use strict";const $=id=>document.getElementById(id);let groups=3,items=4;function render(){groups=Number($("groupRange").value);items=Number($("itemRange").value);const total=groups*items;$("arrayBoard").innerHTML=Array.from({length:groups},(_,row)=>`<div class="array-row direct" style="animation-delay:${row*.04}s">${Array.from({length:items},()=>'<i class="math-dot"></i>').join("")}<button type="button" class="remove-group" data-remove-group ${groups<=2?"disabled":""}>拿走这组</button></div>`).join("");$("groupOut").textContent=`${groups}组`;$("itemOut").textContent=`${items}个`;$("stageLabel").textContent=`${groups}组，每组${items}个`;$("addition").textContent=Array(groups).fill(items).join("＋");$("product").textContent=total;$("groupStat").textContent=groups;$("itemStat").textContent=items;$("equationStat").textContent=`${groups}×${items}＝${total}`;$("stageMessage").textContent=`直接操作得到 ${groups} 个 ${items}，也就是 ${groups}×${items}＝${total}。`}[$("groupRange"),$("itemRange")].forEach(input=>input.addEventListener("input",render));$("arrayBoard").addEventListener("click",e=>{if(e.target.closest("[data-remove-group]")&&groups>2){$("groupRange").value=groups-1;render()}});$("arrayActions").addEventListener("click",e=>{const action=e.target.closest("[data-array-action]")?.dataset.arrayAction;if(action==="add-group"&&groups<6)$("groupRange").value=groups+1;if(action==="add-item"&&items<9)$("itemRange").value=items+1;if(action==="remove-item"&&items>1)$("itemRange").value=items-1;render()});$("randomize").addEventListener("click",()=>{$("groupRange").value=2+Math.floor(Math.random()*5);$("itemRange").value=1+Math.floor(Math.random()*9);render()});render()})();
-
-// <<<PAGE_BEHAVIOR_END>>>
-}

@@ -3,16 +3,19 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import { CloseOutlined, MenuOutlined } from "@ant-design/icons";
-import { GRADES, catalog } from "../../data/catalog";
-import type { CatalogItem, Grade } from "../../data/catalog";
+import { GRADES, getCatalog } from "../../data/catalog";
+import type { CatalogItem, Edition, Grade } from "../../data/catalog";
 import "./CourseSidebar.css";
 
 export interface CourseSidebarProps {
   readonly currentId: string;
+  /** 教材版本：renjiao=人教版，sujiao=苏教版。 */
+  readonly edition?: Edition;
 }
 
 function localHref(item: CatalogItem): string {
-  return encodeURI(item.href.replace(/^ordinary\//, ""));
+  // 目录里的 href 形如 renjiao/<slug>.html 或 sujiao/<slug>.html，同目录页面直接写 <slug>.html。
+  return encodeURI(item.href.slice(item.href.indexOf("/") + 1));
 }
 
 function matchesQuery(item: CatalogItem, query: string): boolean {
@@ -22,19 +25,21 @@ function matchesQuery(item: CatalogItem, query: string): boolean {
     .includes(query);
 }
 
-export function CourseSidebar({ currentId }: CourseSidebarProps) {
+export function CourseSidebar({ currentId, edition = "renjiao" }: CourseSidebarProps) {
+  const itemsCatalog = getCatalog(edition);
+  const isSujiao = edition === "sujiao";
   const [query, setQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
-  const currentIndex = catalog.findIndex(item => item.id === currentId);
-  const current = currentIndex >= 0 ? catalog[currentIndex] : undefined;
+  const currentIndex = itemsCatalog.findIndex(item => item.id === currentId);
+  const current = currentIndex >= 0 ? itemsCatalog[currentIndex] : undefined;
   const [openGrades, setOpenGrades] = useState<ReadonlySet<Grade>>(
     () => new Set(current ? [current.grade] : ["一年级" as Grade])
   );
 
   const normalizedQuery = query.trim().toLocaleLowerCase("zh-CN");
   const visibleItems = useMemo(
-    () => catalog.filter(item => matchesQuery(item, normalizedQuery)),
-    [normalizedQuery]
+    () => itemsCatalog.filter(item => matchesQuery(item, normalizedQuery)),
+    [itemsCatalog, normalizedQuery]
   );
   const visibleIds = useMemo(() => new Set(visibleItems.map(item => item.id)), [visibleItems]);
 
@@ -60,8 +65,8 @@ export function CourseSidebar({ currentId }: CourseSidebarProps) {
     });
   };
 
-  const previous = currentIndex > 0 ? catalog[currentIndex - 1] : undefined;
-  const next = currentIndex >= 0 ? catalog[currentIndex + 1] : undefined;
+  const previous = currentIndex > 0 ? itemsCatalog[currentIndex - 1] : undefined;
+  const next = currentIndex >= 0 ? itemsCatalog[currentIndex + 1] : undefined;
 
   return (
     <>
@@ -84,14 +89,14 @@ export function CourseSidebar({ currentId }: CourseSidebarProps) {
       ) : null}
       <aside
         className={`math-side${mobileOpen ? " is-open" : ""}`}
-        aria-label="课件目录"
+        aria-label={isSujiao ? "苏教版课件目录" : "人教版课件目录"}
       >
         <div className="math-side-head">
           <div className="math-side-top">
-            <a className="math-side-home" href="../index.html">
-              总目录
+            <a className="math-side-home" href={isSujiao ? "../index.html#/sujiao" : "../index.html"}>
+              {isSujiao ? "苏教版目录" : "人教版目录"}
             </a>
-            <span className="math-side-count">{catalog.length}</span>
+            <span className="math-side-count">{itemsCatalog.length}</span>
           </div>
           <input
             className="math-side-search"
@@ -102,14 +107,16 @@ export function CourseSidebar({ currentId }: CourseSidebarProps) {
             onChange={event => setQuery(event.target.value)}
           />
           <div className="math-side-current">
-            {current ? `${current.grade}${current.volume} · ${current.unit}` : "当前课件"}
+            {current
+              ? `${current.grade}${current.volume}${current.unit === current.title ? "" : ` · ${current.unit}`}`
+              : "当前课件"}
             <b>{current?.title ?? "未识别"}</b>
           </div>
         </div>
 
         <nav className="math-side-list" aria-label="按年级浏览课程">
           {GRADES.map(grade => {
-            const items = catalog.filter(item => item.grade === grade && visibleIds.has(item.id));
+            const items = itemsCatalog.filter(item => item.grade === grade && visibleIds.has(item.id));
             if (!items.length) return null;
             const open = openGrades.has(grade);
             const panelId = `course-grade-${grade}`;
@@ -137,7 +144,7 @@ export function CourseSidebar({ currentId }: CourseSidebarProps) {
                       <span className="math-side-dot" aria-hidden="true" />
                       <span>{item.title}</span>
                       <small>
-                        {item.volume} · {item.unit}
+                        {item.unit === item.title ? item.volume : `${item.volume} · ${item.unit}`}
                       </small>
                     </a>
                   ))}

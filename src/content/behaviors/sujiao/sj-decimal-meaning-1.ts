@@ -1,0 +1,9 @@
+// @ts-nocheck
+// 页面行为模块（苏教版独立副本）：从 sujiao/sj-decimal-meaning.html 的原始内联脚本 #1 转换而来；请保持起止标记之间的代码可执行。
+export function run(): void {
+// <<<PAGE_BEHAVIOR_START>>>
+
+(()=>{"use strict";const $=id=>document.getElementById(id),ids=["ones","tenths","hundredths","thousandths"],names=["个位","十分位","百分位","千分位"],values=[1,.1,.01,.001];let touched=false;function render(){const digits=ids.map(id=>Number($(id).value)),decimal=`${digits[0]}.${digits.slice(1).join("")}`,parts=[digits[0]?String(digits[0]):"",digits[1]?`0.${digits[1]}`:"",digits[2]?`0.0${digits[2]}`:"",digits[3]?`0.00${digits[3]}`:""];$("decimalHouse").innerHTML=digits.map((digit,i)=>`<button type="button" class="decimal-place direct ${i===1?"point":""}" data-place-value="${ids[i]}"><label>${names[i]}</label><b>${digit}</b><span>${digit}×${values[i]} · 点击加1</span></button>`).join("");ids.forEach((id,i)=>$(`${id}Out`).textContent=digits[i]);$("stageLabel").textContent=decimal;$("composition").textContent=parts.filter(Boolean).join("＋")||"0";$("decimalResult").textContent=decimal;$("tenthsStat").textContent=(digits[1]*.1).toFixed(1);$("hundredthsStat").textContent=(digits[2]*.01).toFixed(2);$("thousandthsStat").textContent=(digits[3]*.001).toFixed(3);$("stageMessage").className=`stage-message ${touched?"success":""}`;$("stageMessage").textContent=touched?`${decimal}由${digits[0]}个一、${digits[1]}个十分之一、${digits[2]}个百分之一和${digits[3]}个千分之一组成。`:`点击右侧任意数位仓，亲手搭出一个小数。`}$("decimalHouse").addEventListener("click",event=>{const button=event.target.closest("[data-place-value]");if(!button)return;const input=$(button.dataset.placeValue);input.value=(Number(input.value)+1)%10;touched=true;render()});ids.forEach(id=>$(id).addEventListener("input",()=>{touched=true;render()}));$("randomize").addEventListener("click",()=>{ids.forEach(id=>$(id).value=Math.floor(Math.random()*10));touched=true;render()});render()})();
+
+// <<<PAGE_BEHAVIOR_END>>>
+}

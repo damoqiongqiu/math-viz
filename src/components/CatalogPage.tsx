@@ -1,5 +1,6 @@
 /**
- * 首页课程目录组件：按年级、册次与单元展示人教版小学数学知识点，支持关键词检索、年级主题配色与课程入口跳转。
+ * 首页课程目录组件：按年级、册次与单元展示当前教材版本（人教版或苏教版）的小学数学知识点，
+ * 支持关键词检索、年级主题配色、版本化「继续上次学习」与课程入口跳转。
  */
 import { useMemo, useState } from "react";
 import type { CSSProperties } from "react";
@@ -19,11 +20,12 @@ import {
 import {
   GRADES,
   GRADE_THEMES,
-  catalog,
+  getCatalog,
+  getEditionMeta,
   groupByGrade,
   groupByUnit
 } from "../data/catalog";
-import type { CatalogItem, Grade } from "../data/catalog";
+import type { CatalogItem, Edition, Grade, GradeTheme } from "../data/catalog";
 import {
   lessonFromCatalogItem,
   readLastLesson,
@@ -31,6 +33,7 @@ import {
   rememberLesson
 } from "../data/learning-progress";
 import type { LastLesson } from "../data/learning-progress";
+import { useTheme } from "./ThemeProvider";
 
 type GradeFilter = Grade | "全部";
 
@@ -44,22 +47,24 @@ const GRADE_ICONS: Record<Grade, typeof SmileOutlined> = {
   六年级: TrophyOutlined
 };
 
-const fractionLesson = catalog.find(item => item.id === "frac-intro") ?? catalog[0]!;
+export interface CatalogPageProps {
+  readonly edition: Edition;
+}
 
-/** 读取上次学习记录：优先新键，其次兼容旧版只存 id 的键并映射回目录条目。 */
-function initialLastLesson(): LastLesson | null {
+/** 读取上次学习记录：优先新键，其次兼容旧版只存 id 的键并映射回当前版本目录条目。 */
+function initialLastLesson(items: readonly CatalogItem[]): LastLesson | null {
   const stored = readLastLesson();
   if (stored) return stored;
   const legacyId = readLegacyLessonId();
-  const item = legacyId ? catalog.find(entry => entry.id === legacyId) : undefined;
+  const item = legacyId ? items.find(entry => entry.id === legacyId) : undefined;
   return item ? { ...lessonFromCatalogItem(item), visitedAt: 0 } : null;
 }
 
-function matchingGrades(query: string, gradeFilter: GradeFilter): string[] {
+function matchingGrades(items: readonly CatalogItem[], query: string, gradeFilter: GradeFilter): string[] {
   const keyword = query.trim().toLocaleLowerCase("zh-CN");
   const grades = new Set<Grade>();
 
-  for (const item of catalog) {
+  for (const item of items) {
     if (gradeFilter !== "全部" && item.grade !== gradeFilter) continue;
     const haystack = `${item.title} ${item.grade} ${item.volume} ${item.unit} ${item.action} ${item.desc}`.toLocaleLowerCase(
       "zh-CN"
@@ -70,22 +75,36 @@ function matchingGrades(query: string, gradeFilter: GradeFilter): string[] {
   return GRADES.filter(grade => grades.has(grade));
 }
 
-export function CatalogPage() {
-  const [lastLesson, setLastLesson] = useState<LastLesson | null>(initialLastLesson);
+/** 当前主题下某个年级的主题色变量：浅色用 color/soft，深色用同色相浅色文字 + 深色底。 */
+function gradeThemeVars(theme: GradeTheme, dark: boolean): CSSProperties {
+  return {
+    "--grade-color": theme.color,
+    "--grade-soft": dark ? theme.darkSoft : theme.soft,
+    "--grade-ink": dark ? theme.darkInk : theme.color
+  } as CSSProperties;
+}
+
+export function CatalogPage({ edition }: CatalogPageProps) {
+  const { mode } = useTheme();
+  const dark = mode === "dark";
+  const items = getCatalog(edition);
+  const editionMeta = getEditionMeta(edition);
+  const fractionLesson = items.find(item => item.id === editionMeta.featuredId) ?? items[0]!;
+  const [lastLesson, setLastLesson] = useState<LastLesson | null>(() => initialLastLesson(items));
   const [query, setQuery] = useState("");
   const [selectedGrade, setSelectedGrade] = useState<GradeFilter>(lastLesson?.grade ?? "一年级");
   const [activeKeys, setActiveKeys] = useState<string[]>([lastLesson?.grade ?? "一年级"]);
 
   const filtered = useMemo(() => {
     const keyword = query.trim().toLocaleLowerCase("zh-CN");
-    return catalog.filter(item => {
+    return items.filter(item => {
       if (selectedGrade !== "全部" && item.grade !== selectedGrade) return false;
       if (!keyword) return true;
       return `${item.title} ${item.grade} ${item.volume} ${item.unit} ${item.action} ${item.desc}`
         .toLocaleLowerCase("zh-CN")
         .includes(keyword);
     });
-  }, [query, selectedGrade]);
+  }, [items, query, selectedGrade]);
 
   const grouped = useMemo(() => groupByGrade(filtered), [filtered]);
 
@@ -98,7 +117,7 @@ export function CatalogPage() {
   const selectGrade = (grade: GradeFilter) => {
     setSelectedGrade(grade);
     if (grade === "全部") {
-      const opened = matchingGrades(query, "全部");
+      const opened = matchingGrades(items, query, "全部");
       setActiveKeys(opened.length ? opened : [lastLesson?.grade ?? "一年级"]);
     } else {
       setActiveKeys([grade]);
@@ -109,7 +128,7 @@ export function CatalogPage() {
     setQuery(value);
     if (value.trim()) {
       setSelectedGrade("全部");
-      setActiveKeys(matchingGrades(value, "全部"));
+      setActiveKeys(matchingGrades(items, value, "全部"));
     } else {
       setActiveKeys([selectedGrade === "全部" ? (lastLesson?.grade ?? "一年级") : selectedGrade]);
     }
@@ -128,10 +147,7 @@ export function CatalogPage() {
     const theme = GRADE_THEMES[grade];
     const items = grouped.get(grade) ?? [];
     const units = groupByUnit(items);
-    const style = {
-      "--grade-color": theme.color,
-      "--grade-soft": theme.soft
-    } as CSSProperties;
+    const style = gradeThemeVars(theme, dark);
     const GradeIcon = GRADE_ICONS[grade];
 
     return {
@@ -190,7 +206,7 @@ export function CatalogPage() {
             <span aria-hidden="true">
               <ReadOutlined />
             </span>
-            人教版小学数学 · 1–6 年级
+            小学数学 · 1–6 年级 · {editionMeta.label}
           </p>
           <h1 id="home-title">
             看得见的<span>数学</span>
@@ -207,7 +223,7 @@ export function CatalogPage() {
               onChange={event => updateQuery(event.target.value)}
             />
             <span className="search-caption">
-              {query.trim() ? `找到 ${filtered.length} 个相关知识点` : "93 个课内知识点已就绪"}
+              {query.trim() ? `找到 ${filtered.length} 个相关知识点` : `${items.length} 个课内知识点已就绪`}
             </span>
           </div>
         </div>
@@ -226,8 +242,8 @@ export function CatalogPage() {
           ) : (
             <a className="desk-feature" href={fractionLesson.href} onClick={() => openLesson(fractionLesson)}>
               <small>不知道学什么？从这里试试</small>
-              <strong>分数是什么</strong>
-              <span>点击小格，亲手决定分子和分母</span>
+              <strong>{fractionLesson.title}</strong>
+              <span>{fractionLesson.desc}</span>
             </a>
           )}
           <div className="desk-options">
@@ -263,16 +279,13 @@ export function CatalogPage() {
           >
             <span>ALL</span>
             <strong>全部年级</strong>
-            <small>{catalog.length}</small>
+            <small>{items.length}</small>
           </button>
           {GRADES.map(grade => {
             const theme = GRADE_THEMES[grade];
             const GradeIcon = GRADE_ICONS[grade];
-            const count = query.trim() ? (filteredCounts.get(grade) ?? 0) : catalog.filter(item => item.grade === grade).length;
-            const style = {
-              "--grade-color": theme.color,
-              "--grade-soft": theme.soft
-            } as CSSProperties;
+            const count = query.trim() ? (filteredCounts.get(grade) ?? 0) : items.filter(item => item.grade === grade).length;
+            const style = gradeThemeVars(theme, dark);
             return (
               <button
                 type="button"
@@ -295,8 +308,14 @@ export function CatalogPage() {
         <div className="catalog-content">
           <div className="catalog-heading">
             <div>
-              <span className="catalog-count">{filtered.length} / {catalog.length}</span>
-              <h2>{query.trim() ? `“${query.trim()}”的学习结果` : selectedGrade === "全部" ? "全部课内知识点" : `${selectedGrade}课程`}</h2>
+              <span className="catalog-count">{filtered.length} / {items.length}</span>
+              <h2>
+                {query.trim()
+                  ? `“${query.trim()}”的学习结果`
+                  : selectedGrade === "全部"
+                    ? `全部${editionMeta.label}知识点`
+                    : `${editionMeta.label} · ${selectedGrade}课程`}
+              </h2>
             </div>
             {(query || selectedGrade !== "一年级") && (
               <Button type="text" onClick={clearFilters}>

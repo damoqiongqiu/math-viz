@@ -1,0 +1,479 @@
+/* 数位、小棒、百数表实验台样式（由原各页行内样式收拢）。 */
+
+/* 100 以内数的认识 */
+.number-pad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.number-pad button {
+  min-height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.number-pad button:hover {
+  background: var(--gold);
+  color: var(--forest);
+}
+
+.tens-scene {
+  width: min(680px, 100%);
+  display: grid;
+  gap: 18px;
+}
+
+.bundle-grid {
+  min-height: 190px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(54px, 1fr));
+  gap: 12px;
+  padding: 18px;
+  border: 1px dashed var(--line);
+  background: #fbf4e6;
+}
+
+.ten-bundle {
+  position: relative;
+  min-width: 0;
+  height: 74px;
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  padding: 7px 6px;
+  border: 3px solid #bc4734;
+  background: #fff7df;
+  box-shadow: 0 5px 0 rgba(139, 96, 56, 0.13);
+  cursor: pointer;
+}
+
+.ten-bundle:hover {
+  transform: translateY(-3px);
+  opacity: 0.72;
+}
+
+.ten-bundle:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.ten-bundle::after {
+  content: "10";
+  position: absolute;
+  right: -7px;
+  top: -9px;
+  min-width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--forest);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.tiny-stick {
+  width: 4px;
+  height: 56px;
+  background: linear-gradient(90deg, #d89c43, #f2ca76, #c78231);
+  pointer-events: none;
+}
+
+.add-bundle-slot {
+  height: 74px;
+  border: 3px dashed #bc4734;
+  background: #fff9e9;
+  color: #bc4734;
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.add-bundle-slot:hover {
+  background: var(--gold);
+  color: var(--forest);
+}
+
+.ones-tray {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px;
+  border: 1px dashed var(--line);
+  background: #f1f5f4;
+}
+
+.one-stick {
+  width: 12px;
+  height: 58px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #397da6, #7ab2cf, #2e6989);
+  cursor: pointer;
+}
+
+.one-stick:hover {
+  transform: translateY(-4px);
+  opacity: 0.7;
+}
+
+.one-stick:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+.add-one-slot {
+  width: 34px;
+  height: 58px;
+  border: 2px dashed var(--blue);
+  background: white;
+  color: var(--blue);
+  cursor: pointer;
+  font-size: 1.3rem;
+  font-weight: 900;
+}
+
+.add-one-slot:hover {
+  background: var(--gold);
+  color: var(--forest);
+}
+
+.empty-note {
+  color: var(--ink-soft);
+  font-weight: 800;
+}
+
+.decompose-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 15px;
+  background: white;
+  border: 1px solid var(--line);
+  font-weight: 900;
+}
+
+.decompose-line strong {
+  font: 900 2rem Georgia, serif;
+  color: var(--accent);
+}
+
+.decompose-line span {
+  color: var(--ink-soft);
+}
+
+.hundred-wrap {
+  width: min(650px, 100%);
+}
+
+.hundred-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  background: white;
+}
+
+.hundred-cell {
+  aspect-ratio: 1;
+  min-width: 0;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: clamp(0.63rem, 1.5vw, 0.88rem);
+  font-weight: 800;
+}
+
+.hundred-cell:hover {
+  background: #fff0cb;
+}
+
+.hundred-cell.same-row {
+  background: #f8edd4;
+}
+
+.hundred-cell.same-col {
+  background: #e8f0ed;
+}
+
+.hundred-cell.active {
+  position: relative;
+  z-index: 1;
+  background: var(--accent);
+  color: white;
+  outline: 3px solid var(--forest);
+  outline-offset: -3px;
+}
+
+.hundred-rule {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.hundred-rule span {
+  padding: 10px 12px;
+  background: var(--forest);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.hundred-rule b {
+  color: var(--gold);
+}
+
+/* 11～20 各数的认识 */
+.number-stepper {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.number-stepper button {
+  min-height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: transparent;
+  color: white;
+  font-size: 1.25rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.number-stepper button:hover {
+  background: var(--gold);
+  color: var(--forest);
+}
+
+.number-stepper span {
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+}
+
+.preset-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.preset-row button {
+  min-height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.preset-row button.active,
+.preset-row button:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--forest);
+}
+
+.sticks-board {
+  width: min(650px, 100%);
+  display: grid;
+  gap: 22px;
+}
+
+.stick-lane {
+  min-height: 126px;
+  padding: 18px;
+  border: 1px dashed var(--line);
+  background: #fbf4e6;
+}
+
+.lane-title {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.lane-title b {
+  color: var(--accent);
+}
+
+.stick-row {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.bundle {
+  position: relative;
+  width: 86px;
+  height: 74px;
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 8px;
+  border: 3px solid #c63f2f;
+  border-radius: 5px;
+  background: #fff7df;
+  box-shadow: 0 6px 0 rgba(139, 96, 56, 0.15);
+}
+
+.bundle::before,
+.bundle::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  height: 5px;
+  background: #c63f2f;
+  border-radius: 4px;
+}
+
+.bundle::before {
+  top: 18px;
+}
+
+.bundle::after {
+  bottom: 18px;
+}
+
+.stick {
+  width: 5px;
+  height: 58px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #d89c43, #f1c770, #c7802d);
+  box-shadow: 1px 0 0 rgba(100, 62, 22, 0.24);
+}
+
+.loose-stick {
+  width: 12px;
+  height: 68px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #4883a5, #7bb0ca, #326b8b);
+  box-shadow: 2px 3px 0 rgba(32, 56, 74, 0.14);
+  transform: rotate(var(--tilt, 0deg));
+  cursor: pointer;
+  transition: transform 0.16s, opacity 0.16s;
+}
+
+.loose-stick:hover {
+  transform: rotate(var(--tilt, 0deg)) translateY(-5px);
+  opacity: 0.72;
+}
+
+.loose-stick:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+.add-stick-slot {
+  width: 34px;
+  height: 68px;
+  border: 2px dashed var(--blue);
+  background: #eaf3f6;
+  color: var(--blue);
+  cursor: pointer;
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.add-stick-slot:hover {
+  background: var(--gold);
+  color: var(--forest);
+}
+
+.place-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(520px, 100%);
+  margin-top: 2px;
+  border: 1px solid var(--line);
+  background: white;
+}
+
+.place-column {
+  text-align: center;
+}
+
+.place-column + .place-column {
+  border-left: 1px solid var(--line);
+}
+
+.place-name {
+  padding: 9px;
+  background: var(--forest);
+  color: white;
+  font-weight: 900;
+}
+
+.place-value {
+  padding: 16px 8px;
+  font: 900 2.5rem Georgia, serif;
+  color: var(--accent);
+}
+
+.place-note {
+  padding: 0 8px 13px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+@media (max-width: 520px) {
+  .bundle-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .ten-bundle {
+    height: 68px;
+  }
+
+  .tiny-stick {
+    height: 50px;
+  }
+
+  .hundred-cell {
+    font-size: 0.58rem;
+  }
+
+  .hundred-rule {
+    grid-template-columns: 1fr;
+  }
+
+  .stick-lane {
+    padding: 13px;
+  }
+
+  .stick-row {
+    gap: 10px;
+  }
+
+  .bundle {
+    width: 78px;
+  }
+
+  .loose-stick {
+    height: 58px;
+  }
+}

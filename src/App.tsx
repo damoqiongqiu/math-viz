@@ -6,23 +6,32 @@ import { CatalogPage } from "./components/CatalogPage";
 import { LabPage } from "./components/LabPage";
 import { useHashRoute } from "./hooks/useHashRoute";
 import { usePageSnap } from "./components/content/page-snap";
+import { editionFromRoute, getCatalog, getEditionMeta } from "./data/catalog";
 
 export default function App() {
   const route = useHashRoute();
   const isLab = route === "/lab";
+  const edition = editionFromRoute(route);
+  const editionMeta = getEditionMeta(edition);
 
-  usePageSnap(isLab ? "app:lab" : "app:home");
+  usePageSnap(isLab ? "app:lab" : `app:home:${edition}`);
 
   return (
     <div className="app-frame">
-      <AppHeader route={isLab ? "/lab" : "/"} />
-      <main>{isLab ? <LabPage /> : <CatalogPage />}</main>
+      <AppHeader route={isLab ? "/lab" : route} />
+      <main>
+        {isLab ? <LabPage /> : <CatalogPage key={edition} edition={edition} />}
+      </main>
       <footer className="site-footer">
         <div>
           <strong>看得见的数学</strong>
           <span>静态发布，无后端，无运行时外部请求。</span>
         </div>
-        <span>人教版小学 1–6 年级 · 93 个课内知识点 · 76 个拔高专题</span>
+        <span>
+          {isLab
+            ? `小学数学 · 多版本教材（人教版、苏教版）· 1–6 年级 · ${getCatalog("renjiao").length + getCatalog("sujiao").length} 个课内知识点 · 76 个拔高专题`
+            : `小学数学 · ${editionMeta.label} · 1–6 年级 · ${getCatalog(edition).length} 个课内知识点 · 76 个拔高专题`}
+        </span>
       </footer>
     </div>
   );

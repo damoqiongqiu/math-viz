@@ -1,16 +1,21 @@
 {
-  "name": "xiaoxue-math-viz",
-  "version": "1.0.0",
+  "name": "math-viz",
+  "version": "2.1.0",
   "private": true,
   "description": "看得见的数学：面向小学 1–6 年级的静态交互式数学可视化网站",
   "scripts": {
+    "prestart": "node scripts/build-course-dark-css.mjs",
     "start": "webpack serve --config webpack.config.cjs --mode development",
+    "prewatch": "node scripts/build-course-dark-css.mjs",
     "watch": "webpack --watch --config webpack.config.cjs --mode production",
+    "prebuild": "node scripts/build-course-dark-css.mjs",
+    "build:dark": "node scripts/build-course-dark-css.mjs",
     "build": "webpack --config webpack.config.cjs --mode production",
+    "version:bump": "node scripts/bump-version.mjs",
     "check:deps": "node scripts/check-dependencies.mjs",
     "typecheck": "tsc --noEmit",
     "test:react": "node --test tests/lessons/*.test.mjs",
-    "test:content": "node scripts/verify_ordinary_refactor.mjs && node scripts/verify_direct_manipulation.mjs",
+    "test:content": "node scripts/verify_renjiao_refactor.mjs && node scripts/verify_direct_manipulation.mjs",
     "test:games": "node scripts/run-game-tests.mjs",
     "verify:pages": "node scripts/verify-pages-build.mjs",
     "check": "npm run check:deps && npm run typecheck && npm run test:react && npm run test:content && npm run test:games && npm run build && npm run verify:pages"
@@ -23,14 +28,13 @@
     "@ant-design/icons": "6.3.4",
     "antd": "6.7.5",
     "echarts": "6.1.0",
+    "ice3": "0.2.5",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "three": "0.188.0"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@types/three": "0.188.0",
     "copy-webpack-plugin": "14.0.0",
     "css-loader": "7.1.5",
     "html-webpack-plugin": "5.6.8",

@@ -12,19 +12,57 @@ import {
 } from "../../scripts/lib/page-source.mjs";
 
 const ALLOWED_SHARED = new Set([
-  "assets/ordinary-lesson.js",
-  "assets/ordinary-cube-observer.js",
+  "assets/renjiao-lesson.js",
+  "assets/renjiao-cube-observer.js",
+  "assets/sujiao-lesson.js",
+  "assets/sujiao-cube-observer.js",
   "assets/boost-practice-coach.js",
   "games/fold-game.bundle.js"
 ]);
 
-test("181 个页面全部为 React 组件，旧 HTML 字符串模块与 LegacyPage 已清零", () => {
-  assert.equal(manifest.pages.length, 181);
-  const counts = { ordinary: 0, boost: 0, games: 0 };
+const SUJIAO_FORBIDDEN = [
+  /(?:from|import)\s+["'][^"']*(?:pages|content\/pages|content\/behaviors|features)\/renjiao\//,
+  /from\s+["'][^"']*(?:pages|features)\/(?!sujiao\/)/,
+  /EditionLessonPage|applyEditionChrome|useEditionLesson|SourcePage/
+];
+
+/** 读取苏教版源文件并断言它不引用任何人教版页面、特性、资源或版本映射上下文。 */
+function assertSujiaoIndependent(file) {
+  const source = fs.readFileSync(path.join(projectRoot, file), "utf8");
+  for (const pattern of SUJIAO_FORBIDDEN) {
+    assert.ok(!pattern.test(source), `${file} 不得引用人教版页面/组件：${pattern}`);
+  }
+  assert.ok(!/renjiao|Renjiao/.test(source), `${file} 仍出现 renjiao 标识`);
+  return source;
+}
+
+function collectTsxFiles(directory) {
+  const files = [];
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const full = path.join(directory, entry.name);
+    if (entry.isDirectory()) files.push(...collectTsxFiles(full));
+    else if (entry.isFile() && entry.name.endsWith(".tsx")) files.push(full);
+  }
+  return files.sort();
+}
+
+function collectFiles(directory, pattern) {
+  const files = [];
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const full = path.join(directory, entry.name);
+    if (entry.isDirectory()) files.push(...collectFiles(full, pattern));
+    else if (entry.isFile() && pattern.test(entry.name)) files.push(full);
+  }
+  return files.sort();
+}
+
+test("310 个页面全部为 React 组件，旧 HTML 字符串模块与 LegacyPage 已清零", () => {
+  assert.equal(manifest.pages.length, 310);
+  const counts = { renjiao: 0, boost: 0, games: 0, sujiao: 0 };
   const dataPages = [];
   const handwritten = [];
   for (const page of manifest.pages) {
-    counts[page.kind] += 1;
+    counts[page.kind] = (counts[page.kind] ?? 0) + 1;
     assert.equal(page.migration, undefined, `${page.id} 不应保留迁移标记 migration`);
     assert.equal(page.headHtml, undefined, `${page.id} 不应保留 headHtml`);
     assert.equal(page.contentModule, undefined, `${page.id} 不应保留 contentModule`);
@@ -42,9 +80,11 @@ test("181 个页面全部为 React 组件，旧 HTML 字符串模块与 LegacyPa
       assert.ok(!componentSource.includes("createContentPage"), `${page.id} 手写页面不应走内容树工厂`);
     }
   }
-  assert.deepEqual(counts, { ordinary: 93, boost: 77, games: 11 });
-  assert.equal(dataPages.length, 171);
-  assert.equal(handwritten.length, 10);
+  assert.deepEqual(counts, { renjiao: 94, boost: 77, games: 11, sujiao: 128 });
+  assert.equal(dataPages.length, 285);
+  assert.equal(dataPages.filter(page => page.kind === "sujiao").length, 114);
+  assert.equal(handwritten.length, 25);
+  assert.equal(handwritten.filter(page => page.kind === "sujiao").length, 14);
   assert.ok(!fs.existsSync(path.join(projectRoot, "src/components/LegacyPage.tsx")));
   assert.ok(!fs.existsSync(path.join(projectRoot, "src/types/legacy.ts")));
 });
@@ -82,22 +122,12 @@ test("结构化内容页：内容树可还原完整页面，行为模块与样�
       }
     }
   }
-  assert.equal(behaviorCount, 197);
+  assert.equal(behaviorCount, 345);
 });
-
-function collectTsxFiles(directory) {
-  const files = [];
-  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-    const full = path.join(directory, entry.name);
-    if (entry.isDirectory()) files.push(...collectTsxFiles(full));
-    else if (entry.isFile() && entry.name.endsWith(".tsx")) files.push(full);
-  }
-  return files.sort();
-}
 
 test("每个 React 组件文件头部都有中文功能/学习内容注释", () => {
   const files = collectTsxFiles(path.join(projectRoot, "src"));
-  assert.equal(files.length, 209, "组件数量变化时请同步检查注释覆盖");
+  assert.equal(files.length, 351, "组件数量变化时请同步检查注释覆盖");
   for (const file of files) {
     const source = fs.readFileSync(file, "utf8");
     const relative = path.relative(projectRoot, file);
@@ -108,7 +138,7 @@ test("每个 React 组件文件头部都有中文功能/学习内容注释", () 
     assert.match(comment, /[\u4e00-\u9fff]/, `${relative} 头部注释需要中文说明`);
     assert.ok(comment.length >= 20, `${relative} 头部注释内容过短`);
   }
-  for (const page of manifest.pages.filter(item => item.dataModule)) {
+  for (const page of manifest.pages.filter(item => item.dataModule || item.kind === "sujiao")) {
     const source = fs.readFileSync(path.join(projectRoot, page.componentModule), "utf8");
     const comment = source.slice(0, source.indexOf("*/"));
     assert.match(comment, /学习内容：/, `${page.id} 页面组件注释缺少“学习内容：”`);
@@ -119,11 +149,19 @@ test("每个 React 组件文件头部都有中文功能/学习内容注释", () 
 test("目录、文件名与页面 URL 只使用英文 slug", () => {
   const asciiPath = /^[A-Za-z0-9/_.?=&%()-]+$/;
   for (const page of manifest.pages) {
-    assert.match(page.sourcePath, /^(ordinary|boost|games)\/[a-z0-9-]+\.html$/, `${page.id} sourcePath 不是英文 slug`);
+    assert.match(page.sourcePath, /^(renjiao|boost|games|sujiao)\/[a-z0-9-]+\.html$/, `${page.id} sourcePath 不是英文 slug`);
     assert.equal(page.outputPath, page.sourcePath, `${page.id} outputPath 应与 sourcePath 一致`);
-    assert.match(page.componentModule, /^src\/pages\/(ordinary|boost|games)\/page-\d{3}\.tsx$/, `${page.id} 组件路径不是英文`);
+    if (page.kind === "sujiao") {
+      assert.match(page.componentModule, /^src\/pages\/sujiao\/[a-z0-9-]+\.tsx$/, `${page.id} 苏教版组件路径不是英文 slug`);
+    } else {
+      assert.match(page.componentModule, /^src\/pages\/(renjiao|boost|games)\/page-\d{3}\.tsx$/, `${page.id} 组件路径不是英文`);
+    }
     if (page.dataModule) {
-      assert.match(page.dataModule, /^src\/content\/pages\/(ordinary|boost|games)\/page-\d{3}\.ts$/, `${page.id} 数据路径不是英文`);
+      if (page.kind === "sujiao") {
+        assert.match(page.dataModule, /^src\/content\/pages\/sujiao\/[a-z0-9-]+\.ts$/, `${page.id} 苏教版数据路径不是英文 slug`);
+      } else {
+        assert.match(page.dataModule, /^src\/content\/pages\/(renjiao|boost|games)\/page-\d{3}\.ts$/, `${page.id} 数据路径不是英文`);
+      }
       for (const script of readPageSource(page.sourcePath).scripts) {
         if ("src" in script) assert.match(script.src, asciiPath, `${page.id} 共享脚本路径含非英文：${script.src}`);
       }
@@ -139,7 +177,17 @@ test("目录、文件名与页面 URL 只使用英文 slug", () => {
   }
   const catalog = JSON.parse(fs.readFileSync(path.join(projectRoot, "src/data/catalog.json"), "utf8"));
   for (const item of catalog) {
-    assert.equal(item.href, `ordinary/${item.id}.html`, `${item.id} 目录链接应为英文 URL`);
+    assert.equal(item.href, `renjiao/${item.id}.html`, `${item.id} 目录链接应为 renjiao 英文 URL`);
+  }
+  const sujiaoCatalog = JSON.parse(fs.readFileSync(path.join(projectRoot, "src/data/catalog-sujiao.json"), "utf8"));
+  const sujiaoIds = new Set();
+  for (const item of sujiaoCatalog) {
+    assert.match(item.id, /^[a-z0-9-]+$/, `${item.id} 苏教版目录 id 不是英文 slug`);
+    assert.equal(item.href, `sujiao/${item.id}.html`, `${item.id} 苏教版链接应为英文 URL`);
+    assert.ok(!sujiaoIds.has(item.id), `${item.id} 苏教版目录 id 重复`);
+    sujiaoIds.add(item.id);
+    assert.equal(item.sourceId, undefined, `${item.id} 不应再保留指向人教版条目的 sourceId`);
+    assert.equal(item.headline, undefined, `${item.id} 苏教版标题应写在页面自身，不应保留 headline 覆盖字段`);
   }
 });
 
@@ -176,16 +224,125 @@ test("图标与样式只使用 npm 模块本地打包，不引用网络 CDN 或�
   assert.ok(iconImports >= 6, "首页/页头/实验台/侧栏/三关等组件应统一从 @ant-design/icons 引入图标");
 });
 
-test("普通区页面复用共享 React 侧栏 CourseSidebar，不再保留重复的目录脚本与数据", () => {
+test("课程页复用共享 React 侧栏 CourseSidebar，版本映射上下文已移除", () => {
   const runtimeSource = fs.readFileSync(
     path.join(projectRoot, "src/components/content/ContentLessonPage.tsx"),
     "utf8"
   );
   assert.ok(runtimeSource.includes("CourseSidebar"), "ContentLessonPage 应复用 CourseSidebar");
-  assert.ok(runtimeSource.includes('page.id.startsWith("ordinary/")'), "普通区页面应挂载共享侧栏");
-  assert.ok(!fs.existsSync(path.join(projectRoot, "src/static/site/ordinary/catalog-sidebar.js")));
-  for (const page of manifest.pages.filter(item => item.kind === "ordinary" && item.dataModule)) {
+  assert.ok(runtimeSource.includes('page.id.startsWith("renjiao/")'), "人教版内容页应挂载共享侧栏");
+  assert.ok(runtimeSource.includes('page.id.startsWith("sujiao/")'), "苏教版内容页应挂载共享侧栏");
+  assert.ok(!runtimeSource.includes("applyEditionChrome"), "内容页不应再套用版本课头覆盖");
+  assert.ok(!runtimeSource.includes("useEditionLesson"), "内容页不应再读取版本上下文");
+  assert.ok(!fs.existsSync(path.join(projectRoot, "src/components/content/EditionLessonPage.tsx")), "版本映射组件 EditionLessonPage 应已删除");
+  assert.ok(!fs.existsSync(path.join(projectRoot, "src/static/site/renjiao/catalog-sidebar.js")));
+  for (const page of manifest.pages.filter(item => item.kind === "renjiao" && item.dataModule)) {
     const source = fs.readFileSync(path.join(projectRoot, page.dataModule), "utf8");
     assert.ok(!source.includes("catalog-sidebar"), `${page.id} 不应再挂载旧侧栏脚本`);
   }
+  const layoutSource = fs.readFileSync(path.join(projectRoot, "src/components/lesson/LessonLayout.tsx"), "utf8");
+  assert.ok(!layoutSource.includes("useEditionLesson"), "人教版骨架不应再读取版本上下文");
+  const sujiaoLayoutSource = fs.readFileSync(path.join(projectRoot, "src/components/lesson/SujiaoLessonLayout.tsx"), "utf8");
+  assert.ok(sujiaoLayoutSource.includes('getCatalog("sujiao")'), "苏教版骨架应只读取苏教版目录");
+  assert.ok(sujiaoLayoutSource.includes('edition="sujiao"'), "苏教版骨架应挂载苏教版侧栏");
+});
+
+test("苏教版目录覆盖 1–6 年级 12 册，且每个知识点都有独立页面", () => {
+  const sujiaoCatalog = JSON.parse(fs.readFileSync(path.join(projectRoot, "src/data/catalog-sujiao.json"), "utf8"));
+  const pagesByPath = new Map(manifest.pages.map(page => [page.outputPath, page]));
+  const volumes = new Set();
+  const grades = new Set();
+  for (const item of sujiaoCatalog) {
+    grades.add(item.grade);
+    volumes.add(`${item.grade}${item.volume}`);
+    assert.match(item.volume, /^(上册|下册)$/, `${item.id} 册次不正确`);
+    assert.ok(item.title && item.unit && item.desc, `${item.id} 缺少标题/单元/说明`);
+    const page = pagesByPath.get(item.href);
+    assert.ok(page, `${item.id} 缺少苏教版页面 ${item.href}`);
+    assert.equal(page.kind, "sujiao", `${item.id} 页面 kind 应为 sujiao`);
+    const componentSource = fs.readFileSync(path.join(projectRoot, page.componentModule), "utf8");
+    if (page.dataModule) {
+      assert.ok(componentSource.includes("createContentPage(page"), `${item.id} 苏教版内容页应为薄组件`);
+    } else {
+      assert.ok(componentSource.includes("SujiaoCourseLessonLayout"), `${item.id} 苏教版手写页应使用苏教版课程骨架`);
+    }
+  }
+  assert.equal(grades.size, 6, "苏教版目录应覆盖 1–6 年级");
+  assert.equal(volumes.size, 12, "苏教版目录应覆盖 12 册");
+  for (const page of manifest.pages.filter(item => item.kind === "sujiao")) {
+    assert.match(page.id, /^sujiao\/[a-z0-9-]+$/, `${page.id} 页面 id 格式不正确`);
+  }
+});
+
+test("苏教版内容、行为、样式与手写特性库完全独立编写，不引用人教版资源", () => {
+  const sujiaoCatalog = JSON.parse(fs.readFileSync(path.join(projectRoot, "src/data/catalog-sujiao.json"), "utf8"));
+  const itemsById = new Map(sujiaoCatalog.map(item => [item.id, item]));
+  const sujiaoPages = manifest.pages.filter(page => page.kind === "sujiao");
+  assert.equal(sujiaoPages.length, sujiaoCatalog.length, "每个苏教版目录条目都应有独立页面");
+
+  for (const page of sujiaoPages) {
+    const slug = page.id.replace(/^sujiao\//, "");
+    const item = itemsById.get(slug);
+    const componentSource = assertSujiaoIndependent(page.componentModule);
+
+    if (page.dataModule) {
+      const dataSource = assertSujiaoIndependent(page.dataModule);
+      const start = dataSource.indexOf("{", dataSource.indexOf("export const page"));
+      const model = JSON.parse(dataSource.slice(start, dataSource.lastIndexOf("}") + 1));
+      assert.equal(model.id, page.id, `${page.id} 数据模块 id 不一致`);
+      assert.equal(model.sourcePath, page.sourcePath, `${page.id} 数据模块 sourcePath 不一致`);
+      assert.equal(model.title, `${item.title}（苏教版）｜看得见的数学`, `${page.id} 数据模块标题不一致`);
+      assert.equal(model.description, item.desc, `${page.id} 数据模块简介应为苏教版目录说明`);
+      assert.ok(model.styleLinks.length > 0 && model.styleLinks.every(href => href.startsWith("../assets/sujiao-")), `${page.id} 样式应全部指向 sujiao- 副本`);
+      for (const href of model.styleLinks) {
+        assert.ok(fs.existsSync(resolvePageAsset(page.sourcePath, href)), `${page.id} 缺少样式文件 ${href}`);
+      }
+      for (const script of model.scripts) {
+        if (script.kind === "shared") {
+          assert.ok(script.shared.startsWith("assets/sujiao-"), `${page.id} 共享脚本应为苏教版副本 ${script.shared}`);
+          assert.equal(script.src, `../${script.shared}`, `${page.id} 共享脚本 src 与 shared 不一致`);
+        } else {
+          const behaviorFile = `src/content/behaviors/sujiao/${slug}-${script.index}.ts`;
+          assertSujiaoIndependent(behaviorFile);
+          assert.ok(readInlineBehaviorSource(model.id, script.index).length > 0, `${page.id} 行为模块 #${script.index} 为空`);
+        }
+      }
+      const html = renderPageHtml(readPageSource(page.sourcePath));
+      const label = `${item.grade}${item.volume} · ${item.unit}`;
+      assert.ok(html.includes('class="back-link" href="../index.html#/sujiao"'), `${page.id} 返回目录应指向苏教版首页`);
+      assert.ok(html.includes(`<p class="lesson-kicker">${label}</p>`), `${page.id} 课头眉题应为苏教版年级册次与单元`);
+      const footer = html.slice(html.lastIndexOf('<footer class="lesson-footer"'));
+      assert.ok(footer.includes(`<span>${label}</span>`), `${page.id} 页脚册次应为苏教版年级册次与单元`);
+      assert.ok(footer.includes("一句话记住："), `${page.id} 页脚应保留“一句话记住”`);
+      assert.ok(!html.includes("人教版"), `${page.id} 页面文案不应出现人教版`);
+    } else {
+      assert.ok(componentSource.includes('from "../../components/lesson/SujiaoLessonLayout"'), `${page.id} 手写页应使用苏教版课程骨架`);
+      assert.ok(componentSource.includes(`currentId="${item.id}"`), `${page.id} 手写页 currentId 应为苏教版目录 id`);
+    }
+  }
+
+  // 苏教版手写特性库、课程骨架样式与共享脚本都是独立副本
+  const sujiaoFeatureFiles = collectFiles(path.join(projectRoot, "src/features/sujiao"), /\.(ts|tsx|css)$/);
+  assert.ok(sujiaoFeatureFiles.length >= 30, "苏教版手写特性库不应为空");
+  for (const file of sujiaoFeatureFiles) {
+    const relative = path.relative(projectRoot, file);
+    const source = fs.readFileSync(file, "utf8");
+    assert.ok(!/renjiao|Renjiao/.test(source), `${relative} 仍引用人教版特性或资源`);
+    assert.ok(!/["'](?:\.\.\/)+(?:features\/(?!sujiao)|pages|content\/pages|content\/behaviors)\//.test(source), `${relative} 引用了苏教版以外的源码目录`);
+  }
+  const assetsDir = path.join(projectRoot, "src/static/site/assets");
+  for (const name of fs.readdirSync(assetsDir).filter(name => name.startsWith("sujiao-"))) {
+    const source = fs.readFileSync(path.join(assetsDir, name), "utf8");
+    assert.ok(!/renjiao|Renjiao/.test(source), `assets/${name} 仍引用人教版资源`);
+  }
+  for (const required of ["sujiao-lesson.css", "sujiao-lesson.js", "sujiao-cube-observer.js", "sujiao-model-experiments.css", "sujiao-upper-models.css", "sujiao-place-value.css", "sujiao-ten-strategy.css", "sujiao-fraction-lab.css"]) {
+    assert.ok(fs.existsSync(path.join(assetsDir, required)), `缺少苏教版静态资源 assets/${required}`);
+  }
+  const sharedSource = fs.readFileSync(path.join(projectRoot, "src/components/content/shared-scripts.ts"), "utf8");
+  assert.ok(sharedSource.includes('"assets/sujiao-lesson.js": sujiaoLesson'), "共享脚本映射缺少苏教版判题脚本");
+  assert.ok(sharedSource.includes('"assets/sujiao-cube-observer.js": sujiaoCubeObserver'), "共享脚本映射缺少苏教版立体观察脚本");
+  const sujiaoLayoutCss = fs.readFileSync(path.join(projectRoot, "src/components/lesson/SujiaoLessonLayout.css"), "utf8");
+  assert.ok(sujiaoLayoutCss.includes(".sujiao-lesson-grade-g1"), "苏教版课程骨架样式应使用 sujiao 年级主题类");
+  assert.ok(!sujiaoLayoutCss.includes("renjiao"), "苏教版课程骨架样式不应包含 renjiao 类名");
+  assert.ok(!fs.existsSync(path.join(projectRoot, "scripts/build-sujiao-pages.mjs")), "苏教版映射生成脚本应已删除");
 });

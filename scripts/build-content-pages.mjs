@@ -1,8 +1,8 @@
 /**
  * 内容树页面构建工具：根据 `src/content/pages/**` 的 ContentPageDefinition
- * 重新生成 171 个内容树页面的薄组件（createContentPage）与头部中文注释。
+ * 重新生成全部内容树页面（人教版 84 + 苏教版 114 + 拔高区 77 + 游戏区 10 = 285 个）的薄组件（createContentPage）与头部中文注释。
  *
- * 只重写 `src/pages/<kind>/page-NNN.tsx`，不会修改内容树、行为模块与手写页面。
+ * 只重写 `src/pages/<kind>/page-NNN.tsx` 或 `src/pages/sujiao/<slug>.tsx`，不会修改内容树、行为模块与手写页面。
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -12,7 +12,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const manifestPath = path.join(root, "src/generated/page-manifest.json");
 const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 
-const KIND_LABEL = { ordinary: "普通区", boost: "拔高区", games: "游戏区" };
+const KIND_LABEL = { renjiao: "人教版", sujiao: "苏教版", boost: "拔高区", games: "游戏区" };
 
 function parsePageModule(modulePath) {
   const source = fs.readFileSync(modulePath, "utf8");
@@ -48,7 +48,7 @@ function titleSegments(metadata) {
   return metadata.title
     .split("｜")[0]
     .split(" · ")
-    .map(normalizeCommentText)
+    .map(segment => normalizeCommentText(segment).replace(/（苏教版）$/, ""))
     .filter(segment => segment && segment !== "拔高区" && segment !== "思维训练营");
 }
 
@@ -70,8 +70,10 @@ function buildPageComment(metadata, data, behaviorCount) {
         : `思维训练营游戏“${shortTitle}”。`;
     } else if (metadata.kind === "boost") {
       learning = `拔高区专题“${shortTitle}”，核心内容：${h1}。`;
+    } else if (metadata.kind === "sujiao") {
+      learning = `苏教版页面“${shortTitle}”，核心内容：${h1}。`;
     } else {
-      learning = `普通区页面“${shortTitle}”，核心内容：${h1}。`;
+      learning = `人教版页面“${shortTitle}”，核心内容：${h1}。`;
     }
   }
   const structure = h2s.length > 0 ? h2s.slice(0, 5).join(" / ") : h1;

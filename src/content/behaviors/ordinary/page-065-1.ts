@@ -1,7 +1,0 @@
-// @ts-nocheck
-// 页面行为模块：从 ordinary/motion-2.html 的原始内联脚本 #1 转换而来；请保持起止标记之间的代码可执行。
-export function run(): void {
-// <<<PAGE_BEHAVIOR_START>>>
-(()=>{"use strict";const $=id=>document.getElementById(id);let pairs=new Set();function render(){let html='';for(let row=0;row<6;row++)for(let col=0;col<9;col++){const key=`${row},${col}`,mirror=`${row},${8-col}`,axis=col===4;html+=`<button type="button" class="symmetry-cell ${axis?'axis':''} ${pairs.has(key)&&col<4?'source':''} ${pairs.has(mirror)&&col>4?'mirror':''}" ${axis?'disabled':''} data-symmetry-cell="${key}" aria-label="第${row+1}行第${col+1}列"></button>`}$('symmetryBoard').innerHTML=html;$('symmetryLabel').textContent=`已补 ${pairs.size} 对`} $('symmetryBoard').addEventListener('click',event=>{const cell=event.target.closest('[data-symmetry-cell]');if(!cell)return;const [row,col]=cell.dataset.symmetryCell.split(',').map(Number);if(col>=4){$('symmetryMessage').textContent='请先在对称轴左侧选择原点。';return}const key=`${row},${col}`;pairs.add(key);const distance=4-col;$('symmetryDistance').textContent=`${distance} 格`;$('symmetryMessage').className='stage-message success';$('symmetryMessage').textContent=`原点和对应点到对称轴都是 ${distance} 格。`;render()});$('resetSymmetry').addEventListener('click',()=>{pairs=new Set();$('symmetryDistance').textContent='？';$('symmetryMessage').className='stage-message';$('symmetryMessage').textContent='从轴左侧选一个点。';render()});render()})();
-// <<<PAGE_BEHAVIOR_END>>>
-}

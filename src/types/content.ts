@@ -30,7 +30,7 @@ export interface ContentPageDefinition {
   readonly sourcePath: string;
   readonly title: string;
   readonly description: string;
-  /** 原 headHtml 中的样式表引用（相对页面路径，如 ../assets/ordinary-lesson.css）。 */
+  /** 原 headHtml 中的样式表引用（相对页面路径，如 ../assets/renjiao-lesson.css）。 */
   readonly styleLinks: readonly string[];
   /** 原 headHtml 中的 <style> 样式文本。 */
   readonly inlineStyles: readonly string[];

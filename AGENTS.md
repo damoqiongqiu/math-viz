@@ -1,4 +1,4 @@
-# AGENTS.md — xiaoxue-math-viz 工程协作指南
+# AGENTS.md — math-viz 工程协作指南
 
 ## 1. 文件定位与阅读顺序
 
@@ -18,14 +18,18 @@
 
 | 项目 | 现状 |
 | --- | --- |
-| 页面总数 | 181（普通区 93、拔高区 77=大厅+76 专题、游戏区 11） |
-| React 化 | 181 / 181，全部是 `src/pages/**` 下的 React 组件 |
-| 手写原生 React 页 | 10 页：`ordinary/page-001`～`006`、`018`、`030`、`051`；`boost/page-026` |
-| 结构化内容树页 | 171 页：普通 84、拔高 76（含大厅）、游戏 11 |
-| 内容 / 行为模块 | 171 个 `ContentPageDefinition` 数据模块、197 个行为模块（`run()`） |
+| 页面总数 | 310（人教版 93、苏教版 127、拔高区 77=大厅+76 专题、游戏区 11） |
+| React 化 | 310 / 310，全部是 `src/pages/**` 下的 React 组件 |
+| 手写原生 React 页 | 23 页：人教版 `renjiao/page-001`～`006`、`018`、`030`、`051`；苏教版 `sujiao/` 13 页（`sj-num-1to5` 等）；`boost/page-026` |
+| 结构化内容树页 | 285 页：人教版 84、苏教版 114、拔高 76（含大厅）、游戏 11 |
+| 内容 / 行为模块 | 285 个 `ContentPageDefinition` 数据模块、345 个行为模块（`run()`）：renjiao 84/110、sujiao 114/148、boost 76/77、games 11/10 |
+| 教材版本 | 人教版（`catalog.json`，93）/ 苏教版 2024 审定版（`catalog-sujiao.json`，127），首页 `#/` 与 `#/sujiao` |
+| 主题 | dark / light 双主题，**默认 dark**；首页导航条右上角开关，`src/theme.ts` + `ThemeProvider.tsx` 管理，存储键 `math-viz:theme`；仅作用于首页应用（目录页与实验台） |
+| 电视遥控器 | `src/tv-remote.ts` / `tv-remote.css`，由 `main.tsx` 与 `page-runtime.tsx` 各自调用 `initTvRemote()`；TV 模式（`?tv=1` / TV UA / 遥控器键码）下启用方向键空间导航、屏幕数字键盘与滑杆调节；未启用时不影响桌面键盘行为 |
+| 三维引擎 / 模型资产 | 运行时 `ice3@0.2.5`（实验台 `SpatialCube` 程序化几何）；需要制作 3D 模型资产时使用自研 [ICE3 Studio](https://github.com/ice-3d/ice3-studio) 建模并导出 Prepared GLB / Runtime Tileset |
 | 公共运行时 | `src/components/content/`（`ContentNodes`、`ContentLessonPage`、`createContentPage`、`props.ts`、`shared-scripts.ts`、`content-page.css`） |
-| URL 方案 | 全英文 slug：`ordinary/<catalog-id>.html`、`boost/<english-topic>.html`、`games/<english-game>.html`、`catalog.html`、`index.html` |
-| 校验入口 | `npm run check`（27 条 React 测试 + 93 页/279 题 + 93 页直接操作契约 + 16 组游戏断言 + 构建 + 产物校验） |
+| URL 方案 | 全英文 slug：`renjiao/<catalog-id>.html`、`boost/<english-topic>.html`、`games/<english-game>.html`、`catalog.html`、`index.html` |
+| 校验入口 | `npm run check`（39 条 React 测试 + 93 页/279 题 + 93 页直接操作契约 + 16 组游戏断言 + 构建 + 产物校验） |
 
 ## 2. 工具链与命令
 
@@ -49,9 +53,11 @@ node -v && npm -v   # v24.22.1 / 11.19.1
 | `npm ci` | 按 lockfile 安装依赖 | 首次或依赖/Node 变更后 |
 | `npm start` | 开发服务器（热更新，写 `dist/`，`:4173`） | 交互调试 |
 | `npm run watch` | 持续生产构建写 `dist/` | 生成可发布产物 |
-| `npm run build` | 单次生产构建 | 检查构建/产物前 |
+| `npm run build` | 单次生产构建（自动执行 `prebuild` → `build:dark`） | 检查构建/产物前 |
+| `npm run build:dark` | 生成课程页共享深色样式与共享变量表 | 改共享课程 CSS 后 |
+| `npm run version:bump -- <patch\|minor\|major\|x.y.z>` | 按 SemVer 更新 `package.json` 并同步 `package-lock.json`（可加 `--dry-run`） | 发布/里程碑节点 |
 | `npm run typecheck` | `tsc --noEmit` | 任何 TS/TSX 改动 |
-| `npm run test:react` | `tests/lessons/*.test.mjs`（5 文件 27 条） | 模型/内容/路径改动 |
+| `npm run test:react` | `tests/lessons/*.test.mjs`（8 文件 39 条） | 模型/内容/路径/版本改动 |
 | `npm run test:content` | 93 页 279 题内容回归 + 93 页直接操作契约 | 页面/内容/行为/校验脚本改动 |
 | `npm run test:games` | 16 组游戏断言 | 游戏行为/游戏断言改动 |
 | `npm run verify:pages` | 校验 `dist/` 结构、URL、资源、ASCII 路径 | 构建后或改路径/静态资源后 |
@@ -79,21 +85,25 @@ node -v && npm -v   # v24.22.1 / 11.19.1
 ```text
 src/
   App.tsx / main.tsx           新应用（首页目录 + #/lab 实验台）
-  page-runtime.tsx           181 页按 #root[data-page-id] 懒加载的 React 入口
+  page-runtime.tsx           310 页按 #root[data-page-id] 懒加载的 React 入口
   components/
     content/                   内容树运行时（ContentNodes / ContentLessonPage / createContentPage / props / shared-scripts / content-page.css）
     lesson/                    共享课程组件（LessonLayout / CourseSidebar / LabWorkbench / QuizDeck / QuizVisual / RangeControl + CSS）
     AppHeader / CatalogPage / LabPage / InteractiveBarChart / SpatialCube
-  features/                    10 个手写实验：counting、place-value、ten-strategy、fractions、algebra
+  features/                    人教版手写实验：counting、place-value、ten-strategy、fractions、algebra
+  features/sujiao/             苏教版独立手写特性库副本：counting、place-value、ten-strategy、fractions
   content/
     AGENTS.md                  本目录专项规则
-    pages/{ordinary,boost,games}/  171 个 ContentPageDefinition 数据模块（page-NNN.ts）
-    behaviors/{ordinary,boost,games}/ 197 个行为模块（page-NNN-N.ts，导出 run()）
-  data/catalog.json            93 个普通区知识点目录（顺序即学习顺序）
-  generated/page-manifest.json  181 页构建清单
-  pages/{ordinary,boost,games}/ 181 个按页懒加载页面组件（171 薄壳 + 10 手写）
+    pages/{renjiao,boost,games}/  171 个 ContentPageDefinition 数据模块（page-NNN.ts）
+    pages/sujiao/                 114 个苏教版独立内容树数据模块（<slug>.ts）
+    behaviors/{renjiao,boost,games}/ 197 个行为模块（page-NNN-N.ts，导出 run()）
+    behaviors/sujiao/             148 个苏教版独立行为模块（<slug>-N.ts，导出 run()）
+  data/catalog.json            93 个人教版知识点目录（顺序即学习顺序）
+  generated/page-manifest.json  310 页构建清单
+  pages/{renjiao,boost,games}/ 181 个人教版/拔高/游戏页面（93+77+11；171 薄壳 + 10 手写）
+  pages/sujiao/              127 个苏教版独立页面（114 个内容树薄壳 + 13 个手写页）
   static/site/
-    assets/                    普通区公共 CSS 与共享脚本（ordinary-*.css、ordinary-lesson.js、boost-practice-coach.js 等）
+    assets/                    人教版 renjiao-* 与苏教版 sujiao-* 两套独立 CSS/共享脚本，以及 boost-practice-coach.js 等
     boost/assets/<slug>/      7 张英文命名原页校对图（1 个主题目录）
     games/                     游戏脚本、样式与贴图（fold-game.bundle.js、sokoban-game.css 等）
   styles/app.css               新应用样式与响应式断点
@@ -106,7 +116,7 @@ src/
 | --- | --- | --- |
 | 首页 | `dist/index.html` | `CatalogPage` + `LabPage`（hash `#/lab`） |
 | 总目录入口 | `dist/catalog.html` | 由 `src/catalog-entry.html` 复制，跳转 `index.html` |
-| 普通区 | `dist/ordinary/<catalog-id>.html` | id 与 `src/data/catalog.json` 一一对应 |
+| 人教版 | `dist/renjiao/<catalog-id>.html` | id 与 `src/data/catalog.json` 一一对应 |
 | 拔高区 | `dist/boost/<english-slug>.html` | 大厅 `boost/hub.html` |
 | 游戏区 | `dist/games/<english-slug>.html` | 大厅 `games/hub.html` |
 | 静态资源 | `dist/assets/`、`dist/boost/assets/`、`dist/games/` | 英文路径，全部 ASCII |
@@ -115,33 +125,44 @@ src/
 
 ### 4.1 两条页面路线
 
-1. **手写原生 React 页（10 页）**：`src/features/<domain>/` 中“纯函数模型 + Hook + 实验台组件”，页面组件组合 `CourseLessonLayout` / `LessonSection` / `QuizDeck` / `LabWorkbench` 等共享组件。
-2. **结构化内容树页（171 页）**：数据模块（`ContentPageDefinition`）+ 行为模块（`run()`）+ `createContentPage(page, [run...])` 薄壳。内容树由 `ContentNodes` 递归渲染成 React 元素，不拼接 HTML 字符串。
+1. **手写原生 React 页（23 页）**：`src/features/<domain>/`（人教版）与 `src/features/sujiao/<domain>/`（苏教版）中“纯函数模型 + Hook + 实验台组件”，页面组件组合 `CourseLessonLayout`（人教版）或 `SujiaoCourseLessonLayout`（苏教版）、`LessonSection`、`QuizDeck`、`LabWorkbench` 等共享组件。
+2. **结构化内容树页（285 页）**：数据模块（`ContentPageDefinition`）+ 行为模块（`run()`）+ `createContentPage(page, [run...])` 薄壳。内容树由 `ContentNodes` 递归渲染成 React 元素，不拼接 HTML 字符串。
+3. **版本独立原则**：苏教版 128 页全部独立编写（`pages/sujiao`、`content/pages/sujiao`、`content/behaviors/sujiao`、`features/sujiao`、`assets/sujiao-*`、`SujiaoLessonLayout`），不得引用 `renjiao` 的页面、内容、行为、特性或样式，也不得使用版本映射上下文；`content-pages.test.mjs` 会拦截跨版本引用。
 
 ### 4.2 内容树运行时关键行为
 
 - `ContentLessonPage` 渲染 `styleLinks`（`<link rel="stylesheet">`）与 `inlineStyles`（`<style>` 文本），挂载时用 `useLayoutEffect` 按 `page.scripts` 顺序执行共享脚本与页面行为函数（同一页面只执行一次；`page-runtime` 不使用 `StrictMode`）。
-- `shared-scripts.ts` 通过 `?raw` 内联 4 个共享脚本（`assets/ordinary-lesson.js`、`assets/ordinary-cube-observer.js`、`assets/boost-practice-coach.js`、`games/fold-game.bundle.js`），key 查找会去掉查询串（如 `games/fold-game.bundle.js?v=7` → `games/fold-game.bundle.js`）。
+- `shared-scripts.ts` 通过 `?raw` 内联 6 个共享脚本（人教版 `assets/renjiao-lesson.js`、`assets/renjiao-cube-observer.js`；苏教版 `assets/sujiao-lesson.js`、`assets/sujiao-cube-observer.js`；`assets/boost-practice-coach.js`、`games/fold-game.bundle.js`），key 查找会去掉查询串（如 `games/fold-game.bundle.js?v=7` → `games/fold-game.bundle.js`）。
 - `props.ts` 把旧 HTML 属性映射为 React props：`class/for/tabindex/inputmode` 等；SVG 驼峰属性；内联 `style` 字符串转 style 对象；表单 `value/checked` 转 `defaultValue/defaultChecked`；表格结构标签间的空白文本节点会被过滤。
-- 新增共享能力（而非逐页重复代码）优先放到 `src/components/content/`、`src/components/lesson/` 或 `content-page.css`。例如：全部普通区页面的课程侧栏统一复用 `CourseSidebar`；8 个手写实验台与分数条实验台共用 `LabWorkbench` 系列组件；三关、小图、滑杆、凑十/破十展示部件都已抽成公共组件。
+- 新增共享能力（而非逐页重复代码）优先放到 `src/components/content/`、`src/components/lesson/` 或 `content-page.css`。例如：全部课程页面（人教版与苏教版）统一复用 `CourseSidebar`；手写实验台与分数条实验台共用 `LabWorkbench` 系列组件；三关、小图、滑杆、凑十/破十展示部件都已抽成公共组件。
 
 ### 4.3 页面生成链路
 
-1. `src/generated/page-manifest.json` 是 181 页唯一清单，记录 `id`、`kind`、`sourcePath`、`outputPath`、`title`、`description`、`componentModule`，内容树页另有 `dataModule`。
+1. `src/generated/page-manifest.json` 是 310 页唯一清单，记录 `id`、`kind`（`renjiao`/`sujiao`/`boost`/`games`）、`sourcePath`、`outputPath`、`title`、`description`、`componentModule`，内容树页另有 `dataModule`；苏教版内容树条目直接指向 `src/content/pages/sujiao/<slug>.ts`，13 个苏教版手写页没有 `dataModule`。
 2. `webpack.config.cjs` 的 `PageManifestPlugin` 为每页生成 HTML 外壳（`#root[data-page-id]` + 相对路径 `page-runtime`）；`CopyWebpackPlugin` 复制 `src/static/site/` 并把 `src/catalog-entry.html` 复制为 `catalog.html`。
-3. `page-runtime.tsx` 按页面 ID 懒加载 `src/pages/<kind>/page-xxx.tsx`，每页一个异步 chunk（共 181 个）。
+3. `page-runtime.tsx` 按页面 ID 懒加载 `src/pages/<kind>/page-xxx.tsx`（苏教版为 `src/pages/sujiao/<slug>.tsx`），每页一个异步 chunk（共 310 个）。
+
+### 4.4 三维渲染与 3D 模型资产（ICE3 / ICE3 Studio）
+
+- 页面三维渲染统一使用自研 **ICE3 引擎**（npm 包 `ice3`，当前精确版本 `0.2.5`，WebGL2 运行时）；现有实验台 `src/components/SpatialCube.tsx` 用 `ICEIndexedGeometry` + `ICEBasicMaterial` + `ICENode.setLocalMatrix` 程序化拼出六面彩色正方体，不依赖外部模型文件。运行时加载已有 GLB / Tileset 使用 `ice3` 的 `ICEAssetLoader` / `ICETilesetLoader`，API 以 `ice3` 包 README 与 [ice3-engine](https://github.com/ice-3d/ice3-engine#readme) 为准。
+- **如果某些内容需要制作 3D 模型资产**（参数化几何难以表达的模型、带贴图/材质的实体、较大场景等），使用我们自己的 **[ICE3 Studio](https://github.com/ice-3d/ice3-studio)**：本地优先的 AI Native 工业 3D 建模工具（Node.js 24 / npm 11 / Rust 1.9x；`npm run dev` 启动 Viewer，`npm run verify` 跑全量门禁），流程是「意图 → Agent 查询/提案 → ChangeSet → 人审阅 + 微调 → 人工批准 → 新 revision」，AI 只提交建模提案，不能跳过校验或自行提交。
+- 资产接入链路：在 Studio 中建模或导入源资产（glTF/GLB、OBJ/MTL、FBX、USD、STEP、IFC、JT 等）→ `validate` 校验 → 用 `studio-cli` 的 `export tileset` / `partition` 导出 Prepared GLB 或带 LOD 的 Runtime Tileset（含 `bindings.json`，`--asset-id` 必须与消费方一致）→ 把导出的资产放进 `src/static/site/assets/models/<name>/` 这类英文 ASCII 目录，由 `ice3` 运行时加载。不要只拷贝旧 GLB 或旧贴图；重新生成工程后必须重新执行 `export tileset`。
+- 约束：3D 资产必须纯静态（产物与运行时无外部网络请求），路径遵循 5.1 的英文 ASCII 约定；新增三维内容后要对 dark / light 主题、鼠标 / 触控（含双指缩放）与电视遥控器交互做回归；Studio 的完整能力清单与 CLI 参数以 Studio 仓库 `docs/reference/` 为准。
 
 ## 5. 编码规范
 
 ### 5.1 英文路径与 slug
 
 - 目录、文件名、URL、静态资源名只允许英文小写字母、数字、连字符/下划线/点；禁止中文路径与拼音式 URL（新增页面用语义英文 slug）。
-- 新增/重命名页面必须同步：`page-manifest.json`、`src/data/catalog.json`（普通区，首页与侧栏共用）、`src/content/pages` 的 `sourcePath` 与链接、大厅脚本、`boost-practice-coach.js` 键、`verify_ordinary_refactor.mjs` / `verify_direct_manipulation.mjs` 的 `file` 路径、`tests/games` 的 `readPageSource` 路径等。
+- 新增/重命名页面必须同步：`page-manifest.json`、`src/data/catalog.json`（人教版，首页与侧栏共用）、`src/content/pages` 的 `sourcePath` 与链接、大厅脚本、`boost-practice-coach.js` 键、`verify_renjiao_refactor.mjs` / `verify_direct_manipulation.mjs` 的 `file` 路径、`tests/games` 的 `readPageSource` 路径等。
 - `tests/lessons/content-pages.test.mjs` 与 `verify:pages` 会拒绝非英文 slug / 非 ASCII 产物路径。
 
 ### 5.2 React 组件与注释
 
-- 所有 `.tsx` 文件头部**必须**有中文注释块 `/** ... */`，写明主要功能或学习内容；共 209 个文件由测试守卫（数量变化需同步更新测试断言）。
+- 所有 `.tsx` 文件头部**必须**有中文注释块 `/** ... */`，写明主要功能或学习内容；共 349 个文件由测试守卫（数量变化需同步更新测试断言）。
+- **主题（dark / light）**：默认 `dark`，由 `src/theme.ts`（`DEFAULT_THEME`、键 `math-viz:theme`、`applyTheme`）与 `src/components/ThemeProvider.tsx` 管理；仅作用于首页应用（`index.html` 的人教版目录、苏教版目录、可视化实验台），310 个课程页保持原纸质风格。`src/styles/app.css` 中新增颜色必须走 CSS 变量或同时提供 `:root[data-theme="dark"]` 覆盖；深色下主按钮/选中菜单项文字由 AntD `colorTextLightSolid` 保证对比度；画布组件（ECharts / ICE3）需读取 `useTheme()` 按模式取色。`src/index.html` 头部内联脚本负责首屏绘制前写入 `<html data-theme>`，不要在别处再建主题存储键。
+- **电视遥控器增强**：`src/tv-remote.ts`（随 `src/tv-remote.css`）在 310 个课程页与首页应用都通过 `initTvRemote()` 接入，样式由脚本自带，且只在 `html[data-tv-mode="1"]` 时生效。仅在 TV 模式（`?tv=1`、`MiTV / Xiaomi TV / Android TV` UA、或遥控器专用键码 4 / 19–22 / 23）接管方向键、OK 与返回键；桌面端不启用时 `onKeyDown` 直接返回，不得改变原有 Enter 答题、方向键翻屏与原生输入行为。新增页面若使用 `input[type="range"]` 或常见 `<input>` / `<button>` / `<a>` 会自动获得遥控器支持；画布类自定义组件（如推箱子 `games/page-009`、立体观察）的方向键保留给组件自身；电视端暂不支持中文/字母文本答案、拖拽与坐标点选类交互。
+- 苏教版页面（内容树数据、行为模块、13 个手写页）与其他人教版页面一样是独立源码：改苏教版内容只改 `sujiao` 目录下的文件；`src/data/catalog-sujiao.json` 不再保存 `sourceId` / `headline` 映射字段。内容树薄壳统一运行 `node scripts/build-content-pages.mjs` 刷新。
 - 内容树页面的头部注释由 `scripts/build-content-pages.mjs` 的 `buildPageComment()` 生成，格式含“区域 · 课名 / 学习内容 / 页面章节 / 组件职责”；重跑脚本刷新薄组件时不要覆盖掉。
 - 组件遵循函数组件 + Hooks；实验台拆成 `model.ts`（纯函数）+ `use*.ts`（状态）+ `*Lab.tsx`（展示）+ 页面组合；公共实验台/三关/小图/布局组件放 `src/components/lesson/`。
 
@@ -151,18 +172,30 @@ src/
 - 禁止在内容树/行为模块顶层访问 DOM；行为代码只在 `run()` 内执行。
 - 禁止绕过 `npm run check`、弱化断言或删除必要校验来让检查变绿（确需调整契约时说明理由并保持等价覆盖）。
 - 禁止手工修改 `dist/`、`package-lock.json` 之外的依赖版本范围、以及 `.workbuddy/` 之外的记忆文件。
+- 禁止为课程页逐页手写深色样式或在页面里硬编码主题色：深色主题由 `src/dark-css/compile-dark-css.ts` 统一编译（共享 CSS 构建时生成 `course-dark.generated.css`，页面内联样式运行时编译），人工调校只写在 `src/styles/course-dark.css`；改共享 CSS 后必须重新生成（`npm run build:dark`，测试会校验生成物最新）。
+- 禁止在组件、页面或文档里硬编码应用版本号：唯一来源是 `package.json` 的 `version`，用 `npm run version:bump -- patch|minor|major|<x.y.z>` 更新（同时同步 `package-lock.json`），页面徽标读取 webpack `DefinePlugin` 注入的 `__APP_VERSION__`（`src/app-version.ts`）。SemVer 规则：major = 教材版本/技术栈/引擎替换或 URL/数据结构不兼容；minor = 成批新页面/专题或新交互能力；patch = 修复、样式、文案、响应式微调。
 
 ### 5.4 样式与响应式
 
-- 新应用样式在 `src/styles/app.css`；课程共享样式在 `src/components/lesson/*.css`；普通区公共样式在 `src/static/site/assets/*.css`（随站点发布，页面通过 `styleLinks` 引用，注意顺序 `ordinary-lesson.css` 在前）。
-- 普通区课程侧栏统一由共享 React 组件 `CourseSidebar` 渲染（9 个手写页直接使用，84 个内容树页由 `ContentLessonPage` 在 `ordinary/*` 页面自动挂载）；样式只在 `src/components/lesson/CourseSidebar.css` 一处维护，目录数据只在 `src/data/catalog.json` 一处维护。
-- 响应式断点：`1400px`（侧栏停靠/抽屉切换；`<1400px` 目录按钮固定右上角）、`1080px`（`.lab-grid` 单列、首页 `.topic-grid` auto-fit）、`900px`（课头/三关单列、顶栏抽屉）、`780px` / `600px` / `480px`（手机细化）。
-- 不要用 `overflow-x: hidden` 掩盖页面溢出；宽模型应在自身容器内自适应或滚动。iPad 主流视口 `768/820/1024/1180/1366` 需保持页面横向溢出 0、无侧栏按钮遮挡、无非预期内部滚动。
+- 新应用样式在 `src/styles/app.css`；课程共享样式在 `src/components/lesson/*.css`；人教版公共样式在 `src/static/site/assets/*.css`（随站点发布，页面通过 `styleLinks` 引用，注意顺序 `renjiao-lesson.css` 在前）。
+- 人教版课程侧栏统一由共享 React 组件 `CourseSidebar` 渲染（9 个手写页直接使用，84 个内容树页由 `ContentLessonPage` 在 `renjiao/*` 页面自动挂载）；样式只在 `src/components/lesson/CourseSidebar.css` 一处维护，目录数据只在 `src/data/catalog.json` 一处维护。
+- 响应式断点：`1400px`（侧栏停靠/抽屉切换；`<1400px` 目录按钮固定右上角，且课程页章节标题预留 `padding-right: 62px` 避让）、`1080px`（`.lab-grid` 单列、首页 `.topic-grid` auto-fit）、`900px`（课头/三关单列、顶栏抽屉；`page-snap.ts` 的 `fitScreen` 在 `≤900px` 关闭整屏缩放与舞台内层 zoom，改用内容自然高度的 `page-snap-soft`）、`780px` / `600px` / `520px` / `480px`（手机细化）。
+- 触屏增强写在 `page-snap.css` 的 `@media (pointer: coarse)`：课程/拔高页主要按钮与返回链接 ≥44px 热区、`range` 高度 44px、非 range 输入框 `font-size: 16px`（防 iOS 聚焦缩放）；规则只作用于 `html[data-page-snap="lesson"|"boost"|"boost-hub"]`，不要外溢到桌面。
+- 游戏页（`html[data-page-snap="game"]`）的窄屏修正集中在 `page-snap.css` 文末：肯肯 `.board` 宽度收进容器；推箱子 `.sokoban-app .levels` 按页内内联样式恢复为可换行胶囊按钮（旧 `sokoban-game.css` 的 6 列栅格/62px 星空上限会挤断名称并溢出 12 颗星，必须用更高特异性的 `html[data-page-snap="game"] .sokoban-app ...` 覆盖）；≤600px 推箱子 `--cell` 用 `calc((100vw - 80px - (var(--cols)-1)*2px)/var(--cols))`（卡片内宽是 `100vw - 80px`，不是旧公式的 `100vw - 48px`）。
+- 不要用 `overflow-x: hidden` 掩盖页面溢出；宽模型应在自身容器内自适应或滚动。iPad 主流视口 `768/820/1024/1180/1366` 与主流大屏手机 `360–430` 需保持页面横向溢出 0、无侧栏按钮遮挡、无非预期内部滚动、无文字裁切。改完任一断点必须三端（手机/平板/桌面）全站回归，禁止只测一端。
 - 内容树页面的平板补丁写进 `src/components/content/content-page.css`，不要逐页改 `inlineStyles`（示例：`.scribble` 在 `≤1200px` 隐藏；`img` 自适应）。
+
+### 5.4.1 主题系统（首页 + 310 课程页）
+
+- 唯一偏好键 `math-viz:theme`（默认 `dark`），`src/theme.ts` 负责读写与 `applyTheme`；首页开关在 `AppHeader`，`ThemeProvider` 与课程页的 `initThemeSync()` 都监听 `storage` 事件，实现多标签实时同步。
+- 每个页面 HTML 由 `webpack.config.cjs` 注入 `src/theme-boot.js`（与首页模板同一份，首屏绘制前设置 `data-theme` 与 `color-scheme`），禁止再手写第二份内联脚本。
+- 课程页深色样式 = 构建期编译的 `src/styles/course-dark.generated.css`（23 个全局共享样式合并 + 3 个单页样式加 `:where([data-page-id=...])` 作用域）+ 运行时编译的页面内联样式 + 之后加载的人工调校层 `src/styles/course-dark.css`。
+- 修改共享课程 CSS 后运行 `npm run build:dark`（`prebuild` 会自动执行）；修改 `ContentLessonPage` / 编译器 / 共享变量表后必须跑 `tests/lessons/dark-course.test.mjs` 与全站深色对比度检查。
+- 需要单页作用域的 CSS 文件必须放进 `scripts/build-course-dark-css.mjs` 的 `SCOPED_SOURCES`；内容节点内联 `style` 的极少量颜色用带浅色回退的 CSS 变量（如 `var(--course-note, #93a8ac)`）并在 `course-dark.css` 提供深色值。
 
 ### 5.5 数据与链接约定
 
-- 普通区顺序唯一来源是 `src/data/catalog.json`；`href` 为 `ordinary/<id>.html`。首页 `CatalogPage` 与课程侧栏 `CourseSidebar` 都从该文件取数据，`CourseSidebar` 内部把链接转成同目录 basename。
+- 人教版顺序唯一来源是 `src/data/catalog.json`；`href` 为 `renjiao/<id>.html`。首页 `CatalogPage` 与课程侧栏 `CourseSidebar` 都从该文件取数据，`CourseSidebar` 内部把链接转成同目录 basename。
 - 页面内链使用相对路径（同级页面 `hub.html`、`sum-multiple-problems.html`；首页 `../index.html`）；资源路径相对页面目录（`../assets/...`、`assets/<slug>/...`）。
 - `boost-practice-coach.js` 的 `clues` 以**页面文件名**为键（76 个），与 `boost/<slug>.html` 一一对应；改名必须同步。
 - 拔高大厅与游戏大厅的链接映射分别在 `src/content/behaviors/boost/page-001-0.ts`、`src/content/behaviors/games/page-003-0.ts`；改名必须同步。
@@ -178,9 +211,9 @@ src/
 
 ## 6. 任务操作手册
 
-### 6.1 修改手写实验页（10 页）
+### 6.1 修改手写实验页（23 页）
 
-1. 改 `src/features/<domain>/` 的模型、Hook、实验台或 `src/pages/<kind>/page-xxx.tsx`。
+1. 人教版改 `src/features/<domain>/` 与 `src/pages/renjiao/page-xxx.tsx`；苏教版改 `src/features/sujiao/<domain>/` 与 `src/pages/sujiao/<slug>.tsx`。
 2. 若改了抽题/答案/直接操作，更新 `tests/lessons/{react-lessons,number-sense-lessons,ten-strategy-lessons}.test.mjs` 与 `scripts/verify_direct_manipulation.mjs` 的 `reactSources` 契约。
 3. 运行 `npm run typecheck && npm run test:react && npm run test:content && npm run build`，浏览器验证 iPad 与手机。
 
@@ -193,22 +226,23 @@ src/
 ### 6.3 修改共享组件/样式/响应式
 
 1. 优先改共享层，不复制到各页。
-2. 普通区公共样式改 `src/static/site/assets/ordinary-*.css` 后，检查受影响的 93 页；侧栏改动只改 `CourseSidebar.css`/`CourseSidebar.tsx`（全站普通区共用）。
+2. 人教版公共样式改 `src/static/site/assets/renjiao-*.css` 后，检查受影响的 93 页；苏教版公共样式是 `sujiao-*.css` 独立副本，两边互不影响；侧栏改动只改 `CourseSidebar.css`/`CourseSidebar.tsx`（全站共用）。
 3. 运行 `npm run typecheck && npm run test:react && npm run build`，按 7.3 做 iPad/手机多视口审计与截图复核。
 
 ### 6.4 修改目录顺序 / 导航 / 侧栏
 
-1. 普通区顺序改 `src/data/catalog.json`（唯一数据源，首页 `CatalogPage` 与侧栏 `CourseSidebar` 共用）。
+1. 人教版顺序改 `src/data/catalog.json`（唯一数据源，首页 `CatalogPage` 与侧栏 `CourseSidebar` 共用）。
 2. 检查 `CatalogPage`、`CourseSidebar`、`catalog-entry.html` 的链接与高亮逻辑。
 3. 运行 `npm run test:react && npm run build && npm run verify:pages`，浏览器验证上一课/下一课与搜索。
 
 ### 6.5 新增、重命名或迁移页面
 
-1. **刷新内容页薄组件与注释**：修改内容树或标题/简介后运行 `node scripts/build-content-pages.mjs`，它会按 `page-manifest.json` 的 `dataModule` 重新生成 171 个内容树页面的 `createContentPage` 薄组件与头部中文注释（不改内容树、行为模块与手写页）。
-2. **新增内容树页**：按 `src/content/AGENTS.md` 3.4 创建 `src/content/pages/<kind>/page-NNN.ts` 与 `src/content/behaviors/<kind>/page-NNN-N.ts`，在 `page-manifest.json` 增加 `{ id, kind, sourcePath, outputPath, title, description, componentModule, dataModule }` 条目，运行 `node scripts/build-content-pages.mjs` 生成薄组件与注释；普通区页面同时更新 `src/data/catalog.json`。
-3. **新增手写原生页**：新建 `features/<domain>/` 与页面组件，在 `page-manifest.json` 登记条目（不含 `dataModule`），更新 `verify_direct_manipulation.mjs` 的 `reactSources` 与测试。
-4. **重命名/改 URL**：按 5.1 一次性更新清单、目录、侧栏、大厅脚本、陪练键、内容树链接、静态资源目录、校验脚本与测试；`verify:pages` 与 `content-pages.test.mjs` 会检查残留。
-5. **页面数量变化**：同步更新 `verify_*` 中的计数、测试断言（209 个 `.tsx`、171/197、181 等）与 README/docs 中的统计。
+1. **刷新内容页薄组件与注释**：修改内容树或标题/简介后运行 `node scripts/build-content-pages.mjs`，它会按 `page-manifest.json` 的 `dataModule` 重新生成 285 个内容树页面（含苏教版 114 个）的 `createContentPage` 薄组件与头部中文注释（不改内容树、行为模块与手写页）。
+2. **新增内容树页**：按 `src/content/AGENTS.md` 3.4 创建 `src/content/pages/<kind>/page-NNN.ts` 与 `src/content/behaviors/<kind>/page-NNN-N.ts`，在 `page-manifest.json` 增加 `{ id, kind, sourcePath, outputPath, title, description, componentModule, dataModule }` 条目，运行 `node scripts/build-content-pages.mjs` 生成薄组件与注释；人教版页面同时更新 `src/data/catalog.json`。
+3. **新增手写原生页**：新建 `features/<domain>/`（人教版）或 `features/sujiao/<domain>/`（苏教版）与页面组件，在 `page-manifest.json` 登记条目（不含 `dataModule`），人教版同步更新 `verify_direct_manipulation.mjs` 的 `reactSources` 与测试。
+4. **新增/修改苏教版页面**：只改 `sujiao` 目录下的内容树数据、行为模块、手写特性库、`SujiaoLessonLayout` 样式或 `sujiao-*` 资源；不得引用 `renjiao` 页面、内容、行为、特性或样式，也不得为苏教版新增 `sourceId` 之类的映射字段。
+5. **重命名/改 URL**：按 5.1 一次性更新清单、目录、侧栏、大厅脚本、陪练键、内容树链接、静态资源目录、校验脚本与测试；`verify:pages` 与 `content-pages.test.mjs` 会检查残留。
+6. **页面数量变化**：同步更新 `verify_*` 中的计数、测试断言（351 个 `.tsx`、285/345、310 等）与 README/docs 中的统计。
 
 ### 6.6 共享脚本与图片资源
 
@@ -224,23 +258,24 @@ src/
 | --- | --- | --- |
 | 依赖锁定 | 19 个直接依赖、Node/npm 版本、`.npmrc` | `scripts/check-dependencies.mjs` |
 | 类型检查 | 全部 TS/TSX | `tsc --noEmit` |
-| React 课程测试 | 模型、随机、三关、迁移守卫、注释、英文路径 | `tests/lessons/*.test.mjs`（5 文件 27 条） |
-| 普通区内容回归 | 93 页、279 题答案顺序、`requiredTopics`、资源与脚本语法 | `scripts/verify_ordinary_refactor.mjs` |
+| React 课程测试 | 模型、随机、三关、迁移守卫、注释、英文路径、苏教版覆盖与独立性、主题默认值、课程页深色编译、版本号一致性 | `tests/lessons/*.test.mjs`（8 文件 39 条） |
+| 人教版内容回归 | 93 页、279 题答案顺序、`requiredTopics`、资源与脚本语法 | `scripts/verify_renjiao_refactor.mjs` |
 | 直接操作契约 | 93 页操作标记、交互契约、防答案泄露 | `scripts/verify_direct_manipulation.mjs` |
 | 游戏断言 | 16 组出题器/ported 逻辑/内容一致性 | `tests/games/verify_*.mjs` |
-| 产物校验 | 目录、HTML 数、181 chunks、英文 URL、ASCII 路径、相对引用、`.nojekyll` | `scripts/verify-pages-build.mjs` |
+| 产物校验 | 目录、HTML 数、310 chunks、英文 URL、ASCII 路径、相对引用、`.nojekyll` | `scripts/verify-pages-build.mjs` |
 
 ### 7.2 数量硬约束（改动时需同步）
 
-- 181 页（ordinary 93 / boost 77 / games 11）；171 个内容树模块；197 个行为模块；10 个手写页；209 个 `.tsx` 组件文件。
-- 普通区 93 页 × 3 题 = 279 道挑战题；16 组游戏断言；当前 27 条 React 测试。
-- `verify:pages` 期望产物目录 `assets/`、`ordinary/`、`boost/`、`games/` 及 181 个 `assets/chunks/*.js`。
+- 310 页（renjiao 93 / sujiao 127 / boost 77 / games 11）；285 个内容树模块（renjiao 84 / sujiao 114 / boost 76 / games 11）；345 个行为模块（renjiao 110 / sujiao 148 / boost 77 / games 10）；23 个手写页（renjiao 9 / sujiao 13 / boost 1）；351 个 `.tsx` 组件文件。
+- 人教版 93 页 × 3 题 = 279 道挑战题；16 组游戏断言；当前 39 条 React 测试。
+- `verify:pages` 期望产物目录 `assets/`、`renjiao/`、`sujiao/`、`boost/`、`games/` 及 310 个 `assets/chunks/*.js`。
 
 ### 7.3 浏览器与 iPad 验收
 
 - 推荐在 `npm run build` 后用无头 Chromium（Playwright）加载 `dist/` 静态服务；至少覆盖视口：`768×1024`、`820×1180`、`1024×768`、`1024×1366`、`1180×820`、`1366×1024`、`1440×900`，外加 `390×844` 手机回归。
+- **端到端浏览器回归套件**：`tests/browser/`（Python Playwright，零新增 npm 依赖；说明见 `tests/browser/README.md`）。运行：`/Users/felix/.workbuddy/binaries/python/envs/default/bin/python3 tests/browser/run_regression.py`（支持 `--list` / `--only pages,home_lab,lessons,games,theme,audits` / `--base-url`）。用例集：`pages`（313 URL 冒烟+死链+标题/主题/三关卡片）、`home_lab`、`lessons`、`games`、`theme`、`audits`（313 页深色对比度 + 6 视口×313 页布局矩阵 + 电视遥控器）。改动样式/主题/交互后至少跑 `pages,theme,audits`，发布前跑全量；最近一次全量：6 组全绿、6,062 条断言通过。
 - 每页检查：HTTP 200、无 console error / pageerror、页面横向溢出 `documentElement.scrollWidth - innerWidth ≤ 1`、无侧栏按钮遮挡课头/返回链接、无非预期内部滚动容器。
-- 重点页人工截图复核：`index.html`（目录卡片）、`index.html#/lab`、普通区手写页与内容树页各一、拔高大厅与专题、游戏大厅与代表游戏；参考 2026-12-30 的 iPad 审计结论（0 溢出、0 遮挡）。
+- 重点页人工截图复核：`index.html`（目录卡片）、`index.html#/lab`、人教版手写页与内容树页各一、拔高大厅与专题、游戏大厅与代表游戏；参考 2026-12-30 的 iPad 审计结论（0 溢出、0 遮挡）。
 
 ### 7.4 常见失败与修复
 
@@ -249,9 +284,9 @@ src/
 | `check:deps` 报 Node 版本不符 | shell 默认不是 24.22.1 | `export PATH="$HOME/.nvm/versions/node/v24.22.1/bin:$PATH"` |
 | `content-pages.test.mjs` 报注释缺失/过短 | 新 `.tsx` 未写头部中文注释 | 在文件首行加 `/** ... */` 中文说明；同步组件数量断言 |
 | 报非英文路径/URL | 新增文件或链接含中文/非 slug | 改英文 slug 并更新清单、目录、链接与测试 |
-| 普通区断言缺资源/缺主题 | 改文案删了 `requiredTopics` 或链接 | 对照 `verify_ordinary_refactor.mjs` 的页面表恢复内容/资源 |
+| 人教版断言缺资源/缺主题 | 改文案删了 `requiredTopics` 或链接 | 对照 `verify_renjiao_refactor.mjs` 的页面表恢复内容/资源 |
 | 直接操作契约失败 | 行为/页面改动后未同步契约 | 手写页更新 `reactSources`；内容树页检查标记与脚本原文 |
-| 页面横向溢出/遮挡 | 新增宽模型或改侧栏样式 | 修共享 CSS（`ordinary-lesson.css` / `app.css` / `content-page.css`），iPad 视口复测 |
+| 页面横向溢出/遮挡 | 新增宽模型或改侧栏样式 | 修共享 CSS（`renjiao-lesson.css` / `app.css` / `content-page.css`），iPad 视口复测 |
 | 游戏页空白 | 共享脚本 key 未命中 | 检查 `shared-scripts.ts` 的 key 是否去掉查询串 |
 
 ## 8. 文档与沟通
@@ -270,8 +305,8 @@ src/
 
 ### 8.3 当前已知特例备忘
 
-- 手写 10 页没有 `dataModule`，不要放进 `src/content/pages/` 覆盖。
-- 内容树页 `scripts` 中可能含多个 `kind: "page"` 条目（如 `ordinary/page-007` 有 2 个），顺序必须与 `page.scripts` 的 index 一致。
+- 手写 23 页（含苏教版 13 页）没有 `dataModule`，不要放进 `src/content/pages/` 覆盖。
+- 内容树页 `scripts` 中可能含多个 `kind: "page"` 条目（如 `renjiao/page-007` 有 2 个），顺序必须与 `page.scripts` 的 index 一致。
 - `boost/page-026`（和差问题）是手写页，页内链接为 `hub.html` 与 `sum-multiple-problems.html`。
 - `games/page-008`（折叠游戏）只有共享脚本 `fold-game.bundle.js?v=7`，无页面行为模块。
 - 拔高校对图保持精简：目前只有 `boost/counting-segments-and-shapes.html` 使用 7 张（`src/static/site/boost/assets/counting-segments-and-shapes/`）；未引用图片已清理，不要恢复。

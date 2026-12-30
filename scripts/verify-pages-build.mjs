@@ -4,16 +4,17 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
-const githubBase = new URL("https://userheyy.github.io/xiaoxue-math-viz/");
+const githubBase = new URL("https://damoqiongqiu.github.io/math-viz/");
 const manifest = JSON.parse(
   await readFile(path.join(root, "src/generated/page-manifest.json"), "utf8")
 );
 const failures = [];
 
 const requiredFiles = ["index.html", "catalog.html", ".nojekyll", "favicon.svg"];
-const requiredDirectories = ["assets", "ordinary", "boost", "games"];
+const requiredDirectories = ["assets", "renjiao", "sujiao", "boost", "games"];
 const expectedHtmlCounts = new Map([
-  ["ordinary", 93],
+  ["renjiao", 94],
+  ["sujiao", 128],
   ["boost", 77],
   ["games", 11]
 ]);
@@ -142,7 +143,7 @@ try {
   failures.push("无法遍历 dist/ 检查英文路径");
 }
 for (const page of manifest.pages) {
-  if (!/^(ordinary|boost|games)\/[a-z0-9-]+\.html$/.test(page.outputPath)) {
+  if (!/^(renjiao|sujiao|boost|games)\/[a-z0-9-]+\.html$/.test(page.outputPath)) {
     failures.push(`页面 URL 不是规范英文 slug：${page.outputPath}`);
   }
 }
@@ -160,7 +161,7 @@ const retiredSourceEntries = [
   "小学",
   "拔高区",
   "游戏",
-  "ordinary",
+  "renjiao",
   "boost",
   "games",
   "assets",
@@ -194,6 +195,6 @@ if (failures.length) {
 
 console.log(
   `GitHub Pages artifact verified: ${requiredDirectories.length} directories, ` +
-    `93 + 77 + 11 source-built React pages, ${rootReferenceCount} relative root assets, ` +
+    `94 Renjiao + 128 Sujiao + 77 boost + 11 games source-built React pages, ${rootReferenceCount} relative root assets, ` +
     `${manifest.pages.length} page chunks, .nojekyll present`
 );

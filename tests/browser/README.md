@@ -1,0 +1,40 @@
+# 本机浏览器回归测试（Playwright）
+
+面向 `dist/` 静态产物的端到端浏览器回归，覆盖单元测试（`npm run check`）覆盖不到的渲染、主题、交互、死链、对比度与响应式布局。用例与产品代码同仓，可直接重复执行。
+
+## 前置条件
+
+1. 先构建产物：`npm run build`（`prebuild` 会自动重新生成课程页深色样式）。
+2. Python 3 + Playwright（Python 版）：本机使用 WorkBuddy 内置环境
+   `/Users/felix/.workbuddy/binaries/python/envs/default/bin/python3`。
+3. Chromium：默认使用 ms-playwright 缓存中的 `chrome-headless-shell`；换机器时用环境变量 `CHROME_PATH` 指定可执行文件。
+4. 脚本自己启动随机端口的多线程静态服务（直接服务 `dist/`），无需先开 `npm start`；也可用 `--base-url` 复用已有服务。
+
+```bash
+PY=/Users/felix/.workbuddy/binaries/python/envs/default/bin/python3
+$PY tests/browser/run_regression.py --list
+$PY tests/browser/run_regression.py                 # 全部用例集（约 4–6 分钟）
+$PY tests/browser/run_regression.py --only games    # 只跑某个用例集
+```
+
+## 用例集
+
+| 用例集 | 文件 | 覆盖 |
+| --- | --- | --- |
+| `pages` | `suite_pages.py` | 313 个 URL（首页、苏教路由、实验台、310 课程页）全部 200 加载、#root 渲染、标题/页面 id/data-page-snap 匹配、默认 dark、无控制台/资源错误、无横向溢出；人教+苏教 220 页 `.lesson-shell` 与 3 张 `.challenge-card`；拔高/游戏大厅卡片与返回链接；站内 `a/link/script/img` 引用全部可解析（无死链），版本徽标与 `package.json` 一致 |
+| `home_lab` | `suite_home_lab.py` | 首页年级筛选（一年级 15 / 二年级 17 / 六年级 12 / 全部 93）、6 个折叠分组收起展开、搜索（命中有结果 / 无结果空态 / 清空恢复）、导航入口、下拉切苏教版（127 条全指向 `sujiao/`）、学习进度（访问课程页后首页出现「继续上次学习」）、主题开关与持久化、390 手机端抽屉导航；实验台 ICE3 双 canvas 绘制/自动旋转/暂停静止/拖动旋转/回到初始角度/ECharts 画布与滑杆/主题切换 |
+| `lessons` | `suite_lessons.py` | 人教内容树页（侧栏、年级主题、返回链接、模式切换、滑杆、100 格、三关提示/判题/重做、侧栏搜索）；人教手写页（实验台、模式切换、积木点击、三关）；苏教内容页（独立苏教侧栏与返回 `#/sujiao`、滑杆、百数表、三关）；苏教手写页（点格、滑杆、三关）；拔高专题（题型标签、总量滑杆、随机、三题判题与重新作答）；拔高大厅（133 卡片、L1–L7 筛选、搜索、章节视图切换、内部滚动、打开专题链接） |
+| `games` | `suite_games.py` | 游戏大厅（10 卡片、方向筛选、跳转）；10 个游戏逐一交互：猜数字、凑 24 点、方块计数、逻辑推理、数独、KenKen、展开图推演、推箱子、一笔画、找规律 |
+| `theme` | `suite_theme.py` | 课程页默认 dark；首页切 light 后新开课程页为浅色；多标签实时跟随（storage 事件双向）；分包 JS 被阻断时首屏内联脚本仍按偏好着色；310 页 HTML 均含引导脚本与 `meta theme-color`；课程页不放开关、首页开关位于导航右上角 |
+| `audits` | `suite_audits.py` | 313 页深色 WCAG 文本对比度审计（正文 ≥4.5、大字 ≥3.0，0 处不达标）；响应式布局矩阵 360×800 / 390×844 / 430×932 / 820×1180 / 1024×768 / 1440×900（每视口 313 页：横向溢出/左右越界/文字裁切为 0，≤820 不整屏缩放，1024 仅少量拔高页缩放，1440 ≤2 页）；电视遥控器（`?tv=1`、Enter 弹数字键盘、方向键选键、数字输入、确定写回、Escape 关闭、滑杆方向键、首页方向键与主题开关） |
+
+## 输出与退出码
+
+- 逐条 `FAIL` 会标明 `用例集 / 检查项` 与细节；末尾输出各用例集通过/失败统计。
+- 退出码 `0` 表示全部通过，`1` 表示存在断言失败，`2` 表示环境/参数问题。
+
+## 维护约定
+
+- 新增页面/游戏/交互后，在对应 `suite_*.py` 补用例；断言应以用户可见行为为准，不依赖实现细节。
+- 静态断言（模型、题目答案、路径、产物结构、深色编译器生成物）继续放在 `npm run check`；本目录只补充浏览器层验证。
+- 改动共享样式/深色编译器/主题脚本后，至少重跑 `pages`、`theme`、`audits` 三个用例集。

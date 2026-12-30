@@ -1,4 +1,4 @@
-.ordinary-lesson-grade-g1 {
+.renjiao-lesson-grade-g1 {
   --grade: #1f8a6b;
   --grade-on: #fff;
   --grade-soft: #e2f3ec;
@@ -6,7 +6,7 @@
   --grade-emoji: "🐣";
 }
 
-.ordinary-lesson-grade-g2 {
+.renjiao-lesson-grade-g2 {
   --grade: #2470ad;
   --grade-on: #fff;
   --grade-soft: #e0eefb;
@@ -14,7 +14,7 @@
   --grade-emoji: "🐰";
 }
 
-.ordinary-lesson-grade-g3 {
+.renjiao-lesson-grade-g3 {
   --grade: #f2b535;
   --grade-on: #20384a;
   --grade-soft: #fbeecb;
@@ -22,7 +22,7 @@
   --grade-emoji: "🦊";
 }
 
-.ordinary-lesson-grade-g4 {
+.renjiao-lesson-grade-g4 {
   --grade: #cf417a;
   --grade-on: #fff;
   --grade-soft: #fbe2ec;
@@ -30,7 +30,7 @@
   --grade-emoji: "🐼";
 }
 
-.ordinary-lesson-grade-g5 {
+.renjiao-lesson-grade-g5 {
   --grade: #7856bd;
   --grade-on: #fff;
   --grade-soft: #ece4f8;
@@ -38,7 +38,7 @@
   --grade-emoji: "🦉";
 }
 
-.ordinary-lesson-grade-g6 {
+.renjiao-lesson-grade-g6 {
   --grade: #cf4f2d;
   --grade-on: #fff;
   --grade-soft: #fbe4da;
@@ -63,24 +63,24 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ordinary-lesson-grade-g1 *,
-  .ordinary-lesson-grade-g1 *::before,
-  .ordinary-lesson-grade-g1 *::after,
-  .ordinary-lesson-grade-g2 *,
-  .ordinary-lesson-grade-g2 *::before,
-  .ordinary-lesson-grade-g2 *::after,
-  .ordinary-lesson-grade-g3 *,
-  .ordinary-lesson-grade-g3 *::before,
-  .ordinary-lesson-grade-g3 *::after,
-  .ordinary-lesson-grade-g4 *,
-  .ordinary-lesson-grade-g4 *::before,
-  .ordinary-lesson-grade-g4 *::after,
-  .ordinary-lesson-grade-g5 *,
-  .ordinary-lesson-grade-g5 *::before,
-  .ordinary-lesson-grade-g5 *::after,
-  .ordinary-lesson-grade-g6 *,
-  .ordinary-lesson-grade-g6 *::before,
-  .ordinary-lesson-grade-g6 *::after {
+  .renjiao-lesson-grade-g1 *,
+  .renjiao-lesson-grade-g1 *::before,
+  .renjiao-lesson-grade-g1 *::after,
+  .renjiao-lesson-grade-g2 *,
+  .renjiao-lesson-grade-g2 *::before,
+  .renjiao-lesson-grade-g2 *::after,
+  .renjiao-lesson-grade-g3 *,
+  .renjiao-lesson-grade-g3 *::before,
+  .renjiao-lesson-grade-g3 *::after,
+  .renjiao-lesson-grade-g4 *,
+  .renjiao-lesson-grade-g4 *::before,
+  .renjiao-lesson-grade-g4 *::after,
+  .renjiao-lesson-grade-g5 *,
+  .renjiao-lesson-grade-g5 *::before,
+  .renjiao-lesson-grade-g5 *::after,
+  .renjiao-lesson-grade-g6 *,
+  .renjiao-lesson-grade-g6 *::before,
+  .renjiao-lesson-grade-g6 *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;

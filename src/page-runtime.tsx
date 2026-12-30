@@ -4,6 +4,14 @@
 import { createRoot } from "react-dom/client";
 import type { ReactNode } from "react";
 import { usePageSnap } from "./components/content/page-snap";
+import { initThemeSync } from "./theme";
+import { initTvRemote } from "./tv-remote";
+import "./styles/course-dark.generated.css";
+import "./styles/course-dark.css";
+
+// 所有课程页共用：先同步首页主题（默认 dark，并通过 storage 事件跟随首页开关实时切换），再接入电视遥控器增强
+initThemeSync();
+initTvRemote();
 
 declare let __webpack_public_path__: string;
 
@@ -18,6 +26,9 @@ async function boot() {
   if (!container || !pageId) {
     throw new Error("页面缺少 #root 或 data-page-id");
   }
+
+  // 标记当前页面 id：供只属于单页的深色样式（[data-page-id="..."] 作用域）精确命中，避免跨页污染。
+  document.documentElement.dataset.pageId = pageId;
 
   const module = await import(
     /* webpackChunkName: "page-[request]" */

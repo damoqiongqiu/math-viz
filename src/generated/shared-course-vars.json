@@ -1,0 +1,16 @@
+{
+  "--accent": "#d9653d",
+  "--blue": "#397da6",
+  "--danger": "#a9412d",
+  "--forest": "#2b5f4f",
+  "--forest-2": "#367a63",
+  "--gold": "#e0b744",
+  "--green": "#4f8a63",
+  "--ink": "#20384a",
+  "--ink-soft": "#61707b",
+  "--line": "#e3d4b6",
+  "--paper": "#f4eddd",
+  "--paper-deep": "#e9ddc5",
+  "--paper-light": "#fffaf0",
+  "--success": "#2f7452"
+}

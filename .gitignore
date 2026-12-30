@@ -15,3 +15,7 @@ dist/
 coverage/
 .vscode/
 .idea/
+
+# Python 浏览器回归脚本缓存
+__pycache__/
+*.pyc

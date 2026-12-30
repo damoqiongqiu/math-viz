@@ -16,7 +16,7 @@ import {
   BREAK_TEN_STEPS
 } from "./break-ten-model";
 import { useBreakTen } from "./useBreakTen";
-import "../../static/site/assets/ordinary-ten-strategy.css";
+import "../../static/site/assets/renjiao-ten-strategy.css";
 
 const CELLS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 

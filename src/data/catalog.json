@@ -6,7 +6,7 @@
     "volume": "上册",
     "unit": "准备课",
     "action": "对应",
-    "href": "ordinary/prep-count.html",
+    "href": "renjiao/prep-count.html",
     "desc": "逐个点数，再用一一对应连线比多少——不用会数数就知道谁多。",
     "done": "2026-07-08"
   },
@@ -17,7 +17,7 @@
     "volume": "上册",
     "unit": "位置",
     "action": "定位",
-    "href": "ordinary/position.html",
+    "href": "renjiao/position.html",
     "desc": "上下左右前后都是相对的——让小熊转个身，左右和前后都会换。",
     "done": "2026-07-08"
   },
@@ -28,7 +28,7 @@
     "volume": "上册",
     "unit": "1~5的认识和加减法",
     "action": "对应",
-    "href": "ordinary/num-1to5.html",
+    "href": "renjiao/num-1to5.html",
     "desc": "数字就是那么多个东西；加是合起来，减是拿走。",
     "done": "2026-07-08"
   },
@@ -39,7 +39,7 @@
     "volume": "上册",
     "unit": "认识图形（一）",
     "action": "分类",
-    "href": "ordinary/shapes-1.html",
+    "href": "renjiao/shapes-1.html",
     "desc": "把物体按形状归类：长方体、正方体、圆柱、球。",
     "done": "2026-07-08"
   },
@@ -50,7 +50,7 @@
     "volume": "上册",
     "unit": "6~10的认识和加减法",
     "action": "对应",
-    "href": "ordinary/num-6to10.html",
+    "href": "renjiao/num-6to10.html",
     "desc": "用十格阵摆 6~10，为“凑十”埋下伏笔；加减也在格子里看。",
     "done": "2026-07-08"
   },
@@ -61,7 +61,7 @@
     "volume": "上册",
     "unit": "11~20各数的认识",
     "action": "分解",
-    "href": "ordinary/num-11to20.html",
+    "href": "renjiao/num-11to20.html",
     "desc": "十几，就是“一个十”和“几个一”——满十根就捆成一捆。",
     "done": "2026-07-08"
   },
@@ -72,7 +72,7 @@
     "volume": "上册",
     "unit": "认识钟表",
     "action": "变换",
-    "href": "ordinary/clock.html",
+    "href": "renjiao/clock.html",
     "desc": "拖分针，时针跟着走——认整时和半时，半时的时针在两数中间。",
     "done": "2026-07-08"
   },
@@ -83,7 +83,7 @@
     "volume": "上册",
     "unit": "20以内的进位加法",
     "action": "变换",
-    "href": "ordinary/carry-add.html",
+    "href": "renjiao/carry-add.html",
     "desc": "9加5怎么算？借1个先把9凑成10，剩下的直接加。",
     "done": "2026-07-08"
   },
@@ -94,7 +94,7 @@
     "volume": "下册",
     "unit": "认识图形（二）",
     "action": "变换",
-    "href": "ordinary/shapes-2.html",
+    "href": "renjiao/shapes-2.html",
     "desc": "平面图形从哪来？立体图形的一个面印下来——再用小图拼大图。",
     "done": "2026-07-08"
   },
@@ -105,7 +105,7 @@
     "volume": "下册",
     "unit": "20以内的退位减法",
     "action": "变换",
-    "href": "ordinary/sub-borrow.html",
+    "href": "renjiao/sub-borrow.html",
     "desc": "13减8，个位不够减？把那个“十”破开来减——和凑十法正好相反。",
     "done": "2026-07-08"
   },
@@ -116,7 +116,7 @@
     "volume": "下册",
     "unit": "分类与整理",
     "action": "分类",
-    "href": "ordinary/classify.html",
+    "href": "renjiao/classify.html",
     "desc": "同一堆东西，按颜色分、按形状分，分出的堆不一样——数出象形统计图。",
     "done": "2026-07-08"
   },
@@ -127,7 +127,7 @@
     "volume": "下册",
     "unit": "100以内数的认识",
     "action": "分解",
-    "href": "ordinary/num-100.html",
+    "href": "renjiao/num-100.html",
     "desc": "几十几就是几个十和几个一；百数表里点一个，看它的行和列。",
     "done": "2026-07-08"
   },
@@ -138,7 +138,7 @@
     "volume": "下册",
     "unit": "认识人民币",
     "action": "对应",
-    "href": "ordinary/money.html",
+    "href": "renjiao/money.html",
     "desc": "元角分怎么换？同一个钱数能用不同面值凑——试着付钱找零。",
     "done": "2026-07-08"
   },
@@ -149,7 +149,7 @@
     "volume": "下册",
     "unit": "100以内的加法和减法（一）",
     "action": "变换",
-    "href": "ordinary/addsub-100.html",
+    "href": "renjiao/addsub-100.html",
     "desc": "个位和个位算、十位和十位算——相同数位对齐了再加减。",
     "done": "2026-07-08"
   },
@@ -160,7 +160,7 @@
     "volume": "下册",
     "unit": "找规律",
     "action": "定位",
-    "href": "ordinary/pattern.html",
+    "href": "renjiao/pattern.html",
     "desc": "红蓝红蓝……接下来是什么？找出重复的单元或每次变化的量。",
     "done": "2026-07-08"
   },
@@ -171,7 +171,7 @@
     "volume": "上册",
     "unit": "长度单位",
     "action": "对应",
-    "href": "ordinary/length-unit.html",
+    "href": "renjiao/length-unit.html",
     "desc": "用尺子量一量，认识厘米有多长；1米=100厘米。",
     "done": "2026-07-08"
   },
@@ -182,7 +182,7 @@
     "volume": "上册",
     "unit": "100以内的加法和减法（二）",
     "action": "变换",
-    "href": "ordinary/addsub-100b.html",
+    "href": "renjiao/addsub-100b.html",
     "desc": "竖式怎么进位、怎么退位？个位满十进一、不够减就拆一捆借十。",
     "done": "2026-07-08"
   },
@@ -193,7 +193,7 @@
     "volume": "上册",
     "unit": "角的初步认识",
     "action": "变换",
-    "href": "ordinary/angle.html",
+    "href": "renjiao/angle.html",
     "desc": "拖开两条边看角的大小——角只看张开程度，和边画多长无关。",
     "done": "2026-07-08"
   },
@@ -204,7 +204,7 @@
     "volume": "上册",
     "unit": "表内乘法（一）",
     "action": "分解",
-    "href": "ordinary/mult-1.html",
+    "href": "renjiao/mult-1.html",
     "desc": "乘法就是几个几相加——点阵行×列，口诀是这么来的。",
     "done": "2026-07-08"
   },
@@ -215,7 +215,7 @@
     "volume": "上册",
     "unit": "观察物体（一）",
     "action": "变换",
-    "href": "ordinary/observe-1.html",
+    "href": "renjiao/observe-1.html",
     "desc": "同一个物体，从前面、上面、侧面看，形状不一样。",
     "done": "2026-07-08"
   },
@@ -226,7 +226,7 @@
     "volume": "上册",
     "unit": "表内乘法（二）",
     "action": "分解",
-    "href": "ordinary/mult-2.html",
+    "href": "renjiao/mult-2.html",
     "desc": "接着点阵学 7、8、9 的口诀，再看整张九九乘法表的规律。",
     "done": "2026-07-08"
   },
@@ -237,7 +237,7 @@
     "volume": "上册",
     "unit": "认识时间",
     "action": "变换",
-    "href": "ordinary/time-hm.html",
+    "href": "renjiao/time-hm.html",
     "desc": "比钟表深一层：分针指几就是几个5分，1时=60分。",
     "done": "2026-07-08"
   },
@@ -248,7 +248,7 @@
     "volume": "上册",
     "unit": "数学广角—搭配（一）",
     "action": "定位",
-    "href": "ordinary/combos.html",
+    "href": "renjiao/combos.html",
     "desc": "几件上衣配几条裤子有几种搭法？连线枚举，总数=a×b。",
     "done": "2026-07-08"
   },
@@ -259,7 +259,7 @@
     "volume": "下册",
     "unit": "数据收集整理",
     "action": "对比",
-    "href": "ordinary/data-collect.html",
+    "href": "renjiao/data-collect.html",
     "desc": "把投票和记录整理成条形图，一眼看出谁多谁少。",
     "done": "2026-07-08"
   },
@@ -270,7 +270,7 @@
     "volume": "下册",
     "unit": "表内除法（一）",
     "action": "分解",
-    "href": "ordinary/division-1.html",
+    "href": "renjiao/division-1.html",
     "desc": "除法从平均分里长出来：每几个一组，能分几组。",
     "done": "2026-07-08"
   },
@@ -281,7 +281,7 @@
     "volume": "下册",
     "unit": "图形的运动（一）",
     "action": "变换",
-    "href": "ordinary/motion-1.html",
+    "href": "renjiao/motion-1.html",
     "desc": "平移只改变位置，不改变图形的大小和形状。",
     "done": "2026-07-08"
   },
@@ -292,7 +292,7 @@
     "volume": "下册",
     "unit": "表内除法（二）",
     "action": "分解",
-    "href": "ordinary/division-2.html",
+    "href": "renjiao/division-2.html",
     "desc": "用 7、8、9 的口诀反着想除法，乘除互相对应。",
     "done": "2026-07-08"
   },
@@ -303,7 +303,7 @@
     "volume": "下册",
     "unit": "混合运算",
     "action": "变换",
-    "href": "ordinary/mixed-ops-2.html",
+    "href": "renjiao/mixed-ops-2.html",
     "desc": "有括号先算括号，没有括号先乘除后加减。",
     "done": "2026-07-08"
   },
@@ -314,7 +314,7 @@
     "volume": "下册",
     "unit": "有余数的除法",
     "action": "分解",
-    "href": "ordinary/division-remainder.html",
+    "href": "renjiao/division-remainder.html",
     "desc": "分不完会剩下余数，余数一定要比除数小。",
     "done": "2026-07-08"
   },
@@ -325,7 +325,7 @@
     "volume": "下册",
     "unit": "万以内数的认识",
     "action": "分解",
-    "href": "ordinary/num-10000.html",
+    "href": "renjiao/num-10000.html",
     "desc": "从千位、百位、十位、个位看几千几百几十几。",
     "done": "2026-07-08"
   },
@@ -336,7 +336,7 @@
     "volume": "下册",
     "unit": "克和千克",
     "action": "换算",
-    "href": "ordinary/gram-kg.html",
+    "href": "renjiao/gram-kg.html",
     "desc": "1 千克 = 1000 克，轻重单位也能换算。",
     "done": "2026-07-08"
   },
@@ -347,7 +347,7 @@
     "volume": "下册",
     "unit": "数学广角—推理",
     "action": "判断",
-    "href": "ordinary/reasoning.html",
+    "href": "renjiao/reasoning.html",
     "desc": "线索多就画表格，把不可能的排除掉。",
     "done": "2026-07-08"
   },
@@ -358,7 +358,7 @@
     "volume": "上册",
     "unit": "时、分、秒",
     "action": "换算",
-    "href": "ordinary/time-second.html",
+    "href": "renjiao/time-second.html",
     "desc": "秒针走一圈是 60 秒；把几分几秒拆成总秒数来看。",
     "done": "2026-07-08"
   },
@@ -369,7 +369,7 @@
     "volume": "上册",
     "unit": "万以内的加法和减法（一）",
     "action": "变换",
-    "href": "ordinary/addsub-10000a.html",
+    "href": "renjiao/addsub-10000a.html",
     "desc": "三位数加减先估算，再把相同数位对齐计算。",
     "done": "2026-07-08"
   },
@@ -380,7 +380,7 @@
     "volume": "上册",
     "unit": "测量",
     "action": "换算",
-    "href": "ordinary/measure-grade3.html",
+    "href": "renjiao/measure-grade3.html",
     "desc": "分米和厘米十进一：1 分米 = 10 厘米，拖尺子看长度换算。",
     "done": "2026-07-08"
   },
@@ -391,7 +391,7 @@
     "volume": "上册",
     "unit": "万以内的加法和减法（二）",
     "action": "变换",
-    "href": "ordinary/addsub-10000b.html",
+    "href": "renjiao/addsub-10000b.html",
     "desc": "连续进位和连续退位，本质仍是十进制交换。",
     "done": "2026-07-08"
   },
@@ -402,7 +402,7 @@
     "volume": "上册",
     "unit": "倍的认识",
     "action": "分解",
-    "href": "ordinary/times-meaning.html",
+    "href": "renjiao/times-meaning.html",
     "desc": "倍不是多几个，而是几份同样多；把“1份”和“几倍”摆出来。",
     "done": "2026-07-08"
   },
@@ -413,7 +413,7 @@
     "volume": "上册",
     "unit": "多位数乘一位数",
     "action": "分解",
-    "href": "ordinary/mult-one-digit.html",
+    "href": "renjiao/mult-one-digit.html",
     "desc": "把多位数按百、十、个拆开，再分别乘一位数。",
     "done": "2026-07-08"
   },
@@ -424,7 +424,7 @@
     "volume": "上册",
     "unit": "长方形和正方形",
     "action": "变换",
-    "href": "ordinary/rectangle-square.html",
+    "href": "renjiao/rectangle-square.html",
     "desc": "拖动长和宽，沿着边围一圈，看周长公式怎么来。",
     "done": "2026-07-08"
   },
@@ -435,7 +435,7 @@
     "volume": "上册",
     "unit": "分数的初步认识",
     "action": "分解",
-    "href": "ordinary/frac-intro.html",
+    "href": "renjiao/frac-intro.html",
     "desc": "把一个整体平均分，取出几份——圆和长条两种画面可切换。",
     "done": "2026-07-08"
   },
@@ -446,7 +446,7 @@
     "volume": "上册",
     "unit": "数学广角—集合",
     "action": "对比",
-    "href": "ordinary/set-venn.html",
+    "href": "renjiao/set-venn.html",
     "desc": "两个圈有重叠，中间的人只能算一次；用集合图看清重复。",
     "done": "2026-07-08"
   },
@@ -457,7 +457,7 @@
     "volume": "下册",
     "unit": "位置与方向（一）",
     "action": "定位",
-    "href": "ordinary/direction-1.html",
+    "href": "renjiao/direction-1.html",
     "desc": "从东南西北扩展到八个方向，在图上描述位置和路线。",
     "done": "2026-07-08"
   },
@@ -468,7 +468,7 @@
     "volume": "下册",
     "unit": "除数是一位数的除法",
     "action": "分解",
-    "href": "ordinary/division-one-digit.html",
+    "href": "renjiao/division-one-digit.html",
     "desc": "从最高位开始一位一位分，余数必须小于除数。",
     "done": "2026-07-08"
   },
@@ -479,7 +479,7 @@
     "volume": "下册",
     "unit": "复式统计表",
     "action": "对比",
-    "href": "ordinary/double-stat-table.html",
+    "href": "renjiao/double-stat-table.html",
     "desc": "一张表同时看两类信息，行合计、列合计都能比较。",
     "done": "2026-07-08"
   },
@@ -490,7 +490,7 @@
     "volume": "下册",
     "unit": "两位数乘两位数",
     "action": "分解",
-    "href": "ordinary/mult-two-digit.html",
+    "href": "renjiao/mult-two-digit.html",
     "desc": "把两位数拆成整十和个位，分别乘再合起来。",
     "done": "2026-07-08"
   },
@@ -501,7 +501,7 @@
     "volume": "下册",
     "unit": "面积",
     "action": "分解",
-    "href": "ordinary/area-intro.html",
+    "href": "renjiao/area-intro.html",
     "desc": "周长看边线，面积看里面铺了多少个单位正方形。",
     "done": "2026-07-08"
   },
@@ -512,7 +512,7 @@
     "volume": "下册",
     "unit": "年、月、日",
     "action": "定位",
-    "href": "ordinary/date-calendar.html",
+    "href": "renjiao/date-calendar.html",
     "desc": "大月小月各有多少天？选一个日期，看它是一年中的第几天。",
     "done": "2026-07-08"
   },
@@ -523,7 +523,7 @@
     "volume": "下册",
     "unit": "小数的初步认识",
     "action": "对应",
-    "href": "ordinary/decimal-intro.html",
+    "href": "renjiao/decimal-intro.html",
     "desc": "从几元几角看一位小数：0.1 元就是 1 角。",
     "done": "2026-07-08"
   },
@@ -534,7 +534,7 @@
     "volume": "下册",
     "unit": "数学广角—搭配（二）",
     "action": "定位",
-    "href": "ordinary/combos-2.html",
+    "href": "renjiao/combos-2.html",
     "desc": "有顺序地连线枚举，做到不重复也不遗漏。",
     "done": "2026-07-08"
   },
@@ -545,7 +545,7 @@
     "volume": "上册",
     "unit": "大数的认识",
     "action": "分解",
-    "href": "ordinary/big-number.html",
+    "href": "renjiao/big-number.html",
     "desc": "同一个数字站在不同数位上，表示的大小完全不同。",
     "done": "2026-07-08"
   },
@@ -556,7 +556,7 @@
     "volume": "上册",
     "unit": "公顷和平方千米",
     "action": "换算",
-    "href": "ordinary/hectare-km2.html",
+    "href": "renjiao/hectare-km2.html",
     "desc": "把 1 平方千米拆成 100 个公顷，看大面积单位之间的进率。",
     "done": "2026-07-08"
   },
@@ -567,7 +567,7 @@
     "volume": "上册",
     "unit": "角的度量",
     "action": "变换",
-    "href": "ordinary/angle-measure.html",
+    "href": "renjiao/angle-measure.html",
     "desc": "拖动一条边，从锐角、直角、钝角一路看到平角。",
     "done": "2026-07-08"
   },
@@ -578,7 +578,7 @@
     "volume": "上册",
     "unit": "三位数乘两位数",
     "action": "分解",
-    "href": "ordinary/mult-3x2.html",
+    "href": "renjiao/mult-3x2.html",
     "desc": "把两位数拆成个位和整十，分别乘，再把部分积合起来。",
     "done": "2026-07-08"
   },
@@ -589,7 +589,7 @@
     "volume": "上册",
     "unit": "平行四边形和梯形",
     "action": "变换",
-    "href": "ordinary/parallelogram-trapezoid.html",
+    "href": "renjiao/parallelogram-trapezoid.html",
     "desc": "拖动上底、下底和偏移，看一组平行还是两组平行。",
     "done": "2026-07-08"
   },
@@ -600,7 +600,7 @@
     "volume": "上册",
     "unit": "除数是两位数的除法",
     "action": "分解",
-    "href": "ordinary/division-2digit.html",
+    "href": "renjiao/division-2digit.html",
     "desc": "先估商，再用商乘除数加余数检查，余数必须小于除数。",
     "done": "2026-07-08"
   },
@@ -611,7 +611,7 @@
     "volume": "上册",
     "unit": "条形统计图",
     "action": "对比",
-    "href": "ordinary/bar-chart.html",
+    "href": "renjiao/bar-chart.html",
     "desc": "把数据变成高低不同的条，一眼比较谁多谁少。",
     "done": "2026-07-08"
   },
@@ -622,7 +622,7 @@
     "volume": "上册",
     "unit": "数学广角—优化",
     "action": "定位",
-    "href": "ordinary/optimize.html",
+    "href": "renjiao/optimize.html",
     "desc": "用烙饼问题看怎样安排更省时间，让空闲尽量少。",
     "done": "2026-07-08"
   },
@@ -633,7 +633,7 @@
     "volume": "下册",
     "unit": "四则运算",
     "action": "变换",
-    "href": "ordinary/four-operations.html",
+    "href": "renjiao/four-operations.html",
     "desc": "同样的数，括号和运算顺序一变，结果就可能不同。",
     "done": "2026-07-08"
   },
@@ -644,7 +644,7 @@
     "volume": "下册",
     "unit": "观察物体（二）",
     "action": "变换",
-    "href": "ordinary/observe-2.html",
+    "href": "renjiao/observe-2.html",
     "desc": "同一堆小方块，从前面、上面、侧面看到的平面图形不同。",
     "done": "2026-07-08"
   },
@@ -655,7 +655,7 @@
     "volume": "下册",
     "unit": "运算定律",
     "action": "分解",
-    "href": "ordinary/operation-laws.html",
+    "href": "renjiao/operation-laws.html",
     "desc": "把乘法分配律拆开看：整体乘一个数，也能分开乘再相加。",
     "done": "2026-07-08"
   },
@@ -666,7 +666,7 @@
     "volume": "下册",
     "unit": "小数的意义和性质",
     "action": "分解",
-    "href": "ordinary/decimal-meaning.html",
+    "href": "renjiao/decimal-meaning.html",
     "desc": "从个位、十分位、百分位看小数的数位和计数单位。",
     "done": "2026-07-08"
   },
@@ -677,7 +677,7 @@
     "volume": "下册",
     "unit": "三角形",
     "action": "判断",
-    "href": "ordinary/triangle.html",
+    "href": "renjiao/triangle.html",
     "desc": "拖动三条边，看任意两边之和是否大于第三边。",
     "done": "2026-07-08"
   },
@@ -688,7 +688,7 @@
     "volume": "下册",
     "unit": "小数加减法",
     "action": "对应",
-    "href": "ordinary/decimal-add-sub.html",
+    "href": "renjiao/decimal-add-sub.html",
     "desc": "小数加减法要让小数点对齐，本质是相同数位对齐。",
     "done": "2026-07-08"
   },
@@ -699,7 +699,7 @@
     "volume": "下册",
     "unit": "图形的运动（二）",
     "action": "变换",
-    "href": "ordinary/motion-2.html",
+    "href": "renjiao/motion-2.html",
     "desc": "平移只改变图形的位置，不改变图形的大小和形状。",
     "done": "2026-07-08"
   },
@@ -710,7 +710,7 @@
     "volume": "下册",
     "unit": "平均数与条形统计图",
     "action": "对比",
-    "href": "ordinary/average-chart.html",
+    "href": "renjiao/average-chart.html",
     "desc": "把条形图拉成一条平均线，看平均数怎样代表整体水平。",
     "done": "2026-07-08"
   },
@@ -721,7 +721,7 @@
     "volume": "下册",
     "unit": "数学广角—鸡兔同笼",
     "action": "假设",
-    "href": "ordinary/chicken-rabbit.html",
+    "href": "renjiao/chicken-rabbit.html",
     "desc": "先假设全是鸡，多出来的腿每 2 条就换成 1 只兔。",
     "done": "2026-07-08"
   },
@@ -732,7 +732,7 @@
     "volume": "上册",
     "unit": "小数乘法",
     "action": "变换",
-    "href": "ordinary/dec-mul.html",
+    "href": "renjiao/dec-mul.html",
     "desc": "积的小数点点在哪？因数一共几位小数，积就几位——面积模型看明白。",
     "done": "2026-07-08"
   },
@@ -743,7 +743,7 @@
     "volume": "上册",
     "unit": "位置",
     "action": "定位",
-    "href": "ordinary/position-pair.html",
+    "href": "renjiao/position-pair.html",
     "desc": "用数对（列, 行）精确定位一个点——先列后行，(2,3)≠(3,2)。",
     "done": "2026-07-08"
   },
@@ -754,7 +754,7 @@
     "volume": "上册",
     "unit": "小数除法",
     "action": "变换",
-    "href": "ordinary/dec-div.html",
+    "href": "renjiao/dec-div.html",
     "desc": "除数是小数怎么办？两个小数点一起右移，把它变成整数来除。",
     "done": "2026-07-08"
   },
@@ -765,7 +765,7 @@
     "volume": "上册",
     "unit": "可能性",
     "action": "对应",
-    "href": "ordinary/probability.html",
+    "href": "renjiao/probability.html",
     "desc": "一定、可能、不可能——摸球调数量，看可能性怎么变大变小。",
     "done": "2026-07-08"
   },
@@ -776,7 +776,7 @@
     "volume": "上册",
     "unit": "简易方程",
     "action": "变换",
-    "href": "ordinary/equation.html",
+    "href": "renjiao/equation.html",
     "desc": "把方程看成天平：两边一起加减、一起分，把 x 单独留下来。",
     "done": "2026-07-08"
   },
@@ -787,7 +787,7 @@
     "volume": "上册",
     "unit": "多边形的面积",
     "action": "变换",
-    "href": "ordinary/polygon-area.html",
+    "href": "renjiao/polygon-area.html",
     "desc": "剪一剪、拼一拼——平行四边形、三角形、梯形的面积公式是这么来的。",
     "done": "2026-07-08"
   },
@@ -798,7 +798,7 @@
     "volume": "上册",
     "unit": "数学广角—植树问题",
     "action": "对应",
-    "href": "ordinary/plant-tree.html",
+    "href": "renjiao/plant-tree.html",
     "desc": "两端都种为什么要+1？间隔数和棵数差一个——数点和数段不一样。",
     "done": "2026-07-08"
   },
@@ -809,7 +809,7 @@
     "volume": "下册",
     "unit": "观察物体（三）",
     "action": "变换",
-    "href": "ordinary/observe-3.html",
+    "href": "renjiao/observe-3.html",
     "desc": "反过来：给你前面和上面看到的形状，你能把小方块搭出来吗？",
     "done": "2026-07-08"
   },
@@ -820,7 +820,7 @@
     "volume": "下册",
     "unit": "因数与倍数",
     "action": "分类",
-    "href": "ordinary/factor-multiple.html",
+    "href": "renjiao/factor-multiple.html",
     "desc": "因数成对出现（摆长方形）；2/3/5的倍数特征；质数与合数。",
     "done": "2026-07-08"
   },
@@ -831,7 +831,7 @@
     "volume": "下册",
     "unit": "长方体和正方体",
     "action": "变换",
-    "href": "ordinary/cuboid.html",
+    "href": "renjiao/cuboid.html",
     "desc": "展开成平面看表面积、用小方块填满看体积——公式是这么来的。",
     "done": "2026-07-08"
   },
@@ -842,7 +842,7 @@
     "volume": "下册",
     "unit": "分数的意义和性质",
     "action": "变换",
-    "href": "ordinary/frac-meaning.html",
+    "href": "renjiao/frac-meaning.html",
     "desc": "分数就是除法；分子分母同乘同除大小不变——约分通分靠的就是它。",
     "done": "2026-07-08"
   },
@@ -853,7 +853,7 @@
     "volume": "下册",
     "unit": "图形的运动（三）",
     "action": "变换",
-    "href": "ordinary/motion-3.html",
+    "href": "renjiao/motion-3.html",
     "desc": "旋转三要素：中心、方向、角度——每个点绕中心转相同角度、距离不变。",
     "done": "2026-07-08"
   },
@@ -864,7 +864,7 @@
     "volume": "下册",
     "unit": "分数的加法和减法",
     "action": "变换",
-    "href": "ordinary/frac-addsub.html",
+    "href": "renjiao/frac-addsub.html",
     "desc": "异分母为什么不能直接加？格子不一样大——先通分变成一样大再合。",
     "done": "2026-07-08"
   },
@@ -875,7 +875,7 @@
     "volume": "下册",
     "unit": "折线统计图",
     "action": "对应",
-    "href": "ordinary/line-chart.html",
+    "href": "renjiao/line-chart.html",
     "desc": "折线看的是趋势：哪段在升、哪段在降、最高最低在哪。",
     "done": "2026-07-08"
   },
@@ -886,7 +886,7 @@
     "volume": "下册",
     "unit": "数学广角—打电话",
     "action": "对应",
-    "href": "ordinary/phone-call.html",
+    "href": "renjiao/phone-call.html",
     "desc": "怎样最快通知全班？每分钟知道的人翻倍，比一个个打快得多。",
     "done": "2026-07-08"
   },
@@ -897,7 +897,7 @@
     "volume": "上册",
     "unit": "分数乘法",
     "action": "变换",
-    "href": "ordinary/frac-mul.html",
+    "href": "renjiao/frac-mul.html",
     "desc": "3/4的2/3是多少？取一部分的一部分——面积一重叠就看出来了。",
     "done": "2026-07-08"
   },
@@ -908,7 +908,7 @@
     "volume": "上册",
     "unit": "位置与方向（二）",
     "action": "定位",
-    "href": "ordinary/position-dir-2.html",
+    "href": "renjiao/position-dir-2.html",
     "desc": "北偏东30°、5千米——用方向加角度加距离，精确定位一个点。",
     "done": "2026-07-08"
   },
@@ -919,7 +919,7 @@
     "volume": "上册",
     "unit": "分数除法",
     "action": "变换",
-    "href": "ordinary/frac-div.html",
+    "href": "renjiao/frac-div.html",
     "desc": "除以一个数为什么等于乘它的倒数？数一数“里面有几个”就懂了。",
     "done": "2026-07-08"
   },
@@ -930,7 +930,7 @@
     "volume": "上册",
     "unit": "比",
     "action": "分类",
-    "href": "ordinary/ratio.html",
+    "href": "renjiao/ratio.html",
     "desc": "比的化简（同乘同除不变）和按比分配——把总量分成几份。",
     "done": "2026-07-08"
   },
@@ -941,9 +941,20 @@
     "volume": "上册",
     "unit": "圆",
     "action": "变换",
-    "href": "ordinary/circle.html",
+    "href": "renjiao/circle.html",
     "desc": "滚一圈看π是怎么来的；把圆切碎拼成长方形，面积就是πr²。",
     "done": "2026-07-08"
+  },
+  {
+    "id": "percent-1",
+    "title": "百分数（一）",
+    "grade": "六年级",
+    "volume": "上册",
+    "unit": "百分数（一）",
+    "action": "对应",
+    "href": "renjiao/percent-1.html",
+    "desc": "百分数表示一个数是另一个数的百分之几，分母固定是 100；它和小数、分数可以互相改写。",
+    "done": "2026-12-30"
   },
   {
     "id": "pie-chart",
@@ -952,7 +963,7 @@
     "volume": "上册",
     "unit": "扇形统计图",
     "action": "对应",
-    "href": "ordinary/pie-chart.html",
+    "href": "renjiao/pie-chart.html",
     "desc": "整个圆是100%=360°；每一类占多少，扇形就有多大。",
     "done": "2026-07-08"
   },
@@ -963,7 +974,7 @@
     "volume": "上册",
     "unit": "数学广角—数与形",
     "action": "变换",
-    "href": "ordinary/num-shape.html",
+    "href": "renjiao/num-shape.html",
     "desc": "1+3+5+…为什么正好是平方数？点子一摆成正方形就看见了。",
     "done": "2026-07-08"
   },
@@ -974,7 +985,7 @@
     "volume": "下册",
     "unit": "负数",
     "action": "定位",
-    "href": "ordinary/negative.html",
+    "href": "renjiao/negative.html",
     "desc": "0的左边是负数——越往左越小，-1比-3大；温度、海拔都用得上。",
     "done": "2026-07-08"
   },
@@ -985,7 +996,7 @@
     "volume": "下册",
     "unit": "百分数（二）",
     "action": "对应",
-    "href": "ordinary/percent-2.html",
+    "href": "renjiao/percent-2.html",
     "desc": "打折、成数、税率、利息——其实都是“基数 × 百分率”。",
     "done": "2026-07-08"
   },
@@ -996,7 +1007,7 @@
     "volume": "下册",
     "unit": "圆柱与圆锥",
     "action": "变换",
-    "href": "ordinary/cylinder-cone.html",
+    "href": "renjiao/cylinder-cone.html",
     "desc": "圆柱侧面展开是长方形；圆锥体积是等底等高圆柱的1/3——灌3次正好满。",
     "done": "2026-07-08"
   },
@@ -1007,7 +1018,7 @@
     "volume": "下册",
     "unit": "比例",
     "action": "变换",
-    "href": "ordinary/proportion.html",
+    "href": "renjiao/proportion.html",
     "desc": "两个比相等就是比例（交叉相乘）；正比例是直线、反比例是曲线。",
     "done": "2026-07-08"
   },
@@ -1018,7 +1029,7 @@
     "volume": "下册",
     "unit": "数学广角—鸽巢问题",
     "action": "对应",
-    "href": "ordinary/pigeonhole.html",
+    "href": "renjiao/pigeonhole.html",
     "desc": "鸽子比巢多，怎么放都总有一个巢挤了2只——这就是抽屉原理。",
     "done": "2026-07-08"
   }

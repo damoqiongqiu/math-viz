@@ -66,7 +66,7 @@ function buildConfig(modeKey: string): SnapConfig | null {
     if (list.length) attached.set(screen, [...(attached.get(screen) ?? []), ...list]);
   };
 
-  if (pageId === "app:home") {
+  if (pageId === "app:home" || pageId.startsWith("app:home:")) {
     const hero = document.querySelector<HTMLElement>(".catalog-hero");
     const workspace = document.querySelector<HTMLElement>(".catalog-workspace");
     const footer = document.querySelector<HTMLElement>(".site-footer");
@@ -95,7 +95,7 @@ function buildConfig(modeKey: string): SnapConfig | null {
     };
   }
 
-  if (pageId.startsWith("ordinary/")) {
+  if (pageId.startsWith("renjiao/") || pageId.startsWith("sujiao/")) {
     const shell = root.querySelector<HTMLElement>(".lesson-shell");
     if (!shell) return null;
     const hero = shell.querySelector<HTMLElement>(".lesson-hero");
@@ -111,11 +111,12 @@ function buildConfig(modeKey: string): SnapConfig | null {
     const toolbar = root.querySelector<HTMLElement>(".wrap > .toolbar");
     const main = root.querySelector<HTMLElement>(".wrap > main, main");
     const footer = root.querySelector<HTMLElement>(".wrap > footer, footer");
-    const sections = main ? Array.from(main.children).filter((el): el is HTMLElement => el instanceof HTMLElement && el.tagName === "SECTION" && visible(el)) : [];
-    const screens = [header, ...sections].filter((el): el is HTMLElement => visible(el));
-    if (!screens.length) return null;
-    attach(screens[0] ?? null, toolbar);
-    attach(screens[screens.length - 1] ?? null, footer);
+    if (!header || !main) return null;
+    // 与思维训练营大厅一致：首屏 = 课头 + 筛选工具栏；第二屏 = 固定视口高度、内部滚动的专题库（大卡片按能力层排列）
+    const screens = [header, main];
+    attach(header, toolbar);
+    attach(main, footer);
+    scrollScreens.add(main);
     return { mode: "boost-hub", screens, attached, topbar: null, scrollScreens };
   }
 
@@ -140,9 +141,21 @@ function buildConfig(modeKey: string): SnapConfig | null {
   if (pageId.startsWith("boost/")) {
     const main = root.querySelector<HTMLElement>("main");
     if (!main) return null;
-    const screens = collectMainSections(main);
-    if (!screens.length) return null;
-    attach(screens[screens.length - 1] ?? null, root.querySelector<HTMLElement>("footer"));
+    const sections = collectMainSections(main);
+    if (!sections.length) return null;
+    const footer = root.querySelector<HTMLElement>("footer");
+    // 末尾“一句话带走 / 本页小结”通常只有一两行：不单独占一屏，与上一屏（练习）和页脚合并成收尾屏。
+    const lastSection = sections[sections.length - 1];
+    const isSummary =
+      sections.length > 1 &&
+      !!lastSection &&
+      (lastSection.tagName === "SUMMARY" ||
+        lastSection.classList.contains("summary") ||
+        lastSection.classList.contains("summary-strip"));
+    const screens = isSummary ? sections.slice(0, -1) : sections;
+    const tail = screens[screens.length - 1] ?? null;
+    if (isSummary && lastSection) attach(tail, lastSection);
+    attach(tail, footer);
     return { mode: "boost", screens, attached, topbar: findStickyTopbar(root), scrollScreens };
   }
 
@@ -193,6 +206,7 @@ function initPageSnap(modeKey: string): () => void {
       screen.style.removeProperty("margin-bottom");
       screen.style.removeProperty("transform");
       screen.style.removeProperty("transform-origin");
+      screen.style.removeProperty("padding-top");
       screen.classList.remove("snap-screen-scaled");
     }
   };
@@ -208,8 +222,17 @@ function initPageSnap(modeKey: string): () => void {
     if (actual <= allotted + 2) return;
     const local: HTMLElement[] = [];
 
-    // 普通区：优先压缩实验模型画布（保持标题与控制文字原始字号）
-    if (config.mode === "lesson") {
+    // 单栏窄屏（≤900px：主流大屏手机与平板竖屏）：课程页 / 实验台 / 首页不缩小整屏、也不压缩模型画布，
+    // 改为自然高度 + 接近吸附（page-snap-soft），保持正文字号与触控尺寸；桌面与横屏平板仍按整屏缩放。
+    const narrowSingleColumn = window.innerWidth <= 900;
+    const narrowMode =
+      narrowSingleColumn &&
+      (config.mode === "lesson" || config.mode === "boost" || config.mode === "lab" || config.mode === "home");
+    const boostNarrow = config.mode === "boost" && window.innerWidth < 960;
+    const allowInnerZoom = !narrowMode;
+
+    // 人教版/苏教版课程页：优先压缩实验模型画布（保持标题与控制文字原始字号）
+    if (config.mode === "lesson" && allowInnerZoom) {
       const canvas = screen.querySelector<HTMLElement>(".stage-canvas");
       if (canvas) {
         const ch = canvas.getBoundingClientRect().height;
@@ -236,11 +259,38 @@ function initPageSnap(modeKey: string): () => void {
       }
     }
 
+    // 拔高专题页：内容偏高时优先略缩实验台/练习区，保留课头与说明文字原始字号
+    if (config.mode === "boost" && !boostNarrow && allowInnerZoom) {
+      const blocks = [
+        screen.querySelector<HTMLElement>(".lab"),
+        screen.querySelector<HTMLElement>(".practice"),
+        screen.querySelector<HTMLElement>(".hero-field, .hero-tool, .demo, .pack")
+      ];
+      for (const block of blocks) {
+        if (!block || actual <= allotted + 2) continue;
+        const bh = block.getBoundingClientRect().height;
+        if (bh < 180) continue;
+        const need = actual - allotted;
+        const factor = Math.max(0.78, Math.min(1, (bh - need - 4) / bh));
+        if (factor < 0.995) {
+          block.style.setProperty("zoom", factor.toFixed(3));
+          local.push(block);
+          actual = screen.getBoundingClientRect().height;
+        }
+      }
+    }
+
     // 兜底：对整个屏做等比缩放并收回占位高度（按 transform 缩放不会触发内部重新换行）
-    if (actual > allotted + 2 && actual > 0) {
+    if (!narrowMode && !boostNarrow && actual > allotted + 2 && actual > 0) {
       const minZoom = config.mode === "lesson" ? 0.74 : config.mode === "boost" ? 0.72 : 0.78;
+      // 拔高页进入整屏缩放前先撤销内层实验台的 zoom，避免同一屏被缩放两次导致文字过小
+      if (config.mode === "boost" && local.length > 0) {
+        for (const el of local) el.style.removeProperty("zoom");
+        local.length = 0;
+        actual = screen.getBoundingClientRect().height;
+      }
       const raw = (allotted - 2) / actual;
-      if (raw >= minZoom) {
+      if (actual > allotted + 2 && raw >= minZoom) {
         const layoutH = Math.ceil(allotted / raw);
         screen.style.setProperty("min-height", "0");
         screen.style.setProperty("height", `${layoutH}px`);
@@ -281,6 +331,20 @@ function initPageSnap(modeKey: string): () => void {
     }
 
     const vh = window.innerHeight;
+
+    // 拔高大厅：把课头标题区与筛选工具栏视为一个整体，在首屏垂直居中（避免两者之间出现大片空白）
+    if (config.mode === "boost-hub" && screens[0]) {
+      const first = screens[0];
+      first.style.removeProperty("padding-top");
+      const cs = getComputedStyle(first);
+      const padTop = parseFloat(cs.paddingTop) || 0;
+      const padBottom = parseFloat(cs.paddingBottom) || 0;
+      const contentH = first.getBoundingClientRect().height - padTop - padBottom;
+      const extraH = extraOf(first);
+      const room = vh - topbarH - extraH - contentH - padBottom;
+      first.style.paddingTop = `${Math.max(Math.ceil(padTop), Math.floor(room / 2))}px`;
+    }
+
     for (const screen of screens) {
       if (scrollScreens.has(screen)) continue;
       const allotted = vh - topbarH - extraOf(screen);
