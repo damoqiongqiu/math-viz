@@ -11,9 +11,11 @@ const pfA=$('#pfA'),pfB=$('#pfB'),pfMeet=$('#pfMeet');
 // track geometry: 甲起点 3%, 乙起点 97% (train right edge). meeting fraction from A.
 function place(f){ // f = fraction of distance from A (0..1)
   const min=4,max=96;const x=min+(max-min)*f;
-  pfA.style.left=x-8+'%';
-  pfB.style.right=(100-x)-8+'%';
-  pfMeet.style.left=x+'%';
+  const field=$('.playfield'),W=field?field.clientWidth:1,w=pfA.offsetWidth||58;
+  const xPx=Math.max(w,Math.min(W-w,W*x/100));
+  pfA.style.left=(xPx-w)+'px';
+  pfB.style.right='auto';pfB.style.left=xPx+'px';
+  pfMeet.style.left=(xPx/W*100)+'%';
 }
 function render(){
   const D=+cD.value,A=+cA.value,B=+cB.value,X=+cX.value,sum=A+B;
@@ -61,8 +63,10 @@ function render(){
     // animate: show them having crossed, offset by X
     const off=Math.min(0.42,(apart/D)/2);
     place(0.5); // draw meeting center then nudge apart
-    pfA.style.left=(50+off*90)+'%';
-    pfB.style.right=(50-off*90)+'%';
+    const field=$('.playfield'),W=field?field.clientWidth:1,w=pfA.offsetWidth||58;
+    const center=Math.max(w,Math.min(W-w,W*0.5)),sep=Math.max(0,Math.min(W-2*w,off*0.9*W));
+    pfA.style.left=Math.min(W-w,center+sep)+'px';
+    pfB.style.right='auto';pfB.style.left=Math.max(0,center-sep-w)+'px';
   }
   $('#hint').textContent=hint;$('#expr').textContent=expr;$('#result').innerHTML=res;
   pfMeet.classList.toggle('on',mode!=='pass');
