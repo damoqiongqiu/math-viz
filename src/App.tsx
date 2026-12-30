@@ -5,10 +5,13 @@ import { AppHeader } from "./components/AppHeader";
 import { CatalogPage } from "./components/CatalogPage";
 import { LabPage } from "./components/LabPage";
 import { useHashRoute } from "./hooks/useHashRoute";
+import { usePageSnap } from "./components/content/page-snap";
 
 export default function App() {
   const route = useHashRoute();
   const isLab = route === "/lab";
+
+  usePageSnap(isLab ? "app:lab" : "app:home");
 
   return (
     <div className="app-frame">

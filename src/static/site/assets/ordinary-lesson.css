@@ -254,8 +254,8 @@ button:focus-visible,input:focus-visible{outline:3px solid rgba(57,125,166,.3);o
 .table-merge-workbench{width:100%;display:grid;grid-template-columns:.8fr 1.2fr;gap:14px}.single-table-sources{display:grid;gap:10px}.single-source-table{display:grid;grid-template-columns:1fr;gap:4px;padding:10px;border:2px solid var(--green);background:#edf3e7}.single-source-table button{padding:8px;border:1px solid var(--line);background:white;color:var(--forest);cursor:pointer}.single-source-table button.current{border-color:var(--gold);background:#fff1c9}.single-source-table button.moved{opacity:.45}.merged-table-preview{display:grid;grid-template-columns:repeat(4,1fr);align-content:start;border:2px solid var(--forest)}.merged-table-preview>*{min-height:48px;display:grid;place-items:center;padding:6px;border:1px solid var(--line);font-style:normal}.merged-table-preview span,.merged-table-preview b{background:var(--forest);color:white}
 @media(max-width:700px){.table-merge-workbench{grid-template-columns:1fr}.solid-sort-bins{grid-template-columns:1fr 1fr}.quarter-clock{width:210px}.parentheses-workbench{padding:18px}.decimal-check-chain button{grid-template-columns:1fr}}
 
-/* 平板（iPad 竖屏 / 横屏）响应式：实验台先单列铺开，保证右/下方模型有足够操作宽度 */
-@media (max-width:1080px){
+/* 平板响应式：窄屏（≤900px，含 iPad 竖屏）实验台单列铺开；1024 横屏保留两列以免单屏过高 */
+@media (max-width:900px){
   .lab-grid{grid-template-columns:1fr}
 }
 @media (max-width:900px){

@@ -36,9 +36,14 @@ class PageManifestPlugin {
             compilation.errors.push(new Error("找不到 page-runtime 入口产物"));
             return;
           }
+          const runtimeCss = runtimeFiles.filter(filename => filename.endsWith(".css"));
 
           for (const page of this.manifest.pages) {
-            const scriptPath = path.posix.relative(path.posix.dirname(page.outputPath), runtimeEntry);
+            const pageDir = path.posix.dirname(page.outputPath);
+            const scriptPath = path.posix.relative(pageDir, runtimeEntry);
+            const cssLinks = runtimeCss
+              .map(filename => `<link rel="stylesheet" href="${escapeHtml(path.posix.relative(pageDir, filename))}">`)
+              .join("");
             const html = [
               "<!doctype html>",
               '<html lang="zh-CN">',
@@ -48,6 +53,7 @@ class PageManifestPlugin {
               `<meta name="description" content="${escapeHtml(page.description)}">`,
               `<title>${escapeHtml(page.title)}</title>`,
               '<style id="react-page-root-style">#root,.page-root{display:contents}</style>',
+              cssLinks,
               `<script defer src="${escapeHtml(scriptPath)}"></script>`,
               "</head>",
               "<body>",

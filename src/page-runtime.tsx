@@ -3,6 +3,7 @@
  */
 import { createRoot } from "react-dom/client";
 import type { ReactNode } from "react";
+import { usePageSnap } from "./components/content/page-snap";
 
 declare let __webpack_public_path__: string;
 
@@ -23,7 +24,13 @@ async function boot() {
     `./pages/${pageId}.tsx`
   );
   const Page = module.default as () => ReactNode;
-  createRoot(container).render(<Page />);
+  createRoot(container).render(<PageHost Page={Page} pageId={pageId} />);
+}
+
+/** 在页面挂载完成后接入整屏滚动，所有内容页与手写 React 页面共用同一套逻辑。 */
+function PageHost({ Page, pageId }: { Page: () => ReactNode; pageId: string }) {
+  usePageSnap(pageId);
+  return <Page />;
 }
 
 void boot();
