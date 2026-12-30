@@ -135,6 +135,7 @@ export function resolvePageAsset(sourcePath, reference) {
   const cleanReference = decodeURIComponent(reference.split(/[?#]/)[0]);
   const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(sourcePath), cleanReference));
   if (resolved === "catalog.html") return path.join(projectRoot, "src/catalog-entry.html");
+  if (resolved === "index.html") return path.join(projectRoot, "src/index.html");
   return path.join(projectRoot, "src/static/site", resolved);
 }
 

@@ -80,7 +80,7 @@ export function OrdinaryLessonLayout({
   children,
   footerMemory,
   footerMeta,
-  backHref = "../catalog.html"
+  backHref = "../index.html"
 }: OrdinaryLessonLayoutProps) {
   return (
     <div

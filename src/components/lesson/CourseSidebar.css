@@ -82,8 +82,10 @@
 }
 
 .math-side-home::before {
+  flex: 0 0 auto;
   width: 10px;
   height: 10px;
+  margin-right: 14px;
   border-radius: 50%;
   background: #d9613b;
   box-shadow: 14px 0 0 #3f78b5;

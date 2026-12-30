@@ -88,7 +88,7 @@ export function CourseSidebar({ currentId }: CourseSidebarProps) {
       >
         <div className="math-side-head">
           <div className="math-side-top">
-            <a className="math-side-home" href="../catalog.html">
+            <a className="math-side-home" href="../index.html">
               总目录
             </a>
             <span className="math-side-count">{catalog.length}</span>

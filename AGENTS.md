@@ -163,7 +163,7 @@ src/
 ### 5.5 数据与链接约定
 
 - 普通区顺序唯一来源是 `src/data/catalog.json`；`href` 为 `ordinary/<id>.html`。首页 `CatalogPage` 与课程侧栏 `CourseSidebar` 都从该文件取数据，`CourseSidebar` 内部把链接转成同目录 basename。
-- 页面内链使用相对路径（同级页面 `hub.html`、`sum-multiple-problems.html`；总目录 `../catalog.html`）；资源路径相对页面目录（`../assets/...`、`assets/<slug>/...`）。
+- 页面内链使用相对路径（同级页面 `hub.html`、`sum-multiple-problems.html`；首页 `../index.html`）；资源路径相对页面目录（`../assets/...`、`assets/<slug>/...`）。
 - `boost-practice-coach.js` 的 `clues` 以**页面文件名**为键（76 个），与 `boost/<slug>.html` 一一对应；改名必须同步。
 - 拔高大厅与游戏大厅的链接映射分别在 `src/content/behaviors/boost/page-001-0.ts`、`src/content/behaviors/games/page-003-0.ts`；改名必须同步。
 - 学习进度统一由 `src/data/learning-progress.ts` 负责（localStorage 键 `math-viz:last-lesson`，旧键 `math-viz:last-react-lesson` 仅读取兼容）：内容树页面由 `ContentLessonPage` 的 `useEffect` 记录，手写普通页由 `CourseLessonLayout` 记录，手写拔高页 `page-026` 自行调用 `rememberLesson`；新增页面必须接入同一套记录，不要另建存储键。

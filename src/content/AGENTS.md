@@ -65,7 +65,7 @@ export function run(): void {
 - 保留 `export const page` 与首个 `{` / 末尾 `}` 的 JSON 可解析结构（`scripts/lib/page-source.mjs` 通过查找 `export const page` 后首个 `{` 到最后一个 `}` 做 `JSON.parse`）。不要在对象前后插入其他 `{}` 内容。
 - 内容树文本保留原空白；节点数组的 `[tag, attrs, children?]` 结构不可改成其他形态。
 - 属性值统一为字符串；布尔属性（如 `hidden`）以 `""` 表示存在；`value` 在表单标签上由渲染层转成 `defaultValue`，不要改成 React 受控写法。
-- `content` 中的链接/资源路径必须是相对页面目录的英文 ASCII 路径（`../catalog.html`、`hub.html`、`../assets/xxx.css`、`assets/<slug>/...`）。
+- `content` 中的链接/资源路径必须是相对页面目录的英文 ASCII 路径（`../index.html`、`hub.html`、`../assets/xxx.css`、`assets/<slug>/...`）。
 
 ### 2.2 行为模块与标记
 

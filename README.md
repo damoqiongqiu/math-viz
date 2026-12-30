@@ -49,7 +49,7 @@
 ### 2.2 英文工程路径
 
 - 目录、文件名、页面 URL 与资源路径全部为英文 slug（小写字母、数字、连字符）。
-- 页面 URL：`ordinary/<catalog-id>.html`、`boost/<english-topic>.html`、`games/<english-game>.html`；总目录入口为 `catalog.html`，首页为 `index.html`。
+- 页面 URL：`ordinary/<catalog-id>.html`、`boost/<english-topic>.html`、`games/<english-game>.html`；首页为 `index.html`（站内「返回目录」直接链接 `../index.html`，不再经过跳转页）；`catalog.html` 仅作为兼容入口保留并跳转首页。
 - 源码与静态资源不含任何非 ASCII 路径；`tests/lessons/content-pages.test.mjs` 与 `npm run verify:pages` 会拦截新增的非英文路径。
 
 ### 2.3 组件复用与统一交互

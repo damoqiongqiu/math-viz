@@ -2,14 +2,50 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="refresh" content="0; url=./index.html" />
     <title>看得见的数学</title>
-  </head>
-  <body>
-    <p>正在打开新的学习目录……</p>
-    <p><a href="./index.html">进入看得见的数学</a></p>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        background: #f4eddd;
+        color: #20384a;
+        font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+      .redirect {
+        display: grid;
+        gap: 10px;
+        justify-items: center;
+        padding: 24px;
+        text-align: center;
+      }
+      .redirect b {
+        font-size: 1.35rem;
+      }
+      .redirect span {
+        color: #61707b;
+      }
+      .redirect a {
+        color: #d9653d;
+        font-weight: 800;
+        text-decoration: none;
+      }
+    </style>
     <script>
       window.location.replace("./index.html" + window.location.hash);
     </script>
+  </head>
+  <body>
+    <div class="redirect">
+      <b>看得见的数学</b>
+      <span>正在打开学习目录……</span>
+      <a href="./index.html">没有自动跳转？点这里进入</a>
+    </div>
   </body>
 </html>
