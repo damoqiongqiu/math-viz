@@ -84,7 +84,7 @@ node -v && npm -v   # v24.22.1 / 11.19.1
 
 ```text
 src/
-  App.tsx / main.tsx           新应用（首页目录 + #/lab 实验台）
+  App.tsx / main.tsx           新应用（首页落地页 + #/lab 实验台）
   page-runtime.tsx           312 页按 #root[data-page-id] 懒加载的 React 入口
   components/
     content/                   内容树运行时（ContentNodes / ContentLessonPage / createContentPage / props / shared-scripts / content-page.css）
@@ -178,9 +178,10 @@ src/
 ### 5.4 样式与响应式
 
 - 新应用样式在 `src/styles/app.css`；课程共享样式在 `src/components/lesson/*.css`；人教版公共样式在 `src/static/site/assets/*.css`（随站点发布，页面通过 `styleLinks` 引用，注意顺序 `renjiao-lesson.css` 在前）。
+- 首页 `index.html` 已精简为单屏落地页（`CatalogPage` 只渲染 `.catalog-hero`：搜索框 + 其正下方【开始学习】按钮 + 右侧学习入口卡片；旧「按年级找课」`.catalog-workspace`/`.grade-rail`/`.grade-collapse`/`.topic-link` 的 DOM 与全部样式已删除，不要恢复）。【开始学习】是 `<a class="hero-start">`，`href` 为当前版本目录页，输入关键词时带 `?q=<关键词>`；`CourseCatalogPage` 的 `initialQuery()` 读取 `?q=` 预填搜索框。`page-snap.ts` 的 home 分支只挂 `[.catalog-hero]` 并把 `.site-footer` 作为 attached。
 - 课程详情页不再挂载左侧目录侧栏（`CourseSidebar` 及其 CSS 已移除）；课程目录由独立目录页 `renjiao/catalog.html`、`sujiao/catalog.html` 承担（共享组件 `CourseCatalogPage` + `CourseCatalogPage.css`），详情页统一用 `<a class="back-link" href="catalog.html">` 返回目录，并在底部由共享组件 `CoursePager` 提供上一课/下一课/查看完整目录；目录数据只在 `src/data/catalog.json` 与 `src/data/catalog-sujiao.json` 维护。
 - 课程详情页【返回目录】在整屏滚动下固定浮动于视口左上角：`page-snap.css` 中 `html[data-page-snap="lesson"] .lesson-shell > .back-link` 为 `position: fixed; top: 8px; left: max(20px, calc((100% - 1120px) / 2))`（≤780px 为 14px；`pointer: coarse` 下热区 44px 且 `top: 2px`，底边仍 ≤46px），章节屏 `.snap-screen.lesson-section` 顶部预留 `clamp(50px, 5.8vh, 60px)`、底部 0 以免按钮压住章节标题；该预留不要随意加大——`fitScreen` 在三关屏会优先轻缩 `.challenge-grid`（下限 0.86）而不是整屏 `transform` 缩放，1024×768 触屏页必须保持 `scaled=0`。拔高大厅的 `.back-link` 有意保持随首屏滚走，不要一并改成 fixed。
-- 响应式断点：`1023px`（顶栏版本按钮带当前版本徽标后提前收起桌面导航进抽屉；`1024px` 起保持完整桌面导航）、`1080px`（`.lab-grid` 单列、首页 `.topic-grid` auto-fit）、`900px`（课头/三关单列；`page-snap.ts` 的 `fitScreen` 在 `≤900px` 关闭整屏缩放与舞台内层 zoom，改用内容自然高度的 `page-snap-soft`）、`760px`（独立目录页单列卡片、首页年级筛选）、`600px` / `520px` / `480px`（手机细化）。
+- 响应式断点：`1023px`（顶栏版本按钮带当前版本徽标后提前收起桌面导航进抽屉；`1024px` 起保持完整桌面导航）、`1080px`（`.lab-grid` 单列）、`900px`（课头/三关单列；`page-snap.ts` 的 `fitScreen` 在 `≤900px` 关闭整屏缩放与舞台内层 zoom，改用内容自然高度的 `page-snap-soft`）、`760px`（独立目录页单列卡片）、`600px` / `520px` / `480px`（手机细化）。
 - 触屏增强写在 `page-snap.css` 的 `@media (pointer: coarse)`：课程/拔高页主要按钮与返回链接 ≥44px 热区、`range` 高度 44px、非 range 输入框 `font-size: 16px`（防 iOS 聚焦缩放）；规则只作用于 `html[data-page-snap="lesson"|"boost"|"boost-hub"]`，不要外溢到桌面。
 - 游戏页（`html[data-page-snap="game"]`）的窄屏修正集中在 `page-snap.css` 文末：肯肯 `.board` 宽度收进容器；推箱子 `.sokoban-app .levels` 按页内内联样式恢复为可换行胶囊按钮（旧 `sokoban-game.css` 的 6 列栅格/62px 星空上限会挤断名称并溢出 12 颗星，必须用更高特异性的 `html[data-page-snap="game"] .sokoban-app ...` 覆盖）；≤600px 推箱子 `--cell` 用 `calc((100vw - 80px - (var(--cols)-1)*2px)/var(--cols))`（卡片内宽是 `100vw - 80px`，不是旧公式的 `100vw - 48px`）。
 - 不要用 `overflow-x: hidden` 掩盖页面溢出；宽模型应在自身容器内自适应或滚动。iPad 主流视口 `768/820/1024/1180/1366` 与主流大屏手机 `360–430` 需保持页面横向溢出 0、无侧栏按钮遮挡、无非预期内部滚动、无文字裁切。改完任一断点必须三端（手机/平板/桌面）全站回归，禁止只测一端。
@@ -207,7 +208,7 @@ src/
 - **图标来源**：页面 UI 图标统一使用 npm 精确依赖 `@ant-design/icons@6.3.4`（已在 `dependencies` 与 `package-lock.json` 中）；禁止使用网络 CDN、远程图标字体（Font Awesome CDN、iconfont、Google Fonts 等）或在线 SVG。
 - **换库规则**：如确需 Font Awesome 等其它开源图标库，只能通过 npm 精确版本安装（如 `@fortawesome/free-solid-svg-icons`，由 `save-exact=true` 写入 `package.json` 并更新 `package-lock.json`），通过 `from "@fortawesome/..."` 在组件中 import；不得在 HTML/CSS 中引入远程字体链接。
 - **组件用法**：从 `@ant-design/icons` 按需 import 图标组件；纯装饰图标加 `aria-hidden="true"`，可点击按钮必须保留文字或 `aria-label`。图标尺寸随 CSS 字体大小或 `.anticon` 规则控制，避免用 emoji/Unicode 符号充当新 UI 图标（教学文案中原有 emoji 属课程内容，不在此限）。
-- **当前覆盖**：`AppHeader`、`CatalogPage`（年级图标映射 `GRADE_ICONS`）、`LabPage`、`CourseCatalogPage`/`CoursePager`（目录页与底部导航）、`QuizDeck` 星级、`LessonLayout` 页脚；`src/data/catalog.ts` 的 `mascot` emoji 字段已移除。
+- **当前覆盖**：`AppHeader`、`CatalogPage`（搜索框、【开始学习】箭头）、`LabPage`、`CourseCatalogPage`/`CoursePager`（目录页与底部导航）、`QuizDeck` 星级、`LessonLayout` 页脚；`src/data/catalog.ts` 的 `mascot` emoji 字段已移除。
 - **守卫**：`tests/lessons/content-pages.test.mjs` 的“图标与样式只使用 npm 模块”测试会校验 `@ant-design/icons` 精确版本与 lockfile 一致，并扫描 `src/` 禁止 `http(s)://` 资源引用或远程字体/CDN 地址。
 
 ## 6. 任务操作手册
@@ -274,7 +275,7 @@ src/
 ### 7.3 浏览器与 iPad 验收
 
 - 推荐在 `npm run build` 后用无头 Chromium（Playwright）加载 `dist/` 静态服务；至少覆盖视口：`768×1024`、`820×1180`、`1024×768`、`1024×1366`、`1180×820`、`1366×1024`、`1440×900`，外加 `390×844` 手机回归。
-- **端到端浏览器回归套件**：`tests/browser/`（Python Playwright，零新增 npm 依赖；说明见 `tests/browser/README.md`）。运行：`/Users/felix/.workbuddy/binaries/python/envs/default/bin/python3 tests/browser/run_regression.py`（支持 `--list` / `--only pages,home_lab,lessons,games,theme,audits` / `--base-url`）。用例集：`pages`（315 URL 冒烟+死链+标题/主题/三关卡片）、`home_lab`、`lessons`、`games`、`theme`、`audits`（315 页深色对比度 + 6 视口×315 页布局矩阵 + 电视遥控器）。改动样式/主题/交互后至少跑 `pages,theme,audits`，发布前跑全量；最近一次全量：6 组全绿、6,368 条断言通过。
+- **端到端浏览器回归套件**：`tests/browser/`（Python Playwright，零新增 npm 依赖；说明见 `tests/browser/README.md`）。运行：`/Users/felix/.workbuddy/binaries/python/envs/default/bin/python3 tests/browser/run_regression.py`（支持 `--list` / `--only pages,home_lab,lessons,games,theme,audits` / `--base-url`）。用例集：`pages`（315 URL 冒烟+死链+标题/主题/三关卡片）、`home_lab`、`lessons`、`games`、`theme`、`audits`（315 页深色对比度 + 6 视口×315 页布局矩阵 + 电视遥控器）。改动样式/主题/交互后至少跑 `pages,theme,audits`，发布前跑全量；最近一次全量：6 组全绿、6,372 条断言通过。
 - 每页检查：HTTP 200、无 console error / pageerror、页面横向溢出 `documentElement.scrollWidth - innerWidth ≤ 1`、无侧栏按钮遮挡课头/返回链接、无非预期内部滚动容器。
 - 重点页人工截图复核：`index.html`（目录卡片）、`index.html#/lab`、人教版手写页与内容树页各一、拔高大厅与专题、游戏大厅与代表游戏；参考 2026-12-30 的 iPad 审计结论（0 溢出、0 遮挡）。
 

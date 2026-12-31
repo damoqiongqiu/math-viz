@@ -1,4 +1,4 @@
-"""用例集 2：首页（人教/苏教目录、筛选、搜索、折叠、主题开关、学习进度、移动端抽屉）与实验台（ICE3 立方体 + ECharts 图表）。"""
+"""用例集 2：首页落地页（搜索 + 【开始学习】跳目录页、主题开关、学习进度、版本下拉、移动端抽屉）与实验台（ICE3 立方体 + ECharts 图表）。"""
 from __future__ import annotations
 
 import hashlib
@@ -41,7 +41,7 @@ def run(ctx: Any) -> None:
     base = ctx.base
 
     # ---------------- 首页目录与导航 ----------------
-    reporter.section("首页：目录/筛选/搜索/折叠/导航/版本徽标")
+    reporter.section("首页：落地页（搜索 + 【开始学习】跳目录页/旧目录区已删除/版本徽标）")
     context = H.new_context(browser, 1440, 900)
     page = context.new_page()
     errors = H.attach_error_collectors(page)
@@ -54,58 +54,57 @@ def run(ctx: Any) -> None:
     hero_kicker = page.locator(".hero-kicker").inner_text()
     reporter.check("小学数学" in hero_kicker and "人教版" in hero_kicker and "人教版小学数学" not in hero_kicker, "首页眉题不把整站写成『人教版小学数学』", hero_kicker)
     reporter.check_equal(page.locator(".site-footer").inner_text().count("人教版小学数学"), 0, "页脚不含『人教版小学数学』误导文案")
-    reporter.check_equal(page.locator(".grade-filter").count(), 7, "年级筛选胶囊 7 个（全部 + 6 个年级）")
-    reporter.check_equal(page.locator(".grade-filter.active").inner_text().split()[0], "一年级", "默认年级筛选为一年级")
 
-    # 年级切换
-    page.locator(".grade-filter", has_text="二年级").click()
-    page.wait_for_timeout(350)
-    reporter.check_equal(page.locator(".topic-link").count(), 17, "切换到二年级后显示 17 个知识点")
-    page.locator(".grade-filter", has_text="六年级").click()
-    page.wait_for_timeout(350)
-    reporter.check_equal(page.locator(".topic-link").count(), 13, "切换到六年级后显示 13 个知识点")
-    page.locator(".grade-filter", has_text="全部").click()
-    page.wait_for_timeout(400)
-    reporter.check_equal(page.locator(".topic-link").count(), 94, "全部年级共 94 个人教版知识点")
-    reporter.check_equal(page.locator(".ant-collapse-item").count(), 6, "全部视图展开 6 个年级分组")
-    headers = [h.inner_text().replace("\n", " ") for h in page.locator(".ant-collapse-header").all()]
-    reporter.check(all("找到" in text for text in headers) and len(headers) == 6, "年级分组标题包含知识点统计", str(headers[:2]))
+    # 旧首页课程浏览区已彻底删除：按年级找课侧栏、年级筛选、折叠分组与知识点卡片都不再存在
+    removed = page.evaluate(
+        "() => [...document.querySelectorAll('.catalog-workspace, .grade-rail, .grade-filter, .grade-collapse, .topic-link, .topic-grid, .catalog-empty, .catalog-all-link')].length"
+    )
+    reporter.check_equal(removed, 0, "旧首页课程浏览区（按年级找课 + 折叠课程列表）已从 DOM 彻底删除")
+    reporter.check_equal(page.locator(".catalog-workspace").count(), 0, "首页不再渲染 catalog-workspace 区域")
+    reporter.check_equal(page.locator(".hero-search input").count(), 1, "首页保留搜索框")
 
-    # 折叠
-    page.locator(".ant-collapse-header").first.click()
-    page.wait_for_timeout(350)
-    reporter.check_equal(page.locator(".ant-collapse-item-active").count(), 5, "点击分组标题可折叠该年级")
-    page.locator(".ant-collapse-header").first.click()
-    page.wait_for_timeout(300)
+    # 【开始学习】按钮位于搜索框下方，默认指向本版本目录页
+    start_btn = page.locator(".hero-start")
+    reporter.check_equal(start_btn.inner_text().strip(), "开始学习", "【开始学习】按钮文案")
+    reporter.check_equal(start_btn.get_attribute("href"), "renjiao/catalog.html", "【开始学习】默认指向 renjiao/catalog.html")
+    search_box = page.locator(".hero-search .ant-input-affix-wrapper").first.bounding_box()
+    start_box = start_btn.bounding_box()
+    reporter.check(
+        bool(search_box and start_box) and start_box["y"] >= search_box["y"] + search_box["height"] - 2 and abs(start_box["x"] - search_box["x"]) <= 4,
+        "【开始学习】按钮位于搜索框正下方",
+        f"search={search_box} start={start_box}",
+    )
+    reporter.check_equal(page.locator(".search-caption").inner_text().strip(), "94 个课内知识点已就绪", "默认说明展示人教版 94 个知识点")
 
-    # 搜索
+    # 搜索框输入关键词：按钮链接带 ?q=，点击后目录页预填搜索并筛出结果
     search = page.locator(".hero-search input").first
     search.fill("百分数")
-    page.wait_for_timeout(400)
-    reporter.check_equal(page.locator(".topic-link").count(), 2, "搜索『百分数』命中 2 个知识点（百分数一、百分数二）")
-    reporter.check("百分数" in page.locator(".topic-link").first.inner_text(), "搜索结果与关键词匹配")
-    search.fill("分数")
-    page.wait_for_timeout(400)
-    reporter.check(page.locator(".topic-link").count() >= 5, "搜索『分数』命中多个知识点", str(page.locator(".topic-link").count()))
-    search.fill("zzzz不存在")
-    page.wait_for_timeout(400)
-    workspace = page.locator(".catalog-workspace").inner_text()
-    reporter.check(page.locator(".topic-link").count() == 0 and "暂时没有找到" in workspace, "无结果时展示空态文案")
-    search.fill("")
     page.wait_for_timeout(350)
-    reporter.check(page.locator(".topic-link").count() >= 12, "清空搜索恢复目录列表")
+    reporter.check_equal(start_btn.get_attribute("href"), "renjiao/catalog.html?q=%E7%99%BE%E5%88%86%E6%95%B0", "输入关键词后【开始学习】链接带上 ?q= 关键词")
+    reporter.check("2 个相关知识点" in page.locator(".search-caption").inner_text(), "输入关键词后说明展示匹配数量（2 个）", page.locator(".search-caption").inner_text())
+    start_btn.click()
+    page.wait_for_timeout(700)
+    reporter.check("renjiao/catalog.html?q=" in page.url and "%E7%99%BE%E5%88%86%E6%95%B0" in page.url, "点击【开始学习】跳转到 renjiao/catalog.html 并携带关键词", page.url)
+    reporter.check_equal(page.locator(".cd-search input").input_value(), "百分数", "目录页搜索框预填首页带入的关键词")
+    reporter.check_equal(page.locator(".cd-card").count(), 2, "目录页按关键词筛出 2 张人教版卡片")
 
-    # 导航与入口
-    nav_hrefs = page.locator(".desktop-nav a[href]").evaluate_all("els => els.map(a => a.getAttribute('href'))") + page.locator(
-        ".desktop-nav button[href]"
-    ).evaluate_all("els => els.map(a => a.getAttribute('href'))")
+    # 无关键词直接点按钮 → 目录页完整 94 个知识点
+    page.goto(base + "index.html", wait_until="networkidle")
+    page.wait_for_timeout(450)
+    page.locator(".hero-start").click()
+    page.wait_for_timeout(700)
+    reporter.check(page.url.endswith("/renjiao/catalog.html"), "未输入关键词时【开始学习】直接进入 renjiao/catalog.html", page.url)
+    reporter.check_equal(page.locator(".cd-card").count(), 94, "目录页列出人教版 94 个知识点")
+
+    # 顶部导航与学习入口（学习入口卡片保留）
+    page.goto(base + "index.html", wait_until="networkidle")
+    page.wait_for_timeout(450)
     hrefs_attr = page.evaluate(
         "() => [...document.querySelectorAll('.header-end a, .header-end button')].map(e => e.getAttribute('href')).filter(Boolean)"
     )
     for expected_href in ("boost/hub.html", "games/hub.html", "#/lab"):
         reporter.check(expected_href in hrefs_attr, f"顶部导航入口 {expected_href} 存在", str(hrefs_attr))
     reporter.check_equal(page.locator(".desk-feature").get_attribute("href"), "renjiao/frac-intro.html", "默认学习入口指向『分数是什么』")
-    reporter.check_equal(page.locator(".catalog-all-link").get_attribute("href"), "renjiao/catalog.html", "人教版首页提供『查看完整目录』入口")
 
     # 苏教版路由（下拉菜单切换）
     page.locator(".desktop-nav button", has_text="小学数学").hover()
@@ -124,12 +123,24 @@ def run(ctx: Any) -> None:
     reporter.check("苏教版" in hero_text and "128" in hero_text, "苏教版首页展示 128 个知识点", hero_text[:60])
     sj_kicker = page.locator(".hero-kicker").inner_text()
     reporter.check("小学数学" in sj_kicker and "苏教版" in sj_kicker and "苏教版小学数学" not in sj_kicker, "苏教版首页眉题同样采用“小学数学 · 年级 · 版本”通用写法", sj_kicker)
-    page.locator(".grade-filter", has_text="全部").click()
-    page.wait_for_timeout(400)
-    reporter.check_equal(page.locator(".topic-link").count(), 128, "苏教版全部年级共 128 个知识点")
-    reporter.check_equal(page.locator(".catalog-all-link").get_attribute("href"), "sujiao/catalog.html", "苏教版首页提供独立课程目录入口")
-    sujiao_hrefs = page.locator(".topic-link").evaluate_all("els => els.map(a => a.getAttribute('href'))")
-    reporter.check(all(href.startswith("sujiao/") for href in sujiao_hrefs), "苏教版目录条目全部指向 sujiao/ 独立页面")
+    reporter.check_equal(page.locator(".hero-start").get_attribute("href"), "sujiao/catalog.html", "苏教版首页【开始学习】指向 sujiao/catalog.html")
+    reporter.check_equal(page.locator(".search-caption").inner_text().strip(), "128 个课内知识点已就绪", "苏教版首页说明展示 128 个知识点")
+    page.locator(".hero-start").click()
+    page.wait_for_timeout(700)
+    reporter.check(page.url.endswith("/sujiao/catalog.html"), "苏教版首页【开始学习】跳转到 sujiao/catalog.html", page.url)
+    reporter.check_equal(page.locator(".cd-card").count(), 128, "苏教版目录页列出 128 个知识点")
+
+    # 苏教版首页搜索框回车同样带关键词进入目录页
+    page.goto(base + "index.html#/sujiao", wait_until="networkidle")
+    page.wait_for_timeout(450)
+    sj_search = page.locator(".hero-search input").first
+    sj_search.fill("百分数")
+    page.wait_for_timeout(300)
+    sj_search.press("Enter")
+    page.wait_for_timeout(800)
+    reporter.check("sujiao/catalog.html?q=" in page.url and "%E7%99%BE%E5%88%86%E6%95%B0" in page.url, "首页搜索框回车带关键词进入苏教版目录页", page.url)
+    reporter.check_equal(page.locator(".cd-search input").input_value(), "百分数", "苏教版目录页预填回车带入的关键词")
+    reporter.check(page.locator(".cd-card").count() >= 1, "苏教版目录页按关键词筛出结果", str(page.locator(".cd-card").count()))
     reporter.check(not H.errors_of(errors), "首页交互过程无控制台错误", H.errors_of(errors))
     context.close()
 
