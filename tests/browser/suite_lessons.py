@@ -578,45 +578,21 @@ def run(ctx: Any) -> None:
     page.goto(base + "sujiao/sj-mixed-ops-2.html", wait_until="networkidle")
     page.wait_for_timeout(600)
     hist = page.evaluate(HIST_JS)
-    reporter.check(hist.get("has") and hist.get("snap") and hist.get("last"), "sj-mixed-ops-2 末尾增补数学小史整屏（多屏全部吸附，末屏为全页最后一屏）", str({k: hist.get(k) for k in ("has", "count", "snap", "last")}))
+    reporter.check(hist.get("has") and hist.get("snap") and hist.get("last") and hist.get("count") == 1, "sj-mixed-ops-2 末尾增补数学小史整屏（单屏吸附且为全页最后一屏）", str({k: hist.get(k) for k in ("has", "count", "snap", "last")}))
     reporter.check_equal(hist.get("kicker"), "数学小史", "小史屏带『数学小史』标签")
-    reporter.check_equal(hist.get("title"), "圆括号是怎么来的？", "括号主题第一屏标题")
+    reporter.check_equal(hist.get("title"), "圆括号是怎么来的？", "括号主题标题")
     paras = hist.get("paras", [])
-    reporter.check(len(paras) == 5 and all(len(p) <= 52 for p in paras), "第一屏正文拆成 5 段短段落（每段 ≤52 字）", str([len(p) for p in paras]))
+    reporter.check(len(paras) == 5 and all(len(p) <= 52 for p in paras), "正文拆成 5 段短段落（每段 ≤52 字）", str([len(p) for p in paras]))
     joined = " ".join(paras)
     reporter.check("1544" in joined and "1556" in joined and "塔尔塔利亚" in joined, "括号历史含 1544 年施蒂费尔、1556 年塔尔塔利亚等关键事实", joined[:80])
     reporter.check("先算括号" in joined, "小史说明圆括号用来表示先算括号里面")
-    reporter.check_equal(hist.get("imgs"), 1, "第一屏含 1 张维基共享资源历史图片（本地 assets/history/）")
-    reporter.check_equal(hist.get("imgSrc"), "../assets/history/parentheses.jpg", "括号小史第一屏使用本地化的塔尔塔利亚肖像 parentheses.jpg")
+    reporter.check_equal(hist.get("imgs"), 1, "小史屏含 1 张维基共享资源历史图片（本地 assets/history/）")
+    reporter.check_equal(hist.get("imgSrc"), "../assets/history/parentheses.jpg", "括号小史使用本地化的塔尔塔利亚肖像 parentheses.jpg")
     reporter.check_equal(hist.get("imgAlt"), "尼科洛·塔尔塔利亚肖像版画", "历史图片带中文 alt 描述")
     reporter.check(hist.get("imgLoaded"), "历史图片实际加载成功（naturalWidth > 0）")
     reporter.check("Rijksmuseum" in (hist.get("credit") or "") and "CC0" in (hist.get("credit") or ""), "历史图片显示作者与许可署名", str(hist.get("credit")))
     reporter.check(bool(hist.get("caption")) and "维基百科" in (hist.get("source") or ""), "插图有图注且正文标注维基百科资料来源", str(hist.get("source")))
-    screens = hist.get("screens", [])
-    reporter.check(
-        hist.get("count") == 2 and [s.get("title") for s in screens] == ["圆括号是怎么来的？", "括号家族为什么越来越大？"],
-        "多屏小史：括号主题拆成 2 屏（圆括号来历 + 括号家族）",
-        str([s.get("title") for s in screens]),
-    )
-    reporter.check(
-        hist.get("part") == "第 1 / 2 屏" and len(screens) == 2 and screens[1].get("part") == "第 2 / 2 屏",
-        "多屏小史显示『第 1 / 2 屏』『第 2 / 2 屏』进度标签",
-        f"{hist.get('part')} | {(screens[1].get('part') if len(screens) > 1 else '')}",
-    )
-    second_paras = screens[1].get("paras", []) if len(screens) > 1 else []
-    second_joined = " ".join(second_paras)
-    reporter.check(
-        len(screens) == 2 and 4 <= len(second_paras) <= 5 and all(len(p) <= 50 for p in second_paras) and "韦达" in second_joined and "花括号" in second_joined,
-        "括号第二屏讲韦达与花括号，4–5 段短段落（每段 ≤50 字）",
-        str([len(p) for p in second_paras]),
-    )
-    reporter.check(
-        len(screens) == 2
-        and all(s.get("imgs") == 1 and s.get("imgLoaded") and s.get("credit") and s.get("caption") and "维基百科" in (s.get("source") or "") for s in screens)
-        and screens[1].get("imgSrc") == "../assets/history/parentheses-2.jpg",
-        "每屏各有 1 张本地历史图片、图注、署名与维基百科来源（第二屏为韦达肖像）",
-        str([(s.get("imgSrc"), s.get("imgLoaded")) for s in screens]),
-    )
+    reporter.check(page.locator(".history-section").count() == 1 and page.locator(".history-part").count() == 0 and "括号家族" not in page.locator("main").inner_text(), "括号主题精简为 1 屏：不再出现超纲的括号家族第二屏与进度标签")
     page.evaluate("() => { const s = [...document.querySelectorAll('.history-section')].pop(); window.scrollTo({ top: s.getBoundingClientRect().top + scrollY, behavior: 'instant' }); }")
     page.wait_for_timeout(350)
     foot_fit = page.evaluate("""() => { const inView = sel => { const els = [...document.querySelectorAll(sel)]; if (!els.length) return false; const el = els[els.length - 1]; const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 2; }; return { foot: inView('.lesson-footer'), pager: inView('.lesson-pager'), history: inView('.history-section') }; }""")
@@ -630,6 +606,12 @@ def run(ctx: Any) -> None:
     reporter.check_equal(page.locator(".history-title").first.inner_text().strip(), "圆周率 π 的千年探索", "圆页小史第一屏标题为圆周率千年探索")
     reporter.check_equal(page.locator(".history-title").count(), 2, "圆页小史拆成 2 屏（阿基米德/刘徽 + 祖冲之）")
     reporter.check_equal(page.locator(".history-title").nth(1).inner_text().strip(), "祖冲之与圆周率", "圆页小史第二屏标题为祖冲之与圆周率")
+    reporter.check_equal(page.locator(".history-part").count(), 2, "多屏小史每屏都带进度标签")
+    reporter.check(
+        page.locator(".history-part").first.inner_text().strip() == "第 1 / 2 屏" and page.locator(".history-part").nth(1).inner_text().strip() == "第 2 / 2 屏",
+        "多屏小史显示『第 1 / 2 屏』『第 2 / 2 屏』进度标签",
+        page.locator(".history-part").all_inner_texts(),
+    )
     reporter.check("祖冲之" in page.locator(".history-section").last.inner_text() and page.locator(".history-section img.history-photo").count() == 2, "圆周率第二屏讲祖冲之，两屏各配 1 张图")
     reporter.check(
         page.locator(".history-section img.history-photo").first.get_attribute("src") == "../assets/history/circle.jpg"
