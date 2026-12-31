@@ -520,7 +520,7 @@ def run(ctx: Any) -> None:
     ctx_lead.close()
 
     # ---------------- 数学小史整屏 ----------------
-    reporter.section("数学小史整屏：历史背景页（内容页/手写页注入、SVG 插图、末屏含页脚与导航）")
+    reporter.section("数学小史整屏：历史背景页（内容页/手写页注入、维基共享资源历史图片、末屏含页脚与导航）")
     ctx_hist = H.new_context(browser, 1440, 900)
     page = ctx_hist.new_page()
     errs_hist = H.attach_error_collectors(page)
@@ -536,8 +536,11 @@ def run(ctx: Any) -> None:
         kicker: sec.querySelector('.history-kicker')?.innerText.trim(),
         title: sec.querySelector('.history-title')?.innerText.trim(),
         paras: Array.from(sec.querySelectorAll('.history-text')).map(p => p.innerText.trim()),
-        svg: sec.querySelectorAll('svg.history-art').length,
-        artLabel: sec.querySelector('svg.history-art')?.getAttribute('aria-label'),
+        imgs: sec.querySelectorAll('img.history-photo').length,
+        imgSrc: sec.querySelector('img.history-photo')?.getAttribute('src'),
+        imgAlt: sec.querySelector('img.history-photo')?.getAttribute('alt'),
+        imgLoaded: (() => { const img = sec.querySelector('img.history-photo'); return !!img && img.complete && img.naturalWidth > 0; })(),
+        credit: sec.querySelector('.history-credit')?.innerText.trim(),
         caption: sec.querySelector('figcaption')?.innerText.trim(),
         source: sec.querySelector('.history-source')?.innerText.trim(),
       };
@@ -554,8 +557,11 @@ def run(ctx: Any) -> None:
     joined = " ".join(paras)
     reporter.check("1544" in joined and "1556" in joined and "塔尔塔利亚" in joined, "括号历史含 1544 年施蒂费尔、1556 年塔尔塔利亚等关键事实", joined[:80])
     reporter.check("先算括号" in joined, "小史说明圆括号用来表示先算括号里面")
-    reporter.check_equal(hist.get("svg"), 1, "小史屏含 1 张本地 SVG 插图")
-    reporter.check_equal(hist.get("artLabel"), "圆括号是怎么来的？", "SVG 插图带 aria-label")
+    reporter.check_equal(hist.get("imgs"), 1, "小史屏含 1 张维基共享资源历史图片（本地 assets/history/）")
+    reporter.check_equal(hist.get("imgSrc"), "../assets/history/parentheses.jpg", "括号小史使用本地化的塔尔塔利亚肖像 parentheses.jpg")
+    reporter.check_equal(hist.get("imgAlt"), "尼科洛·塔尔塔利亚肖像版画", "历史图片带中文 alt 描述")
+    reporter.check(hist.get("imgLoaded"), "历史图片实际加载成功（naturalWidth > 0）")
+    reporter.check("Rijksmuseum" in (hist.get("credit") or "") and "CC0" in (hist.get("credit") or ""), "历史图片显示作者与许可署名", str(hist.get("credit")))
     reporter.check(bool(hist.get("caption")) and "维基百科" in (hist.get("source") or ""), "插图有图注且正文标注维基百科资料来源", str(hist.get("source")))
     page.evaluate("() => { const s = document.querySelector('.history-section'); window.scrollTo({ top: s.getBoundingClientRect().top + scrollY, behavior: 'instant' }); }")
     page.wait_for_timeout(350)
@@ -568,11 +574,13 @@ def run(ctx: Any) -> None:
     page.goto(base + "sujiao/sj-circle.html", wait_until="networkidle")
     page.wait_for_timeout(550)
     reporter.check_equal(page.locator(".history-section .history-title").inner_text().strip(), "圆周率 π 的千年探索", "圆页小史主题为圆周率")
-    reporter.check("祖冲之" in page.locator(".history-section").inner_text() and page.locator(".history-section svg.history-art").count() == 1, "圆周率小史提到祖冲之并配插图")
+    reporter.check("祖冲之" in page.locator(".history-section").inner_text() and page.locator(".history-section img.history-photo").count() == 1, "圆周率小史提到祖冲之并配阿基米德肖像")
+    reporter.check(page.locator(".history-section img.history-photo").get_attribute("src") == "../assets/history/circle.jpg", "圆周率小史图片为本地化的 circle.jpg")
     page.goto(base + "sujiao/sj-num-1to5.html", wait_until="networkidle")
     page.wait_for_timeout(550)
     reporter.check_equal(page.locator(".history-section .history-title").inner_text().strip(), "数字 0 是谁想出来的？", "手写页 sj-num-1to5 同样挂载小史（0 的来历）")
     reporter.check(page.locator(".history-section.snap-screen").count() == 1, "手写页小史屏进入整屏吸附")
+    reporter.check(page.locator(".history-section img.history-photo").count() == 1 and "公有领域" in (page.locator(".history-credit").inner_text() or ""), "手写页小史同样渲染历史图片与许可署名")
     page.goto(base + "renjiao/addsub-100.html", wait_until="networkidle")
     page.wait_for_timeout(550)
     reporter.check_equal(page.locator(".history-section").count(), 0, "未配置小史条目的页面不渲染空屏")

@@ -63,88 +63,24 @@
   text-align: center;
 }
 
-.history-art {
+.history-photo {
   display: block;
-  width: 100%;
-  max-width: 350px;
+  width: auto;
   height: auto;
+  max-width: min(100%, 420px);
+  max-height: min(40vh, 320px);
   margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper-light);
 }
 
-/* 插图 SVG 配色：全部引用课程页主题变量，深浅主题自动适配 */
-.history-art .ha-panel {
-  fill: var(--grade-soft);
-}
-
-.history-art .ha-stroke-ink {
-  stroke: var(--ink);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  fill: none;
-}
-
-.history-art .ha-box {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 3;
-}
-
-.history-art .ha-axis {
-  stroke-width: 2.4;
-}
-
-.history-art .ha-ring {
-  stroke-width: 4;
-}
-
-.history-art .ha-bracket {
-  stroke-width: 4.5;
-}
-
-.history-art .ha-hand {
-  stroke-width: 4;
-}
-
-.history-art .ha-dash {
-  stroke-dasharray: 6 5;
-}
-
-.history-art .ha-text {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 900;
-}
-
-.history-art .ha-ink {
-  fill: var(--ink);
-}
-
-.history-art .ha-soft {
-  fill: var(--ink-soft);
-}
-
-.history-art .ha-accent {
-  fill: var(--accent);
-}
-
-.history-art .ha-grade {
-  fill: var(--grade);
-}
-
-.history-art .ha-gold {
-  fill: var(--gold);
-}
-
-.history-art .ha-forest {
-  fill: var(--forest);
-}
-
-.history-art .ha-blue {
-  fill: var(--blue);
-}
-
-.history-art .ha-fill-soft {
-  fill: color-mix(in srgb, var(--gold) 34%, var(--paper-light));
+.history-credit {
+  margin: 5px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.7rem;
+  line-height: 1.5;
+  text-align: center;
 }
 
 @media (max-width: 900px) {
@@ -153,7 +89,7 @@
     gap: 14px;
   }
 
-  .history-art {
-    max-width: 280px;
+  .history-photo {
+    max-height: 240px;
   }
 }
