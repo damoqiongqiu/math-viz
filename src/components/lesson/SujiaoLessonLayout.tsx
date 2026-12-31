@@ -11,6 +11,7 @@ import "../../static/site/assets/sujiao-lesson.css";
 import "./SujiaoLessonLayout.css";
 import { CoursePager } from "./CoursePager";
 import { LessonHero, LessonSection } from "./LessonPrimitives";
+import { MathHistorySection } from "./MathHistorySection";
 import type { LessonGrade, LessonHeroProps } from "./LessonPrimitives";
 
 export { LessonHero, LessonSection };
@@ -24,6 +25,8 @@ export interface SujiaoLessonLayoutProps extends LessonHeroProps {
   readonly backHref?: string;
   /** 底部上一课/下一课导航（由 SujiaoCourseLessonLayout 注入）。 */
   readonly pager?: ReactNode;
+  /** 当前页面 slug：有数学小史条目时在课程章节末尾渲染一屏历史背景。 */
+  readonly pageId?: string;
 }
 
 export function SujiaoLessonLayout({
@@ -36,7 +39,8 @@ export function SujiaoLessonLayout({
   footerMemory,
   footerMeta,
   backHref = "catalog.html",
-  pager
+  pager,
+  pageId
 }: SujiaoLessonLayoutProps) {
   return (
     <div className={`lesson-shell sujiao-lesson-grade-${grade}`} data-grade={grade}>
@@ -44,7 +48,10 @@ export function SujiaoLessonLayout({
         ← 返回目录
       </a>
       <LessonHero kicker={kicker} title={title} lead={lead} stamp={stamp} />
-      <main>{children}</main>
+      <main>
+        {children}
+        <MathHistorySection pageId={pageId ?? ""} />
+      </main>
       <footer className="lesson-footer">
         <span className="lesson-footer-memory">
           <BulbOutlined aria-hidden="true" />
@@ -70,5 +77,11 @@ export function SujiaoCourseLessonLayout({ currentId, ...lesson }: SujiaoCourseL
     if (item) rememberLesson(lessonFromCatalogItem(item));
   }, [currentId]);
 
-  return <SujiaoLessonLayout {...lesson} pager={<CoursePager edition="sujiao" currentId={currentId} />} />;
+  return (
+    <SujiaoLessonLayout
+      {...lesson}
+      pageId={currentId}
+      pager={<CoursePager edition="sujiao" currentId={currentId} />}
+    />
+  );
 }

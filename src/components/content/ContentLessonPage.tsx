@@ -2,7 +2,8 @@
  * 结构化内容页公共外壳：渲染页面样式引用与内联样式，用 ContentNodes 渲染内容树，并在挂载后按原顺序执行共享脚本与页面行为模块；人教版与苏教版内容页均为各自独立的数据与行为模块，课程目录已抽成独立目录页，详情页不再挂载侧栏，只在底部提供上一课/下一课导航。
  */
 import { useEffect, useLayoutEffect, useMemo } from "react";
-import type { ContentPageDefinition } from "../../types/content";
+import type { ContentNode, ContentPageDefinition } from "../../types/content";
+import { getMathHistory, historySlugOf } from "../../data/math-history";
 import { getCatalog } from "../../data/catalog";
 import type { Edition } from "../../data/catalog";
 import { compileDarkCss } from "../../dark-css/compile-dark-css";
@@ -24,6 +25,29 @@ export interface ContentLessonPageProps {
 }
 
 const NO_BEHAVIORS: readonly (() => void)[] = [];
+
+/**
+ * 给有数学小史条目的内容页在 <main> 末尾注入一个占位节点，
+ * 由 ContentNodes 渲染成 .history-section 整屏（不修改各页数据模块）。
+ */
+function withMathHistory(nodes: readonly ContentNode[], sourcePath: string): readonly ContentNode[] {
+  if (!getMathHistory(sourcePath)) return nodes;
+  const slug = historySlugOf(sourcePath);
+  let injected = false;
+  const walk = (list: readonly ContentNode[]): ContentNode[] =>
+    list.map(node => {
+      if (typeof node === "string") return node;
+      const [tag, attrs, children] = node;
+      if (tag === "main" && children && !injected) {
+        injected = true;
+        return [tag, attrs, [...children, ["math-history", { "data-page": slug }, []]]] as const;
+      }
+      if (children) return [tag, attrs, walk(children)] as const;
+      return node;
+    });
+  return walk(nodes);
+}
+
 
 /** 内容页所属教材版本：页面 id 形如 renjiao/<id> 或 sujiao/<id>。 */
 function editionOf(page: ContentPageDefinition): Edition | null {
@@ -86,6 +110,8 @@ export function ContentLessonPage({ page, behaviors = NO_BEHAVIORS }: ContentLes
     [page]
   );
 
+  const contentNodes = useMemo(() => withMathHistory(page.content, page.sourcePath), [page]);
+
   const content = (
     <>
       {page.styleLinks.map(href => (
@@ -98,7 +124,7 @@ export function ContentLessonPage({ page, behaviors = NO_BEHAVIORS }: ContentLes
       {darkInlineStyles.map((css, index) =>
         css === "" ? null : <style key={`dark-inline-style-${index}`}>{css}</style>
       )}
-      <ContentNodes nodes={page.content} />
+      <ContentNodes nodes={contentNodes} />
     </>
   );
 

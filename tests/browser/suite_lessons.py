@@ -512,6 +512,66 @@ def run(ctx: Any) -> None:
     reporter.check(not H.errors_of(errs_lead), "第一屏描述检查过程无控制台错误", H.errors_of(errs_lead))
     ctx_lead.close()
 
+    # ---------------- 数学小史整屏 ----------------
+    reporter.section("数学小史整屏：历史背景页（内容页/手写页注入、SVG 插图、末屏含页脚与导航）")
+    ctx_hist = H.new_context(browser, 1440, 900)
+    page = ctx_hist.new_page()
+    errs_hist = H.attach_error_collectors(page)
+    HIST_JS = r"""() => {
+      const sec = document.querySelector('.history-section');
+      if (!sec) return { has: false };
+      const screens = Array.from(document.querySelectorAll('.snap-screen'));
+      const idx = screens.indexOf(sec);
+      return {
+        has: true,
+        snap: sec.classList.contains('snap-screen'),
+        last: idx === screens.length - 1,
+        kicker: sec.querySelector('.history-kicker')?.innerText.trim(),
+        title: sec.querySelector('.history-title')?.innerText.trim(),
+        paras: Array.from(sec.querySelectorAll('.history-text')).map(p => p.innerText.trim()),
+        svg: sec.querySelectorAll('svg.history-art').length,
+        artLabel: sec.querySelector('svg.history-art')?.getAttribute('aria-label'),
+        caption: sec.querySelector('figcaption')?.innerText.trim(),
+        source: sec.querySelector('.history-source')?.innerText.trim(),
+      };
+    }"""
+
+    page.goto(base + "sujiao/sj-mixed-ops-2.html", wait_until="networkidle")
+    page.wait_for_timeout(600)
+    hist = page.evaluate(HIST_JS)
+    reporter.check(hist.get("has") and hist.get("snap") and hist.get("last"), "sj-mixed-ops-2 末尾增补数学小史整屏并参与整屏吸附", str(hist)[:120])
+    reporter.check_equal(hist.get("kicker"), "数学小史", "小史屏带『数学小史』标签")
+    reporter.check_equal(hist.get("title"), "圆括号是怎么来的？", "括号主题标题")
+    paras = hist.get("paras", [])
+    reporter.check(len(paras) == 2 and all(len(p) <= 110 for p in paras), "小史正文为两段适合小朋友的短段落", str([len(p) for p in paras]))
+    joined = " ".join(paras)
+    reporter.check("1544" in joined and "1556" in joined and "塔尔塔利亚" in joined, "括号历史含 1544 年施蒂费尔、1556 年塔尔塔利亚等关键事实", joined[:80])
+    reporter.check("先算括号" in joined, "小史说明圆括号用来表示先算括号里面")
+    reporter.check_equal(hist.get("svg"), 1, "小史屏含 1 张本地 SVG 插图")
+    reporter.check_equal(hist.get("artLabel"), "圆括号是怎么来的？", "SVG 插图带 aria-label")
+    reporter.check(bool(hist.get("caption")) and "维基百科" in (hist.get("source") or ""), "插图有图注且正文标注维基百科资料来源", str(hist.get("source")))
+    page.evaluate("() => { const s = document.querySelector('.history-section'); window.scrollTo({ top: s.getBoundingClientRect().top + scrollY, behavior: 'instant' }); }")
+    page.wait_for_timeout(350)
+    foot_fit = page.evaluate("""() => { const inView = sel => { const el = document.querySelector(sel); if (!el) return false; const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 2; }; return { foot: inView('.lesson-footer'), pager: inView('.lesson-pager'), history: inView('.history-section') }; }""")
+    reporter.check(foot_fit["history"] and foot_fit["foot"] and foot_fit["pager"], "小史末屏内同时容纳页脚与底部上一课/下一课", foot_fit)
+
+    page.goto(base + "renjiao/mixed-ops-2.html", wait_until="networkidle")
+    page.wait_for_timeout(550)
+    reporter.check_equal(page.locator(".history-section .history-title").inner_text().strip(), "圆括号是怎么来的？", "人教版混合运算页共用同一括号小史")
+    page.goto(base + "sujiao/sj-circle.html", wait_until="networkidle")
+    page.wait_for_timeout(550)
+    reporter.check_equal(page.locator(".history-section .history-title").inner_text().strip(), "圆周率 π 的千年探索", "圆页小史主题为圆周率")
+    reporter.check("祖冲之" in page.locator(".history-section").inner_text() and page.locator(".history-section svg.history-art").count() == 1, "圆周率小史提到祖冲之并配插图")
+    page.goto(base + "sujiao/sj-num-1to5.html", wait_until="networkidle")
+    page.wait_for_timeout(550)
+    reporter.check_equal(page.locator(".history-section .history-title").inner_text().strip(), "数字 0 是谁想出来的？", "手写页 sj-num-1to5 同样挂载小史（0 的来历）")
+    reporter.check(page.locator(".history-section.snap-screen").count() == 1, "手写页小史屏进入整屏吸附")
+    page.goto(base + "renjiao/addsub-100.html", wait_until="networkidle")
+    page.wait_for_timeout(550)
+    reporter.check_equal(page.locator(".history-section").count(), 0, "未配置小史条目的页面不渲染空屏")
+    reporter.check(not H.errors_of(errs_hist), "数学小史整屏无控制台错误", H.errors_of(errs_hist))
+    ctx_hist.close()
+
     # ---------------- 拔高专题页 ----------------
     reporter.section("拔高专题页：proportional-allocation（标签/滑杆/随机/三题）")
     context = H.new_context(browser, 1440, 900)

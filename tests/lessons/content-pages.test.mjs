@@ -127,7 +127,7 @@ test("结构化内容页：内容树可还原完整页面，行为模块与样�
 
 test("每个 React 组件文件头部都有中文功能/学习内容注释", () => {
   const files = collectTsxFiles(path.join(projectRoot, "src"));
-  assert.equal(files.length, 354, "组件数量变化时请同步检查注释覆盖");
+  assert.equal(files.length, 356, "组件数量变化时请同步检查注释覆盖");
   for (const file of files) {
     const source = fs.readFileSync(file, "utf8");
     const relative = path.relative(projectRoot, file);

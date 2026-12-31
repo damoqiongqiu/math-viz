@@ -31,7 +31,7 @@
 | 拔高区 `boost` | 77 | 76 个内容树页（大厅 + 75 个专题）+ 1 个手写专题页（和差问题） | 大厅 `boost/hub.html` + 76 个专题 |
 | 思维训练营 `games` | 11 | 11 个内容树页 | 大厅 `games/hub.html` + 10 个游戏 |
 | 独立目录页 | 2 | 人教版目录 `renjiao/catalog.html`、苏教版目录 `sujiao/catalog.html` | 课程详情页不再挂载侧栏，【返回目录】与底部导航跳到对应目录页 |
-| **合计** | **312** | **285 个内容树页 + 25 个手写课程页 + 2 个独立目录页** | 345 个页面行为模块、354 个 `.tsx` 组件文件 |
+| **合计** | **312** | **285 个内容树页 + 25 个手写课程页 + 2 个独立目录页** | 345 个页面行为模块、356 个 `.tsx` 组件文件 |
 
 ### 1.3 学习产品原则
 
@@ -65,6 +65,7 @@
 - **实验台骨架**：手写实验页复用 `LabWorkbench` / `LabControls` / `LabStage` / `StatStrip` / `OptionButtons` / `ControlAction`；仅和差问题 `SumDifferenceLab` 因主题化布局保留自定义结构。
 - **三关一屏一卡**：全部 222 个课程页的三关区（尾章 `section.lesson-section` 内的 3 张 `.challenge-card`）由 `page-snap.ts` 的 `splitQuizSection()` 在挂载时拆成 3 个 `.quiz-screen` 整屏，每屏只显示 1 张题卡：首屏保留原 `.section-heading`，后两屏使用 `aria-hidden` 的克隆标题保持视觉锚点，`.score-bar` 移入末屏；每屏网格带 `.challenge-grid-single` 与 `quiz-step-1/2/3`（还原 ② ③ 关卡色与序号：浅色走 `--green`/`--accent`，深色在 `course-dark.css` 覆盖为 `#2f523c`/`#662914` 保持达标对比度），单卡最大宽度 880px 并放大题干/输入框字号。知识卡片区（17 页的 `.knowledge-card` 三卡同屏）保持原样不拆。桌面与 1024 触屏为 3 个独立整屏吸附（`scaled=0`），手机/窄屏每屏 `min-height:100svh` 自然滚动。
 - **第一屏描述多行短句**：全部 222 个课程页第一屏 `.lesson-lead` 统一用 `\n` 分行（CSS `white-space: pre-line`），每条描述拆成 2–5 行短句，避免小朋友面对一长串句子；内容树页在 lead 字符串里写 `\n`，手写页用 JSX 表达式字符串。同时集中校正了串题/不完整描述：混合运算/四则运算页按「1、有括号时，先算括号里的内容；2、没有括号时，先算乘法、除法，再算加法、减法；3、只有同一级运算时，从左往右依次计算。」三行呈现；三角形页补齐按角分类与内角和 180°；`sj-date-calendar`、`sj-dec-div`、`sj-cuboid`/`-3`/`-4`、`sj-shapes-2-2`/`-3`、`sj-pattern-2`、`sj-big-number-2`/`-3`、`sj-num-10000-3`、`sj-prep-count-2`、`sj-classify-3`、`sj-proportion-2`、`sj-ratio-2`、`sj-motion-3`、`sj-optimize`、`sj-four-operations`/`-2`/`-4`、`sj-percent-2-2` 等原复用模板而跑题的描述已改成与该页主题一致。
+- **数学小史整屏**：50 个课程页（17 个主题：圆括号、0、位值制、负数、分数、方程、圆周率、面积、时间与六十进制、鸡兔同笼、统计图、七巧板、二进制、黄金比、曹冲称象、三角形内角和、概率）在末尾增补一屏 `.history-section`「数学小史」：内容树页由 `ContentLessonPage` 的 `withMathHistory()` 向 `<main>` 末尾注入节点（`ContentNodes` 识别 `math-history` 标签渲染），手写页由 `RenjiaoLessonLayout`/`SujiaoLessonLayout` 的 `pageId` 自动挂载；数据与映射在 `src/data/math-history.ts`，每主题 2 段面向小学生的短故事（依据维基百科相关条目简化改写）+ 本地内联 SVG 插图（`HistoryArt.tsx`，不引用外部图片）与资料来源小字；无条目的页面不渲染。
 - **其他共享件**：`QuizDeck`（三关答题器）、`QuizVisual`（竖式、数位表、百数表、小棒、五格阵、十格阵、凑十圆点等小图）、`RangeControl`（滑杆）。
 - **图标全部来自 npm**：统一使用 `@ant-design/icons@6.3.4`，随 webpack 打包进本地页面块，不引用任何远程字体、CDN 或在线图标服务。
 
@@ -436,7 +437,7 @@ npm run build && npm run verify:pages
 
 | 文件 | 条数 | 覆盖内容 |
 | --- | --- | --- |
-| `tests/lessons/content-pages.test.mjs` | 8 | 312 页全为 React、无 LegacyPage / HTML 字符串；285 个内容树 + 345 个行为模块可还原；354 个 `.tsx` 文件头部中文注释；英文 slug 与全 ASCII 路径；图标 / 样式只来自 npm 本地模块；课程页复用共享 `CourseSidebar` 且版本映射上下文已移除；苏教版目录覆盖 1–6 年级 12 册且 128 页全部独立编写（内容、行为、样式与特性库不引用人教版资源） |
+| `tests/lessons/content-pages.test.mjs` | 8 | 312 页全为 React、无 LegacyPage / HTML 字符串；285 个内容树 + 345 个行为模块可还原；356 个 `.tsx` 文件头部中文注释；英文 slug 与全 ASCII 路径；图标 / 样式只来自 npm 本地模块；课程页复用共享 `CourseSidebar` 且版本映射上下文已移除；苏教版目录覆盖 1–6 年级 12 册且 128 页全部独立编写（内容、行为、样式与特性库不引用人教版资源） |
 | `tests/lessons/react-lessons.test.mjs` | 6 | 分数条与和差问题模型、随机范围、三关答案与顺序 |
 | `tests/lessons/number-sense-lessons.test.mjs` | 9 | 6 个手写数感页的模型、随机出题、三关顺序、直接操作状态转换 |
 | `tests/lessons/ten-strategy-lessons.test.mjs` | 4 | 凑十法 / 破十法模型状态机、随机题约束、三关顺序 |
