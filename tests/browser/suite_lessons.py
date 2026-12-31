@@ -677,3 +677,117 @@ def run(ctx: Any) -> None:
     reporter.check(href.endswith(".html") and H.url_exists(ctx.port, f"boost/{href}"), "专题卡片『打开专题』链接指向存在的页面", href)
     reporter.check(not H.errors_of(errors), "拔高大厅交互无控制台错误", H.errors_of(errors))
     context.close()
+
+    # ---------------- 视觉一致性：等宽网格 / 同排控件尺寸 ----------------
+    reporter.section("视觉一致性：等宽控件与运算符号按钮尺寸一致（桌面 1440 + 手机 390）")
+
+    def _box_metrics(pg: Any, selector: str) -> list[dict[str, float]]:
+        return pg.evaluate(
+            """(sel) => [...document.querySelectorAll(sel)].filter(el => {
+                 const cs = getComputedStyle(el);
+                 if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+                 const r = el.getBoundingClientRect();
+                 return r.width > 1 && r.height > 1;
+               }).map(el => {
+                 const r = el.getBoundingClientRect();
+                 const cs = getComputedStyle(el);
+                 return { w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10, r: parseFloat(cs.borderTopLeftRadius) || 0 };
+               })""",
+            selector,
+        )
+
+    def _spread(items: list[dict[str, float]], key: str) -> float:
+        if len(items) < 2:
+            return 0.0
+        return max(item[key] for item in items) - min(item[key] for item in items)
+
+    ctx_box = H.new_context(browser, 1440, 900)
+    page = ctx_box.new_page()
+    errs_box = H.attach_error_collectors(page)
+    page.goto(base + "sujiao/sj-mixed-ops-2.html", wait_until="networkidle")
+    page.wait_for_timeout(550)
+    paren_btns = _box_metrics(page, ".parentheses-workbench button")
+    reporter.check(
+        len(paren_btns) == 2 and _spread(paren_btns, "h") <= 1 and _spread(paren_btns, "w") <= 1 and all(abs(b["w"] - b["h"]) <= 1 for b in paren_btns),
+        "括号工作台运算符按钮 ＋ / × 为等宽等高方框",
+        str(paren_btns),
+    )
+    order_tokens = _box_metrics(page, ".order-track .expression-token")
+    reporter.check(
+        len(order_tokens) == 5 and _spread(order_tokens, "h") <= 1 and _spread(order_tokens, "r") <= 1,
+        "算式符号按钮与数字格等高且圆角一致（无全角符号撑高）",
+        str(order_tokens),
+    )
+    page.goto(base + "sujiao/sj-shapes-compose.html", wait_until="networkidle")
+    page.wait_for_timeout(550)
+    compose_tools = _box_metrics(page, ".sj-compose-tools button")
+    reporter.check(
+        len(compose_tools) == 4 and _spread(compose_tools, "h") <= 1 and all(t["h"] <= 54 for t in compose_tools),
+        "图形拼组工具栏 4 个按钮等高且文字不竖排折行",
+        str(compose_tools),
+    )
+    page.goto(base + "games/make-24.html", wait_until="networkidle")
+    page.wait_for_timeout(550)
+    go_btn = page.evaluate(
+        """() => {
+          const el = document.getElementById('btn-go');
+          if (!el) return null;
+          const r = el.getBoundingClientRect();
+          const c = getComputedStyle(el);
+          return { w: Math.round(r.width), h: Math.round(r.height), r: parseFloat(c.borderTopLeftRadius) || 0, weight: parseInt(c.fontWeight, 10) || 0 };
+        }"""
+    )
+    reporter.check(
+        bool(go_btn) and go_btn["w"] >= 64 and 44 <= go_btn["h"] <= 56 and go_btn["r"] >= 12 and go_btn["weight"] >= 700,
+        "凑 24 点『检查』按钮有内边距与圆角（未被默认按钮样式压成细窄方框）",
+        str(go_btn),
+    )
+    reporter.check(not H.errors_of(errs_box), "视觉一致性桌面检查无控制台错误", H.errors_of(errs_box))
+    ctx_box.close()
+
+    ctx_m = H.new_context(browser, 390, 844, touch=True, mobile=True)
+    page = ctx_m.new_page()
+    errs_m = H.attach_error_collectors(page)
+    page.goto(base + "sujiao/sj-mixed-ops-2.html", wait_until="networkidle")
+    page.wait_for_timeout(550)
+    paren_m = _box_metrics(page, ".parentheses-workbench button")
+    reporter.check(
+        len(paren_m) == 2 and _spread(paren_m, "h") <= 1 and _spread(paren_m, "w") <= 1 and all(abs(b["w"] - b["h"]) <= 1 for b in paren_m),
+        "手机 390：括号工作台运算符按钮等宽等高",
+        str(paren_m),
+    )
+    order_m = _box_metrics(page, ".order-track .expression-token")
+    reporter.check(len(order_m) == 5 and _spread(order_m, "h") <= 1, "手机 390：算式符号按钮与数字格等高", str(order_m))
+    page.goto(base + "sujiao/sj-factor-multiple-2.html", wait_until="networkidle")
+    page.wait_for_timeout(600)
+    hundred = _box_metrics(page, ".hundred-chart button")
+    reporter.check(len(hundred) >= 100 and _spread(hundred, "w") <= 1, "手机 390：百数表 10 列格子等宽（10/100 不撑宽列）", str(hundred[:3]))
+    stat_cards = _box_metrics(page, ".stat-strip > div")
+    reporter.check(len(stat_cards) >= 3 and len(stat_cards) % 3 == 0 and _spread(stat_cards, "w") <= 1, "手机 390：统计条卡片等宽（每组 3 张）", str(stat_cards[:3]))
+    page.goto(base + "renjiao/mult-2.html", wait_until="networkidle")
+    page.wait_for_timeout(600)
+    multi_cells = _box_metrics(page, ".mini-times-table > *")
+    reporter.check(len(multi_cells) >= 100 and _spread(multi_cells, "w") <= 1, "手机 390：九九乘法表 10 列格子等宽", str(multi_cells[:3]))
+    page.goto(base + "sujiao/sj-addsub-100b.html", wait_until="networkidle")
+    page.wait_for_timeout(600)
+    vgrid_results = _box_metrics(page, ".vertical-grid .digit.result")
+    vgrid_action = _box_metrics(page, ".vertical-action")
+    reporter.check(
+        len(vgrid_results) == 2 and _spread(vgrid_results, "h") <= 1 and len(vgrid_action) == 1 and vgrid_action[0]["h"] <= 44,
+        "手机 390：竖式『算个位』按钮单行显示，结果格与 ? 格等高",
+        f"{vgrid_results} {vgrid_action}",
+    )
+    page.goto(base + "sujiao/sj-num-10000-2.html", wait_until="networkidle")
+    page.wait_for_timeout(600)
+    digit_btns = _box_metrics(page, ".digit-controls button")
+    reporter.check(len(digit_btns) == 8 and _spread(digit_btns, "w") <= 1, "手机 390：数位加减 − / ＋ 按钮等宽", str(digit_btns[:2]))
+    page.goto(base + "renjiao/times-meaning.html", wait_until="networkidle")
+    page.wait_for_timeout(600)
+    seg_btns = _box_metrics(page, ".segment-track button")
+    reporter.check(len(seg_btns) >= 2 and _spread(seg_btns, "h") <= 1, "手机 390：倍数条『3』与『＋一份』按钮等高", str(seg_btns[:3]))
+    page.goto(base + "renjiao/num-100.html", wait_until="networkidle")
+    page.wait_for_timeout(600)
+    bundle_btns = _box_metrics(page, ".bundle-grid button")
+    reporter.check(len(bundle_btns) >= 2 and _spread(bundle_btns, "h") <= 1, "手机 390：小棒捆绑格与『放一捆』格子等高", str(bundle_btns[:3]))
+    reporter.check(not H.errors_of(errs_m), "视觉一致性手机检查无控制台错误", H.errors_of(errs_m))
+    ctx_m.close()

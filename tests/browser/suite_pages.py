@@ -37,6 +37,36 @@ SMOKE_JS = r"""() => {
     quizNumbers: [...document.querySelectorAll('.quiz-screen .section-number')].map(el => el.textContent.trim()),
     quizCardW: Math.round(document.querySelector('.quiz-screen .challenge-card')?.getBoundingClientRect().width || 0),
     quizLabW: Math.round(document.querySelector('.lab-grid')?.getBoundingClientRect().width || 0),
+    boxViolations: (() => {
+      const bad = [];
+      const spread = (sel, axis) => {
+        const els = [...document.querySelectorAll(sel)].filter(el => {
+          const cs = getComputedStyle(el);
+          if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+          const r = el.getBoundingClientRect();
+          return r.width > 1 && r.height > 1;
+        });
+        if (els.length < 2) return;
+        const vals = els.map(el => {
+          const r = el.getBoundingClientRect();
+          if (axis === 'w') return r.width;
+          if (axis === 'h') return r.height;
+          return parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+        });
+        if (Math.max(...vals) - Math.min(...vals) > 1.5) bad.push(`${sel}:${axis}:${vals.map(v => Math.round(v)).join('/')}`);
+      };
+      spread('.parentheses-workbench button', 'h');
+      spread('.parentheses-workbench button', 'w');
+      spread('.order-track .expression-token', 'h');
+      spread('.order-track .expression-token', 'radius');
+      spread('.hundred-chart button', 'w');
+      spread('.mini-times-table > *', 'w');
+      spread('.digit-controls button', 'w');
+      spread('.stat-strip > div', 'w');
+      spread('.sj-compose-tools button', 'h');
+      spread('.vertical-grid .digit.result', 'h');
+      return bad;
+    })(),
     version: badge ? badge.textContent.trim() : null,
   };
 }"""
@@ -78,6 +108,7 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
     loaded = 0
     link_problems: list[str] = []
     stats = {"lesson": 0, "boost": 0, "game": 0, "catalog": 0}
+    box_problems: list[str] = []
 
     def check(cond: bool, uid: str, message: str) -> None:
         nonlocal passed
@@ -173,13 +204,15 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
                 check(info["snap"] in ("home", "lab"), uid, f"data-page-snap={info['snap']}")
                 if path == "index.html":
                     check(info["version"] == f"v{expected_version}", uid, f"版本徽标 {info['version']}")
+            for violation in info.get("boxViolations", []):
+                box_problems.append(f"{uid}: {violation}")
             refs = page.evaluate(ASSET_JS)
             broken = _check_refs(port, page.url, refs)
             if broken:
                 link_problems.append(f"{uid}: {broken[:4]}")
         ctx.close()
         browser.close()
-    return {"failures": failures, "passed": passed, "loaded": loaded, "links": link_problems, "stats": stats}
+    return {"failures": failures, "passed": passed, "loaded": loaded, "links": link_problems, "boxes": box_problems, "stats": stats}
 
 
 def _items(manifest: dict[str, Any]) -> list[dict[str, Any]]:
@@ -208,10 +241,17 @@ def run(ctx: Any) -> None:
     results = H.run_pool(_smoke_worker, [(ctx.port, shard, ctx.version) for shard in shards], max_workers=4)
     total_loaded = sum(r["loaded"] for r in results)
     reporter.check(total_loaded == len(items), f"{len(items)} 个 URL 全部完成加载", f"实际加载 {total_loaded}")
+    box_problems: list[str] = []
     for result in results:
         reporter.merge(result["failures"], result["passed"])
         for link_problem in result["links"]:
             reporter.check(False, "站内链接/资源引用有效", link_problem)
+        box_problems.extend(result.get("boxes", []))
+    reporter.check(
+        not box_problems,
+        "同排/等宽控件尺寸一致（运算符按钮、百数表、乘法表、数位按钮、统计条、图形工具栏、竖式按钮）",
+        "; ".join(box_problems[:8]),
+    )
     stats = {"lesson": 0, "boost": 0, "game": 0, "catalog": 0}
     for result in results:
         for key, value in result["stats"].items():

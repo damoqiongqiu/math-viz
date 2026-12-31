@@ -65,7 +65,9 @@ const LAB_CSS = `
 .sj-compose-tabs button{border:2px solid var(--line);border-radius:var(--r-pill);background:var(--paper-light);color:var(--ink);font-weight:800;padding:8px 14px;cursor:pointer}
 .sj-compose-tabs button.active{background:var(--grade);color:var(--grade-on);border-color:var(--grade)}
 .sj-compose-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.sj-compose-tools button{display:inline-flex;align-items:center;gap:7px;border:2px solid var(--line);border-radius:var(--r-sm);background:var(--paper-light);color:var(--ink);font-weight:800;padding:7px 11px;cursor:pointer}
+.sj-compose-tools button{display:inline-flex;align-items:center;gap:7px;border:2px solid var(--line);border-radius:var(--r-sm);background:var(--paper-light);color:var(--ink);font-weight:800;padding:7px 11px;cursor:pointer;white-space:nowrap}
+.sj-compose-tools .sj-shape{flex:0 0 20px;width:20px;height:20px}
+.sj-compose-tools .sj-shape.rect{flex-basis:24px;width:24px;height:14px}
 .sj-compose-tools button.active{border-color:var(--blue);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 30%,transparent)}
 .sj-compose-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(420px,100%);margin:6px auto 0}
 .sj-slot{aspect-ratio:1;display:grid;place-items:center;border:2px dashed var(--line);border-radius:var(--r-sm);background:color-mix(in srgb,var(--paper-light) 80%,transparent);cursor:pointer;color:var(--ink-soft);font-weight:800;font-size:0.875rem}
