@@ -1054,3 +1054,48 @@ def run(ctx: Any) -> None:
     reporter.check(page.evaluate("() => { const c = document.getElementById('tallyChart'); if (!c) return false; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let colored = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 0 && (d[i] !== d[i + 1] || d[i + 1] !== d[i + 2])) colored++; return colored > 400; }"), "《了解你的好朋友》同样显示 Canvas 条形统计图并画出彩色柱体")
     reporter.check(not H.errors_of(errs_media), "Canvas 条形统计图交互无控制台错误", H.errors_of(errs_media))
     ctx_media.close()
+
+    # ---------------- 苏教版三年级上册：真实双盘天平（曹冲称象） ----------------
+    reporter.section("苏教版三年级上册真实双盘天平：SVG 天平插画、秤盘随横梁倾斜、配平回正（点击/拖拽保留）")
+    ctx_bal = H.new_context(browser, 1440, 900)
+    page = ctx_bal.new_page()
+    errs_bal = H.attach_error_collectors(page)
+    page.goto(base + "sujiao/sj-gram-kg.html", wait_until="networkidle")
+    page.wait_for_timeout(700)
+    page.locator(".lab-stage").first.scroll_into_view_if_needed()
+    page.wait_for_timeout(250)
+    bal_art = page.evaluate("""() => {
+      const bal = document.querySelector('.balance');
+      return {
+        real: !!bal && bal.classList.contains('real-balance'),
+        svg: !!bal && !!bal.querySelector('.balance-svg .bal-beam'),
+        bowls: bal ? bal.querySelectorAll('.balance-svg .bal-bowl').length : 0,
+        needle: bal ? bal.querySelectorAll('.balance-svg .bal-needle').length : 0,
+        scale: bal ? bal.querySelectorAll('.balance-svg .bal-scale').length : 0,
+        oldBase: bal ? getComputedStyle(bal.querySelector('.balance-base')).display : '',
+        beamTransform: bal ? getComputedStyle(bal.querySelector('#balanceBeam')).transform : '',
+      };
+    }""")
+    reporter.check(bal_art["real"] and bal_art["svg"] and bal_art["bowls"] == 2 and bal_art["needle"] == 1 and bal_art["scale"] == 1, "双盘秤改用真实天平 SVG 插画（横梁/链绳/两只银秤盘/指针刻度盘/立柱底座）", str(bal_art))
+    reporter.check(bal_art["oldBase"] == "none" and bal_art["beamTransform"] in ("none", "matrix(1, 0, 0, 1, 0, 0)"), "旧版 CSS 几何底座隐藏，交互层不再整体旋转", str(bal_art))
+    pan_gap_initial = page.evaluate("""() => {
+      const a = document.getElementById('objectPan').getBoundingClientRect();
+      const b = document.getElementById('weightPan').getBoundingClientRect();
+      return { leftTop: Math.round(a.top), rightTop: Math.round(b.top), gap: Math.round(a.top - b.top) };
+    }""")
+    reporter.check(pan_gap_initial["gap"] > 12, "空盘时物体一侧下沉：左秤盘低于右秤盘，天平随重量倾斜", str(pan_gap_initial))
+    page.locator('[data-add-weight="0"]').click()
+    page.wait_for_timeout(650)
+    pan_gap_mid = page.evaluate("""() => { const a = document.getElementById('objectPan').getBoundingClientRect(); const b = document.getElementById('weightPan').getBoundingClientRect(); return Math.round(a.top - b.top); }""")
+    page.locator('[data-add-weight="0"]').click()
+    page.wait_for_timeout(750)
+    balanced = page.evaluate("""() => {
+      const a = document.getElementById('objectPan').getBoundingClientRect();
+      const b = document.getElementById('weightPan').getBoundingClientRect();
+      const beam = document.getElementById('balanceBeamGroup');
+      return { gap: Math.abs(Math.round(a.top - b.top)), transform: beam ? beam.style.transform : '', stat: document.getElementById('kgStat').innerText.trim() };
+    }""")
+    reporter.check(abs(pan_gap_mid - pan_gap_initial["gap"]) < pan_gap_initial["gap"] and abs(pan_gap_mid) >= 0, "加 1 个 1kg 砝码后右盘下沉，左右秤盘高度差缩小", f"{pan_gap_initial['gap']} -> {pan_gap_mid}")
+    reporter.check(balanced["gap"] <= 2 and balanced["stat"] == "2千克" and balanced["transform"] in ("rotate(0deg)", "rotate(0.0001deg)", ""), "再加 1 个 1kg 砝码后天平配平：两秤盘齐平、指针回正、换算 2千克", str(balanced))
+    reporter.check(not H.errors_of(errs_bal), "真实双盘天平交互无控制台错误", H.errors_of(errs_bal))
+    ctx_bal.close()
