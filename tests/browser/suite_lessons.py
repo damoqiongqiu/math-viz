@@ -553,7 +553,7 @@ def run(ctx: Any) -> None:
     reporter.check_equal(hist.get("kicker"), "数学小史", "小史屏带『数学小史』标签")
     reporter.check_equal(hist.get("title"), "圆括号是怎么来的？", "括号主题标题")
     paras = hist.get("paras", [])
-    reporter.check(len(paras) == 2 and all(len(p) <= 110 for p in paras), "小史正文为两段适合小朋友的短段落", str([len(p) for p in paras]))
+    reporter.check(len(paras) == 5 and all(len(p) <= 52 for p in paras), "小史正文拆成 5 段短段落（每段 ≤52 字）", str([len(p) for p in paras]))
     joined = " ".join(paras)
     reporter.check("1544" in joined and "1556" in joined and "塔尔塔利亚" in joined, "括号历史含 1544 年施蒂费尔、1556 年塔尔塔利亚等关键事实", joined[:80])
     reporter.check("先算括号" in joined, "小史说明圆括号用来表示先算括号里面")
