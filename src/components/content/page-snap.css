@@ -126,6 +126,112 @@ html[data-page-snap="lesson"] .challenge-card {
   padding: clamp(14px, 2vh, 20px);
 }
 
+/* ===== 三关区：一屏一卡 =====
+   page-snap.ts 把课程页尾部的三关 section 拆成 3 个 .quiz-screen 整屏：
+   每屏只显示 1 张题卡，首屏保留原章节标题，后两屏使用 aria-hidden 克隆标题保持视觉锚点，得分条随末屏。 */
+html[data-page-snap="lesson"] .lesson-section.quiz-split-section {
+  padding: 0;
+  border-bottom: 0;
+}
+
+html[data-page-snap="lesson"] .snap-screen.quiz-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: clamp(50px, 5.8vh, 60px);
+  padding-bottom: clamp(8px, 1.6vh, 16px);
+}
+
+html[data-page-snap="lesson"] .quiz-screen > .section-heading {
+  width: min(100%, 880px);
+  margin: 0 0 clamp(10px, 1.8vh, 18px);
+}
+
+html[data-page-snap="lesson"] .quiz-screen > .challenge-grid {
+  width: min(100%, 880px);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+html[data-page-snap="lesson"] .quiz-screen .challenge-card {
+  width: 100%;
+  padding: clamp(20px, 3.2vh, 34px) clamp(20px, 3vw, 40px);
+  border-radius: 20px;
+}
+
+html[data-page-snap="lesson"] .quiz-screen .challenge-card h3 {
+  min-height: 0;
+  margin: clamp(10px, 1.8vh, 18px) 0 clamp(6px, 1vh, 10px);
+  font-size: clamp(1.3rem, 2.1vw, 1.7rem);
+  line-height: 1.35;
+}
+
+html[data-page-snap="lesson"] .quiz-screen .challenge-card > p {
+  min-height: 0;
+  margin: 0 0 clamp(12px, 2vh, 18px);
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  line-height: 1.7;
+}
+
+html[data-page-snap="lesson"] .quiz-screen .challenge-level {
+  padding: 6px 14px 6px 11px;
+  font-size: 0.95rem;
+}
+
+html[data-page-snap="lesson"] .quiz-screen .challenge-level::before {
+  font-size: 1.1rem;
+}
+
+/* 每屏只有 1 张卡，原 nth-child 序号失效：按拆屏时的 quiz-step-N 还原 ② ③ 的颜色与序号 */
+html[data-page-snap="lesson"] .quiz-screen .quiz-step-2 .challenge-level {
+  background: var(--green);
+}
+
+html[data-page-snap="lesson"] .quiz-screen .quiz-step-2 .challenge-level::before {
+  content: "②";
+}
+
+html[data-page-snap="lesson"] .quiz-screen .quiz-step-3 .challenge-level {
+  background: var(--accent);
+}
+
+html[data-page-snap="lesson"] .quiz-screen .quiz-step-3 .challenge-level::before {
+  content: "③";
+}
+
+html[data-page-snap="lesson"] .quiz-screen .answer-row {
+  gap: 10px;
+}
+
+html[data-page-snap="lesson"] .quiz-screen .answer-row input {
+  height: clamp(48px, 6vh, 56px);
+  padding: 0 18px;
+  font-size: 1.02rem;
+}
+
+html[data-page-snap="lesson"] .quiz-screen .check-answer {
+  min-height: clamp(48px, 6vh, 56px);
+  padding-left: clamp(20px, 2vw, 28px);
+  padding-right: clamp(20px, 2vw, 28px);
+  font-size: 1rem;
+}
+
+html[data-page-snap="lesson"] .quiz-screen .answer-feedback {
+  min-height: 40px;
+  margin-top: 10px;
+  font-size: 0.94rem;
+}
+
+html[data-page-snap="lesson"] .quiz-screen .hint-toggle {
+  font-size: 0.94rem;
+}
+
+html[data-page-snap="lesson"] .quiz-screen > .score-bar {
+  width: min(100%, 880px);
+  margin-top: clamp(12px, 2vh, 18px);
+}
+
 html[data-page-snap="lesson"] .lesson-footer {
   margin-top: 0;
   padding-top: 14px;
