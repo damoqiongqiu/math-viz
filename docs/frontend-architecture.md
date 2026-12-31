@@ -138,6 +138,20 @@ dist/                     生产构建结果，不提交到 Git
 - ICE3 引擎会把 scene / overlay 两层 canvas 绝对定位铺满宿主容器（由容器自身监听 `ResizeObserver` 调 `engine.resize()`），舞台保持明确最小高度，避免 canvas 的固有宽高比在窄屏或单栏布局中反向撑高容器。
 - 响应式验收矩阵覆盖主流大屏手机（`360×800`、`390×844`、`393×852`、`412×915`、`430×932`）、主流 iPad 竖屏/横屏（`768×1024`、`810×1080`、`820×1180`、`834×1194`、`1024×768`、`1024×1366`、`1080×810`、`1133×744`、`1180×820`、`1194×834`、`1366×1024`）与桌面（`1440×900`）；312 页 + 首页 + 实验台逐页审计页面横向溢出、右侧越界、文字裁切、内部滚动容器和控制台错误，结果均为 0；手机端缩放页 0，平板 `820×1180` 缩放页 0，`1024×768` 仅 11 个拔高页轻量缩放、`1440×900` 仅 1 页（0.95）。
 
+## 绘图组件与圆角兜底
+
+- 实验台内 `button`、`*-board`、`*-workbench`、`*-grid`、`*-model` 的童趣圆角（12px / 16px）全部写在零特异性 `:where(.lab-stage) :where(...)` 里：只给未声明圆角的元素兜底，组件自身的 `border-radius`（圆形转盘 `.spinner`、硬币 `.money-piece.coin`、砝码 `.weight-chip`、圆底摸球袋 `.probability-bag` 等）优先。此前高特异性覆盖会把圆画成圆角方块，甚至把 `bar-level` 堆叠格切成药丸状。
+- 仪器绘制件：双盘天平 `.balance`（横梁、立柱、底座、吊绳、秤盘、三角支点）与表盘秤 `.dial-scale`（SVG 表盘 + 刻度/数字/单位铭牌 + 指针 + 转轴；`data-unit="克|千克"` 切换刻度，克 0–250g、千克 0–40kg）位于 `*-measurement.css` / `*-model-experiments.css`；风车 `.windmill` 为带轮毂的四叶片造型；摸球袋、转盘、金币、柱状图堆叠格保持各自固有形状。
+- 深色主题下这些绘制件的指针、刻度、数字、支点与叶片在 `src/styles/course-dark.css` 人工调色，保证与浅色同构且可读。
+
+## 字号规范（全站统一阶梯）
+
+- 面向小学 1–6 年级阅读，全站 `font-size` 与 `font` 简写统一收敛到 13 档阶梯（px）：`14 / 15 / 16 / 18 / 20 / 22 / 24 / 26 / 28 / 32 / 36 / 40 / 44`（对应 rem：`0.875 / 0.9375 / 1 / 1.125 / 1.25 / 1.375 / 1.5 / 1.625 / 1.75 / 2 / 2.25 / 2.5 / 2.75`）。
+- 下限 14px：说明、标签、步骤卡、统计条、分页器、提示按钮等任何可读文字不再低于 0.875rem；浏览器默认给 `button` / `input` 的 13.33px 由 `content-page.css` 里零特异性的 `:where(.page-root) :where(button, input, select, textarea){font-family:inherit;font-size:inherit}` 兜底为继承。
+- 上限 44px：课头 `h1` 用 `clamp(2.25rem, …, 2.75rem)`，节标题 `h2` 上限 2.25rem，算式/模型区上限 2.5rem，避免标题挤占首屏或压过实验台；`clamp()` 只改上下界的绝对长度，`vw` / `vh` 中间项不变。
+- 仅 4 类装饰性展示不参与上限压缩：首页 `.hero-copy h1`、实验台 `.lab-hero h1`、数数页 `.big-digit`（8rem 大数字）、`*-model-experiments.css` 的 `.stability-shape::before`（5.5rem 图形符号）；SVG `<text font-size="…">` 属性按视图坐标量算，不作 CSS 字号改写。
+- 覆盖范围：28 个共享课程样式（`renjiao-*` / `sujiao-*`）、`src/components/**`、`src/features/**`、`src/styles/app.css`、`src/static/site/games/*.css`、`src/tv-remote.css`、93 个内容模块的 `inlineStyles` / 属性 `style`、8 个行为模块的内联 `font-size` 字符串、TSX 内联样式与 ECharts `fontSize`。修改字号时保持在这条阶梯上。
+
 ## 主题系统（首页 + 312 课程页深色主题）
 
 - 主题偏好唯一键为 `localStorage["math-viz:theme"]`（默认 `dark`），由 `src/theme.ts` 负责读写与 `applyTheme`（同步 `<html data-theme>`、`color-scheme`、`meta theme-color`）。

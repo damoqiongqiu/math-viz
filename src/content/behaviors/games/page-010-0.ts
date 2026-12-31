@@ -118,7 +118,7 @@ export function run(): void {
   const state={tier:1,p:null,judged:false,revealedFacts:false,drawMode:true,current:null,used:new Set(),walk:[ ],solved:false,shownPath:false,solvedCount:{1:0,2:0,3:0,4:0,5:0},streak:{1:0,2:0,3:0,4:0,5:0}};
   const cleared=new Set();
   function renderLevels(){ $("levels").innerHTML=TIERS.slice(1).map((T,i)=>{ const lv=i+1; return `<button class="${lv===state.tier?'on':''} ${cleared.has(lv)?'done-badge':''}" data-lv="${lv}">${T.name}<span class="lv-stars">${"★".repeat(T.stars)}</span></button>`; }).join(""); $("levels").querySelectorAll("button").forEach(b=>b.onclick=()=>{ state.tier=+b.dataset.lv; newPuzzle(); }); }
-  function renderBar(){ const T=TIERS[state.tier]; $("lv-num").textContent=T.name; $("lv-name").innerHTML=`<span style="color:var(--gold);font-size:.9rem">${"★".repeat(T.stars)}</span>`; $("lv-desc").textContent=T.label; $("sc-solved").textContent=state.solvedCount[state.tier]; $("sc-streak").textContent=state.streak[state.tier]; }
+  function renderBar(){ const T=TIERS[state.tier]; $("lv-num").textContent=T.name; $("lv-name").innerHTML=`<span style="color:var(--gold);font-size:0.9375rem">${"★".repeat(T.stars)}</span>`; $("lv-desc").textContent=T.label; $("sc-solved").textContent=state.solvedCount[state.tier]; $("sc-streak").textContent=state.streak[state.tier]; }
   function renderFacts(){
     const info=state.p.info, oddText=info.odd.length ? info.odd.map(i=>String.fromCharCode(65+i)).join("、") : "没有";
     const progress=`点数 <b>${state.p.vertices.length}</b><br>边数 <b>${state.p.edges.length}</b><br>已走 <b>${state.used.size}</b> / <b>${state.p.edges.length}</b> 条边`;

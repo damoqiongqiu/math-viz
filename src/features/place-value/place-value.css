@@ -74,7 +74,7 @@
   border-radius: 50%;
   background: var(--gold);
   color: var(--forest);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 900;
 }
 
@@ -137,7 +137,7 @@
   background: white;
   color: var(--blue);
   cursor: pointer;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 900;
 }
 
@@ -193,7 +193,7 @@
   background: white;
   color: var(--ink);
   cursor: pointer;
-  font-size: clamp(0.63rem, 1.5vw, 0.88rem);
+  font-size: clamp(0.875rem, 1.5vw, 0.9375rem);
   font-weight: 800;
 }
 
@@ -229,7 +229,7 @@
   padding: 10px 12px;
   background: var(--forest);
   color: white;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 900;
 }
 
@@ -306,7 +306,7 @@
   justify-content: space-between;
   margin-bottom: 15px;
   color: var(--ink-soft);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 900;
 }
 
@@ -429,14 +429,14 @@
 
 .place-value {
   padding: 16px 8px;
-  font: 900 2.5rem Georgia, serif;
+  font: 900 2.25rem Georgia, serif;
   color: var(--accent);
 }
 
 .place-note {
   padding: 0 8px 13px;
   color: var(--ink-soft);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 800;
 }
 
@@ -454,7 +454,7 @@
   }
 
   .hundred-cell {
-    font-size: 0.58rem;
+    font-size: 0.875rem;
   }
 
   .hundred-rule {

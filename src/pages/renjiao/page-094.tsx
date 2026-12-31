@@ -81,8 +81,8 @@ const LAB_CSS = `
 .pct1-presets button.active{background:var(--grade);border-color:var(--grade);color:var(--grade-on)}
 .pct1-readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
 .pct1-card{padding:12px 10px;border:2px solid var(--line);border-radius:var(--r-sm);background:var(--paper-light);text-align:center}
-.pct1-card span{display:block;font-size:.74rem;font-weight:800;color:var(--ink-soft);letter-spacing:.06em}
-.pct1-card b{display:block;margin-top:4px;font-size:clamp(1.2rem,3vw,1.7rem);color:var(--grade-text)}
+.pct1-card span{display:block;font-size:0.875rem;font-weight:800;color:var(--ink-soft);letter-spacing:.06em}
+.pct1-card b{display:block;margin-top:4px;font-size:clamp(1.25rem, 3vw, 1.75rem);color:var(--grade-text)}
 .pct1-eq{margin:2px 0 0;text-align:center;font-weight:800;color:var(--ink-soft)}
 .pct1-eq b{color:var(--ink)}
 @media (max-width:560px){.pct1-readout{grid-template-columns:1fr}.pct1-grid{gap:2px;padding:6px}}

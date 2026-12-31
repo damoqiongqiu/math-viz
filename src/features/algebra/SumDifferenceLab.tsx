@@ -173,7 +173,7 @@ export function SumDifferenceLab({
           style={{
             margin: "16px 0 0",
             color: "#9d8fa5",
-            fontSize: ".78rem",
+            fontSize: "0.875rem",
             lineHeight: 1.6,
             fontWeight: 800
           }}

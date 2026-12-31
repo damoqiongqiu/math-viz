@@ -94,7 +94,7 @@ export function run(): void {
   function renderLevels(){ $("levels").innerHTML=LEVELS.slice(1).map((L,i)=>{ const lv=i+1; return `<button class="${lv===state.tier?'on':''} ${cleared.has(lv)?'done-badge':''}" data-lv="${lv}">${L.name}<span class="lv-stars">${"★".repeat(L.stars)}</span></button>`; }).join(""); $("levels").querySelectorAll("button").forEach(b=>b.onclick=()=>{ state.tier=+b.dataset.lv; newLevel(); }); }
   function renderBar(){
     const L=LEVELS[state.tier];
-    $("lv-num").textContent=L.name; $("lv-name").innerHTML=`<span style="color:var(--gold);font-size:.72rem">${"★".repeat(L.stars)}</span> · `; $("lv-desc").textContent=L.label;
+    $("lv-num").textContent=L.name; $("lv-name").innerHTML=`<span style="color:var(--gold);font-size:0.875rem">${"★".repeat(L.stars)}</span> · `; $("lv-desc").textContent=L.label;
     $("sc-solved").textContent=state.solvedCount[state.tier]; $("sc-streak").textContent=state.streak[state.tier];
     $("all-solved").textContent=Object.values(state.solvedCount).reduce((sum,n)=>sum+n,0);
   }

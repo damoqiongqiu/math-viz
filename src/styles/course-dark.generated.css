@@ -314,8 +314,11 @@ html[data-theme="dark"] .unit-step{border:2px solid #4f8a63;background:#23271e;c
 html[data-theme="dark"] .unit-step.direct:hover, html[data-theme="dark"] .unit-step.direct:focus-visible{outline:3px solid #e0b744}
 html[data-theme="dark"] .unit-step.active{border-color:#d9653d;background:#191e29;color:#efbfae}
 html[data-theme="dark"] .ladder-arrow{color:#bfc7cd}
-html[data-theme="dark"] .balance-pan{border-bottom:8px solid #65b99f;background:#252a20}
-html[data-theme="dark"] .balance-pivot{background:linear-gradient(135deg,transparent 50%,#5d480f 51%)}
+html[data-theme="dark"] .balance::before{background:#255245}
+html[data-theme="dark"] .balance-beam::before{background:#255245}
+html[data-theme="dark"] .balance-pan{border:3px solid #65b99f;background:linear-gradient(180deg,color-mix(in srgb,#5d480f 16%,#1b212d) 0%,color-mix(in srgb,#5d480f 44%,#1b212d) 100%)}
+html[data-theme="dark"] .balance-pan::before, html[data-theme="dark"] .balance-pan::after{background:color-mix(in srgb,#255245 82%,#20384a)}
+html[data-theme="dark"] .balance-pivot{background:#5d480f}
 html[data-theme="dark"] .weight-chip{border:2px solid #397da6;background:#1c2529;color:#cedae0}
 html[data-theme="dark"] .weight-chip.direct:hover{background:#5d480f}
 html[data-theme="dark"] .weight-rack{border:2px dashed #397da6;background:#21292c}
@@ -475,8 +478,14 @@ html[data-theme="dark"] .measure-card strong{color:#efbfae}
 html[data-theme="dark"] .unit-tile{border:3px solid #4f8a63;background:#252920}
 html[data-theme="dark"] .object-estimate{border:2px solid #4f8a63;background:#252920;color:#d1e0db}
 html[data-theme="dark"] .object-estimate:hover, html[data-theme="dark"] .object-estimate.active{border-color:#e0b744;background:#181d27}
-html[data-theme="dark"] .dial-scale{border:7px solid #65b99f}
+html[data-theme="dark"] .dial-housing{fill:#7ac3ac}
+html[data-theme="dark"] .dial-plate{fill:color-mix(in srgb,#fffaf0 86%,#e0b744);stroke:color-mix(in srgb,#7ac3ac 35%,#fffaf0)}
+html[data-theme="dark"] .dial-tick{stroke:color-mix(in srgb,#78a4c4 70%,transparent)}
+html[data-theme="dark"] .dial-tick.major{stroke:#78a4c4}
+html[data-theme="dark"] .dial-num{fill:#78a4c4}
+html[data-theme="dark"] .dial-unit{fill:#fffaf0}
 html[data-theme="dark"] .dial-needle{background:#662914}
+html[data-theme="dark"] .dial-scale::after{background:#5d480f;border:3px solid #65b99f}
 html[data-theme="dark"] .division-work{border:2px solid #2c3446;background:#1b212d}
 html[data-theme="dark"] .division-line{border-bottom:2px solid #2c3446}
 html[data-theme="dark"] .division-line.done{background:#252920;color:#d1e0db}
@@ -766,7 +775,8 @@ html[data-theme="dark"] .rotation-cell.axis-x{border-bottom-color:#65b99f}
 html[data-theme="dark"] .rotation-cell.axis-y{border-right-color:#65b99f}
 html[data-theme="dark"] .rotation-point{background:#662914}
 html[data-theme="dark"] .rotation-point.target{background:#244f69}
-html[data-theme="dark"] .windmill-arm{background:#2f523c}
+html[data-theme="dark"] .windmill::after{background:#5d480f;border:3px solid #65b99f}
+html[data-theme="dark"] .windmill-arm{background:linear-gradient(90deg,color-mix(in srgb,#2f523c 72%,#255245),#2f523c)}
 html[data-theme="dark"] .line-chart{border-left:3px solid #65b99f;border-bottom:3px solid #65b99f;background:repeating-linear-gradient(0deg,transparent 0 39px,rgba(159, 179, 219, 0.16) 40px)}
 html[data-theme="dark"] .line-svg polyline, html[data-theme="dark"] .double-chart-svg polyline{stroke:#d9653d}
 html[data-theme="dark"] .line-point{border:4px solid #353e50;background:#662914}

@@ -921,7 +921,7 @@ export function run(): void {
     const sc=scoreByTier[tier]; $("sc-solved").textContent=sc.solved; $("sc-streak").textContent=sc.streak;
     $("all-solved").textContent=Object.values(scoreByTier).reduce((sum,item)=>sum+item.solved,0);
   }
-  function renderLevelBar(){ const m=TIER_META[tier]; $("lv-num").textContent=m.name; $("lv-name").innerHTML=`<span style="color:var(--gold);font-size:.74rem">${m.stars}</span> · `; $("lv-desc").textContent=m.desc; }
+  function renderLevelBar(){ const m=TIER_META[tier]; $("lv-num").textContent=m.name; $("lv-name").innerHTML=`<span style="color:var(--gold);font-size:0.875rem">${m.stars}</span> · `; $("lv-desc").textContent=m.desc; }
   function switchTier(tv){ if(tv===tier && puzzle) return; tier=tv; renderLevels(); renderLevelBar(); renderScore(); newPuzzle(); }
 
   function setHint(html,tone){ const h=$("hint"); h.className="hint"+(tone?" "+tone:""); h.innerHTML=html; }

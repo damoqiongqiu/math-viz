@@ -146,7 +146,7 @@ input:focus-visible,
 
 .theme-toggle-icon {
   position: absolute;
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1;
   transform-origin: 50% 50%;
   transition:
@@ -248,7 +248,7 @@ input:focus-visible,
   background: var(--paper-raised);
   color: var(--ink-soft);
   font-family: var(--body);
-  font-size: 0.64rem;
+  font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.45;
   letter-spacing: 0.02em;
@@ -263,7 +263,7 @@ input:focus-visible,
 
 .brand strong {
   font-family: var(--display);
-  font-size: 1.18rem;
+  font-size: 1.125rem;
   line-height: 1.15;
   letter-spacing: 0.02em;
 }
@@ -271,7 +271,7 @@ input:focus-visible,
 .brand small {
   margin-top: 3px;
   color: var(--ink-soft);
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.04em;
 }
@@ -302,7 +302,7 @@ input:focus-visible,
   display: none;
   width: 44px !important;
   height: 44px;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
 }
 
 .drawer-nav {
@@ -311,7 +311,7 @@ input:focus-visible,
 }
 .nav-caret {
   margin-left: 5px;
-  font-size: 10px;
+  font-size: 14px;
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -328,7 +328,7 @@ input:focus-visible,
   border: 1px solid color-mix(in srgb, currentColor 42%, transparent);
   border-radius: 999px;
   background: color-mix(in srgb, currentColor 13%, transparent);
-  font-size: 0.76rem;
+  font-size: 0.875rem;
   font-weight: 800;
   line-height: 1.45;
   letter-spacing: 0.02em;
@@ -351,7 +351,7 @@ input:focus-visible,
   display: inline-flex;
   justify-content: center;
   color: var(--blue);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .edition-menu-text {
@@ -361,14 +361,14 @@ input:focus-visible,
 }
 
 .edition-menu-text strong {
-  font-size: 0.92rem;
+  font-size: 0.9375rem;
   font-weight: 800;
   line-height: 1.3;
 }
 
 .edition-menu-text small {
   color: var(--ink-soft);
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.3;
 }
@@ -379,7 +379,7 @@ input:focus-visible,
   border-radius: 999px;
   background: color-mix(in srgb, var(--blue) 15%, transparent);
   color: var(--blue);
-  font-size: 0.68rem;
+  font-size: 0.875rem;
   font-style: normal;
   font-weight: 800;
   line-height: 1.5;
@@ -403,7 +403,7 @@ input:focus-visible,
 
 .drawer-nav-label {
   color: var(--ink);
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   font-weight: 800;
 }
 
@@ -451,7 +451,7 @@ input:focus-visible,
   gap: 12px;
   margin: 0 0 24px;
   color: var(--blue-deep);
-  font-size: 0.88rem;
+  font-size: 0.9375rem;
   font-weight: 800;
   letter-spacing: 0.05em;
 }
@@ -497,7 +497,7 @@ input:focus-visible,
   max-width: 620px;
   margin: 28px 0 30px;
   color: var(--ink-soft);
-  font-size: clamp(1.03rem, 1.6vw, 1.18rem);
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
   font-weight: 550;
   line-height: 1.75;
 }
@@ -528,7 +528,7 @@ input:focus-visible,
 .hero-search .ant-input-prefix {
   margin-right: 10px;
   color: var(--blue);
-  font-size: 1.08rem;
+  font-size: 1.125rem;
 }
 
 .hero-search .ant-input {
@@ -554,7 +554,7 @@ input:focus-visible,
   border-radius: 15px;
   background: var(--blue);
   color: #ffffff;
-  font-size: 1.04rem;
+  font-size: 1rem;
   font-weight: 900;
   letter-spacing: 0.02em;
   text-decoration: none;
@@ -582,7 +582,7 @@ input:focus-visible,
 
 .hero-start-row .search-caption {
   color: var(--ink-faint);
-  font-size: 0.79rem;
+  font-size: 0.875rem;
   font-weight: 650;
 }
 
@@ -621,13 +621,13 @@ input:focus-visible,
 
 .desk-heading span {
   color: var(--ink-soft);
-  font-size: 0.84rem;
+  font-size: 0.875rem;
   font-weight: 650;
 }
 
 .desk-heading b {
   font-family: var(--display);
-  font-size: 1.24rem;
+  font-size: 1.25rem;
 }
 
 .desk-feature {
@@ -658,7 +658,7 @@ input:focus-visible,
 
 .desk-feature small {
   color: #b9c8f7;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 800;
   letter-spacing: 0.05em;
 }
@@ -672,7 +672,7 @@ input:focus-visible,
 
 .desk-feature span {
   color: #d6dfeb;
-  font-size: 0.83rem;
+  font-size: 0.875rem;
   line-height: 1.55;
 }
 
@@ -703,20 +703,20 @@ input:focus-visible,
 }
 
 .desk-options strong {
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
 }
 
 .desk-options small {
   margin-top: 4px;
   color: var(--ink-soft);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
 }
 
 .desk-options b {
   min-width: 46px;
   color: var(--blue);
   font-family: var(--display);
-  font-size: 1.42rem;
+  font-size: 1.375rem;
   text-align: right;
 }
 
@@ -765,7 +765,7 @@ input:focus-visible,
   max-width: 710px;
   margin: 19px 0 0;
   color: var(--ink-soft);
-  font-size: 1.02rem;
+  font-size: 1rem;
   line-height: 1.8;
 }
 
@@ -782,7 +782,7 @@ input:focus-visible,
   padding: 5px 10px;
   border: 0;
   border-radius: 7px;
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   font-weight: 750;
 }
 
@@ -817,7 +817,7 @@ input:focus-visible,
   border-radius: 7px;
   color: var(--blue-deep);
   background: var(--paper-blue);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 850;
   letter-spacing: 0.04em;
 }
@@ -825,14 +825,14 @@ input:focus-visible,
 .experiment-copy h2 {
   margin: 0 0 15px;
   font-family: var(--display);
-  font-size: clamp(1.8rem, 3.4vw, 2.65rem);
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
   line-height: 1.18;
 }
 
 .experiment-copy > p {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 0.94rem;
+  font-size: 0.9375rem;
   line-height: 1.82;
 }
 
@@ -854,7 +854,7 @@ input:focus-visible,
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.87rem;
+  font-size: 0.875rem;
   font-weight: 750;
 }
 
@@ -903,7 +903,7 @@ input:focus-visible,
 
 .stage-caption strong {
   color: var(--blue-deep);
-  font-size: 0.83rem;
+  font-size: 0.875rem;
 }
 
 .bar-chart {
@@ -914,7 +914,7 @@ input:focus-visible,
 .stage-note {
   margin: 7px 0 0;
   color: var(--ink-soft);
-  font-size: 0.76rem;
+  font-size: 0.875rem;
   line-height: 1.6;
 }
 
@@ -983,14 +983,14 @@ input:focus-visible,
 .cube-facts strong {
   color: var(--coral);
   font-family: var(--display);
-  font-size: 1.7rem;
+  font-size: 1.75rem;
   line-height: 1;
 }
 
 .cube-facts span {
   margin-top: 5px;
   color: var(--ink-soft);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
 }
 
@@ -1023,7 +1023,7 @@ input:focus-visible,
 
 .status-note span {
   color: var(--green);
-  font-size: 0.76rem;
+  font-size: 0.875rem;
   font-weight: 850;
   letter-spacing: 0.06em;
 }
@@ -1031,14 +1031,14 @@ input:focus-visible,
 .status-note h2 {
   margin: 9px 0 0;
   font-family: var(--display);
-  font-size: clamp(1.45rem, 2.7vw, 2rem);
+  font-size: clamp(1.5rem, 2.7vw, 2rem);
   line-height: 1.3;
 }
 
 .status-note p {
   margin: 0;
   color: #335c50;
-  font-size: 0.94rem;
+  font-size: 0.9375rem;
   line-height: 1.9;
 }
 
@@ -1054,7 +1054,7 @@ input:focus-visible,
   border-top: 1px solid var(--line);
   color: var(--ink-soft);
   background: #f0f1eb;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
 }
 
 .site-footer div {
@@ -1224,7 +1224,7 @@ input:focus-visible,
 
 @media (max-width: 480px) {
   .brand strong {
-    font-size: 1.04rem;
+    font-size: 1rem;
   }
   .brand-title {
     gap: 5px;
@@ -1232,7 +1232,7 @@ input:focus-visible,
 
   .brand-version {
     padding: 0 5px;
-    font-size: 0.62rem;
+    font-size: 0.875rem;
   }
 
   .brand-mark {
