@@ -28,8 +28,9 @@
 | 电视遥控器 | `src/tv-remote.ts` / `tv-remote.css`，由 `main.tsx` 与 `page-runtime.tsx` 各自调用 `initTvRemote()`；TV 模式（`?tv=1` / TV UA / 遥控器键码）下启用方向键空间导航、屏幕数字键盘与滑杆调节；未启用时不影响桌面键盘行为 |
 | 三维引擎 / 模型资产 | 运行时 `ice3@0.2.5`（实验台 `SpatialCube` 程序化几何）；需要制作 3D 模型资产时使用自研 [ICE3 Studio](https://github.com/ice-3d/ice3-studio) 建模并导出 Prepared GLB / Runtime Tileset |
 | 公共运行时 | `src/components/content/`（`ContentNodes`、`ContentLessonPage`、`createContentPage`、`props.ts`、`shared-scripts.ts`、`content-page.css`） |
+| 单元综合练习 | 222 个课程详情页每页 3 屏 × 6 题（共 3,996 题）排在数学小史之后；组件 `UnitPracticeSection` + `src/data/practice/`（`specs.ts` 222 个单元配方、`generators-*.ts` 40 类生成器、`index.ts` 确定性生成与缓存），单元测试 `tests/lessons/unit-practice.test.mjs` |
 | URL 方案 | 全英文 slug：`renjiao/<catalog-id>.html`、`sujiao/<slug>.html`、`boost/<english-topic>.html`、`games/<english-game>.html`、`renjiao/catalog.html`、`sujiao/catalog.html`、`catalog.html`、`index.html` |
-| 校验入口 | `npm run check`（39 条 React 测试 + 93 页/279 题 + 93 页直接操作契约 + 16 组游戏断言 + 构建 + 产物校验） |
+| 校验入口 | `npm run check`（42 条 React 测试 + 93 页/279 题 + 93 页直接操作契约 + 16 组游戏断言 + 构建 + 产物校验） |
 
 ## 2. 工具链与命令
 
@@ -57,7 +58,7 @@ node -v && npm -v   # v24.22.1 / 11.19.1
 | `npm run build:dark` | 生成课程页共享深色样式与共享变量表 | 改共享课程 CSS 后 |
 | `npm run version:bump -- <patch\|minor\|major\|x.y.z>` | 按 SemVer 更新 `package.json` 并同步 `package-lock.json`（可加 `--dry-run`） | 发布/里程碑节点 |
 | `npm run typecheck` | `tsc --noEmit` | 任何 TS/TSX 改动 |
-| `npm run test:react` | `tests/lessons/*.test.mjs`（8 文件 39 条） | 模型/内容/路径/版本改动 |
+| `npm run test:react` | `tests/lessons/*.test.mjs`（9 文件 42 条） | 模型/内容/路径/版本/练习配方改动 |
 | `npm run test:content` | 93 页 279 题内容回归 + 93 页直接操作契约 | 页面/内容/行为/校验脚本改动 |
 | `npm run test:games` | 16 组游戏断言 | 游戏行为/游戏断言改动 |
 | `npm run verify:pages` | 校验 `dist/` 结构、URL、资源、ASCII 路径 | 构建后或改路径/静态资源后 |
@@ -184,7 +185,8 @@ src/
 - 首页 `index.html` 已精简为单屏落地页（`CatalogPage` 只渲染 `.catalog-hero`：搜索框 + 其正下方【开始学习】按钮 + 右侧学习入口卡片；旧「按年级找课」`.catalog-workspace`/`.grade-rail`/`.grade-collapse`/`.topic-link` 的 DOM 与全部样式已删除，不要恢复）。【开始学习】是 `<a class="hero-start">`，`href` 为当前版本目录页，输入关键词时带 `?q=<关键词>`；`CourseCatalogPage` 的 `initialQuery()` 读取 `?q=` 预填搜索框。`page-snap.ts` 的 home 分支只挂 `[.catalog-hero]` 并把 `.site-footer` 作为 attached。
 - 三关区「一屏一卡」：`page-snap.ts` 的 `splitQuizSection()` 在课程页挂载时把尾章三关（`section.lesson-section` + `.challenge-grid` 的 3 张 `.challenge-card`）拆成 3 个 `.quiz-screen`（DOM 移动，不修改内容树数据/`QuizDeck` 源码）：首屏用原 `.section-heading`，后两屏克隆标题并去 `id` + `aria-hidden`，三屏的 `.section-number` 改写为 `原编号-1/2/3`（03→3-1、3-2、3-3，去前导 0；徽标宽度自适应防裁切），`.score-bar` 移入末屏；题卡/标题/得分条 `width:100%` 与 01/02 章节实验台同宽（不要再加 880px 上限），题卡内 `.mini-*` 模型小图 `max-width: min(100%, 320px)` 居中防止随宽度变高；每屏 `.challenge-grid.challenge-grid-single.quiz-step-N` 负责还原 ② ③ 关卡色（浅色用 `--green`/`--accent`，深色在 `src/styles/course-dark.css` 用与深色编译表一致的 `#2f523c`/`#662914` 覆盖，避免白字对比度 1.91 不达标）。`page-snap.css` 中 `.snap-screen.quiz-screen` 负责整屏居中，标题/题卡/得分条占满内容宽度；知识卡片区（`.knowledge-card`）不拆。改动三关结构或 `QuizDeck` 渲染时保持 `.challenge-card` 仍在 `[data-quiz]` section 内且共 3 张，且 `quiz-step-N` 与克隆标题规则不被破坏。
 - 第一屏描述 `.lesson-lead` 统一多行短句：内容树页在 lead 字符串里写 `\n`（JSON 字符串内为转义 `\n`），手写页写 JSX 表达式字符串；`renjiao-lesson.css` / `sujiao-lesson.css` 的 `.lesson-lead` 设 `white-space: pre-line` 保留换行。每条描述 2–5 行、每行尽量 ≤24 字。混合运算/四则运算类页固定三行规则：「1、有括号时，先算括号里的内容；2、没有括号时，先算乘法、除法，再算加法、减法；3、只有同一级运算时，从左往右依次计算。」；新增/改写页面描述须核对与本页 h1/章节一致，禁止跨页复用跑题描述（`suite_pages.py` 断言全站 ≥2 行 + `pre-line`，`suite_lessons.py` 抽查关键规则页）。
-- 数学小史整屏 `.history-section`（可多屏）：数据在 `src/data/math-history.ts`（`ENTRIES` 32 主题 / 48 屏，每个 `MathHistoryEntry.screens[]` 含 1–2 屏；`PAGE_TOPICS` 每个主题唯一映射 1 个页面（共 32 页，同一内容全站只出现一次）），组件 `MathHistorySection.tsx` + `MathHistorySection.css`；历史图片来自维基共享资源并本地化到 `src/static/site/assets/history/<key>.jpg`（构建后 `dist/assets/history/`，页面用 `../assets/history/<key>.jpg` 相对路径，禁止改回外链；图片 `max-height: min(40vh,320px)` 防止竖图撑破整屏），每条必须保留作者/许可署名 `credit`（公有领域 / CC0 / CC BY 2.0 / CC BY-SA 3.0/4.0）与 `source` 维基百科条目名；`screens[]` 每屏含 `title/paragraphs/image(src,alt,credit)/caption/source`，多屏时每屏渲染为独立 `<section>`（均参与整屏吸附，最后一屏挂页脚/底部导航，标签旁显示“第 i / N 屏”）。内容页由 `ContentLessonPage` 的 `withMathHistory()` 在 `<main>` 末注入 `["math-history", {"data-page": slug}, []]`（`ContentNodes` 特判渲染），手写页由 `RenjiaoLessonLayout`/`SujiaoLessonLayout` 的 `pageId` 渲染；无条目返回 null。每屏 `paragraphs` 固定拆成 4–5 段面向小朋友的短段落（每段一两句、≤50 字；`suite_pages` 全站校验），依据维基百科条目简化改写并保留 `source` 标注；新增页面需同时加 `PAGE_TOPICS` 映射并在 `tests/browser/suite_lessons.py` 抽查。
+- 数学小史整屏 `.history-section`（可多屏）：数据在 `src/data/math-history.ts`（`ENTRIES` 32 主题 / 48 屏，每个 `MathHistoryEntry.screens[]` 含 1–2 屏；`PAGE_TOPICS` 每个主题唯一映射 1 个页面（共 32 页，同一内容全站只出现一次）），组件 `MathHistorySection.tsx` + `MathHistorySection.css`；历史图片来自维基共享资源并本地化到 `src/static/site/assets/history/<key>.jpg`（构建后 `dist/assets/history/`，页面用 `../assets/history/<key>.jpg` 相对路径，禁止改回外链；图片 `max-height: min(40vh,320px)` 防止竖图撑破整屏），每条必须保留作者/许可署名 `credit`（公有领域 / CC0 / CC BY 2.0 / CC BY-SA 3.0/4.0）与 `source` 维基百科条目名；`screens[]` 每屏含 `title/paragraphs/image(src,alt,credit)/caption/source`，多屏时每屏渲染为独立 `<section>`（均参与整屏吸附，最后一屏挂页脚/底部导航，标签旁显示“第 i / N 屏”）。内容页由 `ContentLessonPage` 的 `withEndMatter()` 在 `<main>` 末注入 `["math-history", {"data-page": slug}, []]` 与紧随其后的 `["unit-practice", {"data-practice": key}, []]`（`ContentNodes` 特判渲染），手写页由 `RenjiaoLessonLayout`/`SujiaoLessonLayout` 的 `pageId` 渲染；无条目返回 null。
+- 单元综合练习：`UnitPracticeSection.tsx`（+ `UnitPracticeSection.css`，全部使用主题变量，≤1100px 紧凑排版、≤760px 单列）挂在数学小史之后，每页 3 个 `.practice-section` 整屏 × 6 题；数据由 `src/data/practice/index.ts` 的 `getUnitPractice(key)`（key 为 `renjiao/<id>` 或 `sujiao/<slug>`）按 `specs.ts` 配方调用 `generators-*.ts` 确定性生成并缓存，任何题面/解析不得含占位符；练习不改页面内容树数据模块与原有教学顺序。`tests/lessons/unit-practice.test.mjs` 校验 222 个 key 全覆盖与题量、答案格式；`suite_pages` 逐页校验 3 屏 × 6 题且排在数学小史之后；`suite_lessons` 校验作答/计分/重做与手机端。每屏 `paragraphs` 固定拆成 4–5 段面向小朋友的短段落（每段一两句、≤50 字；`suite_pages` 全站校验），依据维基百科条目简化改写并保留 `source` 标注；新增页面需同时加 `PAGE_TOPICS` 映射并在 `tests/browser/suite_lessons.py` 抽查。
 - 独立目录页右上角教材版本切换 `.cd-edition-switch` 用固定的高对比黄色配色（底座 `#ffc93c` 渐变 + `2px #c18500` 边框与外发光，未选项深棕字 `#3a2a00`，当前项 `#1c2434` 深色胶囊 + `#ffd75a` 字），不随主题换回低对比的灰/蓝；改色必须保证两项文字在深/浅主题下对比度均 ≥4.5（`suite_lessons.py` 有断言）。
 - 独立目录页 `CourseCatalogPage.css` 的 `.cd-cards` 固定两列 `repeat(2, minmax(0, 1fr))`（`>760px`，宽屏单卡约 584px、页面自然纵向滚动，`≤760px` 在媒体查询里折为单列）；不要再改回 `auto-fill/minmax(248px, 1fr)` 的四列自适应。
 - 课程详情页不再挂载左侧目录侧栏（`CourseSidebar` 及其 CSS 已移除）；课程目录由独立目录页 `renjiao/catalog.html`、`sujiao/catalog.html` 承担（共享组件 `CourseCatalogPage` + `CourseCatalogPage.css`），详情页统一用 `<a class="back-link" href="catalog.html">` 返回目录，并在底部由共享组件 `CoursePager` 提供上一课/下一课/查看完整目录；目录数据只在 `src/data/catalog.json` 与 `src/data/catalog-sujiao.json` 维护。
@@ -252,7 +254,7 @@ src/
 3. **新增手写原生页**：新建 `features/<domain>/`（人教版）或 `features/sujiao/<domain>/`（苏教版）与页面组件，在 `page-manifest.json` 登记条目（不含 `dataModule`），人教版同步更新 `verify_direct_manipulation.mjs` 的 `reactSources` 与测试。
 4. **新增/修改苏教版页面**：只改 `sujiao` 目录下的内容树数据、行为模块、手写特性库、`SujiaoLessonLayout` 样式或 `sujiao-*` 资源；不得引用 `renjiao` 页面、内容、行为、特性或样式，也不得为苏教版新增 `sourceId` 之类的映射字段。
 5. **重命名/改 URL**：按 5.1 一次性更新清单、目录、侧栏、大厅脚本、陪练键、内容树链接、静态资源目录、校验脚本与测试；`verify:pages` 与 `content-pages.test.mjs` 会检查残留。
-6. **页面数量变化**：同步更新 `verify_*` 中的计数、测试断言（355 个 `.tsx`、285/345、312 等）与 README/docs 中的统计。
+6. **页面数量变化**：同步更新 `verify_*` 中的计数、测试断言（356 个 `.tsx`、285/345、312 等）与 README/docs 中的统计；新增或调整课程页时必须同步 `src/data/practice/specs.ts`（每页 3 屏 × 6 题，覆盖 222 个单元）。
 
 ### 6.6 共享脚本与图片资源
 
@@ -268,7 +270,7 @@ src/
 | --- | --- | --- |
 | 依赖锁定 | 19 个直接依赖、Node/npm 版本、`.npmrc` | `scripts/check-dependencies.mjs` |
 | 类型检查 | 全部 TS/TSX | `tsc --noEmit` |
-| React 课程测试 | 模型、随机、三关、迁移守卫、注释、英文路径、苏教版覆盖与独立性、主题默认值、课程页深色编译、版本号一致性 | `tests/lessons/*.test.mjs`（8 文件 39 条） |
+| React 课程测试 | 模型、随机、三关、迁移守卫、注释、英文路径、苏教版覆盖与独立性、主题默认值、课程页深色编译、版本号一致性 | `tests/lessons/*.test.mjs`（9 文件 42 条） |
 | 人教版内容回归 | 93 页、279 题答案顺序、`requiredTopics`、资源与脚本语法 | `scripts/verify_renjiao_refactor.mjs` |
 | 直接操作契约 | 93 页操作标记、交互契约、防答案泄露 | `scripts/verify_direct_manipulation.mjs` |
 | 游戏断言 | 16 组出题器/ported 逻辑/内容一致性 | `tests/games/verify_*.mjs` |
@@ -276,8 +278,8 @@ src/
 
 ### 7.2 数量硬约束（改动时需同步）
 
-- 312 页（renjiao 93 / sujiao 127 / boost 77 / games 11）；285 个内容树模块（renjiao 84 / sujiao 114 / boost 76 / games 11）；345 个行为模块（renjiao 110 / sujiao 148 / boost 77 / games 10）；23 个手写页（renjiao 9 / sujiao 13 / boost 1）；355 个 `.tsx` 组件文件。
-- 人教版 93 页 × 3 题 = 279 道挑战题；16 组游戏断言；当前 39 条 React 测试。
+- 312 页（renjiao 93 / sujiao 127 / boost 77 / games 11）；285 个内容树模块（renjiao 84 / sujiao 114 / boost 76 / games 11）；345 个行为模块（renjiao 110 / sujiao 148 / boost 77 / games 10）；23 个手写页（renjiao 9 / sujiao 13 / boost 1）；356 个 `.tsx` 组件文件。
+- 人教版 93 页 × 3 题 = 279 道挑战题；222 个课程页的单元综合练习 3 屏 × 6 题 = 3,996 题（`src/data/practice/specs.ts`，`tests/lessons/unit-practice.test.mjs` 覆盖）；16 组游戏断言；当前 42 条 React 测试。
 - `verify:pages` 期望产物目录 `assets/`、`renjiao/`、`sujiao/`、`boost/`、`games/` 及 312 个 `assets/chunks/*.js`。
 
 ### 7.3 浏览器与 iPad 验收

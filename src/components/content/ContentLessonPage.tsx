@@ -27,12 +27,13 @@ export interface ContentLessonPageProps {
 const NO_BEHAVIORS: readonly (() => void)[] = [];
 
 /**
- * 给有数学小史条目的内容页在 <main> 末尾注入一个占位节点，
- * 由 ContentNodes 渲染成 .history-section 整屏（不修改各页数据模块）。
+ * 在 <main> 末尾依次注入“数学小史”与“单元综合练习”占位节点，
+ * 由 ContentNodes 渲染成整屏 section（不修改各页数据模块）。
  */
-function withMathHistory(nodes: readonly ContentNode[], sourcePath: string): readonly ContentNode[] {
-  if (!getMathHistory(sourcePath)) return nodes;
+function withEndMatter(nodes: readonly ContentNode[], sourcePath: string): readonly ContentNode[] {
   const slug = historySlugOf(sourcePath);
+  const practiceKey = sourcePath.replace(/\.html$/, "");
+  const hasHistory = Boolean(getMathHistory(sourcePath));
   let injected = false;
   const walk = (list: readonly ContentNode[]): ContentNode[] =>
     list.map(node => {
@@ -40,7 +41,10 @@ function withMathHistory(nodes: readonly ContentNode[], sourcePath: string): rea
       const [tag, attrs, children] = node;
       if (tag === "main" && children && !injected) {
         injected = true;
-        return [tag, attrs, [...children, ["math-history", { "data-page": slug }, []]]] as const;
+        const extra: ContentNode[] = [];
+        if (hasHistory) extra.push(["math-history", { "data-page": slug }, []]);
+        extra.push(["unit-practice", { "data-practice": practiceKey }, []]);
+        return [tag, attrs, [...children, ...extra]] as const;
       }
       if (children) return [tag, attrs, walk(children)] as const;
       return node;
@@ -110,7 +114,7 @@ export function ContentLessonPage({ page, behaviors = NO_BEHAVIORS }: ContentLes
     [page]
   );
 
-  const contentNodes = useMemo(() => withMathHistory(page.content, page.sourcePath), [page]);
+  const contentNodes = useMemo(() => withEndMatter(page.content, page.sourcePath), [page]);
 
   const content = (
     <>

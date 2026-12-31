@@ -12,6 +12,7 @@ import "./LessonLayout.css";
 import { CoursePager } from "./CoursePager";
 import { LessonHero, LessonSection } from "./LessonPrimitives";
 import { MathHistorySection } from "./MathHistorySection";
+import { UnitPracticeSection } from "./UnitPracticeSection";
 import type { LessonGrade, LessonHeroProps } from "./LessonPrimitives";
 
 export { LessonHero, LessonSection };
@@ -51,6 +52,7 @@ export function RenjiaoLessonLayout({
       <main>
         {children}
         <MathHistorySection pageId={pageId ?? ""} />
+        <UnitPracticeSection pageId={`renjiao/${pageId ?? ""}`} />
       </main>
       <footer className="lesson-footer">
         <span className="lesson-footer-memory">
