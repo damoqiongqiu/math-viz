@@ -7,8 +7,8 @@ export type ThemeMode = "dark" | "light";
 export const THEME_STORAGE_KEY = "math-viz:theme";
 export const DEFAULT_THEME: ThemeMode = "dark";
 export const THEME_COLORS: Readonly<Record<ThemeMode, string>> = {
-  dark: "#0f131b",
-  light: "#193047"
+  dark: "#121821",
+  light: "#1d3245"
 };
 
 export interface ThemeStorage {

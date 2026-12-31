@@ -202,14 +202,14 @@ def _all_items(manifest: dict[str, Any]) -> list[tuple[str, str]]:
     return items
 
 
-def _contrast_worker(task: tuple[int, list[tuple[str, str]]]) -> dict[str, Any]:
-    port, items = task
+def _contrast_worker(task: tuple[int, list[tuple[str, str]], str]) -> dict[str, Any]:
+    port, items, theme = task
     failures: list[str] = []
     passed = 0
     loaded = 0
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True, executable_path=H.chrome_executable())
-        ctx = H.new_context(browser, 1440, 900)
+        ctx = H.new_context(browser, 1440, 900, init_script=f"window.localStorage.setItem('math-viz:theme','{theme}');")
         page = ctx.new_page()
         errs: list[str] = []
         page.on("pageerror", lambda err: errs.append(str(err)[:120]))
@@ -383,12 +383,24 @@ def run(ctx: Any) -> None:
     # 1) 深色对比度
     reporter.section(f"深色主题对比度审计（{len(items)} 页 WCAG：正文≥4.5 / 大字≥3.0）")
     shards = [items[i::4] for i in range(4)]
-    results = H.run_pool(_contrast_worker, [(ctx.port, shard) for shard in shards], max_workers=4)
+    results = H.run_pool(_contrast_worker, [(ctx.port, shard, "dark") for shard in shards], max_workers=4)
     loaded = sum(r["loaded"] for r in results)
     reporter.check(loaded == len(items), f"{len(items)} 个页面全部完成深色对比度审计", f"实际 {loaded}")
     for r in results:
         reporter.merge(r["failures"], r["passed"])
     reporter.check(sum(len(r["failures"]) for r in results) == 0, "深色模式下 0 处文字对比度不达标", f"{sum(len(r['failures']) for r in results)} 处")
+
+    # 1b) 浅色主题对比度：首页 + 目录页 + 试卷页 + 222 个课程页（拔高区/游戏区保留各自浅色内联画板，不在此门禁）
+    light_items = [(uid, path) for uid, path in items if not uid.startswith(("boost/", "games/"))]
+    light_shards = [light_items[i::4] for i in range(4)]
+    light_results = H.run_pool(_contrast_worker, [(ctx.port, shard, "light") for shard in light_shards], max_workers=4)
+    light_loaded = sum(r["loaded"] for r in light_results)
+    light_failures = [f for r in light_results for f in r["failures"]]
+    reporter.check(
+        light_loaded == len(light_items) and not light_failures,
+        f"浅色主题对比度审计（{len(light_items)} 页：首页/目录页/试卷页/222 课程页，WCAG AA 0 处不达标）",
+        f"loaded={light_loaded}/{len(light_items)} failures={light_failures[:4]}",
+    )
 
     # 2) 响应式矩阵
     reporter.section(f"响应式布局矩阵（6 视口 × {len(items)} 页：溢出 / 越界 / 裁切 / 缩放策略）")

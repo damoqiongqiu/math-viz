@@ -168,7 +168,7 @@ def run(ctx: Any) -> None:
     reporter.check(icons_light["sun"] == "1" and icons_light["moon"] == "0", "浅色模式下太阳图标变换到正面、月亮隐藏", str(icons_light))
     reporter.check_equal(page.evaluate("localStorage.getItem('math-viz:theme')"), "light", "浅色偏好写入 math-viz:theme")
     light_bg = page.evaluate("getComputedStyle(document.body).backgroundColor")
-    reporter.check(light_bg in ("rgb(251, 250, 245)", "rgb(244, 241, 234)") or light_bg.startswith("rgb(25"), "浅色模式下页面底色变浅", light_bg)
+    reporter.check(light_bg in ("rgb(246, 242, 233)", "rgb(255, 253, 248)") or light_bg.startswith("rgb(24"), "浅色模式下页面底色变浅", light_bg)
     page.reload(wait_until="networkidle")
     page.wait_for_timeout(400)
     reporter.check_equal(page.evaluate("document.documentElement.dataset.theme"), "light", "刷新后保持浅色")

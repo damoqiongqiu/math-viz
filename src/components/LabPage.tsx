@@ -17,31 +17,31 @@ import { useTheme } from "./ThemeProvider";
 
 const activityPalettes = {
   light: [
-    { key: "rope", label: "跳绳", color: "#3157d5" },
-    { key: "football", label: "足球", color: "#ff7452" },
-    { key: "basketball", label: "篮球", color: "#22a884" }
+    { key: "rope", label: "跳绳", color: "#2e63c4" },
+    { key: "football", label: "足球", color: "#b34823" },
+    { key: "basketball", label: "篮球", color: "#2b7356" }
   ],
   dark: [
-    { key: "rope", label: "跳绳", color: "#7c9bff" },
-    { key: "football", label: "足球", color: "#ff8a6b" },
-    { key: "basketball", label: "篮球", color: "#35c79a" }
+    { key: "rope", label: "跳绳", color: "#8aabf5" },
+    { key: "football", label: "足球", color: "#f69176" },
+    { key: "basketball", label: "篮球", color: "#5fd0aa" }
   ]
 } as const;
 
 const stackPalettes = {
   light: [
-    { label: "React 19", color: "#193047" },
-    { label: "Ant Design 6", color: "#3157d5" },
-    { label: "ECharts 6", color: "#16866b" },
-    { label: "ICE3", color: "#bd3c74" },
-    { label: "webpack 5", color: "#bf7a09" }
+    { label: "React 19", color: "#1d3245" },
+    { label: "Ant Design 6", color: "#2e63c4" },
+    { label: "ECharts 6", color: "#256a4a" },
+    { label: "ICE3", color: "#9e2d59" },
+    { label: "webpack 5", color: "#855806" }
   ],
   dark: [
-    { label: "React 19", color: "#3c5484" },
-    { label: "Ant Design 6", color: "#4463d8" },
-    { label: "ECharts 6", color: "#156e5a" },
-    { label: "ICE3", color: "#a83d70" },
-    { label: "webpack 5", color: "#98660d" }
+    { label: "React 19", color: "#36507f" },
+    { label: "Ant Design 6", color: "#3d5cc0" },
+    { label: "ECharts 6", color: "#1b6b58" },
+    { label: "ICE3", color: "#963c68" },
+    { label: "webpack 5", color: "#8a5e10" }
   ]
 } as const;
 

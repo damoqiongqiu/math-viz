@@ -174,12 +174,20 @@ dist/                     生产构建结果，不提交到 Git
   - 运行期：`ContentLessonPage` 对页面 `inlineStyles` 调用同一个编译器并把结果作为深色 `<style>` 与浅色样式一起渲染（传入共享变量表用于解析 `var(--accent)` 等 token）。
   - 编译器规则：每条选择器加 `html[data-theme="dark"]` 前缀并保留 `!important`；颜色按属性语义转换（背景/表面压暗到亮度上限、文字提亮、边框转深、强调色按文字/填充/边框区分；`var(--x)` 按使用处上下文解析，支持别名变量与 CSS 命名色；深色半透明纹理转浅色叠加）；跳过 `@keyframes`/`@font-face`/`@import`。
   - 人工调校层 `src/styles/course-dark.css` 在生成样式之后加载，只保留一到六年级深色主题色（`--grade-*`）与少量设计细节。
-- 守卫：`tests/lessons/dark-course.test.mjs` 校验编译器规则、共享生成物最新与接入点；314 页深色逐元素 WCAG 对比度审计（正文 ≥ 4.5、大字 ≥ 3.0）0 处不达标。
+- 守卫：`tests/lessons/dark-course.test.mjs` 校验编译器规则、共享生成物最新与接入点；314 页深色逐元素 WCAG 对比度审计（正文 ≥ 4.5、大字 ≥ 3.0）0 处不达标；浅色主题下首页、目录页、试卷页与全部 222 个课程页同样 0 处不达标（`suite_audits.py` 门禁）。
+
+## 配色设计系统（晨光纸墨 / 夜墨）
+
+- **浅色「晨光纸墨」**：纸底 `#f6f2e9`、表面 `#fffdf8`、次级表面 `#f1ede3`、正文 `#1d3245`（11.8:1）、次级文字 `#536574`、辅助文字 `#5f6e7a`、海蓝主色 `#2e63c4`、陶土橙强调 `#b34823`、翠绿 `#2b7356`、金色 `#8f5d06`、鸢尾 `#6547a8`；首页应用（`src/styles/app.css`）、独立目录页（`CourseCatalogPage.css` 的 `--cd-*`）、试卷页（`ExamPaperPage.css` 的 `--ex-*`）与 222 个课程页（`renjiao/sujiao-lesson.css`、`LessonLayout.css` / `SujiaoLessonLayout.css`）使用同一套中性色与品牌色。
+- **深色「夜墨」**：画布 `#121821`、表面 `#1a222e`、浮层 `#222c3b`、墨白 `#e9eef6`（15.3:1）、次级文字 `#a9b5c5`、辅助文字 `#8b9aae`；强调色海蓝 `#8aabf5`、珊瑚 `#f69176`、翠绿 `#5fd0aa`、蜜金 `#ecc05a`、鸢尾 `#bda8f5`（降低饱和度避免暗底荧光感）。`course-dark.css` 在自动生成的深色覆盖之后统一 `body` 画布，并把拔高区 / 游戏区深色 body 底色收口到 `--paper`。
+- **六个年级主题**：翡翠 / 海蓝 / 蜜金 / 蔷薇 / 鸢尾 / 陶土；每组 `--grade / --grade-on / --grade-soft / --grade-text` 在浅色、深色、`body[data-grade]` 与 `.renjiao-lesson-grade-*` / `.sujiao-lesson-grade-*` 下均按 WCAG AA 调校（色块文字、浅底胶囊文字、纸底强调文字 ≥4.5:1）。
+- **theme-color**：`src/theme.ts` 的 `THEME_COLORS`、`src/theme-boot.js`、`src/index.html` 与 `webpack.config.cjs`（`PageManifestPlugin`）统一为深色 `#121821` / 浅色 `#1d3245`。
+- **守卫**：`tests/lessons/palette.test.mjs` 校验令牌跨页面族一致与全部核心色对的 WCAG 对比度（正文 ≥7:1、其他 ≥4.5:1）；`suite_audits.py` 校验深色 317 页与浅色 229 页（首页 / 目录页 / 试卷页 / 222 课程页）0 处文字对比度不达标。拔高区与游戏区沿用各自内联浅色画板，未纳入浅色门禁（深色由编译器统一映射并通过全量审计）。
 
 ## 浏览器端到端回归（tests/browser）
 
 - `tests/browser/run_regression.py` 为入口（Python + Playwright，不入 npm 依赖）；先 `npm run build`，脚本自动用随机端口的 `ThreadingHTTPServer` 服务 `dist/`。
-- 用例集：`suite_pages.py`（317 URL 冒烟 + 站内链接/资源解析）、`suite_home_lab.py`、`suite_lessons.py`、`suite_games.py`、`suite_theme.py`、`suite_audits.py`（317 页深色 WCAG 对比度、6 视口×317 页布局矩阵、TV 遥控器）、`suite_exams.py`（期中/期末在线试卷入口、选择、作答阅卷、重做与最好成绩、主题与响应式）。
+- 用例集：`suite_pages.py`（317 URL 冒烟 + 站内链接/资源解析）、`suite_home_lab.py`、`suite_lessons.py`、`suite_games.py`、`suite_theme.py`、`suite_audits.py`（317 页深色 WCAG 对比度 + 229 页浅色主题对比度、6 视口×317 页布局矩阵、TV 遥控器）、`suite_exams.py`（期中/期末在线试卷入口、选择、作答阅卷、重做与最好成绩、主题与响应式）。
 - 重型扫描用 `ProcessPoolExecutor` 分片并行（每进程独立 Chromium）；多线程静态服务避免并发复位连接。修改共享样式、主题或交互后应重跑对应用例集。
 
 ## 页面 React 化架构（314 / 314 页完成）

@@ -1,38 +1,38 @@
 /* 期中 / 期末在线试卷页：与独立目录页同一套浅色 / 深色色板（默认 dark 由 html[data-theme] 驱动） */
 :root {
-  --ex-bg: #fbfaf5;
+  --ex-bg: #f6f2e9;
   --ex-surface: #fffdf8;
-  --ex-surface-2: #f4f1e8;
-  --ex-ink: #193047;
-  --ex-soft: #536878;
-  --ex-faint: #7d8b98;
-  --ex-line: #d8dedb;
-  --ex-line-strong: #b9c5c9;
-  --ex-blue: #3157d5;
+  --ex-surface-2: #f1ede3;
+  --ex-ink: #1d3245;
+  --ex-soft: #536574;
+  --ex-faint: #5f6e7a;
+  --ex-line: #ddd8cb;
+  --ex-line-strong: #b3c1c5;
+  --ex-blue: #2e63c4;
   --ex-blue-soft: #e6ecff;
   --ex-on-blue: #ffffff;
-  --ex-accent: #d9552f;
+  --ex-accent: #b34823;
   --ex-accent-soft: #fbe4da;
-  --ex-accent-ink: #b5451f;
+  --ex-accent-ink: #a33d20;
   --ex-good: #1a6b52;
   --ex-good-soft: #e3f5ec;
-  --ex-shadow: 0 16px 34px rgba(25, 48, 71, 0.1);
+  --ex-shadow: 0 16px 34px rgba(29, 50, 69, 0.1);
   --ex-body: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
 
 html[data-theme="dark"] {
-  --ex-bg: #0f131b;
-  --ex-surface: #171d28;
-  --ex-surface-2: #1c2432;
-  --ex-ink: #e8edf6;
-  --ex-soft: #a7b3c4;
-  --ex-faint: #7f8da2;
-  --ex-line: #273140;
-  --ex-line-strong: #3a475c;
-  --ex-blue: #7c9bff;
+  --ex-bg: #121821;
+  --ex-surface: #1a222e;
+  --ex-surface-2: #202938;
+  --ex-ink: #e9eef6;
+  --ex-soft: #a9b5c5;
+  --ex-faint: #8b9aae;
+  --ex-line: #2b3545;
+  --ex-line-strong: #3f4d62;
+  --ex-blue: #8aabf5;
   --ex-blue-soft: #16223d;
-  --ex-on-blue: #0f131b;
-  --ex-accent: #ff8a6b;
+  --ex-on-blue: #121821;
+  --ex-accent: #f69176;
   --ex-accent-soft: #31201b;
   --ex-accent-ink: #ffb29b;
   --ex-good: #7fe0c0;
