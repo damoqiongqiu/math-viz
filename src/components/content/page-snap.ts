@@ -102,7 +102,11 @@ function buildConfig(modeKey: string): SnapConfig | null {
     const sections = Array.from(shell.querySelectorAll<HTMLElement>("main > .lesson-section, main > section")).filter(visible);
     const screens = [hero, ...sections].filter((el): el is HTMLElement => visible(el));
     if (!screens.length) return null;
-    attach(screens[screens.length - 1] ?? null, shell.querySelector<HTMLElement>(".lesson-footer"));
+    attach(
+      screens[screens.length - 1] ?? null,
+      shell.querySelector<HTMLElement>(".lesson-footer"),
+      root.querySelector<HTMLElement>(".lesson-pager")
+    );
     return { mode: "lesson", screens, attached, topbar: null, scrollScreens };
   }
 

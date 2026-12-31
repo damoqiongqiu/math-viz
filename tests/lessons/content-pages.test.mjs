@@ -56,9 +56,9 @@ function collectFiles(directory, pattern) {
   return files.sort();
 }
 
-test("310 个页面全部为 React 组件，旧 HTML 字符串模块与 LegacyPage 已清零", () => {
-  assert.equal(manifest.pages.length, 310);
-  const counts = { renjiao: 0, boost: 0, games: 0, sujiao: 0 };
+test("312 个页面全部为 React 组件，旧 HTML 字符串模块与 LegacyPage 已清零", () => {
+  assert.equal(manifest.pages.length, 312);
+  const counts = { renjiao: 0, boost: 0, games: 0, sujiao: 0, catalog: 0 };
   const dataPages = [];
   const handwritten = [];
   for (const page of manifest.pages) {
@@ -80,10 +80,10 @@ test("310 个页面全部为 React 组件，旧 HTML 字符串模块与 LegacyPa
       assert.ok(!componentSource.includes("createContentPage"), `${page.id} 手写页面不应走内容树工厂`);
     }
   }
-  assert.deepEqual(counts, { renjiao: 94, boost: 77, games: 11, sujiao: 128 });
+  assert.deepEqual(counts, { renjiao: 94, boost: 77, games: 11, sujiao: 128, catalog: 2 });
   assert.equal(dataPages.length, 285);
   assert.equal(dataPages.filter(page => page.kind === "sujiao").length, 114);
-  assert.equal(handwritten.length, 25);
+  assert.equal(handwritten.length, 27);
   assert.equal(handwritten.filter(page => page.kind === "sujiao").length, 14);
   assert.ok(!fs.existsSync(path.join(projectRoot, "src/components/LegacyPage.tsx")));
   assert.ok(!fs.existsSync(path.join(projectRoot, "src/types/legacy.ts")));
@@ -127,7 +127,7 @@ test("结构化内容页：内容树可还原完整页面，行为模块与样�
 
 test("每个 React 组件文件头部都有中文功能/学习内容注释", () => {
   const files = collectTsxFiles(path.join(projectRoot, "src"));
-  assert.equal(files.length, 351, "组件数量变化时请同步检查注释覆盖");
+  assert.equal(files.length, 354, "组件数量变化时请同步检查注释覆盖");
   for (const file of files) {
     const source = fs.readFileSync(file, "utf8");
     const relative = path.relative(projectRoot, file);
@@ -153,6 +153,8 @@ test("目录、文件名与页面 URL 只使用英文 slug", () => {
     assert.equal(page.outputPath, page.sourcePath, `${page.id} outputPath 应与 sourcePath 一致`);
     if (page.kind === "sujiao") {
       assert.match(page.componentModule, /^src\/pages\/sujiao\/[a-z0-9-]+\.tsx$/, `${page.id} 苏教版组件路径不是英文 slug`);
+    } else if (page.kind === "catalog") {
+      assert.match(page.componentModule, /^src\/pages\/catalog\/(renjiao|sujiao)\.tsx$/, `${page.id} 目录页组件路径不正确`);
     } else {
       assert.match(page.componentModule, /^src\/pages\/(renjiao|boost|games)\/page-\d{3}\.tsx$/, `${page.id} 组件路径不是英文`);
     }
@@ -224,27 +226,52 @@ test("图标与样式只使用 npm 模块本地打包，不引用网络 CDN 或�
   assert.ok(iconImports >= 6, "首页/页头/实验台/侧栏/三关等组件应统一从 @ant-design/icons 引入图标");
 });
 
-test("课程页复用共享 React 侧栏 CourseSidebar，版本映射上下文已移除", () => {
+test("课程目录抽成独立目录页，详情页不再挂载侧栏并统一返回 catalog.html", () => {
   const runtimeSource = fs.readFileSync(
     path.join(projectRoot, "src/components/content/ContentLessonPage.tsx"),
     "utf8"
   );
-  assert.ok(runtimeSource.includes("CourseSidebar"), "ContentLessonPage 应复用 CourseSidebar");
-  assert.ok(runtimeSource.includes('page.id.startsWith("renjiao/")'), "人教版内容页应挂载共享侧栏");
-  assert.ok(runtimeSource.includes('page.id.startsWith("sujiao/")'), "苏教版内容页应挂载共享侧栏");
-  assert.ok(!runtimeSource.includes("applyEditionChrome"), "内容页不应再套用版本课头覆盖");
-  assert.ok(!runtimeSource.includes("useEditionLesson"), "内容页不应再读取版本上下文");
-  assert.ok(!fs.existsSync(path.join(projectRoot, "src/components/content/EditionLessonPage.tsx")), "版本映射组件 EditionLessonPage 应已删除");
-  assert.ok(!fs.existsSync(path.join(projectRoot, "src/static/site/renjiao/catalog-sidebar.js")));
-  for (const page of manifest.pages.filter(item => item.kind === "renjiao" && item.dataModule)) {
+  assert.ok(!runtimeSource.includes("CourseSidebar"), "ContentLessonPage 不应再挂载课程侧栏");
+  assert.ok(runtimeSource.includes("CoursePager"), "ContentLessonPage 应在底部挂载上一课/下一课导航");
+  assert.ok(!fs.existsSync(path.join(projectRoot, "src/components/lesson/CourseSidebar.tsx")), "课程侧栏组件应已移除");
+  assert.ok(!fs.existsSync(path.join(projectRoot, "src/components/lesson/CourseSidebar.css")), "课程侧栏样式应已移除");
+
+  for (const layoutFile of ["src/components/lesson/LessonLayout.tsx", "src/components/lesson/SujiaoLessonLayout.tsx"]) {
+    const layoutSource = fs.readFileSync(path.join(projectRoot, layoutFile), "utf8");
+    assert.ok(!layoutSource.includes("CourseSidebar"), `${layoutFile} 不应再挂载课程侧栏`);
+    assert.ok(layoutSource.includes('backHref = "catalog.html"'), `${layoutFile} 默认返回目录应指向 catalog.html`);
+    assert.ok(layoutSource.includes("CoursePager"), `${layoutFile} 应挂载底部上一课/下一课导航`);
+  }
+  const sujiaoLayoutSource = fs.readFileSync(
+    path.join(projectRoot, "src/components/lesson/SujiaoLessonLayout.tsx"),
+    "utf8"
+  );
+  assert.ok(sujiaoLayoutSource.includes('getCatalog("sujiao")'), "苏教版骨架应只读取苏教版目录");
+
+  // 所有课程详情页的返回目录链接都指向同目录 catalog.html
+  for (const page of manifest.pages.filter(item => (item.kind === "renjiao" || item.kind === "sujiao") && item.dataModule)) {
     const source = fs.readFileSync(path.join(projectRoot, page.dataModule), "utf8");
+    assert.ok(source.includes('"class":"back-link","href":"catalog.html"'), `${page.id} 返回目录应指向 catalog.html`);
     assert.ok(!source.includes("catalog-sidebar"), `${page.id} 不应再挂载旧侧栏脚本`);
   }
-  const layoutSource = fs.readFileSync(path.join(projectRoot, "src/components/lesson/LessonLayout.tsx"), "utf8");
-  assert.ok(!layoutSource.includes("useEditionLesson"), "人教版骨架不应再读取版本上下文");
-  const sujiaoLayoutSource = fs.readFileSync(path.join(projectRoot, "src/components/lesson/SujiaoLessonLayout.tsx"), "utf8");
-  assert.ok(sujiaoLayoutSource.includes('getCatalog("sujiao")'), "苏教版骨架应只读取苏教版目录");
-  assert.ok(sujiaoLayoutSource.includes('edition="sujiao"'), "苏教版骨架应挂载苏教版侧栏");
+
+  // 独立目录页：人教 / 苏教各一个，均为手写 React 页并复用共享目录组件
+  for (const [edition, title] of [["renjiao", "人教版课程目录"], ["sujiao", "苏教版课程目录"]]) {
+    const entry = manifest.pages.find(item => item.id === `catalog/${edition}`);
+    assert.ok(entry, `缺少独立目录页 catalog/${edition}`);
+    assert.equal(entry.kind, "catalog", `${entry.id} kind 应为 catalog`);
+    assert.equal(entry.outputPath, `${edition}/catalog.html`, `${entry.id} 输出路径应为 ${edition}/catalog.html`);
+    assert.equal(entry.dataModule, undefined, `${entry.id} 目录页应为手写页`);
+    const source = fs.readFileSync(path.join(projectRoot, entry.componentModule), "utf8");
+    assert.ok(source.includes("CourseCatalogPage"), `${entry.id} 应复用 CourseCatalogPage`);
+    assert.ok(entry.title.includes(title), `${entry.id} 标题应包含 ${title}`);
+  }
+  assert.ok(!fs.existsSync(path.join(projectRoot, "src/components/content/EditionLessonPage.tsx")), "版本映射组件 EditionLessonPage 应已删除");
+  assert.ok(!runtimeSource.includes("applyEditionChrome"), "内容页不应再套用版本课头覆盖");
+  assert.ok(!runtimeSource.includes("useEditionLesson"), "内容页不应再读取版本上下文");
+  assert.ok(!fs.existsSync(path.join(projectRoot, "src/static/site/renjiao/catalog-sidebar.js")));
+  const oldLayoutSource = fs.readFileSync(path.join(projectRoot, "src/components/lesson/LessonLayout.tsx"), "utf8");
+  assert.ok(!oldLayoutSource.includes("useEditionLesson"), "人教版骨架不应再读取版本上下文");
 });
 
 test("苏教版目录覆盖 1–6 年级 12 册，且每个知识点都有独立页面", () => {
@@ -309,7 +336,7 @@ test("苏教版内容、行为、样式与手写特性库完全独立编写，�
       }
       const html = renderPageHtml(readPageSource(page.sourcePath));
       const label = `${item.grade}${item.volume} · ${item.unit}`;
-      assert.ok(html.includes('class="back-link" href="../index.html#/sujiao"'), `${page.id} 返回目录应指向苏教版首页`);
+      assert.ok(html.includes('class="back-link" href="catalog.html"'), `${page.id} 返回目录应指向苏教版独立目录页`);
       assert.ok(html.includes(`<p class="lesson-kicker">${label}</p>`), `${page.id} 课头眉题应为苏教版年级册次与单元`);
       const footer = html.slice(html.lastIndexOf('<footer class="lesson-footer"'));
       assert.ok(footer.includes(`<span>${label}</span>`), `${page.id} 页脚册次应为苏教版年级册次与单元`);

@@ -118,13 +118,6 @@ html[data-page-snap="lesson"] .lesson-footer {
   padding-bottom: 14px;
 }
 
-/* 侧栏收起时（<1400px）右上角有悬浮目录开关：给章节标题预留右侧空间，避免标题被按钮遮住 */
-@media (max-width: 1399px) {
-  html[data-page-snap="lesson"] .snap-screen .section-heading {
-    padding-right: 62px;
-  }
-}
-
 /* ===== 拔高专题页（hero + section… + summary + 页脚） ===== */
 html[data-page-snap="boost"] main {
   padding-top: 0;

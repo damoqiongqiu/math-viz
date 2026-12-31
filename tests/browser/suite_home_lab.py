@@ -105,6 +105,7 @@ def run(ctx: Any) -> None:
     for expected_href in ("boost/hub.html", "games/hub.html", "#/lab"):
         reporter.check(expected_href in hrefs_attr, f"顶部导航入口 {expected_href} 存在", str(hrefs_attr))
     reporter.check_equal(page.locator(".desk-feature").get_attribute("href"), "renjiao/frac-intro.html", "默认学习入口指向『分数是什么』")
+    reporter.check_equal(page.locator(".catalog-all-link").get_attribute("href"), "renjiao/catalog.html", "人教版首页提供『查看完整目录』入口")
 
     # 苏教版路由（下拉菜单切换）
     page.locator(".desktop-nav button", has_text="小学数学").hover()
@@ -126,6 +127,7 @@ def run(ctx: Any) -> None:
     page.locator(".grade-filter", has_text="全部").click()
     page.wait_for_timeout(400)
     reporter.check_equal(page.locator(".topic-link").count(), 128, "苏教版全部年级共 128 个知识点")
+    reporter.check_equal(page.locator(".catalog-all-link").get_attribute("href"), "sujiao/catalog.html", "苏教版首页提供独立课程目录入口")
     sujiao_hrefs = page.locator(".topic-link").evaluate_all("els => els.map(a => a.getAttribute('href'))")
     reporter.check(all(href.startswith("sujiao/") for href in sujiao_hrefs), "苏教版目录条目全部指向 sujiao/ 独立页面")
     reporter.check(not H.errors_of(errors), "首页交互过程无控制台错误", H.errors_of(errors))

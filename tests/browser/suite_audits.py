@@ -1,4 +1,4 @@
-"""用例集 6：深色对比度审计（311 页）+ 响应式布局矩阵（6 视口 × 313 页）+ 电视遥控器交互。"""
+"""用例集 6：深色对比度审计（311 页）+ 响应式布局矩阵（6 视口 × 315 页）+ 电视遥控器交互。"""
 from __future__ import annotations
 
 import json
@@ -381,7 +381,7 @@ def run(ctx: Any) -> None:
     items = _all_items(ctx.manifest)
 
     # 1) 深色对比度
-    reporter.section("深色主题对比度审计（313 页 WCAG：正文≥4.5 / 大字≥3.0）")
+    reporter.section("深色主题对比度审计（315 页 WCAG：正文≥4.5 / 大字≥3.0）")
     shards = [items[i::4] for i in range(4)]
     results = H.run_pool(_contrast_worker, [(ctx.port, shard) for shard in shards], max_workers=4)
     loaded = sum(r["loaded"] for r in results)
@@ -391,7 +391,7 @@ def run(ctx: Any) -> None:
     reporter.check(sum(len(r["failures"]) for r in results) == 0, "深色模式下 0 处文字对比度不达标", f"{sum(len(r['failures']) for r in results)} 处")
 
     # 2) 响应式矩阵
-    reporter.section("响应式布局矩阵（6 视口 × 313 页：溢出 / 越界 / 裁切 / 缩放策略）")
+    reporter.section("响应式布局矩阵（6 视口 × 315 页：溢出 / 越界 / 裁切 / 缩放策略）")
     viewports = [
         (360, 800, True, True),
         (390, 844, True, True),
@@ -411,7 +411,7 @@ def run(ctx: Any) -> None:
         vp_passed = sum(r["passed"] for r in vp_results)
         vp_loaded = sum(r["loaded"] for r in vp_results)
         vp_scaled = sorted(set(p for r in vp_results for p in r["scaled"]))
-        reporter.check(vp_loaded == len(items), f"{width}×{height}：313 页全部完成布局检查", f"实际 {vp_loaded}")
+        reporter.check(vp_loaded == len(items), f"{width}×{height}：315 页全部完成布局检查", f"实际 {vp_loaded}")
         reporter.merge(vp_failures, vp_passed)
         reporter.check(not vp_failures, f"{width}×{height}：0 溢出 / 0 越界 / 0 文字裁切 / 缩放策略符合预期", f"{len(vp_failures)} 个问题，缩放页 {vp_scaled[:5]}")
         if width == 1024:

@@ -317,11 +317,16 @@ export function CatalogPage({ edition }: CatalogPageProps) {
                     : `${editionMeta.label} · ${selectedGrade}课程`}
               </h2>
             </div>
-            {(query || selectedGrade !== "一年级") && (
-              <Button type="text" onClick={clearFilters}>
-                回到一年级
-              </Button>
-            )}
+            <div className="catalog-heading-actions">
+              <a className="catalog-all-link" href={edition === "sujiao" ? "sujiao/catalog.html" : "renjiao/catalog.html"}>
+                查看完整目录 →
+              </a>
+              {(query || selectedGrade !== "一年级") && (
+                <Button type="text" onClick={clearFilters}>
+                  回到一年级
+                </Button>
+              )}
+            </div>
           </div>
 
           {collapseItems?.length ? (

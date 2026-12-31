@@ -1,5 +1,5 @@
 /**
- * 结构化内容页公共外壳：渲染页面样式引用与内联样式，用 ContentNodes 渲染内容树，并在挂载后按原顺序执行共享脚本与页面行为模块；人教版与苏教版内容页均为各自独立的数据与行为模块，统一套用共享课程侧栏 CourseSidebar（按页面所属版本选择目录）。
+ * 结构化内容页公共外壳：渲染页面样式引用与内联样式，用 ContentNodes 渲染内容树，并在挂载后按原顺序执行共享脚本与页面行为模块；人教版与苏教版内容页均为各自独立的数据与行为模块，课程目录已抽成独立目录页，详情页不再挂载侧栏，只在底部提供上一课/下一课导航。
  */
 import { useEffect, useLayoutEffect, useMemo } from "react";
 import type { ContentPageDefinition } from "../../types/content";
@@ -12,7 +12,7 @@ import {
   lessonFromCatalogItem,
   rememberLesson
 } from "../../data/learning-progress";
-import { CourseSidebar } from "../lesson/CourseSidebar";
+import { CoursePager } from "../lesson/CoursePager";
 import { ContentNodes } from "./ContentNodes";
 import { runSharedScript } from "./shared-scripts";
 import "./content-page.css";
@@ -35,7 +35,7 @@ function editionOf(page: ContentPageDefinition): Edition | null {
 /**
  * 所有结构化课程页共用的 React 外壳：
  * - 用 React 渲染页面样式与内容树（不注入 HTML 字符串）；
- * - 人教版与苏教版内容页各自的数据模块已写入本版本课头、页脚与返回链接，这里只按版本挂载对应目录的侧栏；
+ * - 人教版与苏教版内容页各自的数据模块已写入本版本课头、页脚与返回链接（返回 catalog.html），这里只在页面底部挂载上一课/下一课导航；
  * - 按原脚本顺序执行共享脚本与页面行为模块（直接操作、小游戏、三关判题）。
  */
 export function ContentLessonPage({ page, behaviors = NO_BEHAVIORS }: ContentLessonPageProps) {
@@ -109,11 +109,9 @@ export function ContentLessonPage({ page, behaviors = NO_BEHAVIORS }: ContentLes
   // 课程页文件名就是 catalog id（renjiao/<id>.html 或 sujiao/<id>.html）。
   const currentId = page.sourcePath.split("/").pop()?.replace(/\.html$/, "") ?? "";
   return (
-    <div className="course-layout">
-      <CourseSidebar currentId={currentId} edition={edition} />
-      <div className="course-layout-main">
-        <div className="page-root">{content}</div>
-      </div>
+    <div className="page-root">
+      {content}
+      <CoursePager edition={edition} currentId={currentId} />
     </div>
   );
 }

@@ -3074,6 +3074,24 @@
       "description": "把投票和记录整理成条形图，一眼看出谁多谁少。",
       "componentModule": "src/pages/sujiao/sj-data-collect-8.tsx",
       "dataModule": "src/content/pages/sujiao/sj-data-collect-8.ts"
+    },
+    {
+      "id": "catalog/renjiao",
+      "kind": "catalog",
+      "sourcePath": "renjiao/catalog.html",
+      "outputPath": "renjiao/catalog.html",
+      "title": "人教版课程目录｜看得见的数学",
+      "description": "人教版小学数学 1–6 年级 12 册完整课程目录：按年级、册次、单元选择知识点，支持搜索、继续上次学习与版本切换。",
+      "componentModule": "src/pages/catalog/renjiao.tsx"
+    },
+    {
+      "id": "catalog/sujiao",
+      "kind": "catalog",
+      "sourcePath": "sujiao/catalog.html",
+      "outputPath": "sujiao/catalog.html",
+      "title": "苏教版课程目录｜看得见的数学",
+      "description": "苏教版小学数学 1–6 年级 12 册完整课程目录：按年级、册次、单元选择知识点，支持搜索、继续上次学习与版本切换。",
+      "componentModule": "src/pages/catalog/sujiao.tsx"
     }
   ]
 }

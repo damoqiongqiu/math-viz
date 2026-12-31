@@ -1,5 +1,5 @@
 /**
- * 人教版课程骨架组件：RenjiaoLessonLayout（本课外壳）与 CourseLessonLayout（课程侧栏 + 本课外壳）。
+ * 人教版课程骨架组件：RenjiaoLessonLayout（本课外壳）与 CourseLessonLayout（记录学习进度并挂载底部上一课/下一课）。
  * 课头与章节标题基础组件由 LessonPrimitives.tsx 提供，苏教版使用独立的 SujiaoLessonLayout.tsx。
  */
 import { useEffect } from "react";
@@ -9,7 +9,7 @@ import { getCatalog } from "../../data/catalog";
 import { lessonFromCatalogItem, rememberLesson } from "../../data/learning-progress";
 import "../../static/site/assets/renjiao-lesson.css";
 import "./LessonLayout.css";
-import { CourseSidebar } from "./CourseSidebar";
+import { CoursePager } from "./CoursePager";
 import { LessonHero, LessonSection } from "./LessonPrimitives";
 import type { LessonGrade, LessonHeroProps } from "./LessonPrimitives";
 
@@ -22,6 +22,8 @@ export interface RenjiaoLessonLayoutProps extends LessonHeroProps {
   readonly footerMemory: ReactNode;
   readonly footerMeta: ReactNode;
   readonly backHref?: string;
+  /** 底部上一课/下一课导航（由 CourseLessonLayout 注入）。 */
+  readonly pager?: ReactNode;
 }
 
 export function RenjiaoLessonLayout({
@@ -33,7 +35,8 @@ export function RenjiaoLessonLayout({
   children,
   footerMemory,
   footerMeta,
-  backHref = "../index.html"
+  backHref = "catalog.html",
+  pager
 }: RenjiaoLessonLayoutProps) {
   return (
     <div className={`lesson-shell renjiao-lesson-grade-${grade}`} data-grade={grade}>
@@ -50,28 +53,22 @@ export function RenjiaoLessonLayout({
         </span>
         <span>{footerMeta}</span>
       </footer>
+      {pager}
     </div>
   );
 }
 
 export interface CourseLessonLayoutProps extends RenjiaoLessonLayoutProps {
-  /** 人教版课程目录中当前页面的 id，用于侧栏定位、上一课/下一课与学习进度记录。 */
+  /** 人教版课程目录中当前页面的 id，用于记录学习进度与底部上一课/下一课导航。 */
   readonly currentId: string;
 }
 
-/** 人教版整页骨架：课程侧栏 + 本课外壳。 */
+/** 人教版整页骨架：记录学习进度，渲染本课外壳与底部上一课/下一课。 */
 export function CourseLessonLayout({ currentId, ...lesson }: CourseLessonLayoutProps) {
   useEffect(() => {
     const item = getCatalog("renjiao").find(entry => entry.id === currentId);
     if (item) rememberLesson(lessonFromCatalogItem(item));
   }, [currentId]);
 
-  return (
-    <div className="course-layout">
-      <CourseSidebar currentId={currentId} edition="renjiao" />
-      <div className="course-layout-main">
-        <RenjiaoLessonLayout {...lesson} />
-      </div>
-    </div>
-  );
+  return <RenjiaoLessonLayout {...lesson} pager={<CoursePager edition="renjiao" currentId={currentId} />} />;
 }

@@ -1,5 +1,5 @@
 /**
- * 苏教版课程骨架组件：SujiaoLessonLayout（苏教版本课外壳）与 SujiaoCourseLessonLayout（苏教版侧栏 + 本课外壳）。
+ * 苏教版课程骨架组件：SujiaoLessonLayout（苏教版本课外壳）与 SujiaoCourseLessonLayout（记录学习进度并挂载底部上一课/下一课）。
  * 与 LessonLayout.tsx 完全独立：样式、返回目录、目录数据与学习进度都只面向苏教版。
  */
 import { useEffect } from "react";
@@ -9,7 +9,7 @@ import { getCatalog } from "../../data/catalog";
 import { lessonFromCatalogItem, rememberLesson } from "../../data/learning-progress";
 import "../../static/site/assets/sujiao-lesson.css";
 import "./SujiaoLessonLayout.css";
-import { CourseSidebar } from "./CourseSidebar";
+import { CoursePager } from "./CoursePager";
 import { LessonHero, LessonSection } from "./LessonPrimitives";
 import type { LessonGrade, LessonHeroProps } from "./LessonPrimitives";
 
@@ -22,6 +22,8 @@ export interface SujiaoLessonLayoutProps extends LessonHeroProps {
   readonly footerMemory: ReactNode;
   readonly footerMeta: ReactNode;
   readonly backHref?: string;
+  /** 底部上一课/下一课导航（由 SujiaoCourseLessonLayout 注入）。 */
+  readonly pager?: ReactNode;
 }
 
 export function SujiaoLessonLayout({
@@ -33,7 +35,8 @@ export function SujiaoLessonLayout({
   children,
   footerMemory,
   footerMeta,
-  backHref = "../index.html#/sujiao"
+  backHref = "catalog.html",
+  pager
 }: SujiaoLessonLayoutProps) {
   return (
     <div className={`lesson-shell sujiao-lesson-grade-${grade}`} data-grade={grade}>
@@ -50,28 +53,22 @@ export function SujiaoLessonLayout({
         </span>
         <span>{footerMeta}</span>
       </footer>
+      {pager}
     </div>
   );
 }
 
 export interface SujiaoCourseLessonLayoutProps extends SujiaoLessonLayoutProps {
-  /** 苏教版课程目录中当前页面的 id，用于侧栏定位、上一课/下一课与学习进度记录。 */
+  /** 苏教版课程目录中当前页面的 id，用于记录学习进度与底部上一课/下一课导航。 */
   readonly currentId: string;
 }
 
-/** 苏教版整页骨架：苏教版课程侧栏 + 本课外壳。 */
+/** 苏教版整页骨架：记录学习进度，渲染本课外壳与底部上一课/下一课。 */
 export function SujiaoCourseLessonLayout({ currentId, ...lesson }: SujiaoCourseLessonLayoutProps) {
   useEffect(() => {
     const item = getCatalog("sujiao").find(entry => entry.id === currentId);
     if (item) rememberLesson(lessonFromCatalogItem(item));
   }, [currentId]);
 
-  return (
-    <div className="course-layout">
-      <CourseSidebar currentId={currentId} edition="sujiao" />
-      <div className="course-layout-main">
-        <SujiaoLessonLayout {...lesson} />
-      </div>
-    </div>
-  );
+  return <SujiaoLessonLayout {...lesson} pager={<CoursePager edition="sujiao" currentId={currentId} />} />;
 }

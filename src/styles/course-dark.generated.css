@@ -1,5 +1,5 @@
 /* 由 scripts/build-course-dark-css.mjs 自动生成，请勿手改；运行 npm run build:dark 重新生成。 */
-/* ===== 课程共享样式（23 个文件合并编译） ===== */
+/* ===== 课程共享样式（22 个文件合并编译） ===== */
 html[data-theme="dark"] .model-equation{color:#d1e0db}
 html[data-theme="dark"] .model-equation strong{border-bottom:3px solid #d9653d;color:#efbfae}
 html[data-theme="dark"] .tenths-strip{border:5px solid #65b99f;background:#1f2633}
@@ -826,27 +826,6 @@ html[data-theme="dark"] .pour-third{border:3px solid #65b99f;background:#5d480f}
 html[data-theme="dark"] .volume-layer{border:3px solid #65b99f;background:#1f2633}
 html[data-theme="dark"] .volume-layer.filled{background:#2f523c}
 @media(max-width:900px){html[data-theme="dark"] .cube-scene-panel, html[data-theme="dark"] .observation-cube-workbench .cube-scene-panel{border-bottom:1px solid #2d3648}}
-html[data-theme="dark"] .math-side-toggle{border:1px solid var(--paper-line, #2e374a);color:#d4dce2;background:rgba(27, 33, 46, 0.98)}
-html[data-theme="dark"] .math-side{color:#d4dce2;border:1px solid var(--paper-line, #2e374a);background:linear-gradient(180deg, rgba(27, 33, 46, 0.98), rgba(26, 31, 43, 0.96))}
-html[data-theme="dark"] .math-side-head{border-bottom:1px solid #2e374a}
-html[data-theme="dark"] .math-side-home::before{background:#672814}
-html[data-theme="dark"] .math-side-count{color:#efbeae;background:#171c26}
-html[data-theme="dark"] .math-side-search{border:1px solid #2e374a;background:#1b212e}
-html[data-theme="dark"] .math-side-current{color:#bfc7cf;border:1px dashed #2c3446;background:#171d27}
-html[data-theme="dark"] .math-side-list{scrollbar-color:#dfd9ce transparent}
-html[data-theme="dark"] .math-side-grade{border:1px solid rgba(46, 55, 74, 0.86);background:rgba(27, 33, 46, 0.62)}
-html[data-theme="dark"] .math-side-grade-toggle span:last-child{color:#efbeae;background:#171c26}
-html[data-theme="dark"] .math-side-link{color:#bfc7cf}
-html[data-theme="dark"] .math-side-link:hover{color:#efbeae;border-color:#2e374a;background:#1b212e}
-html[data-theme="dark"] .math-side-link.is-active{color:#efbeae;background:#1b212d}
-html[data-theme="dark"] .math-side-dot{background:#564932}
-html[data-theme="dark"] .math-side-link.is-active .math-side-dot{background:#672814}
-html[data-theme="dark"] .math-side-link small{color:#d3d6da}
-html[data-theme="dark"] .math-side-empty{color:#d3d6da}
-html[data-theme="dark"] .math-side-foot{border-top:1px solid #2e374a;background:rgba(27, 33, 46, 0.72)}
-html[data-theme="dark"] .math-side-step{color:#bfc7cf;border:1px solid #2e374a;background:#1b212e}
-html[data-theme="dark"] .math-side-step:hover:not(.is-disabled){color:#efbeae}
-html[data-theme="dark"] .math-side-backdrop{background:rgba(159, 179, 219, 0.16)}
 html[data-theme="dark"] .renjiao-lesson-grade-g1{--grade:#135441;--grade-soft:#1e2a25;--grade-text:#cfe0db}
 html[data-theme="dark"] .renjiao-lesson-grade-g2{--grade:#194e77;--grade-soft:#1a2530;--grade-text:#b9d8f0}
 html[data-theme="dark"] .renjiao-lesson-grade-g3{--grade:#634508;--grade-on:#ccd6de;--grade-soft:#171d27;--grade-text:#f9dfb4}

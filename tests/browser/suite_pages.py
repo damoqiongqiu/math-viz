@@ -30,6 +30,8 @@ SMOKE_JS = r"""() => {
     pageRoot: document.querySelectorAll('.page-root').length,
     hubLevels: document.querySelectorAll('main#levels').length,
     backHub: [...document.querySelectorAll('a[href]')].some(a => /(^|\/)hub\.html$/.test(a.getAttribute('href') || '')),
+    backCatalog: [...document.querySelectorAll('a[href]')].some(a => a.getAttribute('href') === 'catalog.html'),
+    pager: document.querySelectorAll('.lesson-pager').length,
     version: badge ? badge.textContent.trim() : null,
   };
 }"""
@@ -70,7 +72,7 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
     passed = 0
     loaded = 0
     link_problems: list[str] = []
-    stats = {"lesson": 0, "boost": 0, "game": 0}
+    stats = {"lesson": 0, "boost": 0, "game": 0, "catalog": 0}
 
     def check(cond: bool, uid: str, message: str) -> None:
         nonlocal passed
@@ -116,7 +118,8 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
                 check(info["lessonShell"] == 1, uid, f".lesson-shell 数量 {info['lessonShell']}")
                 check(info["cards"] == 3, uid, f"三关卡片数量应为 3，实际 {info['cards']}")
                 check(info["snap"] == "lesson", uid, f"data-page-snap={info['snap']}")
-                check(info["backHub"] or True, uid, "")
+                check(info["backCatalog"], uid, "详情页缺少 href=catalog.html 的【返回目录】链接")
+                check(info["pager"] == 1, uid, f"底部上一课/下一课导航数量应为 1，实际 {info['pager']}")
             elif kind == "boost":
                 stats["boost"] += 1
                 check(info["pageId"] == item["id"], uid, f"data-page-id={info['pageId']}")
@@ -128,6 +131,12 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
                 else:
                     check(info["snap"] == "boost", uid, f"data-page-snap={info['snap']}")
                     check(info["backHub"], uid, "缺少返回拔高区链接")
+            elif kind == "catalog":
+                stats["catalog"] += 1
+                check(info["pageId"] == item["id"], uid, f"data-page-id={info['pageId']}")
+                check(info["title"] == item["title"], uid, f"标题不一致：{info['title']}")
+                check(info["snap"] in (None, ""), uid, f"目录页不应启用整屏吸附，实际 {info['snap']}")
+                check(info["pager"] == 0, uid, "目录页不应带详情页底部导航")
             elif kind == "games":
                 stats["game"] += 1
                 check(info["pageId"] == item["id"], uid, f"data-page-id={info['pageId']}")
@@ -172,7 +181,7 @@ def _items(manifest: dict[str, Any]) -> list[dict[str, Any]]:
 
 def run(ctx: Any) -> None:
     reporter: H.Reporter = ctx.reporter
-    reporter.section("页面全量冒烟（311 URL × 渲染/主题/标题/资源/链接）")
+    reporter.section("页面全量冒烟（315 URL × 渲染/主题/标题/资源/链接）")
     items = _items(ctx.manifest)
     shards = [items[i::4] for i in range(4)]
     results = H.run_pool(_smoke_worker, [(ctx.port, shard, ctx.version) for shard in shards], max_workers=4)
@@ -182,13 +191,14 @@ def run(ctx: Any) -> None:
         reporter.merge(result["failures"], result["passed"])
         for link_problem in result["links"]:
             reporter.check(False, "站内链接/资源引用有效", link_problem)
-    stats = {"lesson": 0, "boost": 0, "game": 0}
+    stats = {"lesson": 0, "boost": 0, "game": 0, "catalog": 0}
     for result in results:
         for key, value in result["stats"].items():
             stats[key] += value
     reporter.check(stats["lesson"] == 222, "人教+苏教课程页 222 个全部覆盖", str(stats))
     reporter.check(stats["boost"] == 77, "拔高页 77 个全部覆盖", str(stats))
     reporter.check(stats["game"] == 11, "游戏页 11 个全部覆盖", str(stats))
+    reporter.check(stats["catalog"] == 2, "独立课程目录页 2 个全部覆盖", str(stats))
     reporter.check(
         sum(len(r["links"]) for r in results) == 0,
         "全部站内链接与静态资源引用均可解析（无死链）",

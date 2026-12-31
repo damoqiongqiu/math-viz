@@ -136,6 +136,10 @@ export function resolvePageAsset(sourcePath, reference) {
   const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(sourcePath), cleanReference));
   if (resolved === "catalog.html") return path.join(projectRoot, "src/catalog-entry.html");
   if (resolved === "index.html") return path.join(projectRoot, "src/index.html");
+  // 独立课程目录页由页面清单生成（renjiao/catalog.html、sujiao/catalog.html），对应手写 React 页面组件
+  if (resolved === "renjiao/catalog.html" || resolved === "sujiao/catalog.html") {
+    return path.join(projectRoot, "src/pages/catalog", `${resolved.split("/")[0]}.tsx`);
+  }
   return path.join(projectRoot, "src/static/site", resolved);
 }
 

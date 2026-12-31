@@ -34,7 +34,6 @@ export const LESSON_SHARED_SOURCES = [
   "src/static/site/assets/renjiao-spatial-planning.css",
   "src/static/site/assets/renjiao-ten-strategy.css",
   "src/static/site/assets/renjiao-upper-models.css",
-  "src/components/lesson/CourseSidebar.css",
   "src/components/lesson/LessonLayout.css",
   "src/components/lesson/SujiaoLessonLayout.css",
   "src/components/lesson/QuizVisual.css",

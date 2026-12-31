@@ -1,0 +1,229 @@
+/**
+ * 独立课程目录页：人教版 / 苏教版各一个（renjiao/catalog.html、sujiao/catalog.html）。
+ * 承担原课程侧栏的完整选课能力：按年级、册次、单元浏览全部知识点，支持关键词检索、继续上次学习与版本切换；
+ * 课程详情页不再挂载侧栏，顶部【返回目录】与底部导航均跳转到本页。
+ */
+import { useMemo, useState } from "react";
+import { ArrowLeftOutlined, SearchOutlined } from "@ant-design/icons";
+import { EDITIONS, GRADES, getCatalog, getEditionMeta } from "../../data/catalog";
+import type { CatalogItem, Edition, Grade } from "../../data/catalog";
+import { displayLessonTitle, readLastLesson } from "../../data/learning-progress";
+import "./CourseCatalogPage.css";
+
+export interface CourseCatalogPageProps {
+  readonly edition: Edition;
+}
+
+const VOLUMES = ["上册", "下册"] as const;
+
+function matchesQuery(item: CatalogItem, query: string): boolean {
+  if (!query) return true;
+  return `${item.title} ${item.grade} ${item.volume} ${item.unit} ${item.action} ${item.desc}`
+    .toLocaleLowerCase("zh-CN")
+    .includes(query);
+}
+
+export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
+  const meta = getEditionMeta(edition);
+  const items = getCatalog(edition);
+  const isSujiao = edition === "sujiao";
+  const homeHref = isSujiao ? "../index.html#/sujiao" : "../index.html";
+  const [query, setQuery] = useState("");
+  const [selectedGrade, setSelectedGrade] = useState<"全部" | Grade>("全部");
+  const [lastLesson] = useState(() => readLastLesson());
+
+  const normalizedQuery = query.trim().toLocaleLowerCase("zh-CN");
+  const searched = useMemo(
+    () => items.filter(item => matchesQuery(item, normalizedQuery)),
+    [items, normalizedQuery]
+  );
+  const visibleItems = useMemo(
+    () => (selectedGrade === "全部" ? searched : searched.filter(item => item.grade === selectedGrade)),
+    [searched, selectedGrade]
+  );
+  const countByGrade = useMemo(() => {
+    const counts = new Map<Grade, number>();
+    for (const item of searched) counts.set(item.grade, (counts.get(item.grade) ?? 0) + 1);
+    return counts;
+  }, [searched]);
+  const visibleGrades = selectedGrade === "全部" ? GRADES : [selectedGrade];
+  const lastMine = lastLesson && lastLesson.kind === edition ? lastLesson : null;
+  const otherEdition = EDITIONS.find(item => item.id !== edition);
+
+  const clearFilters = () => {
+    setQuery("");
+    setSelectedGrade("全部");
+  };
+
+  return (
+    <div className="catalog-detail-page">
+      <header className="cd-topbar">
+        <a className="cd-home" href={homeHref}>
+          <ArrowLeftOutlined aria-hidden="true" />
+          返回首页
+        </a>
+        <nav className="cd-edition-switch" aria-label="切换教材版本">
+          {EDITIONS.map(item => (
+            <a
+              key={item.id}
+              href={`../${item.id}/catalog.html`}
+              className={item.id === edition ? "is-current" : ""}
+              aria-current={item.id === edition ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </header>
+
+      <main className="cd-main">
+        <section className="cd-hero" aria-labelledby="catalog-detail-title">
+          <div className="cd-hero-copy">
+            <p className="cd-kicker">小学数学 · 1–6 年级 · {meta.label}</p>
+            <h1 id="catalog-detail-title">{meta.label}课程目录</h1>
+            <p className="cd-lead">
+              {isSujiao
+                ? "按 2024 年审定教材整理：从年级、册次到单元，选一课就可以直接进入互动课堂。"
+                : "按教材册次与单元整理：从年级、册次到单元，选一课就可以直接进入互动课堂。"}
+            </p>
+            <ul className="cd-stats" aria-label="目录概况">
+              <li>
+                <b>12</b>
+                <span>册教材</span>
+              </li>
+              <li>
+                <b>6</b>
+                <span>个年级</span>
+              </li>
+              <li>
+                <b>{items.length}</b>
+                <span>个知识点</span>
+              </li>
+            </ul>
+          </div>
+          <div className="cd-hero-actions">
+            {lastMine ? (
+              <a className="cd-resume" href={`../${lastMine.href}`}>
+                <small>继续上次学习</small>
+                <strong>{displayLessonTitle(lastMine.title)}</strong>
+                <span>{lastMine.subtitle}</span>
+              </a>
+            ) : (
+              <a className="cd-resume cd-resume-empty" href={`../${items[0]?.href ?? ""}`}>
+                <small>不知道学什么？从这里试试</small>
+                <strong>{items[0]?.title ?? ""}</strong>
+                <span>{items[0]?.desc ?? ""}</span>
+              </a>
+            )}
+            {otherEdition ? (
+              <a className="cd-other" href={`../${otherEdition.id}/catalog.html`}>
+                查看{otherEdition.label}目录 →
+              </a>
+            ) : null}
+          </div>
+        </section>
+
+        <section className="cd-toolbar" aria-label="搜索与筛选">
+          <label className="cd-search">
+            <SearchOutlined aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              placeholder="搜索年级、册次、单元或知识点，如“百分数”“观察物体”"
+              aria-label="搜索知识点"
+              onChange={event => setQuery(event.target.value)}
+            />
+          </label>
+          <div className="cd-grade-chips" role="group" aria-label="按年级筛选">
+            <button
+              type="button"
+              className={selectedGrade === "全部" ? "active" : ""}
+              aria-pressed={selectedGrade === "全部"}
+              onClick={() => setSelectedGrade("全部")}
+            >
+              全部 <small>{searched.length}</small>
+            </button>
+            {GRADES.map(grade => (
+              <button
+                key={grade}
+                type="button"
+                className={selectedGrade === grade ? "active" : ""}
+                aria-pressed={selectedGrade === grade}
+                onClick={() => setSelectedGrade(grade)}
+              >
+                {grade} <small>{countByGrade.get(grade) ?? 0}</small>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="cd-directory" aria-label="课程列表">
+          {visibleItems.length === 0 ? (
+            <div className="cd-empty">
+              <p>暂时没有找到“{query.trim()}”，换个更短的关键词试试。</p>
+              <button type="button" onClick={clearFilters}>
+                查看全部课程
+              </button>
+            </div>
+          ) : (
+            visibleGrades.map(grade => {
+              const gradeItems = visibleItems.filter(item => item.grade === grade);
+              if (!gradeItems.length) return null;
+              const themeIndex = GRADES.indexOf(grade) + 1;
+              return (
+                <section className="cd-grade" key={grade} id={`grade-${themeIndex}`}>
+                  <header className="cd-grade-head">
+                    <span className="cd-grade-no">{String(themeIndex).padStart(2, "0")}</span>
+                    <h2>{grade}</h2>
+                    <span className="cd-grade-count">{gradeItems.length} 个知识点</span>
+                  </header>
+                  {VOLUMES.map(volume => {
+                    const volumeItems = gradeItems.filter(item => item.volume === volume);
+                    if (!volumeItems.length) return null;
+                    return (
+                      <div className="cd-volume" key={volume}>
+                        <h3>
+                          {grade}
+                          {volume}
+                          <small>{volumeItems.length} 课</small>
+                        </h3>
+                        <div className="cd-cards">
+                          {volumeItems.map(item => {
+                            const isLast = lastMine?.href === item.href;
+                            return (
+                              <a
+                                key={item.id}
+                                href={`../${item.href}`}
+                                className={`cd-card${isLast ? " is-resume" : ""}`}
+                              >
+                                <span className="cd-card-unit">{item.unit}</span>
+                                <strong>{item.title}</strong>
+                                <p>{item.desc}</p>
+                                <span className="cd-card-foot">
+                                  {item.action}
+                                  {isLast ? <em>上次学到</em> : null}
+                                </span>
+                              </a>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </section>
+              );
+            })
+          )}
+        </section>
+      </main>
+
+      <footer className="cd-footer">
+        <span>看得见的数学 · {meta.label}课程目录</span>
+        <span>
+          <a href={homeHref}>返回首页</a>
+          {otherEdition ? <a href={`../${otherEdition.id}/catalog.html`}>切换到{otherEdition.label}</a> : null}
+        </span>
+      </footer>
+    </div>
+  );
+}

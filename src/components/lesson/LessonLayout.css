@@ -100,7 +100,7 @@
   font-size: 1rem;
 }
 
-.course-layout-main .lesson-footer > span:first-child::before {
+.lesson-footer > span:first-child::before {
   content: none;
 }
 
