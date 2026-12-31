@@ -8,6 +8,19 @@ import urllib.parse
 import harness as H
 
 
+def _contrast_ratio(fg: str, bg: str) -> float:
+    """解析 rgb()/rgba() 前景与背景色，返回 WCAG 对比度。"""
+    def luminance(color: str) -> float:
+        nums = [float(x) for x in color[color.index("(") + 1:color.index(")")].replace("/", ",").split(",")[:3]]
+        channels = []
+        for value in nums[:3]:
+            v = value / 255
+            channels.append(v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4)
+        return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+    a, b = luminance(fg), luminance(bg)
+    return (max(a, b) + 0.05) / (min(a, b) + 0.05)
+
+
 def _text_snapshot(page, selector: str) -> str:
     return page.locator(selector).first.inner_text()
 
@@ -1151,7 +1164,17 @@ def run(ctx: Any) -> None:
         rackLabels: rack.map(b => b.querySelector('.weight-label')?.textContent || ''),
         rackIcons: rack.map(b => !!b.querySelector('svg.weight-icon')),
         panIcons: panWeights.map(b => !!b.querySelector('svg.weight-icon')),
-        badEmoji: document.body.innerHTML.includes('🍚') || document.body.innerHTML.includes('🥛')
+        badEmoji: document.body.innerHTML.includes('🍚') || document.body.innerHTML.includes('🥛'),
+        chipBg: [...rack, ...panWeights].map(b => getComputedStyle(b).backgroundColor),
+        labelStyles: [...rack, ...panWeights].map(b => {
+          const l = b.querySelector('.weight-label');
+          const cs = getComputedStyle(l);
+          const r = l.getBoundingClientRect();
+          const cr = b.getBoundingClientRect();
+          return { text: l.textContent, fs: parseFloat(cs.fontSize), color: cs.color, bg: cs.backgroundColor, visible: r.width > 0 && r.height > 0, inside: r.left >= cr.left - 4 && r.right <= cr.right + 4 };
+        }),
+        balanceTop: Math.round(document.querySelector('.balance').getBoundingClientRect().top),
+        panChipTops: panWeights.map(b => Math.round(b.getBoundingClientRect().top))
       };
     }""")
     reporter.check(
@@ -1164,6 +1187,45 @@ def run(ctx: Any) -> None:
         "砝码画成带提钮的砝码造型（1kg/500g/100g 大小递减、均有标签），不再是圆圈色块",
         str({k: icon_info[k] for k in ("rackLabels", "rackIcons", "panIcons")}),
     )
+    label_styles = icon_info["labelStyles"]
+    label_contrasts = [_contrast_ratio(x["color"], x["bg"]) for x in label_styles]
+    reporter.check(
+        len(label_styles) >= 5 and all(x["fs"] >= 11 for x in label_styles) and all(c >= 7 for c in label_contrasts)
+        and all(x["visible"] and x["inside"] for x in label_styles) and all(bg == "rgba(0, 0, 0, 0)" for bg in icon_info["chipBg"])
+        and all(top >= icon_info["balanceTop"] for top in icon_info["panChipTops"]),
+        "砝码标签清晰可读：深色主题仍为深墨字 + 奶油色标签牌（对比度 ≥7、字号 ≥11px），砝码无深色方底且盘内砝码不溢出天平",
+        str({"styles": label_styles[:3], "contrasts": [round(c, 1) for c in label_contrasts], "chipBg": icon_info["chipBg"][:2], "balanceTop": icon_info["balanceTop"], "panChipTops": icon_info["panChipTops"]}),
+    )
+    ctx_mobile = H.new_context(browser, 390, 844)
+    page_m = ctx_mobile.new_page()
+    errs_m = H.attach_error_collectors(page_m)
+    page_m.goto(base + "sujiao/sj-gram-kg.html", wait_until="networkidle")
+    page_m.wait_for_timeout(600)
+    page_m.locator(".lab-stage").first.scroll_into_view_if_needed()
+    for sel in ("[data-add-weight='0']", "[data-add-weight='1']", "[data-add-weight='2']"):
+        page_m.locator(sel).click()
+        page_m.wait_for_timeout(260)
+    page_m.wait_for_timeout(350)
+    mobile_labels = page_m.evaluate("""() => {
+      const bal = document.querySelector('.balance').getBoundingClientRect();
+      const labels = [...document.querySelectorAll('#weightRack .weight-chip .weight-label, #weightPan .weight-chip .weight-label')].map(l => {
+        const cs = getComputedStyle(l);
+        const r = l.getBoundingClientRect();
+        return { text: l.textContent, fs: parseFloat(cs.fontSize), color: cs.color, bg: cs.backgroundColor, w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top) };
+      });
+      const chips = [...document.querySelectorAll('#weightPan .weight-chip')].map(c => ({ top: Math.round(c.getBoundingClientRect().top), bottom: Math.round(c.getBoundingClientRect().bottom) }));
+      const panEl = document.getElementById('weightPan').getBoundingClientRect();
+      return { labels, chips, balanceTop: Math.round(bal.top), panTop: Math.round(panEl.top), panBottom: Math.round(panEl.bottom), overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+    }""")
+    m_contrasts = [_contrast_ratio(x["color"], x["bg"]) for x in mobile_labels["labels"]]
+    reporter.check(
+        len(mobile_labels["labels"]) >= 6 and all(x["fs"] >= 9.5 for x in mobile_labels["labels"]) and all(c >= 7 for c in m_contrasts)
+        and all(c["top"] >= mobile_labels["balanceTop"] for c in mobile_labels["chips"]) and mobile_labels["overflowX"] <= 0
+        and not H.errors_of(errs_m),
+        "手机端砝码标签仍清晰可读（字号 ≥9.5px、对比度 ≥7），盘内砝码堆叠不越出天平顶部、无横向溢出",
+        str({"fs": [round(x["fs"], 1) for x in mobile_labels["labels"]], "contrasts": [round(c, 1) for c in m_contrasts], "chips": mobile_labels["chips"], "balanceTop": mobile_labels["balanceTop"], "overflowX": mobile_labels["overflowX"]}),
+    )
+    ctx_mobile.close()
     reporter.check(
         icon_info["massIcons"] == 4 and "米袋" in "".join(icon_info["massLabels"]) and "硬币" in "".join(icon_info["massLabels"]),
         "重量估计卡片同样换成对应插画（米袋不再是一碗米饭），并改为统一卡片样式",
