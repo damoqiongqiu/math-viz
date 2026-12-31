@@ -224,11 +224,11 @@ export const addSub: Gen = (rng, params, count, level) => {
   const story = p.story ?? false;
   const steps = p.steps ?? "two";
   const contexts = [
-    { name: "苹果", unit: "个" },
-    { name: "铅笔", unit: "支" },
-    { name: "故事书", unit: "本" },
-    { name: "气球", unit: "个" },
-    { name: "贴纸", unit: "张" }
+    { name: "苹果", unit: "个", place: "盘子里有", take: "吃了" },
+    { name: "铅笔", unit: "支", place: "文具盒里有", take: "用去" },
+    { name: "故事书", unit: "本", place: "书架上有", take: "借出" },
+    { name: "气球", unit: "个", place: "有", take: "飞走了" },
+    { name: "贴纸", unit: "张", place: "有", take: "用去" }
   ];
   function pickPair(wantPlus: boolean): [number, number] | null {
     for (let i = 0; i < 400; i += 1) {
@@ -300,7 +300,7 @@ export const addSub: Gen = (rng, params, count, level) => {
       return fill(rng.pick(templates), String(result), `求一共多少，用加法：${a}＋${b}＝${result}。`);
     }
     const templates = [
-      `盘子里有 ${a} ${item.unit}${item.name}，吃掉了 ${b} ${item.unit}，还剩多少${item.unit}？`,
+      `${item.place} ${a} ${item.unit}${item.name}，${item.take} ${b} ${item.unit}，还剩多少${item.unit}？`,
       `停车场有 ${a} 辆车，开走了 ${b} 辆，还剩多少辆？`,
       `一根绳子长 ${a} 米，剪去 ${b} 米，还剩多少米？`
     ];
@@ -318,7 +318,7 @@ export const multTable: Gen = (rng, params, count, level) => {
     const wantPlus = mode === "mult" ? true : mode === "div" ? false : rng.chance(0.5);
     const a = rng.int(lo, hi);
     const bMax = p.bMax ?? (hi <= 6 ? hi : 9);
-    const b = rng.int(1, bMax);
+    const b = bMax >= 2 ? rng.int(2, bMax) : 1;
     if (wantPlus) {
       const product = a * b;
       const style = rng.int(0, level === 0 ? 2 : 4);
@@ -566,11 +566,11 @@ export const wordProblems: Gen = (rng, params, count, level) => {
   const mode = p.mode ?? "addsub";
   const max = p.max ?? 100;
   const contexts = [
-    { name: "故事书", unit: "本" },
-    { name: "苹果", unit: "个" },
-    { name: "铅笔", unit: "支" },
-    { name: "气球", unit: "个" },
-    { name: "花", unit: "朵" }
+    { name: "故事书", unit: "本", take: "借出" },
+    { name: "苹果", unit: "个", take: "吃了" },
+    { name: "铅笔", unit: "支", take: "用去" },
+    { name: "气球", unit: "个", take: "送给小朋友" },
+    { name: "花", unit: "朵", take: "卖出" }
   ];
   const unitOf = (ctx: { name: string; unit: string }) => ctx.unit;
   return uniqueQuestions(rng, count, () => {
@@ -600,9 +600,10 @@ export const wordProblems: Gen = (rng, params, count, level) => {
       if (kind === 0) return fill(`每支铅笔 ${price} 元，买 ${num} 支，付出 ${price * num + extra} 元，应找回多少元？`, String(extra), `先算一共多少元：${price}×${num}＝${price * num}，再算找回：${price * num + extra}－${price * num}＝${extra}。`);
       if (kind === 1) {
         if (num * price <= extra) return null;
-        return fill(`每盒有 ${num} ${unitOf(ctx)}${ctx.name}，买了 ${price} 盒，吃掉 ${extra} ${unitOf(ctx)}，还剩多少${unitOf(ctx)}？`, String(num * price - extra), `先算一共有 ${num}×${price}＝${num * price} ${unitOf(ctx)}，再减去 ${extra}，剩 ${num * price - extra} ${unitOf(ctx)}。`);
+        return fill(`每盒有 ${num} ${unitOf(ctx)}${ctx.name}，买了 ${price} 盒，${ctx.take} ${extra} ${unitOf(ctx)}，还剩多少${unitOf(ctx)}？`, String(num * price - extra), `先算一共有 ${num}×${price}＝${num * price} ${unitOf(ctx)}，再减去 ${extra}，剩 ${num * price - extra} ${unitOf(ctx)}。`);
       }
-      return fill(`一本书 ${price} 元，一套 ${num} 本，买一套付出 50 元，找回多少元？`, String(50 - price * num > 0 ? 50 - price * num : 0), `先算一套的价钱：${price}×${num}＝${price * num} 元，找回 50－${price * num}＝${50 - price * num} 元。`);
+      if (price * num >= 50) return null;
+      return fill(`一本书 ${price} 元，一套 ${num} 本，买一套付出 50 元，找回多少元？`, String(50 - price * num), `先算一套的价钱：${price}×${num}＝${price * num} 元，找回 50－${price * num}＝${50 - price * num} 元。`);
     }
     if (mode === "piecewise") {
       // 分段计费：基础量以内 a 元/单位，超出部分 b 元/单位

@@ -14,13 +14,13 @@
 4. [`docs/frontend-architecture.md`](docs/frontend-architecture.md)（目录约定、URL 方案、生成链路、响应式约束）
 5. 涉及具体页面时：对应 `src/pages/**`、`src/content/**` 或 `src/features/**` 源码
 
-### 1.3 核心事实速览（2026-12-30）
+### 1.3 核心事实速览（2026-12-31）
 
 | 项目 | 现状 |
 | --- | --- |
-| 页面总数 | 312（人教版课程 94、苏教版课程 128、独立目录页 2、拔高区 77=大厅+76 专题、游戏区 11） |
-| React 化 | 312 / 312，全部是 `src/pages/**` 下的 React 组件 |
-| 手写原生 React 页 | 27 页：人教版 `renjiao/page-001`～`006`、`018`、`030`、`051`、`094`；苏教版 `sujiao/` 14 页（`sj-num-1to5` 等）；`boost/page-026`；独立目录页 `catalog/renjiao`、`catalog/sujiao`（`kind: catalog`） |
+| 页面总数 | 314（人教版课程 94、苏教版课程 128、独立目录页 2、在线试卷页 2、拔高区 77=大厅+76 专题、游戏区 11） |
+| React 化 | 314 / 314，全部是 `src/pages/**` 下的 React 组件 |
+| 手写原生 React 页 | 29 页：人教版 `renjiao/page-001`～`006`、`018`、`030`、`051`、`094`；苏教版 `sujiao/` 14 页（`sj-num-1to5` 等）；`boost/page-026`；独立目录页 `catalog/renjiao`、`catalog/sujiao`（`kind: catalog`）；在线试卷页 `exam/renjiao`、`exam/sujiao`（`kind: exam`） |
 | 结构化内容树页 | 285 页：人教版 84、苏教版 114、拔高 76（含大厅）、游戏 11 |
 | 内容 / 行为模块 | 285 个 `ContentPageDefinition` 数据模块、345 个行为模块（`run()`）：renjiao 84/110、sujiao 114/148、boost 76/77、games 11/10 |
 | 教材版本 | 人教版（`catalog.json`，94）/ 苏教版 2024 审定版（`catalog-sujiao.json`，128），首页 `#/` 与 `#/sujiao`；独立目录页 `renjiao/catalog.html`、`sujiao/catalog.html` |
@@ -29,8 +29,9 @@
 | 三维引擎 / 模型资产 | 运行时 `ice3@0.2.5`（实验台 `SpatialCube` 程序化几何）；需要制作 3D 模型资产时使用自研 [ICE3 Studio](https://github.com/ice-3d/ice3-studio) 建模并导出 Prepared GLB / Runtime Tileset |
 | 公共运行时 | `src/components/content/`（`ContentNodes`、`ContentLessonPage`、`createContentPage`、`props.ts`、`shared-scripts.ts`、`content-page.css`） |
 | 单元综合练习 | 222 个课程详情页每页 3 屏 × 6 题（共 3,996 题）排在数学小史之后；组件 `UnitPracticeSection` + `src/data/practice/`（`specs.ts` 222 个单元配方、`generators-*.ts` 40 类生成器、`index.ts` 确定性生成与缓存），单元测试 `tests/lessons/unit-practice.test.mjs` |
-| URL 方案 | 全英文 slug：`renjiao/<catalog-id>.html`、`sujiao/<slug>.html`、`boost/<english-topic>.html`、`games/<english-game>.html`、`renjiao/catalog.html`、`sujiao/catalog.html`、`catalog.html`、`index.html` |
-| 校验入口 | `npm run check`（42 条 React 测试 + 93 页/279 题 + 93 页直接操作契约 + 16 组游戏断言 + 构建 + 产物校验） |
+| 期中 / 期末在线试卷 | 2 页（`renjiao/exam.html`、`sujiao/exam.html`）承载两版 1–6 年级上下册共 48 套试卷（每册期中、期末各 1 套）；每套六大题 32 小题 100 分、60/80/90 分钟；组件 `ExamPaperPage` + `src/data/practice/exam-scopes.ts` / `exams.ts` / `exam-grade.ts`；支持在线作答、计时、自动阅卷、逐题解析、重做与 `localStorage` 最好成绩（`math-viz:exam-best`）；入口在首页学习入口卡片与两版目录页 `.cd-exams` 区域；测试 `tests/lessons/exam-papers.test.mjs` + 浏览器 `suite_exams.py` |
+| URL 方案 | 全英文 slug：`renjiao/<catalog-id>.html`、`sujiao/<slug>.html`、`boost/<english-topic>.html`、`games/<english-game>.html`、`renjiao/catalog.html`、`sujiao/catalog.html`、`catalog.html`、`renjiao/exam.html`、`sujiao/exam.html`（`?paper=<edition>-g<1-6>-<shang\|xia>-<mid\|final>`）、`index.html` |
+| 校验入口 | `npm run check`（46 条 React 测试 + 93 页/279 题 + 93 页直接操作契约 + 16 组游戏断言 + 构建 + 产物校验） |
 
 ## 2. 工具链与命令
 
@@ -58,7 +59,7 @@ node -v && npm -v   # v24.22.1 / 11.19.1
 | `npm run build:dark` | 生成课程页共享深色样式与共享变量表 | 改共享课程 CSS 后 |
 | `npm run version:bump -- <patch\|minor\|major\|x.y.z>` | 按 SemVer 更新 `package.json` 并同步 `package-lock.json`（可加 `--dry-run`） | 发布/里程碑节点 |
 | `npm run typecheck` | `tsc --noEmit` | 任何 TS/TSX 改动 |
-| `npm run test:react` | `tests/lessons/*.test.mjs`（9 文件 42 条） | 模型/内容/路径/版本/练习配方改动 |
+| `npm run test:react` | `tests/lessons/*.test.mjs`（10 文件 46 条） | 模型/内容/路径/版本/练习配方/试卷改动 |
 | `npm run test:content` | 93 页 279 题内容回归 + 93 页直接操作契约 | 页面/内容/行为/校验脚本改动 |
 | `npm run test:games` | 16 组游戏断言 | 游戏行为/游戏断言改动 |
 | `npm run verify:pages` | 校验 `dist/` 结构、URL、资源、ASCII 路径 | 构建后或改路径/静态资源后 |
@@ -86,7 +87,7 @@ node -v && npm -v   # v24.22.1 / 11.19.1
 ```text
 src/
   App.tsx / main.tsx           新应用（首页落地页 + #/lab 实验台）
-  page-runtime.tsx           312 页按 #root[data-page-id] 懒加载的 React 入口
+  page-runtime.tsx           314 页按 #root[data-page-id] 懒加载的 React 入口
   components/
     content/                   内容树运行时（ContentNodes / ContentLessonPage / createContentPage / props / shared-scripts / content-page.css）
     lesson/                    共享课程组件（LessonLayout / SujiaoLessonLayout / CourseCatalogPage / CoursePager / LabWorkbench / QuizDeck / QuizVisual / RangeControl + CSS）
@@ -100,7 +101,7 @@ src/
     behaviors/{renjiao,boost,games}/ 197 个行为模块（page-NNN-N.ts，导出 run()）
     behaviors/sujiao/             148 个苏教版独立行为模块（<slug>-N.ts，导出 run()）
   data/catalog.json            93 个人教版知识点目录（顺序即学习顺序）
-  generated/page-manifest.json  312 页构建清单
+  generated/page-manifest.json  314 页构建清单
   pages/{renjiao,boost,games}/ 181 个人教版/拔高/游戏页面（93+77+11；171 薄壳 + 10 手写）
   pages/sujiao/              127 个苏教版独立页面（114 个内容树薄壳 + 13 个手写页）
   static/site/
@@ -142,9 +143,9 @@ src/
 
 ### 4.3 页面生成链路
 
-1. `src/generated/page-manifest.json` 是 312 页唯一清单，记录 `id`、`kind`（`renjiao`/`sujiao`/`boost`/`games`/`catalog`）、`sourcePath`、`outputPath`、`title`、`description`、`componentModule`，内容树页另有 `dataModule`；苏教版内容树条目直接指向 `src/content/pages/sujiao/<slug>.ts`，13 个苏教版手写页没有 `dataModule`。
+1. `src/generated/page-manifest.json` 是 314 页唯一清单，记录 `id`、`kind`（`renjiao`/`sujiao`/`boost`/`games`/`catalog`/`exam`）、`sourcePath`、`outputPath`、`title`、`description`、`componentModule`，内容树页另有 `dataModule`；苏教版内容树条目直接指向 `src/content/pages/sujiao/<slug>.ts`，13 个苏教版手写页没有 `dataModule`。
 2. `webpack.config.cjs` 的 `PageManifestPlugin` 为每页生成 HTML 外壳（`#root[data-page-id]` + 相对路径 `page-runtime`）；`CopyWebpackPlugin` 复制 `src/static/site/` 并把 `src/catalog-entry.html` 复制为 `catalog.html`。
-3. `page-runtime.tsx` 按页面 ID 懒加载 `src/pages/<kind>/page-xxx.tsx`（苏教版为 `src/pages/sujiao/<slug>.tsx`，目录页为 `src/pages/catalog/<edition>.tsx`），每页一个异步 chunk（共 312 个）。
+3. `page-runtime.tsx` 按页面 ID 懒加载 `src/pages/<kind>/page-xxx.tsx`（苏教版为 `src/pages/sujiao/<slug>.tsx`，目录页为 `src/pages/catalog/<edition>.tsx`，试卷页为 `src/pages/exam/<edition>.tsx`），每页一个异步 chunk（共 314 个）。
 
 ### 4.4 三维渲染与 3D 模型资产（ICE3 / ICE3 Studio）
 
@@ -164,8 +165,8 @@ src/
 ### 5.2 React 组件与注释
 
 - 所有 `.tsx` 文件头部**必须**有中文注释块 `/** ... */`，写明主要功能或学习内容；共 349 个文件由测试守卫（数量变化需同步更新测试断言）。
-- **主题（dark / light）**：默认 `dark`，由 `src/theme.ts`（`DEFAULT_THEME`、键 `math-viz:theme`、`applyTheme`）与 `src/components/ThemeProvider.tsx` 管理；仅作用于首页应用（`index.html` 的人教版目录、苏教版目录、可视化实验台），312 个课程页保持原纸质风格。`src/styles/app.css` 中新增颜色必须走 CSS 变量或同时提供 `:root[data-theme="dark"]` 覆盖；深色下主按钮/选中菜单项文字由 AntD `colorTextLightSolid` 保证对比度；画布组件（ECharts / ICE3）需读取 `useTheme()` 按模式取色。`src/index.html` 头部内联脚本负责首屏绘制前写入 `<html data-theme>`，不要在别处再建主题存储键。
-- **电视遥控器增强**：`src/tv-remote.ts`（随 `src/tv-remote.css`）在 312 个课程页与首页应用都通过 `initTvRemote()` 接入，样式由脚本自带，且只在 `html[data-tv-mode="1"]` 时生效。仅在 TV 模式（`?tv=1`、`MiTV / Xiaomi TV / Android TV` UA、或遥控器专用键码 4 / 19–22 / 23）接管方向键、OK 与返回键；桌面端不启用时 `onKeyDown` 直接返回，不得改变原有 Enter 答题、方向键翻屏与原生输入行为。新增页面若使用 `input[type="range"]` 或常见 `<input>` / `<button>` / `<a>` 会自动获得遥控器支持；画布类自定义组件（如推箱子 `games/page-009`、立体观察）的方向键保留给组件自身；电视端暂不支持中文/字母文本答案、拖拽与坐标点选类交互。
+- **主题（dark / light）**：默认 `dark`，由 `src/theme.ts`（`DEFAULT_THEME`、键 `math-viz:theme`、`applyTheme`）与 `src/components/ThemeProvider.tsx` 管理；仅作用于首页应用（`index.html` 的人教版目录、苏教版目录、可视化实验台），314 个页面（含目录页与在线试卷页）共享同一主题偏好。`src/styles/app.css` 中新增颜色必须走 CSS 变量或同时提供 `:root[data-theme="dark"]` 覆盖；深色下主按钮/选中菜单项文字由 AntD `colorTextLightSolid` 保证对比度；画布组件（ECharts / ICE3）需读取 `useTheme()` 按模式取色。`src/index.html` 头部内联脚本负责首屏绘制前写入 `<html data-theme>`，不要在别处再建主题存储键。
+- **电视遥控器增强**：`src/tv-remote.ts`（随 `src/tv-remote.css`）在 314 个页面与首页应用都通过 `initTvRemote()` 接入，样式由脚本自带，且只在 `html[data-tv-mode="1"]` 时生效。仅在 TV 模式（`?tv=1`、`MiTV / Xiaomi TV / Android TV` UA、或遥控器专用键码 4 / 19–22 / 23）接管方向键、OK 与返回键；桌面端不启用时 `onKeyDown` 直接返回，不得改变原有 Enter 答题、方向键翻屏与原生输入行为。新增页面若使用 `input[type="range"]` 或常见 `<input>` / `<button>` / `<a>` 会自动获得遥控器支持；画布类自定义组件（如推箱子 `games/page-009`、立体观察）的方向键保留给组件自身；电视端暂不支持中文/字母文本答案、拖拽与坐标点选类交互。
 - 苏教版页面（内容树数据、行为模块、13 个手写页）与其他人教版页面一样是独立源码：改苏教版内容只改 `sujiao` 目录下的文件；`src/data/catalog-sujiao.json` 不再保存 `sourceId` / `headline` 映射字段。内容树薄壳统一运行 `node scripts/build-content-pages.mjs` 刷新。
 - 内容树页面的头部注释由 `scripts/build-content-pages.mjs` 的 `buildPageComment()` 生成，格式含“区域 · 课名 / 学习内容 / 页面章节 / 组件职责”；重跑脚本刷新薄组件时不要覆盖掉。
 - 组件遵循函数组件 + Hooks；实验台拆成 `model.ts`（纯函数）+ `use*.ts`（状态）+ `*Lab.tsx`（展示）+ 页面组合；公共实验台/三关/小图/布局组件放 `src/components/lesson/`。
@@ -197,7 +198,7 @@ src/
 - 不要用 `overflow-x: hidden` 掩盖页面溢出；宽模型应在自身容器内自适应或滚动。iPad 主流视口 `768/820/1024/1180/1366` 与主流大屏手机 `360–430` 需保持页面横向溢出 0、无侧栏按钮遮挡、无非预期内部滚动、无文字裁切。改完任一断点必须三端（手机/平板/桌面）全站回归，禁止只测一端。
 - 内容树页面的平板补丁写进 `src/components/content/content-page.css`，不要逐页改 `inlineStyles`（示例：`.scribble` 在 `≤1200px` 隐藏；`img` 自适应）。
 
-### 5.4.1 主题系统（首页 + 312 课程页）
+### 5.4.1 主题系统（首页 + 314 页面）
 
 - 唯一偏好键 `math-viz:theme`（默认 `dark`），`src/theme.ts` 负责读写与 `applyTheme`；首页开关在 `AppHeader`，`ThemeProvider` 与课程页的 `initThemeSync()` 都监听 `storage` 事件，实现多标签实时同步。
 - 每个页面 HTML 由 `webpack.config.cjs` 注入 `src/theme-boot.js`（与首页模板同一份，首屏绘制前设置 `data-theme` 与 `color-scheme`），禁止再手写第二份内联脚本。
@@ -254,7 +255,7 @@ src/
 3. **新增手写原生页**：新建 `features/<domain>/`（人教版）或 `features/sujiao/<domain>/`（苏教版）与页面组件，在 `page-manifest.json` 登记条目（不含 `dataModule`），人教版同步更新 `verify_direct_manipulation.mjs` 的 `reactSources` 与测试。
 4. **新增/修改苏教版页面**：只改 `sujiao` 目录下的内容树数据、行为模块、手写特性库、`SujiaoLessonLayout` 样式或 `sujiao-*` 资源；不得引用 `renjiao` 页面、内容、行为、特性或样式，也不得为苏教版新增 `sourceId` 之类的映射字段。
 5. **重命名/改 URL**：按 5.1 一次性更新清单、目录、侧栏、大厅脚本、陪练键、内容树链接、静态资源目录、校验脚本与测试；`verify:pages` 与 `content-pages.test.mjs` 会检查残留。
-6. **页面数量变化**：同步更新 `verify_*` 中的计数、测试断言（356 个 `.tsx`、285/345、312 等）与 README/docs 中的统计；新增或调整课程页时必须同步 `src/data/practice/specs.ts`（每页 3 屏 × 6 题，覆盖 222 个单元）。
+6. **页面数量变化**：同步更新 `verify_*` 中的计数、测试断言（359 个 `.tsx`、285/345、314 等）与 README/docs 中的统计；新增或调整课程页时必须同步 `src/data/practice/specs.ts`（每页 3 屏 × 6 题，覆盖 222 个单元）；调整教材目录/单元时需要同步 `src/data/practice/exam-scopes.ts` 并重跑 `tests/lessons/exam-papers.test.mjs`。
 
 ### 6.6 共享脚本与图片资源
 
@@ -270,22 +271,22 @@ src/
 | --- | --- | --- |
 | 依赖锁定 | 19 个直接依赖、Node/npm 版本、`.npmrc` | `scripts/check-dependencies.mjs` |
 | 类型检查 | 全部 TS/TSX | `tsc --noEmit` |
-| React 课程测试 | 模型、随机、三关、迁移守卫、注释、英文路径、苏教版覆盖与独立性、主题默认值、课程页深色编译、版本号一致性 | `tests/lessons/*.test.mjs`（9 文件 42 条） |
+| React 课程测试 | 模型、随机、三关、迁移守卫、注释、英文路径、苏教版覆盖与独立性、主题默认值、课程页深色编译、版本号一致性、单元综合练习、48 套期中期末试卷与阅卷 | `tests/lessons/*.test.mjs`（10 文件 46 条） |
 | 人教版内容回归 | 93 页、279 题答案顺序、`requiredTopics`、资源与脚本语法 | `scripts/verify_renjiao_refactor.mjs` |
 | 直接操作契约 | 93 页操作标记、交互契约、防答案泄露 | `scripts/verify_direct_manipulation.mjs` |
 | 游戏断言 | 16 组出题器/ported 逻辑/内容一致性 | `tests/games/verify_*.mjs` |
-| 产物校验 | 目录、HTML 数、312 chunks、英文 URL、ASCII 路径、相对引用、`.nojekyll` | `scripts/verify-pages-build.mjs` |
+| 产物校验 | 目录、HTML 数（renjiao 96 / sujiao 130）、314 chunks、英文 URL、ASCII 路径、相对引用、`.nojekyll` | `scripts/verify-pages-build.mjs` |
 
 ### 7.2 数量硬约束（改动时需同步）
 
-- 312 页（renjiao 93 / sujiao 127 / boost 77 / games 11）；285 个内容树模块（renjiao 84 / sujiao 114 / boost 76 / games 11）；345 个行为模块（renjiao 110 / sujiao 148 / boost 77 / games 10）；23 个手写页（renjiao 9 / sujiao 13 / boost 1）；356 个 `.tsx` 组件文件。
-- 人教版 93 页 × 3 题 = 279 道挑战题；222 个课程页的单元综合练习 3 屏 × 6 题 = 3,996 题（`src/data/practice/specs.ts`，`tests/lessons/unit-practice.test.mjs` 覆盖）；16 组游戏断言；当前 42 条 React 测试。
-- `verify:pages` 期望产物目录 `assets/`、`renjiao/`、`sujiao/`、`boost/`、`games/` 及 312 个 `assets/chunks/*.js`。
+- 314 页（kind：renjiao 94 / sujiao 128 / boost 77 / games 11 / catalog 2 / exam 2）；285 个内容树模块（renjiao 84 / sujiao 114 / boost 76 / games 11）；345 个行为模块（renjiao 110 / sujiao 148 / boost 77 / games 10）；25 个手写课程页（renjiao 10 / sujiao 14 / boost 1）+ 目录页 2 + 试卷页 2；359 个 `.tsx` 组件文件。
+- 人教版 93 页 × 3 题 = 279 道挑战题；222 个课程页的单元综合练习 3 屏 × 6 题 = 3,996 题（`src/data/practice/specs.ts`，`tests/lessons/unit-practice.test.mjs` 覆盖）；48 套期中/期末试卷（每套 32 题 100 分，`src/data/practice/exams.ts`，`tests/lessons/exam-papers.test.mjs` 覆盖）；16 组游戏断言；当前 46 条 React 测试。
+- `verify:pages` 期望产物目录 `assets/`、`renjiao/`、`sujiao/`、`boost/`、`games/` 及 314 个 `assets/chunks/*.js`。
 
 ### 7.3 浏览器与 iPad 验收
 
 - 推荐在 `npm run build` 后用无头 Chromium（Playwright）加载 `dist/` 静态服务；至少覆盖视口：`768×1024`、`820×1180`、`1024×768`、`1024×1366`、`1180×820`、`1366×1024`、`1440×900`，外加 `390×844` 手机回归。
-- **端到端浏览器回归套件**：`tests/browser/`（Python Playwright，零新增 npm 依赖；说明见 `tests/browser/README.md`）。运行：`/Users/felix/.workbuddy/binaries/python/envs/default/bin/python3 tests/browser/run_regression.py`（支持 `--list` / `--only pages,home_lab,lessons,games,theme,audits` / `--base-url`）。用例集：`pages`（315 URL 冒烟+死链+标题/主题/三关卡片）、`home_lab`、`lessons`、`games`、`theme`、`audits`（315 页深色对比度 + 6 视口×315 页布局矩阵 + 电视遥控器）。改动样式/主题/交互后至少跑 `pages,theme,audits`，发布前跑全量；最近一次全量：6 组全绿、7,434 条断言通过。
+- **端到端浏览器回归套件**：`tests/browser/`（Python Playwright，零新增 npm 依赖；说明见 `tests/browser/README.md`）。运行：`/Users/felix/.workbuddy/binaries/python/envs/default/bin/python3 tests/browser/run_regression.py`（支持 `--list` / `--only pages,home_lab,lessons,games,theme,audits,exams` / `--base-url`）。用例集：`pages`（317 URL 冒烟+死链+标题/主题/三关卡片/试卷页）、`home_lab`、`lessons`、`games`、`theme`、`audits`（317 页深色对比度 + 6 视口×317 页布局矩阵 + 电视遥控器）、`exams`（期中/期末入口、24 套试卷选择、在线作答与自动阅卷、重做与最好成绩、主题与手机端）。改动样式/主题/交互后至少跑 `pages,theme,audits`，发布前跑全量；最近一次全量：7 组全绿、8,075 条断言通过。
 - 每页检查：HTTP 200、无 console error / pageerror、页面横向溢出 `documentElement.scrollWidth - innerWidth ≤ 1`、无侧栏按钮遮挡课头/返回链接、无非预期内部滚动容器。
 - 重点页人工截图复核：`index.html`（目录卡片）、`index.html#/lab`、人教版手写页与内容树页各一、拔高大厅与专题、游戏大厅与代表游戏；参考 2026-12-30 的 iPad 审计结论（0 溢出、0 遮挡）。
 

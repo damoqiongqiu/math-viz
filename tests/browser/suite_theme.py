@@ -104,7 +104,7 @@ def run(ctx: Any) -> None:
         context.close()
 
     # 5) 每页 HTML 都带 meta theme-color 与引导脚本
-    reporter.section("主题：308 页 HTML 均注入主题引导脚本与 theme-color")
+    reporter.section("主题：全部页面 HTML 均注入主题引导脚本与 theme-color")
     context = H.new_context(browser, 1280, 900)
     page = context.new_page()
     page.goto(base + "index.html", wait_until="networkidle")
@@ -120,7 +120,7 @@ def run(ctx: Any) -> None:
             html = fh.read()
         if "math-viz:theme" not in html or 'name="theme-color"' not in html.replace("name=theme-color", 'name="theme-color"'):
             missing.append(item["id"])
-    reporter.check(not missing, "308 个课程页 HTML 都内联主题引导脚本与 theme-color", str(missing[:5]))
+    reporter.check(not missing, f"{len(manifest)} 个页面 HTML 都内联主题引导脚本与 theme-color", str(missing[:5]))
     context.close()
 
     # 6) 首页主题开关与课程页无开关的设计约束

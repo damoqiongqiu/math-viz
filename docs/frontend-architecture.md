@@ -48,7 +48,7 @@ src/
       sujiao/             114 个苏教版独立内容树模块（<slug>.ts，另有 13 页苏教版手写原生页面）
     behaviors/            345 个页面行为模块：renjiao 110 / boost 77 / games 10 / sujiao 148（原内联脚本原样包进 run()，按页拆分）
   data/                   课程目录数据：catalog.json（人教版 93）、catalog-sujiao.json（苏教版 127）、catalog.ts、learning-progress.ts
-  generated/              构建使用的 312 页清单（page-manifest.json）
+  generated/              构建使用的 314 页清单（page-manifest.json）
   hooks/                  hash 路由等浏览器封装
   pages/
     renjiao/             93 个人教版 React 页面组件
@@ -87,11 +87,12 @@ dist/                     生产构建结果，不提交到 Git
 
 ## 页面生成链路
 
-312 个页面由 webpack 的 `PageManifestPlugin` 生成独立 HTML 外壳（`#root[data-page-id]` + 相对路径 `page-runtime`）；`page-runtime` 按页面 ID 懒加载对应 React 页面组件（人教版/拔高/游戏为 `src/pages/<kind>/page-xxx.tsx`，苏教版为 `src/pages/sujiao/<slug>.tsx`）。页面组件分三类：
+314 个页面由 webpack 的 `PageManifestPlugin` 生成独立 HTML 外壳（`#root[data-page-id]` + 相对路径 `page-runtime`）；`page-runtime` 按页面 ID 懒加载对应 React 页面组件（人教版/拔高/游戏为 `src/pages/<kind>/page-xxx.tsx`，苏教版为 `src/pages/sujiao/<slug>.tsx`，目录页为 `src/pages/catalog/<edition>.tsx`，试卷页为 `src/pages/exam/<edition>.tsx`）。页面组件分四类：
 
 1. **手写页面（23 页）**：`src/pages/<kind>/page-xxx.tsx` 直接组合 `src/features/` 下的模型、Hook 与实验组件；其中苏教版 13 页为 `src/pages/sujiao/<slug>.tsx` + `src/features/sujiao/` + `SujiaoCourseLessonLayout`。
 2. **结构化内容树页面（285 页）**：`page-xxx.tsx` 只调用 `createContentPage(page, [行为模块...])`，内容来自 `src/content/pages/<kind>/page-xxx.ts` 的 `ContentPageDefinition`（元信息、样式引用、内容树、脚本顺序），交互行为来自 `src/content/behaviors/<kind>/page-xxx-N.ts`。苏教版 114 个内容树页使用独立的数据模块 `src/content/pages/sujiao/<slug>.ts` 与行为模块 `src/content/behaviors/sujiao/<slug>-N.ts`，课头、页脚与返回链接直接写入苏教版数据。
 3. **版本完全独立**：苏教版页面不包装、不引用人教版页面；旧版 `EditionLessonPage` 上下文与 `applyEditionChrome` 覆盖逻辑已删除，`src/data/catalog-sujiao.json` 也不再保存 `sourceId` / `headline` 映射字段。
+4. **共享功能页（4 页）**：独立目录页 `renjiao/catalog.html`、`sujiao/catalog.html` 挂载 `CourseCatalogPage`；期中/期末在线试卷页 `renjiao/exam.html`、`sujiao/exam.html` 挂载 `ExamPaperPage`（按 `edition` 读取 `src/data/practice/exam-scopes.ts` 的 12 册范围 → `exams.ts` 确定性生成 24 套试卷 → `exam-grade.ts` 自动阅卷；`?paper=<edition>-g<1-6>-<shang|xia>-<mid|final>` 直链指定试卷，页面内用 `history.pushState/popstate` 同步）。两页均跟随 `html[data-theme]`，默认 dark。
 
 运行时，`ContentLessonPage` 渲染样式与 `ContentNodes`，并在挂载后按原顺序执行共享脚本（`shared-scripts.ts` 通过 `?raw` 从 `src/static/site/` 导入源码）与页面行为模块，并按页面 id 前缀（`renjiao/` 或 `sujiao/`）挂载对应版本的课程侧栏。页面 URL 与资源路径全部为英文 slug，清单、内容树链接、侧边栏、大厅脚本与拔高陪练脚本中的路径保持一致。
 
@@ -110,11 +111,11 @@ dist/                     生产构建结果，不提交到 Git
 
 - 路由使用 URL hash：`#/` 人教版首页、`#/sujiao` 苏教版首页、`#/lab` 可视化实验台，不需要服务端 history fallback。
 - `output.publicPath` 为空字符串；运行时再按页面所在目录计算站点根，所有入口、页面块和资源都使用相对地址，因此同一份产物可在域名根目录或 `/math-viz/` 子路径运行。
-- `PageManifestPlugin` 为 312 个页面生成外层 HTML（并注入 `page-runtime` 入口 CSS），webpack 同时生成 312 个按页懒加载的 `assets/chunks/page-*.js` 代码块。
+- `PageManifestPlugin` 为 314 个页面生成外层 HTML（并注入 `page-runtime` 入口 CSS），webpack 同时生成 314 个按页懒加载的 `assets/chunks/page-*.js` 代码块。
 - `CopyWebpackPlugin` 仅从 `src/static/site/` 复制 CSS、图片与共享脚本，并把 `src/catalog-entry.html` 复制为 `catalog.html`；`src/.nojekyll` 被显式复制为 `.nojekyll`。
 - 构建结果顶层直接包含 `index.html`、`catalog.html`、`.nojekyll`、`favicon.svg`、`assets/`、`renjiao/`、`sujiao/`、`boost/` 和 `games/`，不把仓库根目录或工程文档一起发布。
 - `.github/workflows/pages.yml` 在推送到 `main` 时执行 `npm ci` 与 `npm run check`，然后只上传 `dist/` 到 GitHub Pages。
-- `npm run verify:pages` 会检查 312 个源码页面及其 React 组件、相对资源在 `/math-viz/` 子路径下的可解析性、312 个页面代码块、`.nojekyll`、英文 slug URL 与全 ASCII 产物路径，并断言根目录没有残留任何旧源副本。
+- `npm run verify:pages` 会检查 314 个源码页面及其 React 组件、相对资源在 `/math-viz/` 子路径下的可解析性、314 个页面代码块、`.nojekyll`、英文 slug URL 与全 ASCII 产物路径，并断言根目录没有残留任何旧源副本。
 
 首次启用时，在 GitHub 仓库的 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。之后推送 `main` 即自动发布，不需要手工提交 `dist/`。
 
@@ -141,7 +142,7 @@ dist/                     生产构建结果，不提交到 Git
 - 首页为单屏落地页：`CatalogPage` 只保留 `.catalog-hero`（搜索框 + 正下方 `<a class="hero-start">`【开始学习】+ 右侧学习入口卡片），不再渲染旧目录工作区；按钮默认指向当前版本 `catalog.html`，输入关键词后带 `?q=` 跳转，目录页 `CourseCatalogPage` 的 `initialQuery()` 读取后预填搜索框；`page-snap.ts` 的 home 模式仅把 `.catalog-hero` 作为单屏并将 `.site-footer` 作为 attached，桌面/平板 `page-snap-strict` 一屏内展示，手机 `page-snap-soft` 自然滚动。
 - 宽内容只在自身容器内滚动或裁切，不给整页添加 `overflow-x: hidden` 来掩盖溢出；`.multiplication-workbench`、`.big-digit-strip`、`percent-grid` 等模型改为容器内自适应宽度。
 - ICE3 引擎会把 scene / overlay 两层 canvas 绝对定位铺满宿主容器（由容器自身监听 `ResizeObserver` 调 `engine.resize()`），舞台保持明确最小高度，避免 canvas 的固有宽高比在窄屏或单栏布局中反向撑高容器。
-- 响应式验收矩阵覆盖主流大屏手机（`360×800`、`390×844`、`393×852`、`412×915`、`430×932`）、主流 iPad 竖屏/横屏（`768×1024`、`810×1080`、`820×1180`、`834×1194`、`1024×768`、`1024×1366`、`1080×810`、`1133×744`、`1180×820`、`1194×834`、`1366×1024`）与桌面（`1440×900`）；312 页 + 首页 + 实验台逐页审计页面横向溢出、右侧越界、文字裁切、内部滚动容器和控制台错误，结果均为 0；手机端缩放页 0，平板 `820×1180` 缩放页 0，`1024×768` 仅 11 个拔高页轻量缩放、`1440×900` 仅 1 页（0.95）。
+- 响应式验收矩阵覆盖主流大屏手机（`360×800`、`390×844`、`393×852`、`412×915`、`430×932`）、主流 iPad 竖屏/横屏（`768×1024`、`810×1080`、`820×1180`、`834×1194`、`1024×768`、`1024×1366`、`1080×810`、`1133×744`、`1180×820`、`1194×834`、`1366×1024`）与桌面（`1440×900`）；314 页 + 首页 + 实验台逐页审计页面横向溢出、右侧越界、文字裁切、内部滚动容器和控制台错误，结果均为 0；手机端缩放页 0，平板 `820×1180` 缩放页 0，`1024×768` 仅 11 个拔高页轻量缩放、`1440×900` 仅 1 页（0.95）。
 
 ## 绘图组件与圆角兜底
 
@@ -163,27 +164,27 @@ dist/                     生产构建结果，不提交到 Git
 - 仅 4 类装饰性展示不参与上限压缩：首页 `.hero-copy h1`、实验台 `.lab-hero h1`、数数页 `.big-digit`（8rem 大数字）、`*-model-experiments.css` 的 `.stability-shape::before`（5.5rem 图形符号）；SVG `<text font-size="…">` 属性按视图坐标量算，不作 CSS 字号改写。
 - 覆盖范围：28 个共享课程样式（`renjiao-*` / `sujiao-*`）、`src/components/**`、`src/features/**`、`src/styles/app.css`、`src/static/site/games/*.css`、`src/tv-remote.css`、93 个内容模块的 `inlineStyles` / 属性 `style`、8 个行为模块的内联 `font-size` 字符串、TSX 内联样式与 ECharts `fontSize`。修改字号时保持在这条阶梯上。
 
-## 主题系统（首页 + 312 课程页深色主题）
+## 主题系统（首页 + 314 页面深色主题）
 
 - 主题偏好唯一键为 `localStorage["math-viz:theme"]`（默认 `dark`），由 `src/theme.ts` 负责读写与 `applyTheme`（同步 `<html data-theme>`、`color-scheme`、`meta theme-color`）。
-- 所有页面（`index.html` 与 `PageManifestPlugin` 生成的 312 个课程页）头部都注入同一份 `src/theme-boot.js`，首屏绘制前写入 `data-theme`，避免深色页面闪白；`webpack.config.cjs` 同时把该脚本作为 `themeBoot` 传给 `HtmlWebpackPlugin` 模板。
+- 所有页面（`index.html` 与 `PageManifestPlugin` 生成的 314 个页面，含目录页与试卷页）头部都注入同一份 `src/theme-boot.js`，首屏绘制前写入 `data-theme`，避免深色页面闪白；`webpack.config.cjs` 同时把该脚本作为 `themeBoot` 传给 `HtmlWebpackPlugin` 模板。
 - 首页顶部导航的主题开关写入偏好后，其它已打开页面（课程页或另一个首页）通过 `storage` 事件实时跟随；课程页在 `page-runtime.tsx` 启动时调用 `initThemeSync()`，并在 `<html>` 写入 `data-page-id`。
 - 课程页深色样式由**共享编译器** `src/dark-css/compile-dark-css.ts` 生成，不逐页手写：
   - 构建期：`scripts/build-course-dark-css.mjs`（`npm run build:dark`，挂在 `prebuild`/`prestart`/`prewatch`）把 23 个全局共享样式合并编译为 `src/styles/course-dark.generated.css`（苏教版样式与人教版同构，直接复用同一份编译结果）；只服务单页的 `SumDifferenceLesson.css`、`pattern-game.css`、`sokoban-game.css` 以 `:where([data-page-id="..."])` 作用域单独编译；同时把共享颜色 token 输出到 `src/generated/shared-course-vars.json`。
   - 运行期：`ContentLessonPage` 对页面 `inlineStyles` 调用同一个编译器并把结果作为深色 `<style>` 与浅色样式一起渲染（传入共享变量表用于解析 `var(--accent)` 等 token）。
   - 编译器规则：每条选择器加 `html[data-theme="dark"]` 前缀并保留 `!important`；颜色按属性语义转换（背景/表面压暗到亮度上限、文字提亮、边框转深、强调色按文字/填充/边框区分；`var(--x)` 按使用处上下文解析，支持别名变量与 CSS 命名色；深色半透明纹理转浅色叠加）；跳过 `@keyframes`/`@font-face`/`@import`。
   - 人工调校层 `src/styles/course-dark.css` 在生成样式之后加载，只保留一到六年级深色主题色（`--grade-*`）与少量设计细节。
-- 守卫：`tests/lessons/dark-course.test.mjs` 校验编译器规则、共享生成物最新与接入点；312 页深色逐元素 WCAG 对比度审计（正文 ≥ 4.5、大字 ≥ 3.0）0 处不达标。
+- 守卫：`tests/lessons/dark-course.test.mjs` 校验编译器规则、共享生成物最新与接入点；314 页深色逐元素 WCAG 对比度审计（正文 ≥ 4.5、大字 ≥ 3.0）0 处不达标。
 
 ## 浏览器端到端回归（tests/browser）
 
 - `tests/browser/run_regression.py` 为入口（Python + Playwright，不入 npm 依赖）；先 `npm run build`，脚本自动用随机端口的 `ThreadingHTTPServer` 服务 `dist/`。
-- 用例集：`suite_pages.py`（315 URL 冒烟 + 站内链接/资源解析）、`suite_home_lab.py`、`suite_lessons.py`、`suite_games.py`、`suite_theme.py`、`suite_audits.py`（315 页深色 WCAG 对比度、6 视口×315 页布局矩阵、TV 遥控器）。
+- 用例集：`suite_pages.py`（317 URL 冒烟 + 站内链接/资源解析）、`suite_home_lab.py`、`suite_lessons.py`、`suite_games.py`、`suite_theme.py`、`suite_audits.py`（317 页深色 WCAG 对比度、6 视口×317 页布局矩阵、TV 遥控器）、`suite_exams.py`（期中/期末在线试卷入口、选择、作答阅卷、重做与最好成绩、主题与响应式）。
 - 重型扫描用 `ProcessPoolExecutor` 分片并行（每进程独立 Chromium）；多线程静态服务避免并发复位连接。修改共享样式、主题或交互后应重跑对应用例集。
 
-## 页面 React 化架构（312 / 312 页完成）
+## 页面 React 化架构（314 / 314 页完成）
 
-整站 312 页已全部成为 React 组件，按复杂度分三条路线，但共享同一套目录、页面清单、样式与校验工具：
+整站 314 页已全部成为 React 组件，按复杂度分三条路线，但共享同一套目录、页面清单、样式与校验工具：
 
 ### 1. 手写原生 React 实验（23 页）
 
@@ -194,7 +195,7 @@ dist/                     生产构建结果，不提交到 Git
 3. `src/features/[sujiao/]<domain>/<Name>Lab.tsx`：只用共享组件拼装的实验台。
 4. `src/pages/<kind>/page-xxx.tsx`（苏教版为 `src/pages/sujiao/<slug>.tsx`）：声明课头、学习章节与三关，使用 `CourseLessonLayout`（人教版）或 `SujiaoCourseLessonLayout`（苏教版）、`LessonSection`、`QuizDeck`。
 
-共享组件位于 `src/components/lesson/`：`LessonPrimitives`、`LessonLayout`（人教版）、`SujiaoLessonLayout`（苏教版，配套 `SujiaoLessonLayout.css`）、`CourseCatalogPage`（独立目录页，配套 `CourseCatalogPage.css`）、`CoursePager`（详情页底部导航，配套 `CoursePager.css`）、`LabWorkbench`、`QuizDeck` + `QuizVisual`、`RangeControl`、`CourseSidebar`（全部 220 个课内页面共用，按版本读取目录）。
+共享组件位于 `src/components/lesson/`：`LessonPrimitives`、`LessonLayout`（人教版）、`SujiaoLessonLayout`（苏教版，配套 `SujiaoLessonLayout.css`）、`CourseCatalogPage`（独立目录页，配套 `CourseCatalogPage.css`）、`ExamPaperPage`（在线试卷页，配套 `ExamPaperPage.css`）、`CoursePager`（详情页底部导航，配套 `CoursePager.css`）、`LabWorkbench`、`QuizDeck` + `QuizVisual`、`RangeControl`、`CourseSidebar`（全部 220 个课内页面共用，按版本读取目录）。
 
 ### 2. 结构化内容树页面（285 页）
 
@@ -213,9 +214,9 @@ dist/                     生产构建结果，不提交到 Git
 ### 3. 校验与回归
 
 - `scripts/lib/page-source.mjs` 的 `readPageSource()`、`renderPageHtml()` 会从内容树还原 HTML、从行为模块还原原始内联脚本，因此 `verify_renjiao_refactor.mjs` 仍对全部 94 个人教版页面校验 279 道题的答案顺序与 `requiredTopics`，`verify_direct_manipulation.mjs` 仍对 94 个人教版页面校验操作标记与交互契约，`tests/games/` 的 16 组断言仍读取页面真实脚本源码。
-- `tests/lessons/content-pages.test.mjs` 守卫工程完整性：312 页全部登记在 `page-manifest.json` 且无迁移期字段（`headHtml`、`contentModule`、`migration`）、285 个结构化数据模块（含苏教版 114 个）、345 个行为模块（含苏教版 148 个）、23 个手写页面（含苏教版 13 个）、不再存在 `LegacyPage`、`dangerouslySetInnerHTML`、`bodyHtml` 字段，并校验图标与样式无外部网络引用；另有专项测试断言苏教版内容、行为、样式、特性库与共享脚本不引用任何人教版资源。
-- 全部 356 个 `.tsx` 组件文件头部都必须有中文注释块（说明主要功能或学习内容），内容树页面的注释由 `scripts/build-content-pages.mjs` 按“区域 · 课名 / 学习内容 / 页面章节 / 组件职责”生成，并由同一测试守卫。
-- 页面清单 `src/generated/page-manifest.json` 只包含 `id`、`kind`、`sourcePath`、`outputPath`、`title`、`description`、`componentModule` 与可选的 `dataModule`；`npm run verify:pages` 同时核对组件、数据模块与 312 个按页代码块。
+- `tests/lessons/content-pages.test.mjs` 守卫工程完整性：314 页全部登记在 `page-manifest.json` 且无迁移期字段（`headHtml`、`contentModule`、`migration`）、285 个结构化数据模块（含苏教版 114 个）、345 个行为模块（含苏教版 148 个）、29 个非内容树页面（25 个手写课程页 + 2 个目录页 + 2 个试卷页）、不再存在 `LegacyPage`、`dangerouslySetInnerHTML`、`bodyHtml` 字段，并校验图标与样式无外部网络引用；另有专项测试断言苏教版内容、行为、样式、特性库与共享脚本不引用任何人教版资源。
+- 全部 359 个 `.tsx` 组件文件头部都必须有中文注释块（说明主要功能或学习内容），内容树页面的注释由 `scripts/build-content-pages.mjs` 按“区域 · 课名 / 学习内容 / 页面章节 / 组件职责”生成，并由同一测试守卫。
+- 页面清单 `src/generated/page-manifest.json` 只包含 `id`、`kind`、`sourcePath`、`outputPath`、`title`、`description`、`componentModule` 与可选的 `dataModule`；`npm run verify:pages` 同时核对组件、数据模块与 314 个按页代码块。
 - 文档只保留 `README.md`、`AGENTS.md`、`src/content/AGENTS.md` 与本架构文档；旧版 HTML 迁移脚本、历史审计与旧设计文档已清理。
 
 新增或调整页面时：先在 `src/content/AGENTS.md` 对应流程中更新内容树/行为模块，或在 `src/features/`（人教版）/ `src/features/sujiao/`（苏教版）编写手写实验组件；编辑 `page-manifest.json` 后运行 `node scripts/build-content-pages.mjs` 刷新内容树页面的薄组件与注释；最后运行 `npm run check` 并做浏览器回归。苏教版页面只改 `sujiao` 目录下的文件，不引用 `renjiao` 资源。

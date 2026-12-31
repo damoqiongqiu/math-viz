@@ -8,6 +8,8 @@ import { ArrowLeftOutlined, SearchOutlined } from "@ant-design/icons";
 import { EDITIONS, GRADES, getCatalog, getEditionMeta } from "../../data/catalog";
 import type { CatalogItem, Edition, Grade } from "../../data/catalog";
 import { displayLessonTitle, readLastLesson } from "../../data/learning-progress";
+import { getExamPaperId, listExamVolumes } from "../../data/practice/exams";
+import type { ExamTerm } from "../../data/practice/exams";
 import "./CourseCatalogPage.css";
 
 export interface CourseCatalogPageProps {
@@ -125,6 +127,7 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
   const visibleGrades = selectedGrade === "全部" ? GRADES : [selectedGrade];
   const lastMine = lastLesson && lastLesson.kind === edition ? lastLesson : null;
   const otherEdition = EDITIONS.find(item => item.id !== edition);
+  const examVolumes = useMemo(() => listExamVolumes(edition), [edition]);
 
   const clearFilters = () => {
     setQuery("");
@@ -191,11 +194,49 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
                 <span>{items[0]?.desc ?? ""}</span>
               </a>
             )}
+            <a className="cd-other cd-exam-shortcut" href="exam.html">
+              期中 / 期末检测卷（24 套）→
+            </a>
             {otherEdition ? (
               <a className="cd-other" href={`../${otherEdition.id}/catalog.html`}>
                 查看{otherEdition.label}目录 →
               </a>
             ) : null}
+          </div>
+        </section>
+
+        <section className="cd-exams" aria-labelledby="catalog-exams-title">
+          <header className="cd-exams-head">
+            <div>
+              <p className="cd-exams-kicker">在线检测 · 2025—2026 学年</p>
+              <h2 id="catalog-exams-title">{meta.label}期中 / 期末检测卷</h2>
+              <p className="cd-exams-lead">
+                按册次选择期中（前半册）或期末（全册）试卷：每套 32 题、满分 100 分，依据本版教材单元范围出题，在线作答后自动阅卷并附逐题解析。
+              </p>
+            </div>
+            <a className="cd-exams-more" href="exam.html">
+              打开试卷中心 →
+            </a>
+          </header>
+          <div className="cd-exams-grid">
+            {examVolumes.map(volume => (
+              <div className="cd-exam-vol" key={volume.book}>
+                <strong className="cd-exam-book">{volume.book}</strong>
+                <div className="cd-exam-links">
+                  {(["mid", "final"] as const).map((term: ExamTerm) => {
+                    const paperId = getExamPaperId(edition, volume.book, term);
+                    if (!paperId) return null;
+                    const unitCount = term === "mid" ? volume.midUnits : volume.units.length;
+                    return (
+                      <a key={term} className={`cd-exam-link cd-exam-${term}`} href={`exam.html?paper=${paperId}`}>
+                        <span>{term === "mid" ? "期中检测卷" : "期末检测卷"}</span>
+                        <small>{term === "mid" ? `第 1–${unitCount} 单元` : `全册 ${unitCount} 单元`}</small>
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -296,6 +337,7 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
       <footer className="cd-footer">
         <span>看得见的数学 · {meta.label}课程目录</span>
         <span>
+          <a href="exam.html">期中期末试卷</a>
           <a href={homeHref}>返回首页</a>
           {otherEdition ? <a href={`../${otherEdition.id}/catalog.html`}>切换到{otherEdition.label}</a> : null}
         </span>

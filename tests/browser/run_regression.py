@@ -27,12 +27,13 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 import harness as H  # noqa: E402
 
 SUITES = [
-    ("pages", "页面全量冒烟（311 URL 渲染/主题/标题/资源/死链）", "suite_pages"),
+    ("pages", "页面全量冒烟（全部页面 URL 渲染/主题/标题/资源/死链）", "suite_pages"),
     ("home_lab", "首页目录/筛选/搜索/主题开关/学习进度/移动端抽屉 + 实验台 ICE3/ECharts", "suite_home_lab"),
     ("lessons", "课程页交互（人教/苏教 内容树与手写页、拔高专题与大厅）", "suite_lessons"),
     ("games", "思维训练营大厅 + 10 个游戏交互", "suite_games"),
     ("theme", "课程页主题跟随（默认 dark / 首页开关同步 / 首屏引导 / 无 JS 兜底）", "suite_theme"),
-    ("audits", "深色对比度审计（311 页）+ 响应式矩阵（6 视口）+ 电视遥控器", "suite_audits"),
+    ("audits", "深色对比度审计（全部页面）+ 响应式矩阵（6 视口）+ 电视遥控器", "suite_audits"),
+    ("exams", "期中/期末在线试卷（入口、24 套选择、作答阅卷、重做与最好成绩、主题与手机端）", "suite_exams"),
 ]
 
 

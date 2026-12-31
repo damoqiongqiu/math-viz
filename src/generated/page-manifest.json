@@ -3092,6 +3092,24 @@
       "title": "苏教版课程目录｜看得见的数学",
       "description": "苏教版小学数学 1–6 年级 12 册完整课程目录：按年级、册次、单元选择知识点，支持搜索、继续上次学习与版本切换。",
       "componentModule": "src/pages/catalog/sujiao.tsx"
+    },
+    {
+      "id": "exam/renjiao",
+      "kind": "exam",
+      "sourcePath": "renjiao/exam.html",
+      "outputPath": "renjiao/exam.html",
+      "title": "人教版期中期末试卷｜看得见的数学",
+      "description": "人教版小学数学 1–6 年级 12 册期中、期末在线检测卷（24 套，每套 32 题 100 分）：按教材单元范围出题，在线作答自动阅卷并给出逐题解析。",
+      "componentModule": "src/pages/exam/renjiao.tsx"
+    },
+    {
+      "id": "exam/sujiao",
+      "kind": "exam",
+      "sourcePath": "sujiao/exam.html",
+      "outputPath": "sujiao/exam.html",
+      "title": "苏教版期中期末试卷｜看得见的数学",
+      "description": "苏教版小学数学 1–6 年级 12 册期中、期末在线检测卷（24 套，每套 32 题 100 分）：按教材单元范围出题，在线作答自动阅卷并给出逐题解析。",
+      "componentModule": "src/pages/exam/sujiao.tsx"
     }
   ]
 }
