@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from typing import Any
 
+import urllib.parse
+
 import harness as H
 
 
@@ -292,6 +294,23 @@ def run(ctx: Any) -> None:
     page.wait_for_timeout(550)
     reporter.check(page.url.endswith("/renjiao/catalog.html"), "目录页版本切换控件可切到人教版目录", page.url)
     reporter.check(not H.errors_of(errors), "苏教版目录页无控制台错误", H.errors_of(errors))
+    context.close()
+
+    # 根目录 catalog.html：默认进入苏教版目录页（保留 ?q= 关键词）
+    context = H.new_context(browser, 1440, 900)
+    page = context.new_page()
+    errors = H.attach_error_collectors(page)
+    page.goto(base + "catalog.html", wait_until="networkidle")
+    page.wait_for_timeout(800)
+    reporter.check(page.url.endswith("/sujiao/catalog.html"), "根目录 catalog.html 默认跳转到苏教版目录页", page.url)
+    reporter.check_equal(page.locator(".cd-edition-switch a.is-current").inner_text().strip(), "苏教版", "根入口默认选中【苏教版】")
+    reporter.check_equal(page.locator(".cd-card").count(), 128, "根入口默认展示苏教版 128 个知识点")
+    page.goto(base + "catalog.html?q=" + urllib.parse.quote("百分数"), wait_until="networkidle")
+    page.wait_for_timeout(800)
+    reporter.check("/sujiao/catalog.html?q=" in page.url and "百分数" in urllib.parse.unquote(page.url), "根入口跳转保留 ?q= 关键词", page.url)
+    reporter.check_equal(page.locator(".cd-search input").input_value(), "百分数", "根入口带入的关键词预填到目录页搜索框")
+    reporter.check(page.locator(".cd-card").count() >= 1, "根入口带入关键词后目录页筛选出结果", str(page.locator(".cd-card").count()))
+    reporter.check(not H.errors_of(errors), "根 catalog.html 默认跳转无控制台错误", H.errors_of(errors))
     context.close()
 
     # ---------------- 固定返回目录按钮 ----------------

@@ -56,7 +56,7 @@
 
 - 目录、文件名、页面 URL 与资源路径全部为英文 slug（小写字母、数字、连字符）。
 - 页面 URL：人教版 `renjiao/<catalog-id>.html`、苏教版 `sujiao/<slug>.html`、拔高 `boost/<english-topic>.html`、游戏 `games/<english-game>.html`。
-- 首页 `index.html` 支持两个 hash 路由：`#/` 人教版、`#/sujiao` 苏教版；首页搜索框下方提供【开始学习】按钮（输入关键词时以 `?q=<关键词>` 带入），统一进入对应版本的独立目录页 `catalog.html` 选课；课程详情页【返回目录】在整屏滚动时固定浮动在视口左上角（`position: fixed`，滚到任意一屏都能一键返回），与底部导航都跳转到同目录的 `catalog.html`（`renjiao/catalog.html` / `sujiao/catalog.html`），根目录 `catalog.html` 仅作为兼容入口保留并跳转首页。
+- 首页 `index.html` 支持两个 hash 路由：`#/` 人教版、`#/sujiao` 苏教版；首页搜索框下方提供【开始学习】按钮（输入关键词时以 `?q=<关键词>` 带入），统一进入对应版本的独立目录页 `catalog.html` 选课；课程详情页【返回目录】在整屏滚动时固定浮动在视口左上角（`position: fixed`，滚到任意一屏都能一键返回），与底部导航都跳转到同目录的 `catalog.html`（`renjiao/catalog.html` / `sujiao/catalog.html`），根目录 `catalog.html` 作为兼容入口，默认跳转到苏教版目录页 `sujiao/catalog.html`（保留 `?q=` 查询串）。
 - 源码与静态资源不含任何非 ASCII 路径；`tests/lessons/content-pages.test.mjs` 与 `npm run verify:pages` 会拦截新增的非英文路径。
 
 ### 2.3 组件复用与统一交互
@@ -286,7 +286,7 @@
 | 内容 | 源码位置 / 输出 URL | 说明 |
 | --- | --- | --- |
 | 首页 | `dist/index.html` | React 应用外壳（目录 + 实验台 hash 路由 `#/lab`） |
-| 总目录入口 | `dist/catalog.html` | 跳转到 `./index.html` |
+| 总目录入口 | `dist/catalog.html` | 由 `src/catalog-entry.html` 生成，默认跳转到 `./sujiao/catalog.html`（保留查询串） |
 | 人教版 `renjiao` 93 页 | `dist/renjiao/<catalog-id>.html` | 人教版 id 取自 `src/data/catalog.json`，如 `renjiao/frac-intro.html` |
 | 苏教版 128 页 | `dist/sujiao/<slug>.html` | 苏教版 id 取自 `src/data/catalog-sujiao.json`，如 `sujiao/sj-num-1to5.html` |
 | 拔高区 77 页 | `dist/boost/<english-slug>.html` | 大厅 `boost/hub.html` + 76 个英文专题 slug |
@@ -480,11 +480,11 @@ npm run build && npm run verify:pages
   | --- | --- |
   | `pages` | 315 个 URL 全部 200 加载、标题/页面 id/data-page-snap 匹配、默认 dark、无控制台/资源错误、无横向溢出、人教+苏教 222 页各 3 张三关卡片与底部上一课/下一课、2 个独立目录页、站内 `a/link/script/img` 无死链、版本徽标一致 |
   | `home_lab` | 首页落地页（旧目录区已删除、搜索框 + 【开始学习】位于其正下方、无关键词/带 `?q=` 关键词跳转对应版本 catalog、回车跳转、目录页预填与筛选、下拉切苏教版、学习进度、主题开关持久化、390 移动端抽屉）；实验台 ICE3 立方体绘制/自动旋转/暂停/拖动/重置 + ECharts 画布与滑杆 + 主题切换 |
-  | `lessons` | 人教/苏教内容树页与手写页（无侧栏、catalog.html 返回目录、底部上一课/下一课）、独立目录页（筛选/搜索/卡片进入/版本切换、桌面卡片网格一行 2 张 / 手机 390 单列、黄色版本切换在深/浅主题下的文字对比度 ≥4.5）、固定【返回目录】按钮（逐屏滚动后仍固定在视口左上角、不被遮挡不压正文、中间屏点击可回目录，桌面与 390 触屏）、拔高专题页、拔高大厅（133 卡片/L1–L7/搜索/章节视图/内部滚动/打开专题）的真实交互与判题反馈 |
+  | `lessons` | 人教/苏教内容树页与手写页（无侧栏、catalog.html 返回目录、底部上一课/下一课）、独立目录页（筛选/搜索/卡片进入/版本切换、桌面卡片网格一行 2 张 / 手机 390 单列、黄色版本切换在深/浅主题下的文字对比度 ≥4.5、根目录 catalog.html 默认跳转苏教版目录页并保留 `?q=`）、固定【返回目录】按钮（逐屏滚动后仍固定在视口左上角、不被遮挡不压正文、中间屏点击可回目录，桌面与 390 触屏）、拔高专题页、拔高大厅（133 卡片/L1–L7/搜索/章节视图/内部滚动/打开专题）的真实交互与判题反馈 |
   | `games` | 游戏大厅筛选与 10 个游戏逐一交互（猜数字、凑 24 点、方块计数、逻辑推理、数独、KenKen、展开图推演、推箱子、一笔画、找规律） |
   | `theme` | 课程页默认 dark、首页开关后新开/已开课程页同步、分包 JS 阻断时首屏内联脚本着色、312 页 HTML 均含引导脚本与 theme-color |
   | `audits` | 315 页深色 WCAG 文本对比度（0 处不达标）；6 视口（360×800/390×844/430×932/820×1180/1024×768/1440×900）× 315 页布局矩阵（横向溢出/左右越界/文字裁切 0，窄屏不缩放，1024 仅少量拔高页、1440 ≤2 页）；电视遥控器 TV 模式交互 |
-- 最近一次全量结果：**6 组用例集全部通过，共 6,377 条断言通过、0 条失败**（约 4.5 分钟）。
+- 最近一次全量结果：**6 组用例集全部通过，共 6,384 条断言通过、0 条失败**（约 4.5 分钟）。
 
 ---
 
@@ -501,7 +501,7 @@ npm run build && npm run verify:pages
 ```text
 dist/
 ├─ index.html          新首页（单屏落地页 + 实验台）
-├─ catalog.html        总目录入口（跳转 index.html）
+├─ catalog.html        总目录入口（默认跳转 sujiao/catalog.html）
 ├─ .nojekyll
 ├─ favicon.svg
 ├─ assets/             app/page-runtime 脚本与样式、chunks/page-*.js（312 个）、公共 CSS/JS

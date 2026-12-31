@@ -78,7 +78,7 @@ dist/                     生产构建结果，不提交到 Git
 | 苏教版 128 页 | `sujiao/<slug>.html` | `dist/sujiao/sj-num-1to5.html` |
 | 拔高区 77 页 | `boost/<english-topic-slug>.html` | `dist/boost/sum-difference-problems.html` |
 | 游戏区 11 页 | `games/<english-game-slug>.html` | `dist/games/pattern.html` |
-| 总目录入口 | `dist/catalog.html`（跳转到新首页） | `catalog.html` |
+| 总目录入口 | `dist/catalog.html`（默认跳转苏教版目录页 `sujiao/catalog.html`） | `catalog.html` |
 | 公共样式 / 共享脚本 | `src/static/site/assets/` → `dist/assets/` | 人教版 `renjiao-lesson.css` / 苏教版 `sujiao-lesson.css` 两套独立副本 |
 | 拔高区原页图片 | `src/static/site/boost/assets/<slug>/<slug>-pNNN.jpg` | `boost/assets/counting-segments-and-shapes/…-p190.jpg` |
 | 游戏区静态资源 | `src/static/site/games/` | `games/sokoban-game.css` |
