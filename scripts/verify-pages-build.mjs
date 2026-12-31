@@ -187,8 +187,8 @@ for (const entry of retiredSourceEntries) {
 
 try {
   const catalogEntry = await readFile(path.join(dist, "catalog.html"), "utf8");
-  if (!catalogEntry.includes("index.html")) {
-    failures.push("dist/catalog.html 没有指向新的 React 入口");
+  if (!catalogEntry.includes("sujiao/catalog.html")) {
+    failures.push("dist/catalog.html 应默认跳转到苏教版独立目录页 sujiao/catalog.html");
   }
 } catch {
   // 缺失文件已在上方记录。
