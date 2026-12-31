@@ -16,6 +16,12 @@ export interface CourseCatalogPageProps {
 
 const VOLUMES = ["上册", "下册"] as const;
 
+/** 首页搜索框回车 / 【开始学习】会带 `?q=` 跳到目录页：读取关键词作为搜索框初始值。 */
+function initialQuery(): string {
+  if (typeof window === "undefined") return "";
+  return new URLSearchParams(window.location.search).get("q")?.trim() ?? "";
+}
+
 function matchesQuery(item: CatalogItem, query: string): boolean {
   if (!query) return true;
   return `${item.title} ${item.grade} ${item.volume} ${item.unit} ${item.action} ${item.desc}`
@@ -28,7 +34,7 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
   const items = getCatalog(edition);
   const isSujiao = edition === "sujiao";
   const homeHref = isSujiao ? "../index.html#/sujiao" : "../index.html";
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery);
   const [selectedGrade, setSelectedGrade] = useState<"全部" | Grade>("全部");
   const [lastLesson] = useState(() => readLastLesson());
 

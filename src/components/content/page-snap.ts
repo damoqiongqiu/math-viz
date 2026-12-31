@@ -67,14 +67,13 @@ function buildConfig(modeKey: string): SnapConfig | null {
   };
 
   if (pageId === "app:home" || pageId.startsWith("app:home:")) {
+    // 首页已精简为单屏落地页（hero + 页脚）：不再有目录工作区第二屏
     const hero = document.querySelector<HTMLElement>(".catalog-hero");
-    const workspace = document.querySelector<HTMLElement>(".catalog-workspace");
     const footer = document.querySelector<HTMLElement>(".site-footer");
     const topbar = document.querySelector<HTMLElement>(".site-header");
-    if (!hero || !workspace) return null;
-    attach(workspace, footer);
-    scrollScreens.add(workspace);
-    return { mode: "home", screens: [hero, workspace], attached, topbar, scrollScreens };
+    if (!hero) return null;
+    attach(hero, footer);
+    return { mode: "home", screens: [hero], attached, topbar, scrollScreens };
   }
 
   if (pageId === "app:lab") {
