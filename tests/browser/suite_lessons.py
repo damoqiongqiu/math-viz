@@ -1225,11 +1225,47 @@ def run(ctx: Any) -> None:
         "手机端砝码标签仍清晰可读（字号 ≥9.5px、对比度 ≥7），盘内砝码堆叠不越出天平顶部、无横向溢出",
         str({"fs": [round(x["fs"], 1) for x in mobile_labels["labels"]], "contrasts": [round(c, 1) for c in m_contrasts], "chips": mobile_labels["chips"], "balanceTop": mobile_labels["balanceTop"], "overflowX": mobile_labels["overflowX"]}),
     )
+    mobile_layout = page_m.evaluate("""() => {
+      const pan = document.getElementById('weightPan').getBoundingClientRect();
+      const chips = [...document.querySelectorAll('#weightPan .weight-chip')].map(c => { const r = c.getBoundingClientRect(); return { t: c.querySelector('.weight-label').textContent, x: r.x, top: r.top, bottom: r.bottom, left: r.left, right: r.right }; });
+      const rows = [];
+      [...chips].sort((a, b) => a.top - b.top).forEach(c => { const row = rows.find(r => Math.abs(r.top - c.top) <= 4); if (row) { row.top = Math.min(row.top, c.top); row.bottom = Math.max(row.bottom, c.bottom); } else rows.push({ top: c.top, bottom: c.bottom }); });
+      rows.sort((a, b) => a.top - b.top);
+      const rowOverlapOk = rows.every((r, i) => i === 0 || rows[i - 1].bottom >= r.top - 0.5);
+      return { pan: { left: pan.left, right: pan.right, bottom: pan.bottom }, chips, rows, rowOverlapOk };
+    }""")
+    mobile_inside = all(c["left"] >= mobile_layout["pan"]["left"] - 1.5 and c["right"] <= mobile_layout["pan"]["right"] + 1.5 and c["bottom"] <= mobile_layout["pan"]["bottom"] + 2 for c in mobile_layout["chips"])
+    reporter.check(
+        len(mobile_layout["chips"]) == 3 and mobile_inside and mobile_layout["rowOverlapOk"] and len(mobile_layout["rows"]) <= 2,
+        "手机端盘内砝码排布真实：3 枚砝码全部收在秤盘宽度内、底排落在盘底，第二排紧贴下排叠放（行间无悬空缝隙）",
+        str(mobile_layout),
+    )
     ctx_mobile.close()
     reporter.check(
         icon_info["massIcons"] == 4 and "米袋" in "".join(icon_info["massLabels"]) and "硬币" in "".join(icon_info["massLabels"]),
         "重量估计卡片同样换成对应插画（米袋不再是一碗米饭），并改为统一卡片样式",
         str({k: icon_info[k] for k in ("massIcons", "massLabels")}),
+    )
+    page.locator('[data-add-weight="1"]').click()
+    page.wait_for_timeout(350)
+    page.locator('[data-add-weight="2"]').click()
+    page.wait_for_timeout(650)
+    desktop_layout = page.evaluate("""() => {
+      const pan = document.getElementById('weightPan').getBoundingClientRect();
+      const chips = [...document.querySelectorAll('#weightPan .weight-chip')].map(c => { const r = c.getBoundingClientRect(); return { t: c.querySelector('.weight-label').textContent, left: r.left, right: r.right, top: r.top, bottom: r.bottom }; });
+      return { pan: { left: pan.left, right: pan.right, top: pan.top, bottom: pan.bottom }, chips };
+    }""")
+    d_chips = desktop_layout["chips"]
+    d_pan = desktop_layout["pan"]
+    desktop_row_ok = len(d_chips) == 4 and all(
+        c["left"] >= d_pan["left"] - 1.5 and c["right"] <= d_pan["right"] + 1.5
+        and c["bottom"] <= d_pan["bottom"] + 2 and c["bottom"] >= d_pan["bottom"] - 2
+        for c in d_chips
+    ) and (max(c["top"] for c in d_chips) - min(c["top"] for c in d_chips) <= 4)
+    reporter.check(
+        desktop_row_ok,
+        "桌面端盘内砝码排布真实：4 枚砝码（1kg+1kg+500g+100g）同排坐进加宽秤盘、全部落在盘底不悬空",
+        str(desktop_layout),
     )
     page.goto(base + "renjiao/gram-kg.html", wait_until="networkidle")
     page.wait_for_timeout(650)
