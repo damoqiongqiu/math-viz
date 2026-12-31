@@ -146,6 +146,8 @@ dist/                     生产构建结果，不提交到 Git
 - 实验台内 `button`、`*-board`、`*-workbench`、`*-grid`、`*-model` 的童趣圆角（12px / 16px）全部写在零特异性 `:where(.lab-stage) :where(...)` 里：只给未声明圆角的元素兜底，组件自身的 `border-radius`（圆形转盘 `.spinner`、硬币 `.money-piece.coin`、砝码 `.weight-chip`、圆底摸球袋 `.probability-bag` 等）优先。此前高特异性覆盖会把圆画成圆角方块，甚至把 `bar-level` 堆叠格切成药丸状。
 - 仪器绘制件：双盘天平 `.balance`（横梁、立柱、底座、吊绳、秤盘、三角支点）与表盘秤 `.dial-scale`（SVG 表盘 + 刻度/数字/单位铭牌 + 指针 + 转轴；`data-unit="克|千克"` 切换刻度，克 0–250g、千克 0–40kg）位于 `*-measurement.css` / `*-model-experiments.css`；风车 `.windmill` 为带轮毂的四叶片造型；摸球袋、转盘、金币、柱状图堆叠格保持各自固有形状。
 - 深色主题下这些绘制件的指针、刻度、数字、支点与叶片在 `src/styles/course-dark.css` 人工调色，保证与浅色同构且可读。
+- 圆角兜底只针对独立操作按钮；表格/网格类按钮必须显式还原或统一圆角，避免同排方格圆角不一：`.decimal-grid button`、`.algorithm-grid button`、`.logic-grid button`、`.digit-ribbon .point-slot` 等 `border-radius:0`，`.chain-step`、`.law-side`、`.compass-center` 显式 `12px`。
+- 等宽轨道与符号方框：需要等宽的网格用 `repeat(n, minmax(0, 1fr))` 并给单元格 `min-width:0`（`1fr` 会被两位数内容或全角 `＋` 的 min-content 撑宽）；带框符号按钮用固定 `width/height` + `inline-flex` 居中，不依赖字体行盒（全角 `＋` 与 `×` 的字体度量不同，会造成方框高低不一）。`tests/browser` 的 `pages`（合并 1 条）与 `lessons`（15 条）会回归这些尺寸。
 
 ## 字号规范（全站统一阶梯）
 
