@@ -17,7 +17,7 @@ export function run(): void {
       $("clockNumbers").innerHTML = Array.from({length:12}, (_, index) => {
         const value = index + 1, angle = value * Math.PI / 6;
         const x = 160 + Math.sin(angle) * 106, y = 160 - Math.cos(angle) * 106;
-        return `<text class="clock-number" x="${x.toFixed(2)}" y="${y.toFixed(2)}">${value}</text>`;
+        return `<text class="clock-number" x="${x.toFixed(2)}" y="${y.toFixed(2)}" style="fill:#263a47">${value}</text>`;
       }).join("");
     }
 

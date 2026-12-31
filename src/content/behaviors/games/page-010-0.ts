@@ -142,7 +142,7 @@ export function run(): void {
     const oddSet=new Set(state.revealedFacts ? p.info.odd : []);
     for(const v of p.vertices){
       const cls=["vertex"]; if(v.id===state.current) cls.push("current"); if(state.walk[0]===v.id) cls.push("start"); if(oddSet.has(v.id)) cls.push("odd");
-      html+=`<circle class="${cls.join(" ")}" cx="${v.x}" cy="${v.y}" r="18" data-v="${v.id}"></circle><text class="v-label" x="${v.x}" y="${v.y+1}">${String.fromCharCode(65+v.id)}</text>`;
+      html+=`<circle class="${cls.join(" ")}" cx="${v.x}" cy="${v.y}" r="18" data-v="${v.id}"></circle><text class="v-label" x="${v.x}" y="${v.y+1}" style="fill:#25324a">${String.fromCharCode(65+v.id)}</text>`;
     }
     $("graph").innerHTML=html;
     $("graph").querySelectorAll("[data-v]").forEach(el=>el.addEventListener("click",()=>clickVertex(+el.dataset.v)));
