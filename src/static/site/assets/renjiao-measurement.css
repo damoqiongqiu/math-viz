@@ -69,7 +69,7 @@
 .balance.real-balance .balance-beam{position:absolute;inset:0;width:100%;height:100%;display:block;padding:0;margin:0;transform:none!important;transition:none;z-index:2;pointer-events:none}
 .balance.real-balance .balance-beam::before{display:none}
 .balance.real-balance .balance-pivot{display:none}
-.balance.real-balance .balance-pan{position:absolute;left:11.667%;top:57.778%;width:19%;height:62px;min-height:0;padding:0;margin:0;transform:translate(-50%,-50%);display:flex;flex-wrap:wrap;align-items:flex-end;align-content:flex-end;justify-content:center;gap:3px;border:0;border-radius:0;background:transparent;box-shadow:none;pointer-events:auto;transition:left .35s cubic-bezier(.34,1.3,.64,1),top .35s cubic-bezier(.34,1.3,.64,1);z-index:3}
+.balance.real-balance .balance-pan{position:absolute;left:14.333%;top:57.778%;width:26%;height:24.444%;min-height:0;padding:0 1px;margin:0;transform:translate(-50%,-50%);display:flex;flex-wrap:wrap-reverse;align-items:flex-start;align-content:flex-start;justify-content:center;gap:0;border:0;border-radius:0;background:transparent;box-shadow:none;pointer-events:auto;transition:left .35s cubic-bezier(.34,1.3,.64,1),top .35s cubic-bezier(.34,1.3,.64,1);z-index:3}
 .balance.real-balance .balance-pan::before,.balance.real-balance .balance-pan::after{display:none}
 .balance.real-balance .balance-pan.object{font-size:clamp(1.75rem,4.2vw,2.35rem);line-height:1;filter:drop-shadow(0 2px 1px rgba(0,0,0,.3))}
 .balance-svg .bal-shadow{fill:rgba(0,0,0,.22)}
@@ -80,14 +80,13 @@
 .balance-svg .balance-beam-art{transform-origin:300px 70px;transform-box:view-box;transition:transform .35s cubic-bezier(.34,1.3,.64,1)}
 .balance-svg .balance-pan-art{transition:transform .35s cubic-bezier(.34,1.3,.64,1)}
 @media (prefers-reduced-motion:reduce){.balance-svg .balance-beam-art,.balance-svg .balance-pan-art,.balance.real-balance .balance-pan{transition:none}}
-@media (max-width:620px){.balance.real-balance .balance-pan{width:21%;height:50px}}
 
 /* 物品/砝码与文字一致：一袋米→米袋插画、一瓶牛奶→奶瓶插画；砝码改成带提钮的砝码造型（非圆圈） */
 .lesson-object-icon{display:inline-block;width:1.5em;height:1.5em;vertical-align:middle;flex:0 0 auto;pointer-events:none}
 .control-tabs button .lesson-object-icon,#objectList button .lesson-object-icon{width:24px;height:24px;margin-right:6px}
 .control-tabs button .object-name{display:inline-block;vertical-align:middle}
-.balance.real-balance .balance-pan.object{display:flex;align-items:center;justify-content:center;font-size:0}
-.balance.real-balance .balance-pan.object .lesson-object-icon{display:block;width:52px;height:52px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.3))}
+.balance.real-balance .balance-pan.object{display:flex;align-items:flex-start;justify-content:center;font-size:0}
+.balance.real-balance .balance-pan.object .lesson-object-icon{display:block;width:58px;height:58px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.3))}
 .object-estimates button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:98px;padding:8px 4px;border:2px solid var(--green);border-radius:12px;background:var(--paper-light);color:var(--ink);cursor:pointer;font-family:inherit;font-weight:900;transition:transform .15s,border-color .15s,background .15s}
 .object-estimates button:hover,.object-estimates button:focus-visible,.object-estimates button.active{border-color:var(--gold);background:var(--grade-soft);transform:translateY(-2px);outline:0}
 .object-estimates button .lesson-object-icon{width:42px;height:42px}
@@ -101,16 +100,15 @@
 .lab-stage .weight-chip.weight-500{width:60px;height:62px}
 .lab-stage .weight-chip.weight-100{width:58px;height:60px}
 .lab-stage .weight-chip.weight-100 .weight-label{font-size:.78rem}
-.balance.real-balance .balance-beam .weight-chip,.balance.real-balance .balance-beam .weight-chip:hover{position:relative;border:0;border-radius:0;background:transparent;box-shadow:none;padding:0;min-width:0;pointer-events:auto;line-height:1}
+.balance.real-balance .balance-beam .weight-chip,.balance.real-balance .balance-beam .weight-chip:hover{position:relative;border:0;border-radius:0;background:transparent;box-shadow:none;padding:0;min-width:0;margin-top:-12px;pointer-events:auto;line-height:1}
 .balance.real-balance .balance-beam .weight-chip:hover{transform:translateY(-3px)}
-.balance.real-balance .balance-beam .weight-chip.weight-1000{width:50px;height:52px}
-.balance.real-balance .balance-beam .weight-chip.weight-500{width:46px;height:48px}
-.balance.real-balance .balance-beam .weight-chip.weight-100{width:44px;height:46px}
-.balance.real-balance .balance-beam .weight-chip .weight-label{font-size:.76rem}
-.balance.real-balance .balance-beam .weight-chip.weight-100 .weight-label{font-size:.72rem}
+.balance.real-balance .balance-beam .weight-chip.weight-1000{width:38px;height:40px}
+.balance.real-balance .balance-beam .weight-chip.weight-500{width:37px;height:39px}
+.balance.real-balance .balance-beam .weight-chip.weight-100{width:35px;height:37px}
+.balance.real-balance .balance-beam .weight-chip .weight-label{font-size:.69rem}
+.balance.real-balance .balance-beam .weight-chip.weight-100 .weight-label{font-size:.69rem}
 @media (max-width:620px){
-  .balance.real-balance .balance-pan.object .lesson-object-icon{width:42px;height:42px}
-  .balance.real-balance .balance-pan{width:22%;height:50px}
+  .balance.real-balance .balance-pan.object .lesson-object-icon{width:46px;height:46px}
   .balance.real-balance .balance-beam .weight-chip.weight-1000{width:clamp(28px,8.8vw,36px);height:clamp(29px,9.2vw,38px)}
   .balance.real-balance .balance-beam .weight-chip.weight-500{width:clamp(26px,8.2vw,34px);height:clamp(27px,8.6vw,36px)}
   .balance.real-balance .balance-beam .weight-chip.weight-100{width:clamp(25px,7.8vw,32px);height:clamp(26px,8.2vw,34px)}

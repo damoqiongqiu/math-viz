@@ -20,11 +20,11 @@ const WEIGHT_ART=`<svg class="weight-icon" viewBox="0 0 48 48" aria-hidden="true
   svg.setAttribute("viewBox", "0 0 600 270");
   svg.setAttribute("aria-hidden", "true");
   const panArt = side =>
-    `<path class="bal-chain" d="M0 4 L${side * 48} 86 M0 4 L0 86"/>` +
-    `<path class="bal-bowl" fill="url(#balPan)" d="M${side * 56} 84 Q${side * 52} 108 0 114 Q${-side * 52} 108 ${-side * 56} 84 Z"/>` +
-    `<ellipse class="bal-rim" fill="url(#balPan)" cx="0" cy="84" rx="56" ry="8"/>` +
-    `<ellipse class="bal-rim-inner" cx="0" cy="84" rx="47" ry="5"/>` +
-    `<path class="bal-shine" d="M${side * 40} 90 Q${side * 32} 103 ${side * 12} 108"/>`;
+    `<path class="bal-chain" d="M0 4 L${side * 64} 84 M0 4 L0 84"/>` +
+    `<path class="bal-bowl" fill="url(#balPan)" d="M${side * 78} 84 Q${side * 70} 113 0 117 Q${-side * 70} 113 ${-side * 78} 84 Z"/>` +
+    `<ellipse class="bal-rim" fill="url(#balPan)" cx="0" cy="84" rx="78" ry="9"/>` +
+    `<ellipse class="bal-rim-inner" cx="0" cy="84" rx="64" ry="5.5"/>` +
+    `<path class="bal-shine" d="M${side * 56} 91 Q${side * 46} 106 ${side * 20} 111"/>`;
   svg.innerHTML =
     `<defs>` +
     `<linearGradient id="balStand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d8f7d"/><stop offset=".45" stop-color="#335f52"/><stop offset="1" stop-color="#1c3a31"/></linearGradient>` +
@@ -44,12 +44,12 @@ const WEIGHT_ART=`<svg class="weight-icon" viewBox="0 0 48 48" aria-hidden="true
     `</g>` +
     `<line x1="281" y1="153" x2="319" y2="153" stroke="#6b5836" stroke-width="1"/>` +
     `<circle cx="300" cy="153" r="1.8" fill="#d9613b"/>` +
-    `<g transform="translate(70 72)"><g class="balance-pan-art" id="balancePanLeft">${panArt(-1)}</g></g>` +
-    `<g transform="translate(530 72)"><g class="balance-pan-art" id="balancePanRight">${panArt(1)}</g></g>` +
+    `<g transform="translate(86 72)"><g class="balance-pan-art" id="balancePanLeft">${panArt(-1)}</g></g>` +
+    `<g transform="translate(514 72)"><g class="balance-pan-art" id="balancePanRight">${panArt(1)}</g></g>` +
     `<g class="balance-beam-art" id="balanceBeamGroup">` +
     `<path class="bal-beam" d="M64 66 Q300 59 536 66 Q542 70 536 74 Q300 81 64 74 Q58 70 64 66 Z" fill="url(#balBrass)" stroke="#7c5b24" stroke-width="1.1"/>` +
-    `<circle cx="70" cy="70" r="5.5" fill="url(#balBrass)" stroke="#7c5b24" stroke-width="1"/>` +
-    `<circle cx="530" cy="70" r="5.5" fill="url(#balBrass)" stroke="#7c5b24" stroke-width="1"/>` +
+    `<circle cx="86" cy="70" r="5.5" fill="url(#balBrass)" stroke="#7c5b24" stroke-width="1"/>` +
+    `<circle cx="514" cy="70" r="5.5" fill="url(#balBrass)" stroke="#7c5b24" stroke-width="1"/>` +
     `<circle cx="300" cy="70" r="10" fill="url(#balBrass)" stroke="#7c5b24" stroke-width="1.3"/>` +
     `<circle cx="300" cy="70" r="4.2" fill="#27453b"/>` +
     `<path class="bal-needle" d="M297.4 78 L302.6 78 L301.4 143 L300 149 L298.6 143 Z" fill="#d9613b" stroke="#6f2c1b" stroke-width="0.8"/>` +
@@ -67,15 +67,15 @@ const WEIGHT_ART=`<svg class="weight-icon" viewBox="0 0 48 48" aria-hidden="true
     const rad = (tilt * Math.PI) / 180;
     const sin = Math.sin(rad);
     const cos = Math.cos(rad);
-    const leftDx = 230 * (1 - cos);
-    const leftDy = -230 * sin;
-    const rightDx = -230 * (1 - cos);
-    const rightDy = 230 * sin;
+    const leftDx = 214 * (1 - cos);
+    const leftDy = -214 * sin;
+    const rightDx = -214 * (1 - cos);
+    const rightDy = 214 * sin;
     beamGroup.style.transform = `rotate(${tilt}deg)`;
     leftArt.style.transform = `translate(${leftDx.toFixed(2)}px, ${leftDy.toFixed(2)}px)`;
     rightArt.style.transform = `translate(${rightDx.toFixed(2)}px, ${rightDy.toFixed(2)}px)`;
-    placePan(objectPan, 70 + leftDx, 156 + leftDy);
-    placePan(weightPan, 530 + rightDx, 156 + rightDy);
+    placePan(objectPan, 86 + leftDx, 156 + leftDy);
+    placePan(weightPan, 514 + rightDx, 156 + rightDy);
   };
   balance.addEventListener("balance-tilt", event => updateTilt(Number(event.detail) || 0));
   const initial = Number.parseFloat(balance.style.getPropertyValue("--beam-tilt")) || 0;
