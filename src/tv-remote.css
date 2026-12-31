@@ -39,7 +39,7 @@ html[data-tv-mode="1"] [tabindex] {
   background: rgba(15, 20, 31, 0.94);
   color: #f4f7ff;
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
-  font-size: clamp(0.86rem, 1.5vh, 1.02rem);
+  font-size: clamp(0.875rem, 1.5vh, 1rem);
   font-weight: 700;
   line-height: 1.4;
   text-align: center;
@@ -93,7 +93,7 @@ html[data-tv-mode="1"] [tabindex] {
 
 .tv-keypad-title {
   color: #dbe5f4;
-  font-size: clamp(0.95rem, 1.75vh, 1.16rem);
+  font-size: clamp(0.9375rem, 1.75vh, 1.125rem);
   font-weight: 800;
   white-space: nowrap;
   overflow: hidden;
@@ -102,7 +102,7 @@ html[data-tv-mode="1"] [tabindex] {
 
 .tv-keypad-hint {
   color: #93a1b6;
-  font-size: clamp(0.72rem, 1.25vh, 0.86rem);
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -116,7 +116,7 @@ html[data-tv-mode="1"] [tabindex] {
   border-radius: 14px;
   background: #0b111b;
   color: #ffffff;
-  font-size: clamp(1.55rem, 3.2vh, 2.3rem);
+  font-size: clamp(1.5rem, 3.2vh, 2.25rem);
   font-weight: 800;
   letter-spacing: 0.04em;
   overflow: hidden;
@@ -159,7 +159,7 @@ html[data-tv-mode="1"] [tabindex] {
   background: #232e41;
   color: #f4f7ff;
   font: inherit;
-  font-size: clamp(1.15rem, 2.3vh, 1.6rem);
+  font-size: clamp(1.125rem, 2.3vh, 1.625rem);
   font-weight: 800;
   line-height: 1;
   min-height: clamp(46px, 7.4vh, 72px);
@@ -176,7 +176,7 @@ html[data-tv-mode="1"] [tabindex] {
 .tv-key-back,
 .tv-key-clear {
   background: #2c3a52;
-  font-size: clamp(0.9rem, 1.65vh, 1.12rem);
+  font-size: clamp(0.9375rem, 1.65vh, 1.125rem);
 }
 
 .tv-key-confirm {
@@ -184,7 +184,7 @@ html[data-tv-mode="1"] [tabindex] {
   margin-top: clamp(8px, 1.2vh, 12px);
   background: #2f7d5f;
   color: #ffffff;
-  font-size: clamp(1rem, 1.9vh, 1.24rem);
+  font-size: clamp(1rem, 1.9vh, 1.25rem);
   letter-spacing: 0.08em;
 }
 

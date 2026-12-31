@@ -15,6 +15,13 @@
   max-width: 100%;
   height: auto;
 }
+
+/* 表单控件继承页面字号：浏览器默认给 button/input 的 13.33px 低于全站 14px 字号下限；
+   零特异性选择器只兜底未显式设字号的控件，任何页面/组件规则仍可覆盖 */
+:where(.page-root) :where(button, input, select, textarea) {
+  font-family: inherit;
+  font-size: inherit;
+}
 /* ===== 触控交互通用增强：鼠标、触控笔、手指统一使用 Pointer / 原生控件 ===== */
 .page-root .signed-axis,
 .page-root .timeline,

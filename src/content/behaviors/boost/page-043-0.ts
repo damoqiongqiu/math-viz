@@ -14,7 +14,7 @@ function grid(count){
   let h='<div class="grid">',i=0;
   while(i+1<count){h+=`<div class="pair ${odd?'oddpair':''}"><div class="dot"></div><div class="dot"></div></div>`;i+=2;}
   if(i<count){h+='<div class="pair solo"><div class="dot solo"></div></div>';}
-  if(count===0)h+='<span style="color:var(--muted);font-weight:800;font-size:.85rem">0 个点：一个不剩，是偶数</span>';
+  if(count===0)h+='<span style="color:var(--muted);font-weight:800;font-size:0.875rem">0 个点：一个不剩，是偶数</span>';
   h+='</div>';
   return h;
 }
@@ -63,7 +63,7 @@ function render(){
     html+=`<div class="grouplabel">1＋2＋…＋${N}，每个数一格，红点=奇数</div><div class="grid" style="gap:6px">`;
     nums.forEach(x=>{
       const odd=x%2!==0;
-      html+=`<div class="pair ${odd?'oddpair':''}" title="${x}"><div class="dot ${odd?'solo':''}"></div><span style="align-self:center;font-weight:900;font-size:.72rem;color:var(--muted)">${x}</span></div>`;
+      html+=`<div class="pair ${odd?'oddpair':''}" title="${x}"><div class="dot ${odd?'solo':''}"></div><span style="align-self:center;font-weight:900;font-size:0.875rem;color:var(--muted)">${x}</span></div>`;
     });
     html+='</div>';
     hint='一串数求和，只数其中的奇数个数';

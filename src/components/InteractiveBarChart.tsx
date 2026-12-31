@@ -80,7 +80,7 @@ export function InteractiveBarChart({ data, max, ariaLabel }: InteractiveBarChar
         data: data.map(item => item.label),
         axisTick: { show: false },
         axisLine: { lineStyle: { color: palette.axisLine } },
-        axisLabel: { color: palette.axisLabel, fontSize: 13, fontWeight: 700 }
+        axisLabel: { color: palette.axisLabel, fontSize: 14, fontWeight: 700 }
       },
       yAxis: {
         type: "value",

@@ -168,7 +168,7 @@ html[data-page-snap="boost"] .hero > div {
 }
 
 html[data-page-snap="boost"] .hero h1 {
-  font-size: clamp(2rem, min(4.5vw, 7.2vh), 4.05rem) !important;
+  font-size: clamp(2rem, min(4.5vw, 7.2vh), 2.75rem) !important;
   line-height: 1.12 !important;
   letter-spacing: normal !important;
   text-wrap: balance;
@@ -179,7 +179,7 @@ html[data-page-snap="boost"] .hero h1 span {
 }
 
 html[data-page-snap="boost"] .hero .lead {
-  font-size: clamp(0.94rem, 1.7vh, 1.08rem);
+  font-size: clamp(0.9375rem, 1.7vh, 1.125rem);
   line-height: 1.78;
 }
 
@@ -191,13 +191,13 @@ html[data-page-snap="boost"] .snap-screen .section-heading {
 
 html[data-page-snap="boost"] .snap-screen .head h2,
 html[data-page-snap="boost"] .snap-screen .section-heading h2 {
-  font-size: clamp(1.35rem, 2.9vh, 2.05rem) !important;
+  font-size: clamp(1.375rem, 2.9vh, 2rem) !important;
   line-height: 1.2 !important;
 }
 
 html[data-page-snap="boost"] .snap-screen .head p,
 html[data-page-snap="boost"] .snap-screen .section-heading p {
-  font-size: clamp(0.86rem, 1.45vh, 1rem) !important;
+  font-size: clamp(0.875rem, 1.45vh, 1rem) !important;
   line-height: 1.6;
 }
 
@@ -215,7 +215,7 @@ html[data-page-snap="boost"] .snap-attached.summary-strip {
 html[data-page-snap="boost"] footer.snap-attached {
   padding-top: 10px;
   padding-bottom: 10px;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   line-height: 1.6;
 }
 
@@ -235,13 +235,13 @@ html[data-page-snap="boost"] footer.snap-attached {
 
   html[data-page-snap="boost"] .snap-screen .rules b,
   html[data-page-snap="boost"] .snap-screen .rules h3 {
-    font-size: clamp(1.05rem, 1.95vh, 1.4rem) !important;
+    font-size: clamp(1rem, 1.95vh, 1.375rem) !important;
     line-height: 1.3;
     margin-bottom: clamp(6px, 1.1vh, 12px) !important;
   }
 
   html[data-page-snap="boost"] .snap-screen .rules p {
-    font-size: clamp(0.9rem, 1.5vh, 1.06rem) !important;
+    font-size: clamp(0.9375rem, 1.5vh, 1rem) !important;
     line-height: 1.85 !important;
   }
 
@@ -255,12 +255,12 @@ html[data-page-snap="boost"] footer.snap-attached {
   }
 
   html[data-page-snap="boost"] .snap-screen :is(.rules, .tips, .coach, .mistakes, .steps, .rule-grid, .methods, .summary) > * > :is(b, strong, h3, h4) {
-    font-size: clamp(1.02rem, 1.85vh, 1.35rem) !important;
+    font-size: clamp(1rem, 1.85vh, 1.375rem) !important;
     line-height: 1.3;
   }
 
   html[data-page-snap="boost"] .snap-screen :is(.tips, .coach, .mistakes, .steps, .rule-grid, .methods, .summary) > * p {
-    font-size: clamp(0.9rem, 1.5vh, 1.05rem) !important;
+    font-size: clamp(0.9375rem, 1.5vh, 1rem) !important;
     line-height: 1.85 !important;
   }
 }
@@ -417,21 +417,21 @@ html[data-page-snap="boost-hub"] .level-head {
 html[data-page-snap="boost-hub"] .level-id {
   margin-bottom: 4px;
   color: var(--tone);
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   letter-spacing: 0.16em;
 }
 
 html[data-page-snap="boost-hub"] .level-head h2 {
   margin: 0;
   font-family: "STKaiti", "KaiTi", "Kaiti SC", "Noto Serif SC", serif;
-  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
   line-height: 1.12;
 }
 
 html[data-page-snap="boost-hub"] .goal {
   margin-top: 6px;
   max-width: 840px;
-  font-size: clamp(0.88rem, 1.35vh, 0.98rem);
+  font-size: clamp(0.9375rem, 1.35vh, 1rem);
   line-height: 1.6;
 }
 
@@ -440,7 +440,7 @@ html[data-page-snap="boost-hub"] .level-count {
   border: 1px solid color-mix(in srgb, var(--tone) 34%, transparent);
   background: var(--wash);
   color: var(--tone);
-  font-size: 0.88rem;
+  font-size: 0.9375rem;
 }
 
 html[data-page-snap="boost-hub"] .topics {
@@ -490,13 +490,13 @@ html[data-page-snap="boost-hub"] .topic .badges {
 html[data-page-snap="boost-hub"] .topic .badge {
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 0.76rem;
+  font-size: 0.875rem;
   line-height: 1.25;
 }
 
 html[data-page-snap="boost-hub"] .topic h3 {
   margin: 0;
-  font-size: clamp(1.16rem, 1.6vw, 1.42rem);
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
   line-height: 1.3;
 }
 
@@ -506,14 +506,14 @@ html[data-page-snap="boost-hub"] .topic .topic-title-link:hover {
 
 html[data-page-snap="boost-hub"] .topic .gate-text {
   padding: 8px 11px;
-  font-size: 0.88rem;
+  font-size: 0.9375rem;
   line-height: 1.55;
 }
 
 html[data-page-snap="boost-hub"] .topic .open-topic {
   align-self: flex-start;
   padding: 9px 17px;
-  font-size: 0.92rem;
+  font-size: 0.9375rem;
   line-height: 1.2;
 }
 
@@ -523,7 +523,7 @@ html[data-page-snap="boost-hub"] .topic .sources {
   padding-top: 10px;
   border-top: 1px dashed var(--paper-line);
   overflow: visible;
-  font-size: 0.84rem;
+  font-size: 0.875rem;
   line-height: 1.55;
   -webkit-line-clamp: unset;
 }
@@ -558,7 +558,7 @@ html[data-page-snap="boost-hub"] .topic .sources {
 html[data-page-snap="boost-hub"] footer.snap-attached {
   padding-top: 8px;
   padding-bottom: 8px;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
@@ -667,7 +667,7 @@ html[data-page-snap="game"] .board-wrap > .board {
 }
 
 html[data-page-snap="game"] .cell .label {
-  font-size: clamp(0.66rem, 2.3vw, 0.82rem);
+  font-size: 0.875rem;
 }
 
 /* 推箱子关卡条：旧版 sokoban-game.css 的 6 列栅格 / 双列按钮会压掉 React 页内联的胶囊布局，
@@ -700,7 +700,7 @@ html[data-page-snap="game"] .sokoban-app .levels button {
   border-radius: 14px;
   background: #fdfaf3;
   color: var(--ink-soft);
-  font-size: 0.92rem;
+  font-size: 0.9375rem;
   line-height: 1.15;
   text-align: center;
 }
@@ -745,7 +745,7 @@ html[data-page-snap="game"] .sokoban-app .board {
 @media (max-width: 520px) {
   html[data-page-snap="game"] .kicker,
   html[data-page-snap="game"] .eyebrow {
-    font-size: 0.72rem;
+    font-size: 0.875rem;
   }
 
   html[data-page-snap="game"] .sokoban-app .levels {
@@ -755,11 +755,11 @@ html[data-page-snap="game"] .sokoban-app .board {
   html[data-page-snap="game"] .sokoban-app .levels button {
     min-width: 74px;
     padding: 8px 11px;
-    font-size: 0.86rem;
+    font-size: 0.875rem;
   }
 
   html[data-page-snap="game"] .sokoban-app .levels button .lv-stars {
-    font-size: 0.62rem;
+    font-size: 0.875rem;
   }
 }
 

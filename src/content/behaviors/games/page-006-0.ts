@@ -66,7 +66,7 @@ export function run(): void {
     $("levels").querySelectorAll("button").forEach(b=>b.onclick=()=>{ state.tier=+b.dataset.lv; newPuzzle(); });
   }
   function renderBar(){
-    const T=TIERS[state.tier]; $("lv-num").textContent=T.name; $("lv-name").innerHTML=`<span style="color:var(--gold);font-size:.9rem">${"★".repeat(T.stars)}</span>`;
+    const T=TIERS[state.tier]; $("lv-num").textContent=T.name; $("lv-name").innerHTML=`<span style="color:var(--gold);font-size:0.9375rem">${"★".repeat(T.stars)}</span>`;
     $("lv-desc").textContent=`${T.label} · 空格 ${T.blanks} 个 · 每题唯一解`;
     $("sc-solved").textContent=state.solvedCount[state.tier]; $("sc-streak").textContent=state.streak[state.tier];
   }

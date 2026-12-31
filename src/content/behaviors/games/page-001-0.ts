@@ -17,7 +17,7 @@ export function run(): void {
   const cleared=new Set();
   function randInt(lo,hi){ return lo+Math.floor(Math.random()*(hi-lo+1)); }
   function renderLevels(){ $("levels").innerHTML=TIERS.slice(1).map((T,i)=>{ const lv=i+1; return `<button class="${lv===state.tier?'on':''} ${cleared.has(lv)?'done-badge':''}" data-lv="${lv}">${T.name}<span class="lv-stars">${"★".repeat(T.stars)}</span></button>`; }).join(""); $("levels").querySelectorAll("button").forEach(b=>b.onclick=()=>{ state.tier=+b.dataset.lv; newPuzzle(); }); }
-  function renderBar(){ const T=TIERS[state.tier]; $("lv-num").textContent=T.name; $("lv-name").innerHTML=`<span style="color:var(--gold);font-size:.9rem">${"★".repeat(T.stars)}</span>`; $("lv-desc").textContent=T.label; $("sc-solved").textContent=state.solvedCount[state.tier]; $("sc-streak").textContent=state.streak[state.tier]; }
+  function renderBar(){ const T=TIERS[state.tier]; $("lv-num").textContent=T.name; $("lv-name").innerHTML=`<span style="color:var(--gold);font-size:0.9375rem">${"★".repeat(T.stars)}</span>`; $("lv-desc").textContent=T.label; $("sc-solved").textContent=state.solvedCount[state.tier]; $("sc-streak").textContent=state.streak[state.tier]; }
   function renderFacts(){ const T=TIERS[state.tier], left=Math.max(0,T.limit-state.guesses.length); $("facts").innerHTML=`原始范围 <b>${T.min}</b> 到 <b>${T.max}</b><br>剩余可能 <b>${state.lo}</b> 到 <b>${state.hi}</b><br>已猜 <b>${state.guesses.length}</b> 次，还可猜 <b class="${left<=2?'warn':'ok'}">${left}</b> 次`; }
   function pct(n,T){ return ((n-T.min)/(T.max-T.min))*100; }
   function renderRuler(){

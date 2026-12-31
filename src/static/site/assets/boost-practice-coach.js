@@ -89,7 +89,7 @@
   if (!practice) return;
 
   const style = document.createElement("style");
-  style.textContent = `#practice .practice-card,#practice .card{position:relative}#practice .coach-toggle{margin-top:12px;border:1px solid var(--paper-line,var(--line));background:#fffaf1;color:var(--accent);font:inherit;font-size:.88rem;font-weight:950;padding:8px 11px;border-radius:8px;cursor:pointer}#practice .coach-steps{display:none;margin-top:10px;border-left:4px solid var(--green);padding:4px 0 4px 12px}#practice .coach-steps.open{display:block}.coach-step{margin:7px 0;color:var(--muted);font-size:.92rem;line-height:1.65}.coach-step b{display:inline;color:var(--green);margin:0}.practice-note{grid-column:1/-1;color:var(--muted);font-size:.9rem;padding:10px 12px;border-top:1px dashed var(--paper-line,var(--line))}`;
+  style.textContent = `#practice .practice-card,#practice .card{position:relative}#practice .coach-toggle{margin-top:12px;border:1px solid var(--paper-line,var(--line));background:#fffaf1;color:var(--accent);font:inherit;font-size:0.9375rem;font-weight:950;padding:8px 11px;border-radius:8px;cursor:pointer}#practice .coach-steps{display:none;margin-top:10px;border-left:4px solid var(--green);padding:4px 0 4px 12px}#practice .coach-steps.open{display:block}.coach-step{margin:7px 0;color:var(--muted);font-size:0.9375rem;line-height:1.65}.coach-step b{display:inline;color:var(--green);margin:0}.practice-note{grid-column:1/-1;color:var(--muted);font-size:0.9375rem;padding:10px 12px;border-top:1px dashed var(--paper-line,var(--line))}`;
   document.head.appendChild(style);
 
   [...practice.querySelectorAll(".practice-card, .card")].forEach((card, index) => {

@@ -70,7 +70,7 @@ a {
 
 .count {
   color: #b6a8bd;
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   font-weight: 900;
 }
 
@@ -88,13 +88,13 @@ a {
 
 .eyebrow {
   color: var(--plum);
-  font: 900 0.72rem/1 var(--body);
+  font: 900 0.875rem/1 var(--body);
   letter-spacing: 0.3em;
 }
 
 .hero h1 {
   margin: 14px 0 18px;
-  font: 900 clamp(2.9rem, 6.4vw, 5rem)/0.95 var(--display);
+  font: 900 clamp(2.5rem, 6.4vw, 2.75rem)/0.95 var(--display);
 }
 
 .hero h1 span {
@@ -136,7 +136,7 @@ a {
   padding-bottom: 10px;
   color: var(--muted);
   border-bottom: 1px dashed var(--line);
-  font: 900 0.68rem var(--body);
+  font: 900 0.875rem var(--body);
   letter-spacing: 0.12em;
 }
 
@@ -150,7 +150,7 @@ a {
   gap: 10px;
   align-items: center;
   margin-bottom: 12px;
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   font-weight: 900;
 }
 
@@ -166,7 +166,7 @@ a {
   display: grid;
   place-items: center;
   color: #fff;
-  font: 900 0.78rem var(--body);
+  font: 900 0.875rem var(--body);
 }
 
 .seg.base {
@@ -186,7 +186,7 @@ a {
   margin-top: 8px;
   color: var(--plum-deep);
   text-align: center;
-  font: 900 0.96rem var(--display);
+  font: 900 0.9375rem var(--display);
 }
 
 .modelfoot span {
@@ -211,7 +211,7 @@ a {
 
 .num {
   color: var(--plum);
-  font: 900 2.6rem/1 var(--display);
+  font: 900 2.25rem/1 var(--display);
 }
 
 .section.dark .num {
@@ -220,7 +220,7 @@ a {
 
 h2 {
   margin: 0;
-  font: 900 clamp(1.7rem, 3.4vw, 2.5rem)/1.1 var(--display);
+  font: 900 clamp(1.75rem, 3.4vw, 2.25rem)/1.1 var(--display);
 }
 
 .rules {
@@ -249,7 +249,7 @@ h2 {
   display: block;
   margin-bottom: 8px;
   color: var(--plum-deep);
-  font-size: 1.05rem;
+  font-size: 1rem;
 }
 
 .rule p {
@@ -291,13 +291,13 @@ h2 {
 
 .stagebar span {
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 800;
 }
 
 .stagebar b {
   color: var(--plum);
-  font: 900 1.05rem var(--display);
+  font: 900 1rem var(--display);
 }
 
 .field {
@@ -314,7 +314,7 @@ h2 {
 
 .frow > span {
   color: var(--muted);
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   font-weight: 900;
 }
 
@@ -333,7 +333,7 @@ h2 {
   place-items: center;
   overflow: hidden;
   color: #fff;
-  font: 900 0.84rem var(--body);
+  font: 900 0.875rem var(--body);
   white-space: nowrap;
   transition: width 400ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -358,7 +358,7 @@ h2 {
   padding-top: 10px;
   color: var(--muted);
   border-top: 1px solid var(--line);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 800;
 }
 
@@ -374,7 +374,7 @@ h2 {
   color: #c9bccf;
   border-radius: 9px;
   background: var(--dark);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 800;
 }
 
@@ -382,7 +382,7 @@ h2 {
   display: block;
   margin-top: 5px;
   color: #fff;
-  font: 900 1.15rem var(--display);
+  font: 900 1.125rem var(--display);
 }
 
 .result {
@@ -440,7 +440,7 @@ h2 {
   justify-content: space-between;
   margin-bottom: 5px;
   color: #bcaec3;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 800;
 }
 
@@ -484,14 +484,14 @@ h2 {
 
 .qtag {
   color: var(--plum);
-  font: 900 0.7rem var(--body);
+  font: 900 0.875rem var(--body);
   letter-spacing: 0.12em;
 }
 
 .question h3 {
   margin: 8px 0 6px;
   color: var(--plum-deep);
-  font: 900 1.05rem var(--display);
+  font: 900 1rem var(--display);
 }
 
 .question p {
@@ -529,7 +529,7 @@ h2 {
   min-height: 22px;
   margin-top: 10px;
   color: var(--muted);
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   font-weight: 800;
 }
 
@@ -570,7 +570,7 @@ h2 {
 
 .score .hint {
   color: #b6a8bd;
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   font-weight: 800;
 }
 
@@ -627,7 +627,7 @@ h2 {
 
   .tab {
     padding: 11px 5px;
-    font-size: 0.8rem;
+    font-size: 0.875rem;
     text-align: center;
   }
 

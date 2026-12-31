@@ -89,6 +89,36 @@ html[data-theme="dark"] .reset-quiz:hover {
   color: #ffffff;
 }
 
+/* 天平与表盘（克与千克）：深色主题下保持指针、刻度数字、支点与单位铭牌的对比度 */
+html[data-theme="dark"] .balance-pivot {
+  background: #f0b64a;
+}
+
+html[data-theme="dark"] .dial-num {
+  fill: #20384a;
+}
+
+html[data-theme="dark"] .dial-tick {
+  stroke: #4b6b82;
+}
+
+html[data-theme="dark"] .dial-tick.major {
+  stroke: #20384a;
+}
+
+html[data-theme="dark"] .dial-needle {
+  background: #c2410c;
+}
+
+html[data-theme="dark"] .dial-scale::after {
+  background: #e0b744;
+  border-color: #245a4a;
+}
+
+html[data-theme="dark"] .dial-unit {
+  fill: #0e2a22;
+}
+
 /* 推箱子关卡胶囊：页面原有浅色底在深色主题下改为深色胶囊，星星与当前关高亮保持可读 */
 html[data-theme="dark"][data-page-snap="game"] .sokoban-app .levels button {
   background: #1b2230;
@@ -137,4 +167,33 @@ html[data-theme="dark"] :is(.avatar, .mini-person span:first-child, .quiz-person
 html[data-theme="dark"] .page-root {
   --course-note: #b9c7d0;
   --course-mint: #7fe0d8;
+}
+
+/* 柱状图堆叠格（苏教/人教 条形统计图）：深色下拉开空格、已选格、目标格的层次 */
+html[data-theme="dark"] .bar-level {
+  background: #1c2534;
+  border-top-color: rgba(160, 180, 215, 0.32);
+}
+
+html[data-theme="dark"] .bar-level:hover,
+html[data-theme="dark"] .bar-level:focus-visible {
+  background: #26344a;
+}
+
+html[data-theme="dark"] .bar-level.filled {
+  background: #2f8f6a;
+}
+
+html[data-theme="dark"] .bar-level.target {
+  background: #c2410c;
+}
+
+/* 风车（旋转不变性）：深色主题下叶片与轮毂提亮，避免暗绿落在深底上看不清 */
+html[data-theme="dark"] .windmill-arm {
+  background: linear-gradient(90deg, #1f6b52, #37a883);
+}
+
+html[data-theme="dark"] .windmill::after {
+  background: #f0b64a;
+  border-color: #63d3a6;
 }
