@@ -318,8 +318,6 @@ html[data-theme="dark"] .balance-beam::before{background:#255245}
 html[data-theme="dark"] .balance-pan{border:3px solid #65b99f;background:linear-gradient(180deg,color-mix(in srgb,#5d480f 16%,#1b212d) 0%,color-mix(in srgb,#5d480f 44%,#1b212d) 100%)}
 html[data-theme="dark"] .balance-pan::before, html[data-theme="dark"] .balance-pan::after{background:color-mix(in srgb,#255245 82%,#20384a)}
 html[data-theme="dark"] .balance-pivot{background:#5d480f}
-html[data-theme="dark"] .weight-chip{border:2px solid #397da6;background:#1c2529;color:#cedae0}
-html[data-theme="dark"] .weight-chip.direct:hover{background:#5d480f}
 html[data-theme="dark"] .weight-rack{border:2px dashed #397da6;background:#21292c}
 html[data-theme="dark"] .weight-rack::before{color:#c9d5dc}
 html[data-theme="dark"] .balance-base{background:#255245}
@@ -349,19 +347,11 @@ html[data-theme="dark"] .analog-hand.second line{stroke:#d9653d}
 html[data-theme="dark"] .analog-second-weight{fill:#d9653d}
 html[data-theme="dark"] .analog-pin{fill:#e0b744;stroke:#7ac3ac}
 html[data-theme="dark"] .analog-pin-dot{fill:#7ac3ac}
-html[data-theme="dark"] .balance.real-balance .balance-beam .weight-chip{border:2px solid #d09c4e;background:radial-gradient(circle at 35% 28%,#161b25,#604614 55%,#634519);color:#f5e3c8}
-html[data-theme="dark"] .balance.real-balance .balance-beam .weight-chip:hover{background:radial-gradient(circle at 35% 28%,#181e29,#61460d 55%,#5d441e)}
-html[data-theme="dark"] .weight-rack .weight-chip{border:2px solid #d09c4e;background:radial-gradient(circle at 35% 28%,#161b25,#604614 55%,#634519);color:#f5e3c8}
-html[data-theme="dark"] .weight-rack .weight-chip.direct:hover{background:radial-gradient(circle at 35% 28%,#181e29,#61460d 55%,#5d441e)}
-html[data-theme="dark"][data-theme="dark"] .weight-rack .weight-chip, html[data-theme="dark"][data-theme="dark"] .balance.real-balance .balance-beam .weight-chip{border-color:#d5a248;background:radial-gradient(circle at 35% 28%,#161b25,#604614 55%,#634519);color:#f5e3c8}
-html[data-theme="dark"][data-theme="dark"] .weight-rack .weight-chip.direct:hover, html[data-theme="dark"][data-theme="dark"] .balance.real-balance .balance-beam .weight-chip:hover{background:radial-gradient(circle at 35% 28%,#181e29,#61460d 55%,#5d441e)}
 html[data-theme="dark"] .balance-svg .bal-shadow{fill:rgba(195, 201, 213, 0.22)}
 html[data-theme="dark"] .balance-svg .bal-bowl, html[data-theme="dark"] .balance-svg .bal-rim{stroke:#c3c9d5}
 html[data-theme="dark"] .object-estimates button{border:2px solid #4f8a63;background:#1b212d;color:#d4dce2}
 html[data-theme="dark"] .object-estimates button:hover, html[data-theme="dark"] .object-estimates button:focus-visible, html[data-theme="dark"] .object-estimates button.active{border-color:#e0b744}
-html[data-theme="dark"] .lab-stage .weight-chip{color:#f5e3c8}
-html[data-theme="dark"] .lab-stage .weight-chip .weight-label{color:#f5e3c8}
-html[data-theme="dark"][data-theme="dark"] .lab-stage .weight-chip, html[data-theme="dark"][data-theme="dark"] .lab-stage .weight-chip.direct:hover{color:#f5e3c8}
+html[data-theme="dark"] .lab-stage .weight-chip{color:#f9e3c4}
 html[data-theme="dark"] .control-note{border-left:4px solid #e0b744;background:#181d27;color:#f1e1c1}
 html[data-theme="dark"] .model-equation{color:#d1e0db}
 html[data-theme="dark"] .model-equation strong{border-bottom:3px solid #d9653d;color:#efbfae}

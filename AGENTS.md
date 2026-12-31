@@ -135,7 +135,7 @@ src/
 - `shared-scripts.ts` 通过 `?raw` 内联 6 个共享脚本（人教版 `assets/renjiao-lesson.js`、`assets/renjiao-cube-observer.js`；苏教版 `assets/sujiao-lesson.js`、`assets/sujiao-cube-observer.js`；`assets/boost-practice-coach.js`、`games/fold-game.bundle.js`），key 查找会去掉查询串（如 `games/fold-game.bundle.js?v=7` → `games/fold-game.bundle.js`）。
 - `props.ts` 把旧 HTML 属性映射为 React props：`class/for/tabindex/inputmode` 等；SVG 驼峰属性；内联 `style` 字符串转 style 对象；表单 `value/checked` 转 `defaultValue/defaultChecked`；表格结构标签间的空白文本节点会被过滤。
 - 苏教版交互增强：`assets/sujiao-lesson.js` 的 `SujiaoLesson.enableDragPlace()` 为既有点击流程增加拖拽投放（Pointer Events，点击仍可用），页面行为模块只追加绑定调用、不改页面数据与章节顺序；`sujiao-lesson.css` 提供拖影/落点高亮/成功弹跳与 `touch-action:none`。
-- 物品与砝码插画（苏教/人教各自独立副本）：`SujiaoLesson.objectIcon()` / `RenjiaoLesson.objectIcon()` 提供 apple / milk / rice / watermelon / coin / child 六类 SVG，页面标签与插画必须一一对应（不再用 🍚/🥛 等易混 emoji）；砝码为带提钮 SVG + `.weight-label`；`sj-gram-kg-0/-1.ts` 分别负责重量估计卡片与天平物品/砝码渲染。
+- 物品与砝码插画（苏教/人教各自独立副本）：`SujiaoLesson.objectIcon()` / `RenjiaoLesson.objectIcon()` 提供 apple / milk / rice / watermelon / coin / child 六类 SVG，页面标签与插画必须一一对应（不再用 🍚/🥛 等易混 emoji）；砝码为带提钮 SVG + `.weight-label`；`sj-gram-kg-0/-1.ts` 分别负责重量估计卡片与天平物品/砝码渲染。砝码标签 `.weight-label` 固定为深墨字 + 奶油色标签牌（颜色写在标签内联 style，避免被深色编译器翻成浅色），砝码样式统一在 `measurement.css` 末尾维护，禁止再引入会被深色编译成深色底/浅色字的旧圆形砝码规则。
 - 苏教版三上富媒体交互：ICE3 三维观察器位于 `src/features/sujiao/cube-observer/cube-observer-ice3.ts`（`sj-observe-2` 行为模块 `try/catch` 回退到 `sujiao-cube-observer.js`）；动态 SVG 导引层（`.motion-guide`、`.time-dial`）与 Canvas 条形统计图（`.tally-chart`）均由行为模块追加并在样式文件里使用主题变量。保持页面数据/题目/顺序不变。
 - 新增共享能力（而非逐页重复代码）优先放到 `src/components/content/`、`src/components/lesson/` 或 `content-page.css`。例如：独立课程目录页复用 `CourseCatalogPage`，详情页底部导航复用 `CoursePager`；手写实验台与分数条实验台共用 `LabWorkbench` 系列组件；三关、小图、滑杆、凑十/破十展示部件都已抽成公共组件。
 
