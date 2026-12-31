@@ -78,23 +78,6 @@ const ENTRIES: Record<HistoryTopic, MathHistoryEntry> = {
         },
         caption: "圆括号像一个小房间，把要先算的部分装在一起。",
         source: "维基百科：Bracket（括号）、Table of mathematical symbols by introduction date"
-      },
-      {
-        title: "括号家族为什么越来越大？",
-        paragraphs: [
-          "算式里的括号不止一种：有圆括号、方括号，还有花括号。",
-          "16 世纪末，法国数学家韦达在书里用花括号 { } 把式子分组。",
-          "后来人们约定：先算圆括号，再算方括号，最后算花括号。",
-          "不同形状的括号像不同大小的房间，帮我们分清先算哪一层。",
-          "不管用哪种括号，规矩都一样：括号里面的要先算。",
-        ],
-        image: {
-          src: "../assets/history/parentheses-2.jpg",
-          alt: "弗朗索瓦·韦达肖像版画",
-          credit: "图：弗朗索瓦·韦达肖像版画，公有领域"
-        },
-        caption: "圆括号、方括号和花括号，一层层把要先算的部分装好。",
-        source: "维基百科：Bracket（括号）、François Viète"
       }
     ]
   },
