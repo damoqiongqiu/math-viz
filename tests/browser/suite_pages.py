@@ -67,6 +67,21 @@ SMOKE_JS = r"""() => {
       spread('.vertical-grid .digit.result', 'h');
       return bad;
     })(),
+    historyViolations: (() => {
+      const bad = [];
+      document.querySelectorAll('.history-section').forEach((sec, i) => {
+        const paras = [...sec.querySelectorAll('.history-text')].map(p => p.innerText.trim());
+        if (paras.length < 4 || paras.length > 5) bad.push(`screen${i + 1}:paras=${paras.length}`);
+        paras.forEach(p => { if (p.length > 50) bad.push(`screen${i + 1}:long=${p.length}`); });
+        if (!(sec.querySelector('.history-title')?.innerText || '').trim()) bad.push(`screen${i + 1}:title`);
+        if (!sec.querySelector('img.history-photo')) bad.push(`screen${i + 1}:img`);
+        if (!(sec.querySelector('.history-credit')?.innerText || '').trim()) bad.push(`screen${i + 1}:credit`);
+        if (!(sec.querySelector('.history-source')?.innerText || '').includes('维基百科')) bad.push(`screen${i + 1}:source`);
+        const parts = sec.closest('main')?.querySelectorAll('.history-section').length || 0;
+        if (parts > 1 && !sec.querySelector('.history-part')) bad.push(`screen${i + 1}:part`);
+      });
+      return bad;
+    })(),
     version: badge ? badge.textContent.trim() : null,
   };
 }"""
@@ -109,6 +124,7 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
     link_problems: list[str] = []
     stats = {"lesson": 0, "boost": 0, "game": 0, "catalog": 0}
     box_problems: list[str] = []
+    history_problems: list[str] = []
 
     def check(cond: bool, uid: str, message: str) -> None:
         nonlocal passed
@@ -206,13 +222,15 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
                     check(info["version"] == f"v{expected_version}", uid, f"版本徽标 {info['version']}")
             for violation in info.get("boxViolations", []):
                 box_problems.append(f"{uid}: {violation}")
+            for violation in info.get("historyViolations", []):
+                history_problems.append(f"{uid}: {violation}")
             refs = page.evaluate(ASSET_JS)
             broken = _check_refs(port, page.url, refs)
             if broken:
                 link_problems.append(f"{uid}: {broken[:4]}")
         ctx.close()
         browser.close()
-    return {"failures": failures, "passed": passed, "loaded": loaded, "links": link_problems, "boxes": box_problems, "stats": stats}
+    return {"failures": failures, "passed": passed, "loaded": loaded, "links": link_problems, "boxes": box_problems, "history": history_problems, "stats": stats}
 
 
 def _items(manifest: dict[str, Any]) -> list[dict[str, Any]]:
@@ -242,11 +260,18 @@ def run(ctx: Any) -> None:
     total_loaded = sum(r["loaded"] for r in results)
     reporter.check(total_loaded == len(items), f"{len(items)} 个 URL 全部完成加载", f"实际加载 {total_loaded}")
     box_problems: list[str] = []
+    history_problems: list[str] = []
     for result in results:
         reporter.merge(result["failures"], result["passed"])
         for link_problem in result["links"]:
             reporter.check(False, "站内链接/资源引用有效", link_problem)
         box_problems.extend(result.get("boxes", []))
+        history_problems.extend(result.get("history", []))
+    reporter.check(
+        not history_problems,
+        "数学小史各屏结构合规（4–5 段短段落、每段 ≤50 字、标题/图片/署名/维基百科来源，多屏带进度标签）",
+        "; ".join(history_problems[:8]),
+    )
     reporter.check(
         not box_problems,
         "同排/等宽控件尺寸一致（运算符按钮、百数表、乘法表、数位按钮、统计条、图形工具栏、竖式按钮）",

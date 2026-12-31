@@ -15,10 +15,17 @@
   min-width: 0;
 }
 
+.history-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+}
+
 .history-kicker {
   display: inline-flex;
   align-items: center;
-  margin: 0 0 10px;
+  margin: 0;
   padding: 4px 12px;
   border-radius: 999px;
   background: var(--grade-soft);
@@ -26,6 +33,13 @@
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.08em;
+}
+
+.history-part {
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .history-title {
