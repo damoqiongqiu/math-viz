@@ -402,6 +402,7 @@ def run(ctx: Any) -> None:
         hidden: qs.map(q => q.querySelector('.section-heading')?.getAttribute('aria-hidden') ?? null),
         scores: qs.map(q => q.querySelectorAll('.score-bar').length),
         steps: qs.map(q => q.querySelector('.challenge-grid')?.className || ''),
+        nums: qs.map(q => q.querySelector('.section-number')?.innerText.trim() || ''),
       };
     }"""
 
@@ -419,6 +420,9 @@ def run(ctx: Any) -> None:
     reporter.check_equal(info["scores"], [0, 0, 1], "得分条只出现在末屏")
     reporter.check(all("quiz-step-" in step for step in info["steps"]), "每屏卡片网格带 quiz-step-N 序号类", info["steps"])
     reporter.check_equal(page.locator(".lesson-section.quiz-split-section").count(), 1, "三关 section 标记 quiz-split-section")
+    reporter.check_equal(info["nums"], ["3-1", "3-2", "3-3"], "三关三屏编号明确写成 03→3-1/3-2/3-3")
+    width_gap = page.evaluate("""() => { const card = document.querySelector('.quiz-screen .challenge-card'); const lab = document.querySelector('.lab-grid'); return { card: Math.round(card.getBoundingClientRect().width), lab: Math.round(lab.getBoundingClientRect().width) }; }""")
+    reporter.check(abs(width_gap["card"] - width_gap["lab"]) <= 2, "03 关题卡宽度与 02 关实验台一致（同为内容全宽）", width_gap)
     for idx in range(3):
         page.evaluate("i => { const q = document.querySelectorAll('.quiz-screen')[i]; window.scrollTo({ top: q.getBoundingClientRect().top + scrollY, behavior: 'instant' }); }", idx)
         page.wait_for_timeout(280)
@@ -456,6 +460,9 @@ def run(ctx: Any) -> None:
     info_h = page.evaluate(QUIZ_INFO_JS)
     reporter.check_equal(info_h["quizCount"], 3, "手写页三关同样拆成 3 个整屏")
     reporter.check_equal(info_h["cards"], [1, 1, 1], "手写页每屏只包含 1 张题卡")
+    reporter.check_equal(info_h["nums"], ["2-1", "2-2", "2-3"], "手写页三关编号按原章节号写成 2-1/2-2/2-3")
+    width_gap_h = page.evaluate("""() => { const card = document.querySelector('.quiz-screen .challenge-card'); const lab = document.querySelector('.lab-grid'); return { card: Math.round(card.getBoundingClientRect().width), lab: Math.round(lab.getBoundingClientRect().width) }; }""")
+    reporter.check(abs(width_gap_h["card"] - width_gap_h["lab"]) <= 2, "手写页三关题卡与实验台同宽", width_gap_h)
     reporter.check(all(info_h["snap"]), "手写页 3 个 quiz-screen 都参与吸附", info_h["cls"])
     card2 = page.locator(".quiz-screen").nth(1).locator(".challenge-card")
     page.evaluate("() => { const q = document.querySelectorAll('.quiz-screen')[1]; window.scrollTo({ top: q.getBoundingClientRect().top + scrollY, behavior: 'instant' }); }")

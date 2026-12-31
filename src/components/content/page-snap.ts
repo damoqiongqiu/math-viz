@@ -82,6 +82,9 @@ function splitQuizSection(section: HTMLElement): HTMLElement[] {
   }
 
   const gridClass = grid.className;
+  // 原章节编号（如 03）拆屏后写成 3-1、3-2、3-3，明确当前处在第几屏
+  const numberSource = heading.querySelector<HTMLElement>(".section-number");
+  const baseNumber = (numberSource?.textContent ?? "").trim().replace(/^0+(?=\d)/, "");
   const screens: HTMLElement[] = [];
   cards.forEach((card, index) => {
     const screen = document.createElement("div");
@@ -95,6 +98,8 @@ function splitQuizSection(section: HTMLElement): HTMLElement[] {
       titleNode.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
       titleNode.setAttribute("aria-hidden", "true");
     }
+    const numberNode = titleNode.querySelector<HTMLElement>(".section-number");
+    if (numberNode && baseNumber) numberNode.textContent = `${baseNumber}-${index + 1}`;
     screen.appendChild(titleNode);
     const singleGrid = document.createElement("div");
     singleGrid.className = `${gridClass} challenge-grid-single quiz-step-${index + 1}`;

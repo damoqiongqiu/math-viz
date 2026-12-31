@@ -34,6 +34,9 @@ SMOKE_JS = r"""() => {
     pager: document.querySelectorAll('.lesson-pager').length,
     leadLines: (() => { const el = document.querySelector('.lesson-lead'); return el ? el.innerText.split('\n').map(s => s.trim()).filter(Boolean).length : 0; })(),
     leadWhiteSpace: (() => { const el = document.querySelector('.lesson-lead'); return el ? getComputedStyle(el).whiteSpace : null; })(),
+    quizNumbers: [...document.querySelectorAll('.quiz-screen .section-number')].map(el => el.textContent.trim()),
+    quizCardW: Math.round(document.querySelector('.quiz-screen .challenge-card')?.getBoundingClientRect().width || 0),
+    quizLabW: Math.round(document.querySelector('.lab-grid')?.getBoundingClientRect().width || 0),
     version: badge ? badge.textContent.trim() : null,
   };
 }"""
@@ -124,6 +127,20 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
                 check(info["pager"] == 1, uid, f"底部上一课/下一课导航数量应为 1，实际 {info['pager']}")
                 check(info["leadLines"] >= 2, uid, f"第一屏描述应分多行，实际 {info['leadLines']} 行")
                 check(info["leadWhiteSpace"] == "pre-line", uid, f"第一屏描述 white-space 应为 pre-line，实际 {info['leadWhiteSpace']}")
+                qn = info["quizNumbers"]
+                segments = [n.split("-") for n in qn]
+                nums_ok = (
+                    len(qn) == 3
+                    and all(len(seg) == 2 and seg[0].isdigit() and seg[0] != "0" for seg in segments)
+                    and len({seg[0] for seg in segments if len(seg) == 2}) == 1
+                    and [seg[1] for seg in segments] == ["1", "2", "3"]
+                )
+                check(nums_ok, uid, f"三关三屏编号应为 n-1/n-2/n-3，实际 {qn}")
+                check(
+                    info["quizLabW"] == 0 or abs(info["quizCardW"] - info["quizLabW"]) <= 2,
+                    uid,
+                    f"三关题卡宽度应与实验台一致：card={info['quizCardW']} lab={info['quizLabW']}",
+                )
             elif kind == "boost":
                 stats["boost"] += 1
                 check(info["pageId"] == item["id"], uid, f"data-page-id={info['pageId']}")
