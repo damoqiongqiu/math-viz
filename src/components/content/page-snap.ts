@@ -55,6 +55,60 @@ function findStickyTopbar(root: ParentNode): HTMLElement | null {
   return null;
 }
 
+/**
+ * 三关区“一屏一卡”：把课程页尾部的三关 section（一屏并排 3 张题卡）拆成 3 个整屏，
+ * 每屏只显示 1 张题卡；首屏保留原章节标题，后两屏使用去 id 的 aria-hidden 克隆标题保持视觉锚点，
+ * 得分条移入末屏。返回新生成的屏容器，供 buildConfig 作为可直接吸附的屏。
+ * 结构不符合预期（卡片数不是 3、含额外内容等）时返回空数组，保持原来的单屏整段行为。
+ */
+function splitQuizSection(section: HTMLElement): HTMLElement[] {
+  if (section.dataset.quizSplit === "done") {
+    return Array.from(section.querySelectorAll<HTMLElement>(":scope > .quiz-screen"));
+  }
+  const grid = section.querySelector<HTMLElement>(".challenge-grid");
+  const heading = section.querySelector<HTMLElement>(":scope > .section-heading");
+  if (!grid || !heading || heading.parentElement !== section) return [];
+  const gridItems = Array.from(grid.children).filter((el): el is HTMLElement => el instanceof HTMLElement);
+  const cards = gridItems.filter(el => el.classList.contains("challenge-card"));
+  if (cards.length !== 3 || gridItems.length !== cards.length) return [];
+  const quizDeck = grid.parentElement?.classList.contains("quiz-deck") ? grid.parentElement : null;
+  const scoreBar = section.querySelector<HTMLElement>(".score-bar");
+  const allowed = new Set<HTMLElement>([heading, grid, quizDeck, scoreBar].filter((el): el is HTMLElement => !!el));
+  if (grid.parentElement !== section && grid.parentElement !== quizDeck) return [];
+  if (quizDeck && quizDeck.parentElement !== section) return [];
+  if (scoreBar && scoreBar.parentElement !== section && scoreBar.parentElement !== quizDeck) return [];
+  for (const child of Array.from(section.children)) {
+    if (!(child instanceof HTMLElement) || !allowed.has(child)) return [];
+  }
+
+  const gridClass = grid.className;
+  const screens: HTMLElement[] = [];
+  cards.forEach((card, index) => {
+    const screen = document.createElement("div");
+    screen.className =
+      "quiz-screen" + (index === 0 ? " quiz-screen-first" : "") + (index === cards.length - 1 ? " quiz-screen-last" : "");
+    let titleNode: HTMLElement;
+    if (index === 0) {
+      titleNode = heading;
+    } else {
+      titleNode = heading.cloneNode(true) as HTMLElement;
+      titleNode.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
+      titleNode.setAttribute("aria-hidden", "true");
+    }
+    screen.appendChild(titleNode);
+    const singleGrid = document.createElement("div");
+    singleGrid.className = `${gridClass} challenge-grid-single quiz-step-${index + 1}`;
+    singleGrid.appendChild(card);
+    screen.appendChild(singleGrid);
+    if (index === cards.length - 1 && scoreBar) screen.appendChild(scoreBar);
+    screens.push(screen);
+  });
+  section.replaceChildren(...screens);
+  section.classList.add("quiz-split-section");
+  section.dataset.quizSplit = "done";
+  return screens;
+}
+
 function buildConfig(modeKey: string): SnapConfig | null {
   const root = document.querySelector<HTMLElement>(".page-root") ?? document.body;
   const pageId = modeKey.startsWith("app:") ? modeKey : document.getElementById("root")?.dataset.pageId ?? modeKey;
@@ -99,7 +153,14 @@ function buildConfig(modeKey: string): SnapConfig | null {
     if (!shell) return null;
     const hero = shell.querySelector<HTMLElement>(".lesson-hero");
     const sections = Array.from(shell.querySelectorAll<HTMLElement>("main > .lesson-section, main > section")).filter(visible);
-    const screens = [hero, ...sections].filter((el): el is HTMLElement => visible(el));
+    // 三关 section 拆成 3 个整屏（一屏一卡）；其余章节维持原有单屏
+    const screens: HTMLElement[] = [];
+    if (visible(hero)) screens.push(hero);
+    for (const section of sections) {
+      const quizScreens = splitQuizSection(section);
+      if (quizScreens.length) screens.push(...quizScreens);
+      else screens.push(section);
+    }
     if (!screens.length) return null;
     attach(
       screens[screens.length - 1] ?? null,

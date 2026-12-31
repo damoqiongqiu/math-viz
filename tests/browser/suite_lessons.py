@@ -389,6 +389,90 @@ def run(ctx: Any) -> None:
     reporter.check_equal(mobile_cols, 1, "手机（390×844）目录页卡片网格保持单列")
     context.close()
 
+    # ---------------- 三关一屏一卡 ----------------
+    reporter.section("三关一屏一卡：3 张题卡拆成 3 个整屏（内容树页 / 手写页 / 知识卡片页）")
+    QUIZ_INFO_JS = r"""() => {
+      const qs = Array.from(document.querySelectorAll('.quiz-screen'));
+      return {
+        quizCount: qs.length,
+        cls: qs.map(q => q.className),
+        snap: qs.map(q => q.classList.contains('snap-screen')),
+        cards: qs.map(q => q.querySelectorAll('.challenge-card').length),
+        headings: qs.map(q => q.querySelectorAll('.section-heading').length),
+        hidden: qs.map(q => q.querySelector('.section-heading')?.getAttribute('aria-hidden') ?? null),
+        scores: qs.map(q => q.querySelectorAll('.score-bar').length),
+        steps: qs.map(q => q.querySelector('.challenge-grid')?.className || ''),
+      };
+    }"""
+
+    context = H.new_context(browser, 1440, 900)
+    page = context.new_page()
+    errors = H.attach_error_collectors(page)
+    page.goto(base + "renjiao/percent-2.html", wait_until="networkidle")
+    page.wait_for_timeout(650)
+    info = page.evaluate(QUIZ_INFO_JS)
+    reporter.check_equal(info["quizCount"], 3, "三关拆成 3 个 quiz-screen 整屏")
+    reporter.check(all(info["snap"]), "3 个 quiz-screen 都挂上 .snap-screen（参与整屏吸附与键盘翻页）", info["cls"])
+    reporter.check_equal(info["cards"], [1, 1, 1], "每屏只包含 1 张 challenge-card")
+    reporter.check_equal(info["headings"], [1, 1, 1], "每屏保留 1 个章节标题作为视觉锚点")
+    reporter.check(info["hidden"][0] is None and info["hidden"][1:] == ["true", "true"], "仅首屏原章节标题可读，后两屏克隆标题 aria-hidden", info["hidden"])
+    reporter.check_equal(info["scores"], [0, 0, 1], "得分条只出现在末屏")
+    reporter.check(all("quiz-step-" in step for step in info["steps"]), "每屏卡片网格带 quiz-step-N 序号类", info["steps"])
+    reporter.check_equal(page.locator(".lesson-section.quiz-split-section").count(), 1, "三关 section 标记 quiz-split-section")
+    for idx in range(3):
+        page.evaluate("i => { const q = document.querySelectorAll('.quiz-screen')[i]; window.scrollTo({ top: q.getBoundingClientRect().top + scrollY, behavior: 'instant' }); }", idx)
+        page.wait_for_timeout(280)
+        visible_cards = page.evaluate("""() => Array.from(document.querySelectorAll('.challenge-card')).map((c, i) => { const r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight ? i : -1; }).filter(i => i >= 0)""")
+        reporter.check_equal(visible_cards, [idx], f"第 {idx + 1} 屏视口内只出现第 {idx + 1} 张题卡")
+    last_vis = page.evaluate("""() => { const qs = document.querySelectorAll('.quiz-screen'); const score = qs[2].querySelector('.score-bar'); const foot = document.querySelector('.lesson-footer'); const pager = document.querySelector('.lesson-pager'); const inView = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 2; }; return { score: inView(score), foot: inView(foot), pager: inView(pager) }; }""")
+    reporter.check(last_vis["score"] and last_vis["foot"] and last_vis["pager"], "末屏内同时显示得分条、一句话记住与底部导航", last_vis)
+    card2 = page.locator(".quiz-screen").nth(1).locator(".challenge-card")
+    card2.locator(".hint-toggle").click()
+    page.wait_for_timeout(300)
+    reporter.check("open" in (card2.locator(".challenge-hint").get_attribute("class") or ""), "第 2 屏题卡可展开提示")
+    card2.locator("input").fill("999")
+    card2.locator(".check-answer").click()
+    page.wait_for_timeout(320)
+    reporter.check("bad" in (card2.locator(".answer-feedback").get_attribute("class") or ""), "第 2 屏题卡可判题并给出错误反馈")
+    reporter.check("/ 3" in page.locator(".quiz-screen").nth(2).locator(".score-bar").inner_text(), "末屏得分条正常显示分数")
+    page.evaluate("() => { const qs = document.querySelectorAll('.quiz-screen'); window.scrollTo({ top: qs[0].getBoundingClientRect().top + scrollY, behavior: 'instant' }); }")
+    page.wait_for_timeout(300)
+    page.keyboard.press("PageDown")
+    page.wait_for_timeout(950)
+    after1 = page.evaluate("() => Array.from(document.querySelectorAll('.quiz-screen')).map(q => Math.round(q.getBoundingClientRect().top)).findIndex(t => Math.abs(t) < 8)")
+    reporter.check_equal(after1, 1, "PageDown 从第 1 关翻到第 2 关整屏")
+    page.keyboard.press("PageDown")
+    page.wait_for_timeout(950)
+    after2 = page.evaluate("() => Array.from(document.querySelectorAll('.quiz-screen')).map(q => Math.round(q.getBoundingClientRect().top)).findIndex(t => Math.abs(t) < 8)")
+    reporter.check_equal(after2, 2, "PageDown 再翻到第 3 关整屏")
+    reporter.check(not H.errors_of(errors), "内容树页三关拆屏交互无控制台错误", H.errors_of(errors))
+    context.close()
+
+    context = H.new_context(browser, 1440, 900)
+    page = context.new_page()
+    errors = H.attach_error_collectors(page)
+    page.goto(base + "renjiao/percent-1.html", wait_until="networkidle")
+    page.wait_for_timeout(650)
+    info_h = page.evaluate(QUIZ_INFO_JS)
+    reporter.check_equal(info_h["quizCount"], 3, "手写页三关同样拆成 3 个整屏")
+    reporter.check_equal(info_h["cards"], [1, 1, 1], "手写页每屏只包含 1 张题卡")
+    reporter.check(all(info_h["snap"]), "手写页 3 个 quiz-screen 都参与吸附", info_h["cls"])
+    card2 = page.locator(".quiz-screen").nth(1).locator(".challenge-card")
+    page.evaluate("() => { const q = document.querySelectorAll('.quiz-screen')[1]; window.scrollTo({ top: q.getBoundingClientRect().top + scrollY, behavior: 'instant' }); }")
+    page.wait_for_timeout(300)
+    card2.locator("input").fill("999")
+    card2.locator(".check-answer").click()
+    page.wait_for_timeout(380)
+    reporter.check("bad" in (card2.locator(".answer-feedback").get_attribute("class") or ""), "手写页第 2 屏题卡判题反馈正常（React 状态）")
+    reporter.check("本页得分" in page.locator(".quiz-screen").nth(2).locator(".score-bar").inner_text(), "手写页末屏保留得分条")
+    page.goto(base + "renjiao/ratio.html", wait_until="networkidle")
+    page.wait_for_timeout(650)
+    reporter.check_equal(page.locator(".challenge-grid .knowledge-card").count(), 3, "知识卡片区（knowledge-card）保持 3 张同屏，不被拆成整屏")
+    reporter.check_equal(page.locator(".quiz-screen").count(), 3, "含知识卡片区的页面三关仍拆成 3 屏")
+    reporter.check_equal(page.locator(".challenge-grid .challenge-card").count(), 3, "含知识卡片区的页面三关卡片仍为 3 张")
+    reporter.check(not H.errors_of(errors), "手写页三关拆屏与知识卡片页无控制台错误", H.errors_of(errors))
+    context.close()
+
     # ---------------- 拔高专题页 ----------------
     reporter.section("拔高专题页：proportional-allocation（标签/滑杆/随机/三题）")
     context = H.new_context(browser, 1440, 900)

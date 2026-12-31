@@ -197,3 +197,13 @@ html[data-theme="dark"] .windmill::after {
   background: #f0b64a;
   border-color: #63d3a6;
 }
+
+/* 三关一屏一卡：每屏只有 1 张题卡后 :nth-child(2/3) 关卡色失效，改用拆屏时的 quiz-step-N 类还原；
+   深色下沿用深色编译表里 ② ③ 的底色（与拆屏前一致，白字对比度达标）。 */
+html[data-theme="dark"][data-page-snap="lesson"] .quiz-screen .quiz-step-2 .challenge-level {
+  background: #2f523c;
+}
+
+html[data-theme="dark"][data-page-snap="lesson"] .quiz-screen .quiz-step-3 .challenge-level {
+  background: #662914;
+}
