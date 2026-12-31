@@ -1,16 +1,16 @@
 {
-  "--accent": "#d9653d",
-  "--blue": "#397da6",
-  "--danger": "#a9412d",
+  "--accent": "#b04622",
+  "--blue": "#2e63c4",
+  "--danger": "#a53c27",
   "--forest": "#2b5f4f",
   "--forest-2": "#367a63",
-  "--gold": "#e0b744",
-  "--green": "#4f8a63",
-  "--ink": "#20384a",
-  "--ink-soft": "#61707b",
-  "--line": "#e3d4b6",
-  "--paper": "#f4eddd",
-  "--paper-deep": "#e9ddc5",
-  "--paper-light": "#fffaf0",
-  "--success": "#2f7452"
+  "--gold": "#efc766",
+  "--green": "#2b7356",
+  "--ink": "#1d3245",
+  "--ink-soft": "#536574",
+  "--line": "#ddd6c6",
+  "--paper": "#f6f2e9",
+  "--paper-deep": "#ece4d3",
+  "--paper-light": "#fffdf8",
+  "--success": "#256a4a"
 }

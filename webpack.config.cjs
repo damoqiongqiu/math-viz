@@ -59,7 +59,7 @@ class PageManifestPlugin {
               `<meta name="description" content="${escapeHtml(page.description)}">`,
               `<title>${escapeHtml(page.title)}</title>`,
               '<style id="react-page-root-style">#root,.page-root{display:contents}</style>',
-              '<meta name="theme-color" content="#0f131b">',
+              '<meta name="theme-color" content="#121821">',
               `<script>${this.themeBoot.replaceAll("</script", "<\\/script")}</script>`,
               cssLinks,
               `<script defer src="${escapeHtml(scriptPath)}"></script>`,

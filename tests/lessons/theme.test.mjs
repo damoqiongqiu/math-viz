@@ -65,6 +65,6 @@ test("主题：applyTheme 把模式同步到 data-theme、color-scheme 与 theme
   assert.equal(root.dataset.theme, "dark");
   assert.equal(root.style.colorScheme, "dark");
   assert.equal(meta.content, THEME_COLORS.dark);
-  assert.equal(THEME_COLORS.dark, "#0f131b");
+  assert.equal(THEME_COLORS.dark, "#121821");
   assert.doesNotThrow(() => applyTheme("dark", null));
 });

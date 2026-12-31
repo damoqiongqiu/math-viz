@@ -1,73 +1,100 @@
 /**
  * 课程页深色主题的人工调校层（在自动生成的 course-dark.generated.css 之后加载，可覆盖编译器结果）：
- * 只保留需要精细设计的部分——人教版 / 苏教版共享设计系统的一到六年级主题色（--grade-* 家族）。
- * 其余 308 页的深色覆盖全部由 src/dark-css/compile-dark-css.ts 生成（共享 CSS 构建时编译 +
+ * 只保留需要精细设计的部分——与首页同源的「夜墨」基础色板与人教版 / 苏教版共享的一到六年级主题色（--grade-* 家族）。
+ * 其余页面的深色覆盖全部由 src/dark-css/compile-dark-css.ts 生成（共享 CSS 构建时编译 +
  * 页面内联样式运行时编译），不逐页手写。
  */
 
-/* 基础色板：与首页 dark 完全同源（paper #0f131b / paper-light #171d28 / line #2f3a4b / ink #e8edf6），
-   覆盖编译器从暖纸色推导出的旧值，让课程详情页与首页保持同一套深蓝黑外观。 */
+/* 基础色板：与首页 dark 共用「夜墨」中性色（paper #121821 / paper-light #1a222e / line #2b3545 / ink #e9eef6），
+   覆盖编译器从暖纸色推导出的旧值，让课程详情页、拔高区、游戏区与首页保持同一套深色外观。 */
 html[data-theme="dark"] {
-  --paper: #0f131b;
-  --paper-light: #171d28;
-  --paper-deep: #1e2736;
-  --ink: #e8edf6;
-  --ink-soft: #a7b3c4;
-  --line: #2f3a4b;
-  --accent: #ff8a6b;
-  --gold: #f0b64a;
-  --blue: #7c9bff;
-  --green: #4fd1a5;
-  --forest: #63d3a6;
+  --paper: #121821;
+  --paper-light: #1a222e;
+  --paper-deep: #222c3b;
+  --ink: #e9eef6;
+  --ink-soft: #a9b5c5;
+  --line: #2b3545;
+  --accent: #f69176;
+  --gold: #ecc05a;
+  --blue: #8aabf5;
+  --green: #5fd0aa;
+  --forest: #62cfa8;
   --forest-2: #7be0b8;
-  --danger: #ff8a8a;
-  --success: #4fd1a5;
+  --danger: #ff9a9a;
+  --success: #5fd0aa;
   --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
 }
 
-/* 一到六年级主题色（深色版）：--grade 仍作色块底（配白字），--grade-text 作纸面/卡片上的浅强调字，
-   --grade-soft 作浅底胶囊/印章底色。六组均按 WCAG 对比度（白字 on --grade ≥ 4.5，--grade-text on
-   --paper / --grade-soft ≥ 4.5）调校。 */
-html[data-theme="dark"] body[data-grade="g1"] {
-  --grade: #17765d;
-  --grade-on: #ffffff;
-  --grade-soft: #10261e;
-  --grade-text: #7fe0c0;
+/* 统一深色画布：课程详情页、目录页与试卷页共用同一深色纸底，避免各页残留旧暖棕 / 蓝黑底 */
+html[data-theme="dark"] body {
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 4%, rgba(190, 202, 225, 0.05), transparent 32%),
+    radial-gradient(circle at 92% 0%, color-mix(in srgb, var(--grade, #8aabf5) 14%, transparent), transparent 30%),
+    var(--paper);
 }
 
-html[data-theme="dark"] body[data-grade="g2"] {
-  --grade: #1f63a0;
+/* 拔高区与游戏区页面自带内联 body 背景：只改底色（保留各页纹理/光晕），让深色底与全站「夜墨」色板一致 */
+html[data-theme="dark"]:is([data-page-snap="boost"], [data-page-snap="boost-hub"], [data-page-snap="games-hub"], [data-page-snap="game"]) body {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+/* 一到六年级主题色（深色版）：--grade 作色块底（配白字），--grade-text 作纸面/卡片上的浅强调字，
+   --grade-soft 作浅底胶囊/印章底色。六组均按 WCAG 对比度（白字 on --grade ≥ 4.5，--grade-text on
+   --paper / --grade-soft ≥ 4.5）调校；亮度较旧版略收，避免深色底上高饱和荧光感。 */
+html[data-theme="dark"] body[data-grade="g1"],
+html[data-theme="dark"] .renjiao-lesson-grade-g1,
+html[data-theme="dark"] .sujiao-lesson-grade-g1 {
+  --grade: #1b7a64;
+  --grade-on: #ffffff;
+  --grade-soft: #10261f;
+  --grade-text: #82e3c4;
+}
+
+html[data-theme="dark"] body[data-grade="g2"],
+html[data-theme="dark"] .renjiao-lesson-grade-g2,
+html[data-theme="dark"] .sujiao-lesson-grade-g2 {
+  --grade: #2065a3;
   --grade-on: #ffffff;
   --grade-soft: #112238;
-  --grade-text: #93c9ff;
+  --grade-text: #9acdff;
 }
 
-html[data-theme="dark"] body[data-grade="g3"] {
-  --grade: #8e6108;
+html[data-theme="dark"] body[data-grade="g3"],
+html[data-theme="dark"] .renjiao-lesson-grade-g3,
+html[data-theme="dark"] .sujiao-lesson-grade-g3 {
+  --grade: #8c640d;
   --grade-on: #ffffff;
-  --grade-soft: #292113;
+  --grade-soft: #2a2214;
   --grade-text: #ffd27a;
 }
 
-html[data-theme="dark"] body[data-grade="g4"] {
-  --grade: #a32e5f;
+html[data-theme="dark"] body[data-grade="g4"],
+html[data-theme="dark"] .renjiao-lesson-grade-g4,
+html[data-theme="dark"] .sujiao-lesson-grade-g4 {
+  --grade: #a23160;
   --grade-on: #ffffff;
   --grade-soft: #2d1723;
-  --grade-text: #ff9dc4;
+  --grade-text: #ffa3c8;
 }
 
-html[data-theme="dark"] body[data-grade="g5"] {
-  --grade: #5f42a8;
+html[data-theme="dark"] body[data-grade="g5"],
+html[data-theme="dark"] .renjiao-lesson-grade-g5,
+html[data-theme="dark"] .sujiao-lesson-grade-g5 {
+  --grade: #5e45aa;
   --grade-on: #ffffff;
   --grade-soft: #1f1932;
-  --grade-text: #cbb6ff;
+  --grade-text: #cebcff;
 }
 
-html[data-theme="dark"] body[data-grade="g6"] {
-  --grade: #ad3c22;
+html[data-theme="dark"] body[data-grade="g6"],
+html[data-theme="dark"] .renjiao-lesson-grade-g6,
+html[data-theme="dark"] .sujiao-lesson-grade-g6 {
+  --grade: #b14024;
   --grade-on: #ffffff;
   --grade-soft: #2b1914;
-  --grade-text: #ffb29b;
+  --grade-text: #ffb59f;
 }
 
 /* 控制面板里「反白」的选中按钮 / 操作按钮：浅色主题用 --grade-on（白）当底、--grade-text 当字；
@@ -134,9 +161,9 @@ html[data-theme="dark"][data-page-snap="game"] .sokoban-app .levels button:hover
 
 html[data-theme="dark"][data-page-snap="game"] .sokoban-app .levels button.on,
 html[data-theme="dark"][data-page-snap="game"] .sokoban-app .levels button.on:hover {
-  background: #7c9bff;
-  border-color: #7c9bff;
-  color: #0b111c;
+  background: #8aabf5;
+  border-color: #8aabf5;
+  color: #121821;
 }
 
 html[data-theme="dark"][data-page-snap="game"] .sokoban-app .levels button.on .lv-stars {
@@ -165,8 +192,8 @@ html[data-theme="dark"] :is(.avatar, .mini-person span:first-child, .quiz-person
 
 /* 内容节点内联 style 里的少量说明文字色：改写为带浅色回退的变量，深色下提亮（浅色模式保持原值） */
 html[data-theme="dark"] .page-root {
-  --course-note: #b9c7d0;
-  --course-mint: #7fe0d8;
+  --course-note: #b7c3d1;
+  --course-mint: #86ded8;
 }
 
 /* 柱状图堆叠格（苏教/人教 条形统计图）：深色下拉开空格、已选格、目标格的层次 */
@@ -194,8 +221,8 @@ html[data-theme="dark"] .windmill-arm {
 }
 
 html[data-theme="dark"] .windmill::after {
-  background: #f0b64a;
-  border-color: #63d3a6;
+  background: #ecc05a;
+  border-color: #62cfa8;
 }
 
 /* 三关一屏一卡：每屏只有 1 张题卡后 :nth-child(2/3) 关卡色失效，改用拆屏时的 quiz-step-N 类还原；
