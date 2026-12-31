@@ -61,3 +61,30 @@
 .analog-pin{fill:var(--gold);stroke:var(--forest);stroke-width:3.5}
 .analog-pin-dot{fill:var(--forest)}
 @media(max-width:680px){.analog-clock{width:min(290px,100%)}}
+
+/* 真实双盘天平（SVG 插图 + 透明交互层；保留 #objectPan / #weightPan 的点击与拖拽） */
+.balance.real-balance{display:block;width:min(600px,100%);padding:0;aspect-ratio:600/270;margin:2px auto 0}
+.balance.real-balance::before{display:none}
+.balance.real-balance .balance-base{display:none}
+.balance.real-balance .balance-svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;z-index:1;pointer-events:none}
+.balance.real-balance .balance-beam{position:absolute;inset:0;width:100%;height:100%;display:block;padding:0;margin:0;transform:none!important;transition:none;z-index:2;pointer-events:none}
+.balance.real-balance .balance-beam::before{display:none}
+.balance.real-balance .balance-pivot{display:none}
+.balance.real-balance .balance-pan{position:absolute;left:11.667%;top:57.778%;width:19%;height:62px;min-height:0;padding:0;margin:0;transform:translate(-50%,-50%);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;border:0;border-radius:0;background:transparent;box-shadow:none;pointer-events:auto;transition:left .35s cubic-bezier(.34,1.3,.64,1),top .35s cubic-bezier(.34,1.3,.64,1);z-index:3}
+.balance.real-balance .balance-pan::before,.balance.real-balance .balance-pan::after{display:none}
+.balance.real-balance .balance-pan.object{font-size:clamp(1.75rem,4.2vw,2.35rem);line-height:1;filter:drop-shadow(0 2px 1px rgba(0,0,0,.3))}
+.balance.real-balance .balance-beam .weight-chip{min-width:36px;height:36px;padding:0;border:2px solid #6d4d1d;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fbe9bc,#ddb25d 55%,#a9762a);color:#2b1d08;font-size:.75rem;line-height:1;box-shadow:inset 0 -3px 4px rgba(80,48,8,.35),inset 0 2px 2px rgba(255,255,255,.55),0 2px 3px rgba(0,0,0,.35);pointer-events:auto;cursor:pointer}
+.balance.real-balance .balance-beam .weight-chip:hover{background:radial-gradient(circle at 35% 28%,#fff3d2,#ecc574 55%,#bd8a3d);transform:translateY(-3px)}
+.weight-rack .weight-chip{min-width:40px;height:40px;padding:0;border:2px solid #6d4d1d;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fbe9bc,#ddb25d 55%,#a9762a);color:#2b1d08;font-size:.8125rem;box-shadow:inset 0 -3px 4px rgba(80,48,8,.35),inset 0 2px 2px rgba(255,255,255,.55),0 2px 3px rgba(0,0,0,.3)}
+.weight-rack .weight-chip.direct:hover{background:radial-gradient(circle at 35% 28%,#fff3d2,#ecc574 55%,#bd8a3d);transform:translateY(-3px)}
+html[data-theme="dark"] .weight-rack .weight-chip,html[data-theme="dark"] .balance.real-balance .balance-beam .weight-chip{border-color:#5c4215;background:radial-gradient(circle at 35% 28%,#fbe9bc,#ddb25d 55%,#a9762a);color:#2b1d08}
+html[data-theme="dark"] .weight-rack .weight-chip.direct:hover,html[data-theme="dark"] .balance.real-balance .balance-beam .weight-chip:hover{background:radial-gradient(circle at 35% 28%,#fff3d2,#ecc574 55%,#bd8a3d)}
+.balance-svg .bal-shadow{fill:rgba(0,0,0,.22)}
+.balance-svg .bal-chain{fill:none;stroke:#b58c46;stroke-width:1.7;stroke-linecap:round}
+.balance-svg .bal-bowl,.balance-svg .bal-rim{stroke:#63777d;stroke-width:1.2}
+.balance-svg .bal-rim-inner{fill:#71868c;opacity:.55}
+.balance-svg .bal-shine{fill:none;stroke:#ffffff;stroke-width:2;stroke-linecap:round;opacity:.55}
+.balance-svg .balance-beam-art{transform-origin:300px 70px;transform-box:view-box;transition:transform .35s cubic-bezier(.34,1.3,.64,1)}
+.balance-svg .balance-pan-art{transition:transform .35s cubic-bezier(.34,1.3,.64,1)}
+@media (prefers-reduced-motion:reduce){.balance-svg .balance-beam-art,.balance-svg .balance-pan-art,.balance.real-balance .balance-pan{transition:none}}
+@media (max-width:620px){.balance.real-balance .balance-beam .weight-chip{min-width:30px;height:30px;font-size:.6875rem}.balance.real-balance .balance-pan{width:21%;height:50px}.weight-rack .weight-chip{min-width:36px;height:36px;font-size:.75rem}}
