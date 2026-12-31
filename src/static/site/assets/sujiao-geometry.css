@@ -36,3 +36,11 @@
 .projection-grid{display:grid;gap:4px;justify-content:center}.projection-cell{width:48px;height:48px;border:2px dashed var(--line);background:rgba(255,250,240,.65)}.projection-cell.filled{border-style:solid;border-color:var(--forest);background:#d9eaf1;box-shadow:inset 0 0 0 5px #edf5f7}
 .view-label{text-align:center;color:var(--accent);font-weight:900}
 @media(max-width:680px){.shape-sorter,.shape-sorter.direct{grid-template-columns:repeat(2,1fr)}.shape-tile:last-child{grid-column:1/-1}.shape-sort-bins{grid-template-columns:1fr}.solid-shelf{gap:8px;padding-inline:5px}.solid-object{width:92px}.projection-workbench{grid-template-columns:1fr}.angle-board{height:280px}.angle-arm{width:180px}.mini-cube{width:42px;height:42px}.projection-cell{width:40px;height:40px}.view-dial [data-stage-view="front"]{left:0}.view-dial [data-stage-view="side"]{right:0}}
+
+/* 运动导引层（动态 SVG：平移向量 / 对称对应点 / 旋转弧） */
+.motion-board .motion-piece{position:absolute;z-index:2}
+.motion-board .motion-guide{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.motion-board.has-motion-guide .motion-path{display:none}
+.motion-board .motion-vector{animation:motionDash 1.1s linear infinite}
+@keyframes motionDash{to{stroke-dashoffset:-30}}
+@media (prefers-reduced-motion:reduce){.motion-board .motion-vector{animation:none}}

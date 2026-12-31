@@ -963,3 +963,112 @@ def run(ctx: Any) -> None:
     reporter.check(page.locator(".drag-ghost, .drop-ready, .drop-hover").count() == 0, "运算符拖拽后拖影与高亮清理干净")
     reporter.check(not H.errors_of(errs_g3), "苏教版三年级上册交互增强无控制台错误", H.errors_of(errs_g3))
     ctx_g3.close()
+
+    # ---------------- 苏教版三年级上册：富媒体交互（ICE3 3D / SVG 动画 / Canvas） ----------------
+    reporter.section("苏教版三年级上册富媒体交互：ICE3 实体积木、SVG 运动导引、24 小时表盘、Canvas 条形统计图")
+
+    ctx_media = H.new_context(browser, 1440, 900)
+    page = ctx_media.new_page()
+    errs_media = H.attach_error_collectors(page)
+
+    # 1) 观察物体（二）：ICE3 WebGL2 三维积木观察器
+    page.goto(base + "sujiao/sj-observe-2.html", wait_until="networkidle")
+    page.wait_for_timeout(1100)
+    cube_info = page.evaluate("""() => {
+      const host = document.getElementById('cubeStack');
+      const canvases = host ? Array.from(host.querySelectorAll('canvas')) : [];
+      const r = host ? host.getBoundingClientRect() : { width: 0, height: 0 };
+      return { tag: host ? host.tagName : '', cls: host ? host.className : '', canvases: canvases.length, w: Math.round(r.width), h: Math.round(r.height), renderW: canvases[0] ? canvases[0].width : 0, renderH: canvases[0] ? canvases[0].height : 0 };
+    }""")
+    reporter.check(cube_info["tag"] == "DIV" and "ice3-cube-host" in cube_info["cls"] and cube_info["canvases"] >= 1 and cube_info["renderW"] > 100 and cube_info["renderH"] > 100, "观察物体（二）改用 ICE3 WebGL2 渲染真实三维积木（双画布，尺寸正常）", str(cube_info))
+    page.locator('[data-view="front"]').click()
+    page.wait_for_timeout(700)
+    reporter.check_equal(page.locator("#stageLabel").inner_text().strip(), "已观察 1 / 3", "ICE3 观察器：点『从前面看』记录 1 / 3")
+    reporter.check_equal(page.locator("#projectionTitle").inner_text().strip(), "前面视图", "ICE3 观察器：前视图投影标题同步")
+    page.locator('[data-view="top"]').click()
+    page.wait_for_timeout(700)
+    reporter.check_equal(page.locator("#stageLabel").inner_text().strip(), "已观察 2 / 3", "ICE3 观察器：点『从上面看』记录 2 / 3")
+    page.locator('[data-view="side"]').click()
+    page.wait_for_timeout(700)
+    reporter.check(page.locator("#stageLabel").inner_text().strip() == "已观察 3 / 3" and page.locator("#viewResult").inner_text().strip() == "已收集", "ICE3 观察器：三个方向看完全部收集", page.locator("#stageLabel").inner_text())
+    reporter.check(not H.errors_of(errs_media), "观察物体（二）ICE3 三维交互无控制台错误", H.errors_of(errs_media))
+
+    # 2) 图形的运动：SVG 导引层（平移向量 / 对称对应点 / 旋转弧）
+    page.goto(base + "sujiao/sj-motion-1.html", wait_until="networkidle")
+    page.wait_for_timeout(650)
+    motion_base = page.evaluate("""() => ({
+      guide: !!document.querySelector('.motion-board .motion-guide'),
+      pathDisplay: getComputedStyle(document.querySelector('.motion-path')).display
+    })""")
+    reporter.check(motion_base["guide"] and motion_base["pathDisplay"] == "none", "运动板挂载动态 SVG 导引层并隐藏静态箭头字", str(motion_base))
+    page.locator('[data-mode="translate"]').click()
+    page.wait_for_timeout(450)
+    page.evaluate("() => { const el = document.getElementById('stepRange'); el.value = '3'; el.dispatchEvent(new Event('input', { bubbles: true })); }")
+    page.wait_for_timeout(650)
+    reporter.check_equal(page.locator(".motion-guide .motion-vector").count(), 1, "平移：SVG 动态画出带箭头的移动向量")
+    page.locator('[data-mode="rotate"]').click()
+    page.wait_for_timeout(450)
+    page.evaluate("() => { const el = document.getElementById('stepRange'); el.value = '2'; el.dispatchEvent(new Event('input', { bubbles: true })); }")
+    page.wait_for_timeout(650)
+    reporter.check_equal(page.locator(".motion-guide .motion-arc").count(), 1, "旋转：SVG 动态画出旋转弧与箭头")
+    page.locator('[data-mode="symmetry"]').click()
+    page.wait_for_timeout(450)
+    page.evaluate("() => { const el = document.getElementById('stepRange'); el.value = '3'; el.dispatchEvent(new Event('input', { bubbles: true })); }")
+    page.wait_for_timeout(650)
+    sym_info = page.evaluate("() => ({ polys: document.querySelectorAll('.motion-guide polygon').length, lines: document.querySelectorAll('.motion-guide line').length, dots: document.querySelectorAll('.motion-guide circle').length })")
+    reporter.check(sym_info["polys"] == 2 and sym_info["lines"] >= 3 and sym_info["dots"] >= 6, "轴对称：SVG 画出原图/对折图形状与对应点连线", str(sym_info))
+    reporter.check(not H.errors_of(errs_media), "图形的运动 SVG 导引交互无控制台错误", H.errors_of(errs_media))
+
+    # 3) 一天的时间：24 小时 SVG 表盘联动
+    page.goto(base + "sujiao/sj-date-calendar.html", wait_until="networkidle")
+    page.wait_for_timeout(650)
+    dial_info = page.evaluate("""() => {
+      const svg = document.querySelector('.time-dial');
+      const hand = document.querySelector('.time-dial-hand');
+      return { exists: !!svg, transform: hand ? hand.style.transform : '', ticks: svg ? svg.querySelectorAll('.time-dial-tick').length : 0, day: !!svg?.querySelector('.time-dial-day'), night: !!svg?.querySelector('.time-dial-night') };
+    }""")
+    reporter.check(dial_info["exists"] and dial_info["transform"] == "rotate(225deg)" and dial_info["ticks"] == 24 and dial_info["day"] and dial_info["night"], "24 时计时法新增 SVG 表盘：初始 15 时指针 225°，含 24 刻度与昼夜弧", str(dial_info))
+    page.locator('#timeActions [data-time-step="1"]').click()
+    page.wait_for_timeout(550)
+    reporter.check(page.evaluate("() => document.querySelector('.time-dial-hand').style.transform") == "rotate(240deg)" and page.locator("#militaryTime").inner_text().strip() == "16时", "SVG 表盘随『进1小时』同步旋转到 16 时（240°）")
+    page.locator('#timeActions [data-time-step="reset"]').click()
+    page.wait_for_timeout(550)
+    reporter.check(page.evaluate("() => document.querySelector('.time-dial-hand').style.transform") == "rotate(225deg)", "SVG 表盘随『回到下午3时』复原到 225°")
+
+    # 4) 数据的收集与整理：Canvas 动态条形统计图
+    page.goto(base + "sujiao/sj-data-collect.html", wait_until="networkidle")
+    page.wait_for_timeout(650)
+    page.locator(".lab-stage").first.scroll_into_view_if_needed()
+    page.wait_for_timeout(250)
+    chart_info = page.evaluate("""() => {
+      const c = document.getElementById('tallyChart');
+      if (!c) return null;
+      window.__tallyBefore = c.toDataURL();
+      const r = c.getBoundingClientRect();
+      return { tag: c.tagName, w: Math.round(r.width), h: Math.round(r.height), px: c.width };
+    }""")
+    reporter.check(bool(chart_info) and chart_info["tag"] == "CANVAS" and chart_info["w"] > 150 and chart_info["h"] >= 60 and chart_info["px"] > 150, "数据收集页新增 Canvas 条形统计图（尺寸正常）", str(chart_info))
+    page.locator('[data-record="0"]').click()
+    page.wait_for_timeout(120)
+    page.locator('[data-tally-bin="cat"]').click()
+    page.wait_for_timeout(750)
+    reporter.check(page.evaluate("() => document.getElementById('tallyChart').toDataURL() !== window.__tallyBefore"), "记录第 1 张调查卡后 Canvas 条形图重绘（柱子长高）")
+    after_first = page.evaluate("() => { const c = document.getElementById('tallyChart'); const v = c.toDataURL(); window.__tallyAfter1 = v; return v; }")
+    page.locator('[data-record="2"]').click()
+    page.wait_for_timeout(120)
+    page.locator('[data-tally-bin="cat"]').click()
+    page.wait_for_timeout(750)
+    reporter.check(page.evaluate("() => document.getElementById('tallyChart').toDataURL() !== window.__tallyAfter1"), "再记录同一类调查卡后 Canvas 柱子继续长高")
+    # 双击/重置后 Canvas 回到空统计图
+    page.locator("#resetLab").click()
+    page.wait_for_timeout(850)
+    reporter.check(page.evaluate("() => document.getElementById('tallyChart').toDataURL() === window.__tallyBefore"), "『重新调查』后 Canvas 条形图回到初始空图")
+    page.goto(base + "sujiao/sj-data-collect-2.html", wait_until="networkidle")
+    page.wait_for_timeout(650)
+    page.locator('[data-record="0"]').click()
+    page.wait_for_timeout(120)
+    page.locator('[data-tally-bin="cat"]').click()
+    page.wait_for_timeout(700)
+    reporter.check(page.evaluate("() => { const c = document.getElementById('tallyChart'); if (!c) return false; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let colored = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 0 && (d[i] !== d[i + 1] || d[i + 1] !== d[i + 2])) colored++; return colored > 400; }"), "《了解你的好朋友》同样显示 Canvas 条形统计图并画出彩色柱体")
+    reporter.check(not H.errors_of(errs_media), "Canvas 条形统计图交互无控制台错误", H.errors_of(errs_media))
+    ctx_media.close()

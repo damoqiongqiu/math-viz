@@ -284,3 +284,19 @@ html.is-drag-placing,html.is-drag-placing *{cursor:grabbing!important;user-selec
 @keyframes labSuccessPop{0%{transform:scale(.985)}60%{transform:scale(1.012)}100%{transform:scale(1)}}
 .stage-message.success{animation:labSuccessPop .32s ease}
 @media (prefers-reduced-motion:reduce){.stage-message.success{animation:none}}
+
+/* 24 小时 SVG 表盘 */
+.time-dial{display:block;width:154px;height:154px;margin:0 auto 10px;overflow:visible}
+.time-dial-face{fill:var(--paper-light,#fffaf0);stroke:var(--line,#cdbd9a);stroke-width:2}
+.time-dial-day{fill:none;stroke:var(--gold,#c8963e);stroke-width:14;opacity:.78}
+.time-dial-night{fill:none;stroke:var(--blue,#3a6ea5);stroke-width:14;opacity:.55}
+.time-dial-tick{stroke:var(--ink-soft,#5a6b86);stroke-width:1.6;opacity:.55}
+.time-dial-tick.major{stroke:var(--ink,#2c3440);stroke-width:2.4;opacity:.85}
+.time-dial-label{fill:var(--ink-soft,#5a6b86);font:700 12px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.time-dial-hand{transform-origin:100px 100px;transition:transform .42s cubic-bezier(.22,1,.36,1)}
+.time-dial-hand line{stroke:var(--accent,#d9613b);stroke-width:6;stroke-linecap:round}
+.time-dial-hand circle{fill:var(--forest,#214236);stroke:var(--paper-light,#fffaf0);stroke-width:2}
+@media (prefers-reduced-motion:reduce){.time-dial-hand{transition:none}}
+
+/* Canvas 动态条形统计图（数据收集页） */
+.tally-chart{display:block;width:100%;height:92px;margin-top:2px}
