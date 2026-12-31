@@ -135,6 +135,7 @@ src/
 - `shared-scripts.ts` 通过 `?raw` 内联 6 个共享脚本（人教版 `assets/renjiao-lesson.js`、`assets/renjiao-cube-observer.js`；苏教版 `assets/sujiao-lesson.js`、`assets/sujiao-cube-observer.js`；`assets/boost-practice-coach.js`、`games/fold-game.bundle.js`），key 查找会去掉查询串（如 `games/fold-game.bundle.js?v=7` → `games/fold-game.bundle.js`）。
 - `props.ts` 把旧 HTML 属性映射为 React props：`class/for/tabindex/inputmode` 等；SVG 驼峰属性；内联 `style` 字符串转 style 对象；表单 `value/checked` 转 `defaultValue/defaultChecked`；表格结构标签间的空白文本节点会被过滤。
 - 苏教版交互增强：`assets/sujiao-lesson.js` 的 `SujiaoLesson.enableDragPlace()` 为既有点击流程增加拖拽投放（Pointer Events，点击仍可用），页面行为模块只追加绑定调用、不改页面数据与章节顺序；`sujiao-lesson.css` 提供拖影/落点高亮/成功弹跳与 `touch-action:none`。
+- 物品与砝码插画（苏教/人教各自独立副本）：`SujiaoLesson.objectIcon()` / `RenjiaoLesson.objectIcon()` 提供 apple / milk / rice / watermelon / coin / child 六类 SVG，页面标签与插画必须一一对应（不再用 🍚/🥛 等易混 emoji）；砝码为带提钮 SVG + `.weight-label`；`sj-gram-kg-0/-1.ts` 分别负责重量估计卡片与天平物品/砝码渲染。
 - 苏教版三上富媒体交互：ICE3 三维观察器位于 `src/features/sujiao/cube-observer/cube-observer-ice3.ts`（`sj-observe-2` 行为模块 `try/catch` 回退到 `sujiao-cube-observer.js`）；动态 SVG 导引层（`.motion-guide`、`.time-dial`）与 Canvas 条形统计图（`.tally-chart`）均由行为模块追加并在样式文件里使用主题变量。保持页面数据/题目/顺序不变。
 - 新增共享能力（而非逐页重复代码）优先放到 `src/components/content/`、`src/components/lesson/` 或 `content-page.css`。例如：独立课程目录页复用 `CourseCatalogPage`，详情页底部导航复用 `CoursePager`；手写实验台与分数条实验台共用 `LabWorkbench` 系列组件；三关、小图、滑杆、凑十/破十展示部件都已抽成公共组件。
 
@@ -282,7 +283,7 @@ src/
 ### 7.3 浏览器与 iPad 验收
 
 - 推荐在 `npm run build` 后用无头 Chromium（Playwright）加载 `dist/` 静态服务；至少覆盖视口：`768×1024`、`820×1180`、`1024×768`、`1024×1366`、`1180×820`、`1366×1024`、`1440×900`，外加 `390×844` 手机回归。
-- **端到端浏览器回归套件**：`tests/browser/`（Python Playwright，零新增 npm 依赖；说明见 `tests/browser/README.md`）。运行：`/Users/felix/.workbuddy/binaries/python/envs/default/bin/python3 tests/browser/run_regression.py`（支持 `--list` / `--only pages,home_lab,lessons,games,theme,audits` / `--base-url`）。用例集：`pages`（315 URL 冒烟+死链+标题/主题/三关卡片）、`home_lab`、`lessons`、`games`、`theme`、`audits`（315 页深色对比度 + 6 视口×315 页布局矩阵 + 电视遥控器）。改动样式/主题/交互后至少跑 `pages,theme,audits`，发布前跑全量；最近一次全量：6 组全绿、7,430 条断言通过。
+- **端到端浏览器回归套件**：`tests/browser/`（Python Playwright，零新增 npm 依赖；说明见 `tests/browser/README.md`）。运行：`/Users/felix/.workbuddy/binaries/python/envs/default/bin/python3 tests/browser/run_regression.py`（支持 `--list` / `--only pages,home_lab,lessons,games,theme,audits` / `--base-url`）。用例集：`pages`（315 URL 冒烟+死链+标题/主题/三关卡片）、`home_lab`、`lessons`、`games`、`theme`、`audits`（315 页深色对比度 + 6 视口×315 页布局矩阵 + 电视遥控器）。改动样式/主题/交互后至少跑 `pages,theme,audits`，发布前跑全量；最近一次全量：6 组全绿、7,434 条断言通过。
 - 每页检查：HTTP 200、无 console error / pageerror、页面横向溢出 `documentElement.scrollWidth - innerWidth ≤ 1`、无侧栏按钮遮挡课头/返回链接、无非预期内部滚动容器。
 - 重点页人工截图复核：`index.html`（目录卡片）、`index.html#/lab`、人教版手写页与内容树页各一、拔高大厅与专题、游戏大厅与代表游戏；参考 2026-12-30 的 iPad 审计结论（0 溢出、0 遮挡）。
 

@@ -1134,5 +1134,50 @@ def run(ctx: Any) -> None:
     }""")
     reporter.check(abs(pan_gap_mid - pan_gap_initial["gap"]) < pan_gap_initial["gap"] and abs(pan_gap_mid) >= 0, "加 1 个 1kg 砝码后右盘下沉，左右秤盘高度差缩小", f"{pan_gap_initial['gap']} -> {pan_gap_mid}")
     reporter.check(balanced["gap"] <= 2 and balanced["stat"] == "2千克" and balanced["transform"] in ("rotate(0deg)", "rotate(0.0001deg)", ""), "再加 1 个 1kg 砝码后天平配平：两秤盘齐平、指针回正、换算 2千克", str(balanced))
+    icon_info = page.evaluate("""() => {
+      const list = [...document.querySelectorAll('#objectList button')];
+      const pan = document.getElementById('objectPan');
+      const mass = [...document.querySelectorAll('#massObjects button')];
+      const rack = [...document.querySelectorAll('#weightRack .weight-chip')];
+      const panWeights = [...document.querySelectorAll('#weightPan .weight-chip')];
+      const txt = el => (el.textContent || '').replace(/\\s+/g, '');
+      return {
+        listIcons: list.map(b => b.querySelectorAll('svg.lesson-object-icon').length).reduce((a, b) => a + b, 0),
+        listLabels: list.map(txt),
+        panSvg: !!pan.querySelector('svg.lesson-object-icon'),
+        panText: txt(pan),
+        massIcons: mass.map(b => b.querySelectorAll('svg.lesson-object-icon').length).reduce((a, b) => a + b, 0),
+        massLabels: mass.map(txt),
+        rackLabels: rack.map(b => b.querySelector('.weight-label')?.textContent || ''),
+        rackIcons: rack.map(b => !!b.querySelector('svg.weight-icon')),
+        panIcons: panWeights.map(b => !!b.querySelector('svg.weight-icon')),
+        badEmoji: document.body.innerHTML.includes('🍚') || document.body.innerHTML.includes('🥛')
+      };
+    }""")
+    reporter.check(
+        icon_info["listIcons"] == 4 and icon_info["panSvg"] and "米" in icon_info["panText"] and "一袋米" in "".join(icon_info["listLabels"]) and "一瓶牛奶" in "".join(icon_info["listLabels"]) and not icon_info["badEmoji"],
+        "图文相符：物品与插画一一对应——一袋米画成米袋、一瓶牛奶画成奶瓶、苹果/西瓜/硬币/小朋友各有插画，不再出现饭碗或杯子 emoji",
+        str({k: icon_info[k] for k in ("listIcons", "panSvg", "panText", "listLabels", "badEmoji")}),
+    )
+    reporter.check(
+        icon_info["rackLabels"] == ["1kg", "500g", "100g"] and all(icon_info["rackIcons"]) and icon_info["panIcons"] and all(icon_info["panIcons"]),
+        "砝码画成带提钮的砝码造型（1kg/500g/100g 大小递减、均有标签），不再是圆圈色块",
+        str({k: icon_info[k] for k in ("rackLabels", "rackIcons", "panIcons")}),
+    )
+    reporter.check(
+        icon_info["massIcons"] == 4 and "米袋" in "".join(icon_info["massLabels"]) and "硬币" in "".join(icon_info["massLabels"]),
+        "重量估计卡片同样换成对应插画（米袋不再是一碗米饭），并改为统一卡片样式",
+        str({k: icon_info[k] for k in ("massIcons", "massLabels")}),
+    )
+    page.goto(base + "renjiao/gram-kg.html", wait_until="networkidle")
+    page.wait_for_timeout(650)
+    ren_info = page.evaluate("""() => ({
+      objects: document.querySelectorAll('#objectList .lesson-object-icon').length,
+      mass: document.querySelectorAll('#massObjects .lesson-object-icon').length,
+      weights: document.querySelectorAll('.weight-icon').length,
+      real: document.querySelectorAll('.balance.real-balance .balance-svg').length,
+      bad: document.body.innerHTML.includes('🍚') || document.body.innerHTML.includes('🥛')
+    })""")
+    reporter.check(ren_info["objects"] == 4 and ren_info["mass"] == 4 and ren_info["weights"] == 3 and ren_info["real"] == 1 and not ren_info["bad"], "人教版《克和千克》同步修复：物品/砝码插画与真实天平一致，无饭碗/杯子 emoji", str(ren_info))
     reporter.check(not H.errors_of(errs_bal), "真实双盘天平交互无控制台错误", H.errors_of(errs_bal))
     ctx_bal.close()
