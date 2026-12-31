@@ -83,6 +83,31 @@ SMOKE_JS = r"""() => {
       return bad;
     })(),
     historyKeys: [...document.querySelectorAll('.history-section .history-title')].map(el => (el.textContent || '').trim()).filter(Boolean),
+    practiceScreens: document.querySelectorAll('.practice-section').length,
+    practiceCards: [...document.querySelectorAll('.practice-section')].map(sec => sec.querySelectorAll('.practice-card').length),
+    practiceViolations: (() => {
+      const bad = [];
+      const secs = [...document.querySelectorAll('.practice-section')];
+      secs.forEach((sec, index) => {
+        const n = sec.querySelectorAll('.practice-card').length;
+        if (n !== 6) bad.push(`screen${index + 1}:cards=${n}`);
+        if (!(sec.querySelector('.practice-title')?.innerText || '').trim()) bad.push(`screen${index + 1}:title`);
+        if (!(sec.querySelector('.practice-intro')?.innerText || '').trim()) bad.push(`screen${index + 1}:intro`);
+        if (!(sec.querySelector('.practice-kicker')?.innerText || '').includes('综合练习')) bad.push(`screen${index + 1}:kicker`);
+        if (sec.querySelectorAll('.practice-prompt').length !== 6) bad.push(`screen${index + 1}:prompt`);
+        if (sec.querySelectorAll('.practice-scorebar').length !== 1) bad.push(`screen${index + 1}:scorebar`);
+      });
+      const main = document.querySelector('main');
+      if (main) {
+        const ordered = [...main.querySelectorAll(':scope > .lesson-section, :scope > section')];
+        let seenPractice = false;
+        for (const sec of ordered) {
+          if (sec.classList.contains('practice-section')) seenPractice = true;
+          else if (sec.classList.contains('history-section') && seenPractice) bad.push('history-after-practice');
+        }
+      }
+      return bad;
+    })(),
     version: badge ? badge.textContent.trim() : null,
   };
 }"""
@@ -190,6 +215,8 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
                     uid,
                     f"三关题卡宽度应与实验台一致：card={info['quizCardW']} lab={info['quizLabW']}",
                 )
+                check(info["practiceScreens"] == 3, uid, f"综合练习应为 3 屏，实际 {info['practiceScreens']} 屏")
+                check(not info["practiceViolations"], uid, f"综合练习结构异常：{info['practiceViolations'][:4]}")
             elif kind == "boost":
                 stats["boost"] += 1
                 check(info["pageId"] == item["id"], uid, f"data-page-id={info['pageId']}")

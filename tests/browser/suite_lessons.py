@@ -571,6 +571,9 @@ def run(ctx: Any) -> None:
       const screens = Array.from(document.querySelectorAll('.snap-screen'));
       const snap = secs.every(s => s.classList.contains('snap-screen'));
       const last = screens[screens.length - 1] === secs[secs.length - 1];
+      const lastHistory = secs[secs.length - 1];
+      const next = lastHistory ? lastHistory.nextElementSibling : null;
+      const practiceAfter = !!next && next.classList.contains('practice-section') && next.classList.contains('snap-screen');
       const read = s => ({
         kicker: s.querySelector('.history-kicker')?.innerText.trim(),
         part: s.querySelector('.history-part')?.innerText.trim() || '',
@@ -585,13 +588,13 @@ def run(ctx: Any) -> None:
         source: s.querySelector('.history-source')?.innerText.trim(),
       });
       const first = read(secs[0]);
-      return { has: true, count: secs.length, snap, last, part: first.part, screens: secs.map(read), ...first };
+      return { has: true, count: secs.length, snap, last, practiceAfter, part: first.part, screens: secs.map(read), ...first };
     }"""
 
     page.goto(base + "sujiao/sj-mixed-ops-2.html", wait_until="networkidle")
     page.wait_for_timeout(600)
     hist = page.evaluate(HIST_JS)
-    reporter.check(hist.get("has") and hist.get("snap") and hist.get("last") and hist.get("count") == 1, "sj-mixed-ops-2 末尾增补数学小史整屏（单屏吸附且为全页最后一屏）", str({k: hist.get(k) for k in ("has", "count", "snap", "last")}))
+    reporter.check(hist.get("has") and hist.get("snap") and hist.get("practiceAfter") and hist.get("count") == 1, "sj-mixed-ops-2 末尾增补数学小史整屏（单屏吸附，其后紧接综合练习）", str({k: hist.get(k) for k in ("has", "count", "snap", "practiceAfter")}))
     reporter.check_equal(hist.get("kicker"), "数学小史", "小史屏带『数学小史』标签")
     reporter.check_equal(hist.get("title"), "圆括号是怎么来的？", "括号主题标题")
     paras = hist.get("paras", [])
@@ -606,10 +609,10 @@ def run(ctx: Any) -> None:
     reporter.check("Rijksmuseum" in (hist.get("credit") or "") and "CC0" in (hist.get("credit") or ""), "历史图片显示作者与许可署名", str(hist.get("credit")))
     reporter.check(bool(hist.get("caption")) and "维基百科" in (hist.get("source") or ""), "插图有图注且正文标注维基百科资料来源", str(hist.get("source")))
     reporter.check(page.locator(".history-section").count() == 1 and page.locator(".history-part").count() == 0 and "括号家族" not in page.locator("main").inner_text(), "括号主题精简为 1 屏：不再出现超纲的括号家族第二屏与进度标签")
-    page.evaluate("() => { const s = [...document.querySelectorAll('.history-section')].pop(); window.scrollTo({ top: s.getBoundingClientRect().top + scrollY, behavior: 'instant' }); }")
+    page.evaluate("() => { const s = [...document.querySelectorAll('.practice-section')].pop(); window.scrollTo({ top: s.getBoundingClientRect().top + scrollY, behavior: 'instant' }); }")
     page.wait_for_timeout(350)
-    foot_fit = page.evaluate("""() => { const inView = sel => { const els = [...document.querySelectorAll(sel)]; if (!els.length) return false; const el = els[els.length - 1]; const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 2; }; return { foot: inView('.lesson-footer'), pager: inView('.lesson-pager'), history: inView('.history-section') }; }""")
-    reporter.check(foot_fit["history"] and foot_fit["foot"] and foot_fit["pager"], "小史末屏（最后一屏）内同时容纳页脚与底部上一课/下一课", foot_fit)
+    foot_fit = page.evaluate("""() => { const inView = sel => { const els = [...document.querySelectorAll(sel)]; if (!els.length) return false; const el = els[els.length - 1]; const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 2; }; return { foot: inView('.lesson-footer'), pager: inView('.lesson-pager'), practice: inView('.practice-section'), history: inView('.history-section') }; }""")
+    reporter.check(foot_fit["practice"] and foot_fit["foot"] and foot_fit["pager"] and not foot_fit["history"], "页脚与底部上一课/下一课挂在最后一屏（综合练习末屏），小史屏不再承担收尾", foot_fit)
 
     page.goto(base + "renjiao/mixed-ops-2.html", wait_until="networkidle")
     page.wait_for_timeout(550)
@@ -1392,3 +1395,138 @@ def run(ctx: Any) -> None:
     reporter.check(icons_ok, "克和千克插画：奶瓶用奶滴图形取代 4.5px 微缩「奶」字，米袋「米」字放大到 ≥14（不再出现看不清的微缩文字）", str(icon_results))
     reporter.check(not H.errors_of(errs_svg), "图形标签可读性检查过程无控制台错误", H.errors_of(errs_svg))
     ctx_svg.close()
+
+    # ---------------- 单元综合练习（每页 3 屏 × 6 题，位于数学小史之后） ----------------
+    reporter.section("单元综合练习：222 页每页 3 屏 × 6 题、排在数学小史之后、作答判定/计分/重做与手机端无横向溢出")
+    ctx_practice = H.new_context(browser, 1440, 900)
+    page_p = ctx_practice.new_page()
+    errs_p = H.attach_error_collectors(page_p)
+    page_p.goto(base + "sujiao/sj-gram-kg.html", wait_until="networkidle")
+    page_p.wait_for_timeout(700)
+    p_info = page_p.evaluate("""() => {
+      const main = document.querySelector('main');
+      const secs = [...main.querySelectorAll(':scope > .lesson-section, :scope > section')];
+      const histIdx = secs.findIndex(s => s.classList.contains('history-section'));
+      const firstPrac = secs.findIndex(s => s.classList.contains('practice-section'));
+      const pracs = [...document.querySelectorAll('.practice-section')];
+      return {
+        screens: pracs.length,
+        cards: pracs.map(s => s.querySelectorAll('.practice-card').length),
+        labels: pracs.map(s => s.getAttribute('aria-label')),
+        practiceAfterHistory: histIdx >= 0 && firstPrac > histIdx && secs.slice(firstPrac).every(s => s.classList.contains('practice-section')),
+        title: pracs[0] ? (pracs[0].querySelector('.practice-title')?.innerText || '').trim() : '',
+        kicker: pracs[0] ? (pracs[0].querySelector('.practice-kicker')?.innerText || '').trim() : '',
+        part: pracs[0] ? (pracs[0].querySelector('.practice-part')?.innerText || '').trim() : '',
+        kinds: [...document.querySelectorAll('.practice-section:first-of-type .practice-card')].map(c => c.getAttribute('data-kind')),
+        allKinds: [...document.querySelectorAll('.practice-card')].map(c => c.getAttribute('data-kind')),
+      };
+    }""")
+    reporter.check(
+        p_info["screens"] == 3 and p_info["cards"] == [6, 6, 6] and p_info["practiceAfterHistory"]
+        and "综合练习" in p_info["kicker"] and "第 1 / 3 屏" in p_info["part"]
+        and any(k == "fill" for k in p_info["allKinds"]) and any(k == "choice" for k in p_info["allKinds"]),
+        "综合练习位于数学小史之后：3 屏、每屏 6 题、第 1/3 屏标签与标题齐全，含填空与选择两种题型",
+        str(p_info),
+    )
+    # 填空：先答错 → 再想想；再答对 → 答对并计分
+    fill_card = page_p.locator('.practice-section').first.locator('.practice-card[data-kind="fill"]').first
+    fill_card.scroll_into_view_if_needed()
+    page_p.wait_for_timeout(200)
+    correct_fill = (fill_card.get_attribute("data-answer") or "").split("|")[0]
+    fill_card.locator(".practice-input").fill("999999")
+    fill_card.locator(".practice-check").click()
+    page_p.wait_for_timeout(150)
+    wrong_state = fill_card.get_attribute("data-state")
+    wrong_feedback = fill_card.locator(".practice-feedback").inner_text().strip()
+    fill_card.locator(".practice-input").fill(correct_fill)
+    fill_card.locator(".practice-check").click()
+    page_p.wait_for_timeout(150)
+    reporter.check(
+        wrong_state == "wrong" and "再想想" in wrong_feedback and fill_card.get_attribute("data-state") == "correct"
+        and "答对了" in fill_card.locator(".practice-feedback").inner_text()
+        and page_p.locator(".practice-section").first.locator(".practice-scorebar").get_attribute("data-correct-count") == "1",
+        "填空题：答错显示“再想想”并允许重试，答对显示“答对了”及解析，本屏计分 1/6",
+        f"wrong={wrong_state} feedback={wrong_feedback[:20]}",
+    )
+    # 选择：点错 → 再点对
+    choice_card = page_p.locator('.practice-section').first.locator('.practice-card[data-kind="choice"]').first
+    if choice_card.count() == 0:
+        choice_card = page_p.locator('.practice-card[data-kind="choice"]').first
+    choice_card.scroll_into_view_if_needed()
+    page_p.wait_for_timeout(150)
+    choice_answer = choice_card.get_attribute("data-answer") or ""
+    option_texts = choice_card.locator(".practice-choice").all_inner_texts()
+    wrong_idx = next((i for i, txt in enumerate(option_texts) if choice_answer not in txt), None)
+    right_idx = next((i for i, txt in enumerate(option_texts) if choice_answer in txt), None)
+    if wrong_idx is not None:
+        choice_card.locator(".practice-choice").nth(wrong_idx).click()
+        page_p.wait_for_timeout(120)
+    wrong_choice_state = choice_card.get_attribute("data-state")
+    if right_idx is not None:
+        choice_card.locator(".practice-choice").nth(right_idx).click()
+        page_p.wait_for_timeout(120)
+    reporter.check(
+        wrong_choice_state == "wrong" and choice_card.get_attribute("data-state") == "correct"
+        and "答对了" in choice_card.locator(".practice-feedback").inner_text(),
+        "选择题：先点错选项显示再想想，再点正确选项变为答对",
+        f"options={option_texts} wrongState={wrong_choice_state}",
+    )
+    # 重做本屏：分数与作答清空
+    page_p.locator(".practice-section").first.locator(".practice-reset").click()
+    page_p.wait_for_timeout(200)
+    reset_info = page_p.locator(".practice-section").first.evaluate("""(sec) => ({
+      score: sec.querySelector('.practice-scorebar')?.getAttribute('data-correct-count'),
+      states: [...sec.querySelectorAll('.practice-card')].map(c => c.getAttribute('data-state')),
+      inputs: [...sec.querySelectorAll('.practice-input')].map(i => i.value),
+    })""")
+    reporter.check(
+        reset_info["score"] == "0" and all(s == "idle" for s in reset_info["states"]) and all(v == "" for v in reset_info["inputs"]),
+        "『重做本屏』清空本屏作答与得分，恢复待答状态",
+        str(reset_info),
+    )
+    # 无数学小史的页面：练习仍排在页尾（最后一个 section 为综合练习）
+    page_p.goto(base + "renjiao/addsub-100.html", wait_until="networkidle")
+    page_p.wait_for_timeout(650)
+    tail_info = page_p.evaluate("""() => {
+      const main = document.querySelector('main');
+      const secs = [...main.querySelectorAll(':scope > .lesson-section, :scope > section')];
+      const last = secs[secs.length - 1];
+      return {
+        screens: document.querySelectorAll('.practice-section').length,
+        cards: [...document.querySelectorAll('.practice-section')].map(s => s.querySelectorAll('.practice-card').length),
+        lastPractice: !!last && last.classList.contains('practice-section'),
+        history: document.querySelectorAll('.history-section').length,
+      };
+    }""")
+    reporter.check(
+        tail_info["screens"] == 3 and tail_info["cards"] == [6, 6, 6] and tail_info["lastPractice"],
+        "手写页（人教版 100 以内加减法一）同样在页尾追加 3 屏 × 6 题综合练习",
+        str(tail_info),
+    )
+    ctx_practice.close()
+    ctx_practice_m = H.new_context(browser, 390, 844)
+    page_pm = ctx_practice_m.new_page()
+    errs_pm = H.attach_error_collectors(page_pm)
+    page_pm.goto(base + "sujiao/sj-gram-kg.html", wait_until="networkidle")
+    page_pm.wait_for_timeout(650)
+    pm_info = page_pm.evaluate("""() => {
+      const secs = [...document.querySelectorAll('.practice-section')];
+      const first = secs[0];
+      return {
+        screens: secs.length,
+        cards: secs.map(s => s.querySelectorAll('.practice-card').length),
+        ox: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        promptFs: first ? parseFloat(getComputedStyle(first.querySelector('.practice-prompt')).fontSize) : 0,
+        inputFs: first ? parseFloat(getComputedStyle(first.querySelector('.practice-input')).fontSize) : 0,
+        gridCols: first ? getComputedStyle(first.querySelector('.practice-grid')).gridTemplateColumns.split(' ').length : 0,
+        scaled: secs.filter(s => s.classList.contains('snap-screen-scaled')).length,
+      };
+    }""")
+    reporter.check(
+        pm_info["screens"] == 3 and pm_info["cards"] == [6, 6, 6] and pm_info["ox"] <= 0
+        and pm_info["promptFs"] >= 14 and pm_info["inputFs"] >= 15 and pm_info["gridCols"] == 1 and not H.errors_of(errs_pm),
+        "手机 390：综合练习 3 屏结构完整、单列排布、题干与输入框字号清晰、无横向溢出",
+        str(pm_info),
+    )
+    ctx_practice_m.close()
+    reporter.check(not H.errors_of(errs_p), "综合练习交互过程无控制台错误", H.errors_of(errs_p))

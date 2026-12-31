@@ -5,6 +5,7 @@ import { createElement, Fragment } from "react";
 import type { ReactNode } from "react";
 import type { ContentNode } from "../../types/content";
 import { MathHistorySection } from "../lesson/MathHistorySection";
+import { UnitPracticeSection } from "../lesson/UnitPracticeSection";
 import { toReactProps } from "./props";
 
 /** 表格结构标签之间的缩进空白不能作为文本子节点，否则 React 会报嵌套警告。 */
@@ -20,6 +21,9 @@ function renderNode(node: ContentNode, key: number): ReactNode {
   // 运行时注入的占位节点：按页面 slug 渲染“数学小史”整屏（无对应条目时返回 null）
   if (tag === "math-history") {
     return createElement(MathHistorySection, { key, pageId: attrs?.["data-page"] ?? "" });
+  }
+  if (tag === "unit-practice") {
+    return createElement(UnitPracticeSection, { key, pageId: attrs?.["data-practice"] ?? "" });
   }
   const props: Record<string, unknown> = { key, ...toReactProps(tag, attrs) };
   let childNodes = children;
