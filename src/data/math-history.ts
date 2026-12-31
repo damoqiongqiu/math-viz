@@ -76,7 +76,7 @@ const ENTRIES: Record<HistoryTopic, MathHistoryEntry> = {
           alt: "尼科洛·塔尔塔利亚肖像版画",
           credit: "图：尼科洛·塔尔塔利亚肖像版画，荷兰国立博物馆（Rijksmuseum）藏，CC0"
         },
-        caption: "圆括号像一个小房间，把要先算的部分装在一起。",
+        caption: "塔尔塔利亚肖像：1556 年他在书里用圆括号把先算的部分括起来。",
         source: "维基百科：Bracket（括号）、Table of mathematical symbols by introduction date"
       }
     ]
@@ -98,8 +98,8 @@ const ENTRIES: Record<HistoryTopic, MathHistoryEntry> = {
           alt: "巴赫沙利手稿残页",
           credit: "图：巴赫沙利手稿（Bakhshali manuscript），公有领域"
         },
-        caption: "0 像一个小圆圈：既表示“没有”，也帮别的数字占好位置。",
-        source: "维基百科：0、阿拉伯数字"
+        caption: "巴赫沙利手稿残页：古印度人用一个小点表示“空位”，后来慢慢写成了 0。",
+        source: "维基百科：0、Bakhshali manuscript、阿拉伯数字"
       },
       {
         title: "0 是怎样传到欧洲的？",
@@ -176,7 +176,7 @@ const ENTRIES: Record<HistoryTopic, MathHistoryEntry> = {
           alt: "《九章算术细草图说》书影",
           credit: "图：清代《九章算术细草图说》书影，公有领域"
         },
-        caption: "红筹和黑筹：古人用两种颜色区分相反意义的量。",
+        caption: "清代《九章算术细草图说》书影：书里写下了正负数加减的法则。",
         source: "维基百科：负数、九章算术"
       },
       {
@@ -215,7 +215,7 @@ const ENTRIES: Record<HistoryTopic, MathHistoryEntry> = {
           alt: "莱因德纸草书局部",
           credit: "图：古埃及《莱因德纸草书》局部，公有领域"
         },
-        caption: "把一个圆平均分成 4 份，取 1 份就是 1/4。",
+        caption: "《莱因德纸草书》局部：古埃及人把分面包、量粮食的分数问题记在上面。",
         source: "维基百科：分数、九章算术"
       },
       {
@@ -229,10 +229,10 @@ const ENTRIES: Record<HistoryTopic, MathHistoryEntry> = {
         ],
         image: {
           src: "../assets/history/fraction-2.jpg",
-          alt: "10 世纪印度数学抄本局部",
+          alt: "10 世纪《婆罗摩笈多著作注释》抄本局部",
           credit: "图：10 世纪《婆罗摩笈多著作注释》抄本局部，公有领域"
         },
-        caption: "10 世纪印度数学抄本局部：分数的写法在各地慢慢成形。",
+        caption: "10 世纪《婆罗摩笈多著作注释》抄本局部：印度数学的许多算法靠这样的抄本流传。",
         source: "维基百科：Fraction（分数）、九章算术、Arabic numerals"
       }
     ]
@@ -254,7 +254,7 @@ const ENTRIES: Record<HistoryTopic, MathHistoryEntry> = {
           alt: "阿尔·花拉子米纪念碑雕像",
           credit: "图：马德里大学城的阿尔·花拉子米纪念碑，Zarateman 摄，CC0"
         },
-        caption: "x 不是一开始就叫 x——数学家换过好几种写法。",
+        caption: "马德里大学城的阿尔·花拉子米纪念碑：他的《代数学》讨论了怎样求未知量。",
         source: "维基百科：代数、笛卡尔、方程"
       },
       {
@@ -349,7 +349,7 @@ const ENTRIES: Record<HistoryTopic, MathHistoryEntry> = {
           alt: "刘徽画像",
           credit: "图：刘徽画像（MacTutor 数学史档案），CC BY-SA 4.0"
         },
-        caption: "刘徽用剪拼的办法，把新图形变成学过的图形。",
+        caption: "刘徽画像：他用“出入相补”的剪拼办法推导面积公式。",
         source: "维基百科：刘徽、九章算术、出入相补"
       }
     ]
@@ -371,7 +371,7 @@ const ENTRIES: Record<HistoryTopic, MathHistoryEntry> = {
           alt: "古埃及日晷",
           credit: "图：古埃及日晷（约公元前 1500 年，巴塞尔大学藏），公有领域"
         },
-        caption: "钟面上的 12 个数字，背后是几千年的天文观察。",
+        caption: "古埃及日晷：太阳的影子走到哪里，时间就走到哪里。",
         source: "维基百科：六十进制、日晷、时间"
       },
       {
@@ -409,7 +409,7 @@ const ENTRIES: Record<HistoryTopic, MathHistoryEntry> = {
           alt: "《孙子算经》清代刻本",
           credit: "图：清代刻本《孙子算经》书页，公有领域"
         },
-        caption: "头数和脚数对一对，就能知道鸡和兔各有几只。",
+        caption: "清代刻本《孙子算经》：书里记着“鸡兔同笼”这道名题。",
         source: "维基百科：鸡兔同笼、孙子算经"
       }
     ]
@@ -431,7 +431,7 @@ const ENTRIES: Record<HistoryTopic, MathHistoryEntry> = {
           alt: "普莱费尔绘制的饼图",
           credit: "图：威廉·普莱费尔《统计简报》中的饼图（1801），公有领域"
         },
-        caption: "图形会替数字说话：高低、起伏和份额一眼可见。",
+        caption: "普莱费尔画的饼图：用扇形比较土耳其帝国在各大洲的土地面积。",
         source: "维基百科：William Playfair、统计图"
       },
       {
@@ -491,7 +491,7 @@ const ENTRIES: Record<HistoryTopic, MathHistoryEntry> = {
           alt: "莱布尼茨肖像画",
           credit: "图：克里斯托夫·伯恩哈德·弗兰克《莱布尼茨肖像》（约 1695），公有领域"
         },
-        caption: "二进制位值：1、2、4、8……每一位只有 0 或 1。",
+        caption: "莱布尼茨肖像：他系统研究了只用 0 和 1 的二进制记数法。",
         source: "维基百科：二进制、莱布尼茨"
       },
       {
@@ -530,7 +530,7 @@ const ENTRIES: Record<HistoryTopic, MathHistoryEntry> = {
           alt: "雅典帕特农神庙",
           credit: "图：希腊雅典帕特农神庙，Steve Swayne 摄，CC BY 2.0"
         },
-        caption: "黄金矩形可以不断分出正方形，剩下的仍是黄金矩形。",
+        caption: "雅典帕特农神庙：古希腊建筑的比例，常被人们拿来和黄金比联系起来。",
         source: "维基百科：黄金比例"
       },
       {
@@ -566,11 +566,11 @@ const ENTRIES: Record<HistoryTopic, MathHistoryEntry> = {
         ],
         image: {
           src: "../assets/history/measurement.jpg",
-          alt: "老式天平与砝码",
-          credit: "图：19 世纪黄铜天平与砝码，Poussin jean 摄，CC BY-SA 3.0"
+          alt: "站在河水中的亚洲象",
+          credit: "图：老挝塔洛河中的亚洲象，Basile Morin 摄，CC BY-SA 4.0"
         },
-        caption: "船沉到同一位置，说明大象和石头的重量相等。",
-        source: "维基百科：曹冲称象、三国志"
+        caption: "亚洲象：大象有好几吨重，曹冲想到先让它上船，再换石头来称。",
+        source: "维基百科：曹冲称象、三国志、亚洲象"
       },
       {
         title: "米和千克是怎样统一的？",
@@ -607,7 +607,7 @@ const ENTRIES: Record<HistoryTopic, MathHistoryEntry> = {
           alt: "欧几里得肖像画",
           credit: "图：何塞佩·德·里贝拉《欧几里得》（约 1630），公有领域"
         },
-        caption: "三个角拼在一起，正好是 180°。",
+        caption: "欧几里得肖像：两千多年前，古希腊数学家就开始研究三角形的角。",
         source: "维基百科：三角形"
       }
     ]
@@ -629,7 +629,7 @@ const ENTRIES: Record<HistoryTopic, MathHistoryEntry> = {
           alt: "布莱兹·帕斯卡肖像画",
           credit: "图：凡尔赛宫藏帕斯卡肖像（约 1690），公有领域"
         },
-        caption: "抛硬币很多次后，正面和反面会越来越接近各占一半。",
+        caption: "帕斯卡肖像：他和费马讨论赌金怎样公平分配，开启了概率的计算。",
         source: "维基百科：概率论、帕斯卡、费马"
       },
       {
@@ -892,10 +892,10 @@ const ENTRIES: Record<HistoryTopic, MathHistoryEntry> = {
         ],
         image: {
           src: "../assets/history/coordinates-2.jpg",
-          alt: "带瞄准装置的指南针",
-          credit: "图：带瞄准装置的指南针，Jacek Halicki 摄，CC BY-SA 4.0"
+          alt: "司南模型（磁石勺与方位铜盘）",
+          credit: "图：香港太空馆展出的司南模型，Relammik 摄，CC BY-SA 3.0"
         },
-        caption: "带瞄准装置的指南针：磁针总指向南北，出门远行离不开它。",
+        caption: "司南模型：勺子由磁石磨成，放在方位盘上，勺柄就会指南。",
         source: "维基百科：Compass、Shen Kuo、South-pointing spoon"
       }
     ]
