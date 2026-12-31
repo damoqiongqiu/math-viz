@@ -15,7 +15,7 @@ export default function SujiaoCarryAdditionLesson() {
       grade="g1"
       kicker="一年级下册 · 进位加法和退位减法"
       title="进位加法：把 9 凑成 10 再加"
-      lead="9 加几、7 加几、8 加几：看大数差几到 10，就从小数里分出几，先凑成 10 再加剩下的数。"
+      lead={"9 加几、8 加几、7 加几：\n看大数差几到 10，就从小数里分出几，\n先凑成 10，再加剩下的数。"}
       stamp={
         <>
           看大数

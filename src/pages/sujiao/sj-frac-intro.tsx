@@ -35,7 +35,7 @@ export default function SujiaoFractionIntroductionLesson() {
           分数，是把一个整体<em>平均分后取几份</em>
         </>
       }
-      lead="分母表示整体平均分成几份，分子表示取了其中几份。只有每一份同样大，才能用分数准确描述。"
+      lead={"分母表示整体平均分成几份，\n分子表示取了其中几份。\n只有每一份同样大，才能用分数描述。"}
       stamp={
         <>
           分母看总份数

@@ -179,6 +179,7 @@ src/
 
 - 新应用样式在 `src/styles/app.css`；课程共享样式在 `src/components/lesson/*.css`；人教版公共样式在 `src/static/site/assets/*.css`（随站点发布，页面通过 `styleLinks` 引用，注意顺序 `renjiao-lesson.css` 在前）。
 - 首页 `index.html` 已精简为单屏落地页（`CatalogPage` 只渲染 `.catalog-hero`：搜索框 + 其正下方【开始学习】按钮 + 右侧学习入口卡片；旧「按年级找课」`.catalog-workspace`/`.grade-rail`/`.grade-collapse`/`.topic-link` 的 DOM 与全部样式已删除，不要恢复）。【开始学习】是 `<a class="hero-start">`，`href` 为当前版本目录页，输入关键词时带 `?q=<关键词>`；`CourseCatalogPage` 的 `initialQuery()` 读取 `?q=` 预填搜索框。`page-snap.ts` 的 home 分支只挂 `[.catalog-hero]` 并把 `.site-footer` 作为 attached。
+- 第一屏描述 `.lesson-lead` 统一多行短句：内容树页在 lead 字符串里写 `\n`（JSON 字符串内为转义 `\n`），手写页写 JSX 表达式字符串；`renjiao-lesson.css` / `sujiao-lesson.css` 的 `.lesson-lead` 设 `white-space: pre-line` 保留换行。每条描述 2–5 行、每行尽量 ≤24 字。混合运算/四则运算类页固定三行规则：「1、有括号时，先算括号里的内容；2、没有括号时，先算乘法、除法，再算加法、减法；3、只有同一级运算时，从左往右依次计算。」；新增/改写页面描述须核对与本页 h1/章节一致，禁止跨页复用跑题描述（`suite_pages.py` 断言全站 ≥2 行 + `pre-line`，`suite_lessons.py` 抽查关键规则页）。
 - 独立目录页右上角教材版本切换 `.cd-edition-switch` 用固定的高对比黄色配色（底座 `#ffc93c` 渐变 + `2px #c18500` 边框与外发光，未选项深棕字 `#3a2a00`，当前项 `#1c2434` 深色胶囊 + `#ffd75a` 字），不随主题换回低对比的灰/蓝；改色必须保证两项文字在深/浅主题下对比度均 ≥4.5（`suite_lessons.py` 有断言）。
 - 独立目录页 `CourseCatalogPage.css` 的 `.cd-cards` 固定两列 `repeat(2, minmax(0, 1fr))`（`>760px`，宽屏单卡约 584px、页面自然纵向滚动，`≤760px` 在媒体查询里折为单列）；不要再改回 `auto-fill/minmax(248px, 1fr)` 的四列自适应。
 - 课程详情页不再挂载左侧目录侧栏（`CourseSidebar` 及其 CSS 已移除）；课程目录由独立目录页 `renjiao/catalog.html`、`sujiao/catalog.html` 承担（共享组件 `CourseCatalogPage` + `CourseCatalogPage.css`），详情页统一用 `<a class="back-link" href="catalog.html">` 返回目录，并在底部由共享组件 `CoursePager` 提供上一课/下一课/查看完整目录；目录数据只在 `src/data/catalog.json` 与 `src/data/catalog-sujiao.json` 维护。
@@ -277,7 +278,7 @@ src/
 ### 7.3 浏览器与 iPad 验收
 
 - 推荐在 `npm run build` 后用无头 Chromium（Playwright）加载 `dist/` 静态服务；至少覆盖视口：`768×1024`、`820×1180`、`1024×768`、`1024×1366`、`1180×820`、`1366×1024`、`1440×900`，外加 `390×844` 手机回归。
-- **端到端浏览器回归套件**：`tests/browser/`（Python Playwright，零新增 npm 依赖；说明见 `tests/browser/README.md`）。运行：`/Users/felix/.workbuddy/binaries/python/envs/default/bin/python3 tests/browser/run_regression.py`（支持 `--list` / `--only pages,home_lab,lessons,games,theme,audits` / `--base-url`）。用例集：`pages`（315 URL 冒烟+死链+标题/主题/三关卡片）、`home_lab`、`lessons`、`games`、`theme`、`audits`（315 页深色对比度 + 6 视口×315 页布局矩阵 + 电视遥控器）。改动样式/主题/交互后至少跑 `pages,theme,audits`，发布前跑全量；最近一次全量：6 组全绿、6,384 条断言通过。
+- **端到端浏览器回归套件**：`tests/browser/`（Python Playwright，零新增 npm 依赖；说明见 `tests/browser/README.md`）。运行：`/Users/felix/.workbuddy/binaries/python/envs/default/bin/python3 tests/browser/run_regression.py`（支持 `--list` / `--only pages,home_lab,lessons,games,theme,audits` / `--base-url`）。用例集：`pages`（315 URL 冒烟+死链+标题/主题/三关卡片）、`home_lab`、`lessons`、`games`、`theme`、`audits`（315 页深色对比度 + 6 视口×315 页布局矩阵 + 电视遥控器）。改动样式/主题/交互后至少跑 `pages,theme,audits`，发布前跑全量；最近一次全量：6 组全绿、6,839 条断言通过。
 - 每页检查：HTTP 200、无 console error / pageerror、页面横向溢出 `documentElement.scrollWidth - innerWidth ≤ 1`、无侧栏按钮遮挡课头/返回链接、无非预期内部滚动容器。
 - 重点页人工截图复核：`index.html`（目录卡片）、`index.html#/lab`、人教版手写页与内容树页各一、拔高大厅与专题、游戏大厅与代表游戏；参考 2026-12-30 的 iPad 审计结论（0 溢出、0 遮挡）。
 

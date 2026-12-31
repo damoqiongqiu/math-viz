@@ -15,7 +15,7 @@ export default function SujiaoNumberTenLesson() {
       grade="g1"
       kicker="一年级上册 · 10的认识和加减法"
       title="认识 10：数一数、分一分、算一算"
-      lead="10 个圆片排成两排：一排 5 个、两排 10 个。数一数、分一分、算一算，10 的分与合一眼就能看清。"
+      lead={"10 个圆片排成两排：\n一排 5 个，两排 10 个。\n数一数、分一分、算一算，\n10 的分与合一眼就能看清。"}
       stamp={
         <>
           两个五

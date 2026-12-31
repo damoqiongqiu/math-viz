@@ -19,7 +19,7 @@ export default function SujiaoAddSubTwoDigitLesson() {
           个位满十就进，<em>不够减就退</em>
         </>
       }
-      lead="竖式先对齐数位，从个位算起。加法个位满十，向十位进 1；减法个位不够，从十位退 1 换成 10 个一。"
+      lead={"竖式先对齐数位，从个位算起。\n加法个位满十，向十位进 1；\n减法个位不够，从十位退 1，\n换成 10 个一。"}
       stamp={
         <>
           个位先算

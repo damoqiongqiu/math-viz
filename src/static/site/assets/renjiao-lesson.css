@@ -95,7 +95,7 @@ button:focus-visible,input:focus-visible{outline:3px solid rgba(57,125,166,.3);o
 .lesson-hero h1 em{color:var(--grade-text);font-style:normal;position:relative;white-space:nowrap}
 .lesson-hero h1 em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.05em;height:.22em;
   background:color-mix(in srgb,var(--grade) 30%,transparent);z-index:-1;border-radius:var(--r-pill)}
-.lesson-lead{max-width:700px;margin:18px 0 0;color:var(--ink-soft);font-size:clamp(1rem, 2vw, 1.125rem);line-height:1.75}
+.lesson-lead{max-width:700px;margin:18px 0 0;color:var(--ink-soft);font-size:clamp(1rem, 2vw, 1.125rem);line-height:1.75;white-space:pre-line}
 .lesson-stamp{
   width:118px;height:118px;
   display:grid;place-items:center;gap:2px;

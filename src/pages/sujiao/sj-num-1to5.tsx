@@ -19,7 +19,7 @@ export default function SujiaoNumbersZeroToFiveLesson() {
           几个东西，<em>就写几</em>
         </>
       }
-      lead="数字表示数量，一个也没有就写 0。加法把两部分合起来，减法从总数里拿走一部分，剩下的就是答案。"
+      lead={"数字表示数量，\n一个也没有就写 0。\n加法把两部分合起来，\n减法从总数里拿走一部分，剩下的就是答案。"}
       stamp={
         <>
           加是合起
