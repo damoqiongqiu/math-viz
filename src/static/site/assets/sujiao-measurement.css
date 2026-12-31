@@ -88,3 +88,35 @@ html[data-theme="dark"] .weight-rack .weight-chip.direct:hover,html[data-theme="
 .balance-svg .balance-pan-art{transition:transform .35s cubic-bezier(.34,1.3,.64,1)}
 @media (prefers-reduced-motion:reduce){.balance-svg .balance-beam-art,.balance-svg .balance-pan-art,.balance.real-balance .balance-pan{transition:none}}
 @media (max-width:620px){.balance.real-balance .balance-beam .weight-chip{min-width:30px;height:30px;font-size:.6875rem}.balance.real-balance .balance-pan{width:21%;height:50px}.weight-rack .weight-chip{min-width:36px;height:36px;font-size:.75rem}}
+
+/* 物品/砝码与文字一致：一袋米→米袋插画、一瓶牛奶→奶瓶插画；砝码改成带提钮的砝码造型（非圆圈） */
+.lesson-object-icon{display:inline-block;width:1.5em;height:1.5em;vertical-align:middle;flex:0 0 auto;pointer-events:none}
+.control-tabs button .lesson-object-icon,#objectList button .lesson-object-icon{width:24px;height:24px;margin-right:6px}
+.control-tabs button .object-name{display:inline-block;vertical-align:middle}
+.balance.real-balance .balance-pan.object{display:flex;align-items:center;justify-content:center;font-size:0}
+.balance.real-balance .balance-pan.object .lesson-object-icon{display:block;width:52px;height:52px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.3))}
+.object-estimates button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:98px;padding:8px 4px;border:2px solid var(--green);border-radius:12px;background:var(--paper-light);color:var(--ink);cursor:pointer;font-family:inherit;font-weight:900;transition:transform .15s,border-color .15s,background .15s}
+.object-estimates button:hover,.object-estimates button:focus-visible,.object-estimates button.active{border-color:var(--gold);background:var(--grade-soft);transform:translateY(-2px);outline:0}
+.object-estimates button .lesson-object-icon{width:42px;height:42px}
+.object-estimates button .mass-object-name{display:block;font-size:.95rem;line-height:1.2}
+.lab-stage .weight-chip{position:relative;display:inline-grid;place-items:center;width:46px;height:48px;min-width:0;min-height:0;padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#2b1d08;font-weight:900;cursor:pointer;line-height:1}
+.lab-stage .weight-chip .weight-icon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lab-stage .weight-chip .weight-label{position:relative;z-index:1;margin-top:8px;font-size:.7rem;font-weight:900;line-height:1;color:#2b1d08;pointer-events:none;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.lab-stage .weight-chip.direct:hover,.lab-stage .weight-chip.direct:focus-visible{background:transparent;transform:translateY(-3px);outline:none;filter:brightness(1.06)}
+.lab-stage .weight-chip.weight-1000{width:52px;height:54px}
+.lab-stage .weight-chip.weight-500{width:46px;height:48px}
+.lab-stage .weight-chip.weight-100{width:41px;height:43px}
+.lab-stage .weight-chip.weight-100 .weight-label{margin-top:6px;font-size:.64rem}
+html[data-theme="dark"] .lab-stage .weight-chip,html[data-theme="dark"] .lab-stage .weight-chip.direct:hover{background:transparent;border:0;color:#2b1d08}
+.balance.real-balance .balance-beam .weight-chip,.balance.real-balance .balance-beam .weight-chip:hover{border:0;border-radius:0;background:transparent;box-shadow:none;padding:0;min-width:0}
+.balance.real-balance .balance-beam .weight-chip.weight-1000{width:44px;height:46px}
+.balance.real-balance .balance-beam .weight-chip.weight-500{width:40px;height:42px}
+.balance.real-balance .balance-beam .weight-chip.weight-100{width:35px;height:37px}
+.balance.real-balance .balance-beam .weight-chip .weight-label{margin-top:7px;font-size:.6rem}
+@media (max-width:620px){
+  .balance.real-balance .balance-pan.object .lesson-object-icon{width:42px;height:42px}
+  .balance.real-balance .balance-beam .weight-chip.weight-1000{width:34px;height:36px}
+  .balance.real-balance .balance-beam .weight-chip.weight-500{width:32px;height:34px}
+  .balance.real-balance .balance-beam .weight-chip.weight-100{width:28px;height:30px}
+  .balance.real-balance .balance-beam .weight-chip .weight-label{margin-top:5px;font-size:.54rem}
+}

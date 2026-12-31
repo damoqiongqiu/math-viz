@@ -272,7 +272,21 @@
     return true;
   }
 
-  window.SujiaoLesson = { mountQuiz, ensureInteractiveNames, enableDragPlace };
+
+  // 物品小插画（与文字名称一一对应：苹果 / 一瓶牛奶 / 一袋米 / 一个西瓜 / 硬币 / 小朋友）
+  const OBJECT_ART = {
+    apple: `<svg class="lesson-object-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 15c-4-4-13-4-15 4-2 7 2 18 8 21 2 1 4-.6 7-.6s5 1.6 7 .6c6-3 10-14 8-21-2-8-11-8-15-4z" fill="#e2574c" stroke="#8d2f25" stroke-width="1.6"/><path d="M24 15c0-5 2-8 6-10" fill="none" stroke="#6b4423" stroke-width="2.4" stroke-linecap="round"/><path d="M28 10c4-4 9-3 11-2-1 5-7 6-11 2z" fill="#4f9d5d" stroke="#2f6b3c" stroke-width="1.2"/><ellipse cx="17" cy="24" rx="2.2" ry="4.2" fill="#ffffff" opacity=".35" transform="rotate(-20 17 24)"/></svg>`,
+    milk: `<svg class="lesson-object-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 10h12v6c0 2 4 4.5 4 8v15c0 3.2-2.2 5-5 5H19c-2.8 0-5-1.8-5-5V24c0-3.5 4-6 4-8z" fill="#f8fcfe" stroke="#5d7f93" stroke-width="1.8" stroke-linejoin="round"/><rect x="17" y="5.5" width="14" height="5.5" rx="2" fill="#3f78b5" stroke="#274f7a" stroke-width="1.2"/><rect x="14.8" y="22" width="18.4" height="12" fill="#dcecf5" stroke="#7ea8be" stroke-width="1.2"/><text x="24" y="31.2" text-anchor="middle" font-size="9" font-weight="700" fill="#24547a" font-family="'PingFang SC','Noto Sans SC',sans-serif">奶</text><path d="M17 26c0 3 0 7 0 10" stroke="#ffffff" stroke-width="2.4" opacity=".7" stroke-linecap="round"/></svg>`,
+    rice: `<svg class="lesson-object-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M20 12c-1-3 1-5 4-5s5 2 4 5c5.5 2.2 9 8.5 9 16.5 0 5-3 8.5-8 8.5H19c-5 0-8-3.5-8-8.5 0-8 3.5-14.3 9-16.5z" fill="#f2e2bd" stroke="#a9884c" stroke-width="1.7"/><path d="M18 12.5c4 2.6 8 2.6 12 0" fill="none" stroke="#b24a36" stroke-width="3.2" stroke-linecap="round"/><path d="M19 8.5l-3-3.5M29 8.5l3-3.5" stroke="#b24a36" stroke-width="1.5" stroke-linecap="round"/><rect x="17" y="21" width="14" height="14" rx="2" fill="#fffaf0" stroke="#c0a05e" stroke-width="1.2"/><text x="24" y="32.4" text-anchor="middle" font-size="11" font-weight="800" fill="#8a4b24" font-family="'STKaiti','KaiTi','Songti SC',serif">米</text></svg>`,
+    watermelon: `<svg class="lesson-object-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="15" fill="#62b366" stroke="#2e6b3a" stroke-width="1.8"/><path d="M18 12.5c-2 8-2 19 1 28M24 11.5c-1 9-1 20 0 29.5M30 12.5c2 8 2 19-1 28" fill="none" stroke="#2e6b3a" stroke-width="2.3" stroke-linecap="round"/><path d="M24 11c0-3 2-5 5-5" fill="none" stroke="#2e6b3a" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="17" cy="21" rx="2.4" ry="4" fill="#ffffff" opacity=".3" transform="rotate(-25 17 21)"/></svg>`,
+    coin: `<svg class="lesson-object-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="#e8c45a" stroke="#a67c1e" stroke-width="2"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="#c49a32" stroke-width="1.2"/><text x="24" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="#6b4a0f" font-family="Georgia,serif">1</text></svg>`,
+    child: `<svg class="lesson-object-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 41c0-8.5 5.5-13.5 14-13.5S38 32.5 38 41z" fill="#4f8fc0" stroke="#2f5f86" stroke-width="1.6"/><circle cx="24" cy="17" r="9" fill="#f3c9a5" stroke="#9a6a4a" stroke-width="1.6"/><path d="M15 16.5c0-7 5-11 9-11s9 4 9 11c-2-2.2-5-3.2-9-3.2s-7 1-9 3.2z" fill="#3a2f2a"/><circle cx="20.7" cy="18.5" r="1.1" fill="#3a2f2a"/><circle cx="27.3" cy="18.5" r="1.1" fill="#3a2f2a"/><path d="M21 21.8q3 2.4 6 0" fill="none" stroke="#8d4a3a" stroke-width="1.3" stroke-linecap="round"/></svg>`
+  };
+  function objectIcon(kind) {
+    return OBJECT_ART[kind] || "";
+  }
+
+  window.SujiaoLesson = { mountQuiz, ensureInteractiveNames, enableDragPlace, objectIcon };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
