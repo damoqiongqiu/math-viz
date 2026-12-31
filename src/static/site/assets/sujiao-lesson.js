@@ -175,7 +175,104 @@
     }))).observe(document.body, { childList: true, subtree: true });
   }
 
-  window.SujiaoLesson = { mountQuiz, ensureInteractiveNames };
+
+  // 拖拽投放增强：把“先点选、再点栏目/秤盘”的点击流程升级为可直接拖动，
+  // 原有点击操作保持可用（未拖动时不拦截 click）。供苏教版内容页行为模块调用。
+  function enableDragPlace(options = {}) {
+    const source = typeof options.source === "string" ? document.querySelector(options.source) : options.source;
+    const dropRoot = typeof options.dropRoot === "string" ? document.querySelector(options.dropRoot) : options.dropRoot;
+    if (!source || !dropRoot) return false;
+    if (source.dataset.dragPlaceBound === "1") return true;
+    source.dataset.dragPlaceBound = "1";
+    const itemSelector = options.itemSelector || "button";
+    const dropSelector = options.dropSelector || null;
+    let state = null;
+    let suppressClick = false;
+
+    const findDrop = (x, y) => {
+      const el = document.elementFromPoint(x, y);
+      if (!el || !dropRoot.contains(el)) return null;
+      if (!dropSelector) return dropRoot;
+      const drop = el.closest(dropSelector);
+      return drop && dropRoot.contains(drop) ? drop : null;
+    };
+    const clearHover = () => { dropRoot.classList.remove("drop-hover"); dropRoot.querySelectorAll(".drop-hover").forEach(node => node.classList.remove("drop-hover")); };
+
+    // 拖拽结束后浏览器可能补发一次原生 click，只屏蔽紧随其后的那一次，不影响之后的正常点击。
+    window.addEventListener("click", event => {
+      if (suppressClick && event.isTrusted) {
+        suppressClick = false;
+        event.stopPropagation();
+        event.preventDefault();
+      }
+    }, true);
+
+    source.addEventListener("pointerdown", event => {
+      if (event.button !== undefined && event.button !== 0) return;
+      const target = event.target instanceof Element ? event.target : null;
+      const item = target ? target.closest(itemSelector) : null;
+      if (!item || !source.contains(item) || item.disabled || item.classList.contains("placed")) return;
+      state = { pointerId: event.pointerId, item, startX: event.clientX, startY: event.clientY, active: false, ghost: null };
+    });
+
+    window.addEventListener("pointermove", event => {
+      if (!state || event.pointerId !== state.pointerId) return;
+      const dx = event.clientX - state.startX;
+      const dy = event.clientY - state.startY;
+      if (!state.active) {
+        if (Math.hypot(dx, dy) < 7) return;
+        state.active = true;
+        const rect = state.item.getBoundingClientRect();
+        state.offsetX = state.startX - rect.left;
+        state.offsetY = state.startY - rect.top;
+        const ghost = state.item.cloneNode(true);
+        ghost.removeAttribute("id");
+        ghost.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+        ghost.classList.add("drag-ghost");
+        ghost.style.width = `${rect.width}px`;
+        ghost.style.height = `${rect.height}px`;
+        document.body.appendChild(ghost);
+        state.ghost = ghost;
+        state.item.classList.add("is-dragging");
+        dropRoot.classList.add("drop-ready");
+        document.documentElement.classList.add("is-drag-placing");
+      }
+      event.preventDefault();
+      state.ghost.style.transform = `translate(${event.clientX - state.offsetX}px, ${event.clientY - state.offsetY}px)`;
+      clearHover();
+      const drop = findDrop(event.clientX, event.clientY);
+      if (drop) drop.classList.add("drop-hover");
+    }, { passive: false });
+
+    const finish = event => {
+      if (!state || event.pointerId !== state.pointerId) return;
+      const current = state;
+      state = null;
+      if (!current.active) return;
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 120);
+      current.item.classList.remove("is-dragging");
+      if (current.ghost) current.ghost.remove();
+      dropRoot.classList.remove("drop-ready");
+      clearHover();
+      document.documentElement.classList.remove("is-drag-placing");
+      const drop = findDrop(event.clientX, event.clientY);
+      if (!drop && !options.onDrop) return;
+      if (typeof options.onDrop === "function") {
+        options.onDrop(current.item, drop);
+        return;
+      }
+      if (!drop) return;
+      current.item.click();
+      const dropAfter = findDrop(event.clientX, event.clientY);
+      if (dropAfter) dropAfter.click();
+    };
+    window.addEventListener("pointerup", finish);
+    window.addEventListener("pointercancel", finish);
+    return true;
+  }
+
+  window.SujiaoLesson = { mountQuiz, ensureInteractiveNames, enableDragPlace };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
