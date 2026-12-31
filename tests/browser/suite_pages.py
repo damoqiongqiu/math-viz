@@ -148,7 +148,7 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
     passed = 0
     loaded = 0
     link_problems: list[str] = []
-    stats = {"lesson": 0, "boost": 0, "game": 0, "catalog": 0}
+    stats = {"lesson": 0, "boost": 0, "game": 0, "catalog": 0, "exam": 0}
     box_problems: list[str] = []
     history_problems: list[str] = []
     history_entries: list[tuple[str, str]] = []
@@ -234,6 +234,12 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
                 check(info["title"] == item["title"], uid, f"标题不一致：{info['title']}")
                 check(info["snap"] in (None, ""), uid, f"目录页不应启用整屏吸附，实际 {info['snap']}")
                 check(info["pager"] == 0, uid, "目录页不应带详情页底部导航")
+            elif kind == "exam":
+                stats["exam"] += 1
+                check(info["pageId"] == item["id"], uid, f"data-page-id={info['pageId']}")
+                check(info["title"] == item["title"], uid, f"标题不一致：{info['title']}")
+                check(info["snap"] in (None, ""), uid, f"试卷页不应启用整屏吸附，实际 {info['snap']}")
+                check(info["pager"] == 0, uid, "试卷页不应带详情页底部导航")
             elif kind == "games":
                 stats["game"] += 1
                 check(info["pageId"] == item["id"], uid, f"data-page-id={info['pageId']}")
@@ -284,8 +290,8 @@ def _items(manifest: dict[str, Any]) -> list[dict[str, Any]]:
 
 def run(ctx: Any) -> None:
     reporter: H.Reporter = ctx.reporter
-    reporter.section("页面全量冒烟（315 URL × 渲染/主题/标题/资源/链接）")
     items = _items(ctx.manifest)
+    reporter.section(f"页面全量冒烟（{len(items)} URL × 渲染/主题/标题/资源/链接）")
     shards = [items[i::4] for i in range(4)]
     results = H.run_pool(_smoke_worker, [(ctx.port, shard, ctx.version) for shard in shards], max_workers=4)
     total_loaded = sum(r["loaded"] for r in results)
@@ -317,7 +323,7 @@ def run(ctx: Any) -> None:
         "同排/等宽控件尺寸一致（运算符按钮、百数表、乘法表、数位按钮、统计条、图形工具栏、竖式按钮）",
         "; ".join(box_problems[:8]),
     )
-    stats = {"lesson": 0, "boost": 0, "game": 0, "catalog": 0}
+    stats = {"lesson": 0, "boost": 0, "game": 0, "catalog": 0, "exam": 0}
     for result in results:
         for key, value in result["stats"].items():
             stats[key] += value
@@ -325,6 +331,7 @@ def run(ctx: Any) -> None:
     reporter.check(stats["boost"] == 77, "拔高页 77 个全部覆盖", str(stats))
     reporter.check(stats["game"] == 11, "游戏页 11 个全部覆盖", str(stats))
     reporter.check(stats["catalog"] == 2, "独立课程目录页 2 个全部覆盖", str(stats))
+    reporter.check(stats["exam"] == 2, "期中期末试卷页 2 个全部覆盖", str(stats))
     reporter.check(
         sum(len(r["links"]) for r in results) == 0,
         "全部站内链接与静态资源引用均可解析（无死链）",

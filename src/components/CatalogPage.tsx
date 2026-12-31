@@ -135,6 +135,13 @@ export function CatalogPage({ edition }: CatalogPageProps) {
               </span>
               <b>10</b>
             </a>
+            <a href={`${edition}/exam.html`} className="desk-exam-link">
+              <span>
+                <strong>期中期末试卷</strong>
+                <small>按册在线检测，自动阅卷解析</small>
+              </span>
+              <b>24</b>
+            </a>
           </div>
         </aside>
       </section>

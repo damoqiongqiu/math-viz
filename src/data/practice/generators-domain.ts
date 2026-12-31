@@ -210,8 +210,10 @@ export const timeDate: Gen = (rng, params, count, level) => {
       if (kind === 3) {
         const h = rng.int(1, 6);
         const m1 = rng.int(1, 4) * 10;
-        const m2 = m1 + rng.int(2, 4) * 10;
-        return fill(`从 ${h}:${String(m1).padStart(2, "0")} 到 ${h}:${String(m2).padStart(2, "0")}，经过了（ ）分钟。`, String(m2 - m1), `同一小时内，结束分钟数减开始分钟数：${m2}－${m1}＝${m2 - m1} 分。`);
+        const dur = rng.pick([10, 15, 20, 25, 30]);
+        if (m1 + dur > 55) return null;
+        const m2 = m1 + dur;
+        return fill(`从 ${h}:${String(m1).padStart(2, "0")} 到 ${h}:${String(m2).padStart(2, "0")}，经过了（ ）分钟。`, String(dur), `同一小时内，结束分钟数减开始分钟数：${m2}－${m1}＝${dur} 分。`);
       }
       if (kind === 4) {
         const h = rng.int(1, 8);
@@ -245,8 +247,9 @@ export const timeDate: Gen = (rng, params, count, level) => {
         const b = rng.int(2, 5) * 10;
         return fill(`${a} 时 ${b} 分 ＝（ ）分`, String(a * 60 + b), `${a} 时＝${a * 60} 分，再加 ${b} 分，共 ${a * 60 + b} 分。`);
       }
-      const s2 = rng.int(2, 9) * 10;
-      return fill(`从 8:00 到 8:${String(s2).padStart(2, "0")}，经过了（ ）分钟。`, String(s2), `从 8:00 到 8:${String(s2).padStart(2, "0")} 经过了 ${s2} 分钟。`);
+      const base = rng.int(12, 18);
+      const diff = rng.int(2, 6);
+      return fill(`小明跑 50 米用了 ${base} 秒，小红比他多用 ${diff} 秒，小红用了（ ）秒。`, String(base + diff), `小红用的时间＝小明用的时间＋多用时间：${base}＋${diff}＝${base + diff} 秒。`);
     }
     if (mode === "24h") {
       const kind = rng.int(0, 5);
@@ -259,12 +262,12 @@ export const timeDate: Gen = (rng, params, count, level) => {
         return fill(`${h} 时是下午（ ）时。`, String(h - 12), `24 时计时法中超过 12 的时刻减去 12：${h}－12＝${h - 12} 时。`);
       }
       if (kind === 2) {
-        const a = rng.int(1, 5);
-        const b = a + rng.int(3, 9);
-        const start = 8 + a;
+        const start = rng.int(7, 10);
+        const b = rng.int(1, 11);
         const end = 12 + b;
+        if (end <= start) return null;
         const hours = end - start;
-        return fill(`上午 ${start} 时到下午 ${b} 时，经过了（ ）小时。`, String(hours), `下午 ${b} 时＝${12 + b} 时，${12 + b}－${start}＝${hours} 小时。`);
+        return fill(`上午 ${start} 时到下午 ${b} 时，经过了（ ）小时。`, String(hours), `下午 ${b} 时＝${end} 时，${end}－${start}＝${hours} 小时。`);
       }
       if (kind === 3) {
         const startH = rng.int(1, 8) + 8;
