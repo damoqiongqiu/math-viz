@@ -3,7 +3,7 @@
  * 承担原课程侧栏的完整选课能力：按年级、册次、单元浏览全部知识点，支持关键词检索、继续上次学习与版本切换；
  * 课程详情页不再挂载侧栏，顶部【返回目录】与底部导航均跳转到本页。
  */
-import { useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { ArrowLeftOutlined, SearchOutlined } from "@ant-design/icons";
 import { EDITIONS, GRADES, getCatalog, getEditionMeta } from "../../data/catalog";
 import type { CatalogItem, Edition, Grade } from "../../data/catalog";
@@ -15,6 +15,29 @@ export interface CourseCatalogPageProps {
 }
 
 const VOLUMES = ["上册", "下册"] as const;
+const SCROLL_STORAGE_PREFIX = "math-viz:catalog-scroll:";
+
+/** 读取该教材版本目录页上次离开时的滚动位置（按标签页会话保存，隐私模式/存储不可用时返回 0）。 */
+function readSavedScroll(edition: Edition): number {
+  if (typeof window === "undefined") return 0;
+  try {
+    const raw = window.sessionStorage.getItem(`${SCROLL_STORAGE_PREFIX}${edition}`);
+    const value = raw === null ? Number.NaN : Number(raw);
+    return Number.isFinite(value) && value > 0 ? value : 0;
+  } catch {
+    return 0;
+  }
+}
+
+/** 记录目录页当前滚动位置；滚动时节流写入，离开页面时兜底补写一次。 */
+function writeSavedScroll(edition: Edition, y: number): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(`${SCROLL_STORAGE_PREFIX}${edition}`, String(Math.max(0, Math.round(y))));
+  } catch {
+    /* sessionStorage 不可用时不影响页面使用 */
+  }
+}
 
 /** 首页搜索框回车 / 【开始学习】会带 `?q=` 跳到目录页：读取关键词作为搜索框初始值。 */
 function initialQuery(): string {
@@ -37,6 +60,53 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
   const [query, setQuery] = useState(initialQuery);
   const [selectedGrade, setSelectedGrade] = useState<"全部" | Grade>("全部");
   const [lastLesson] = useState(() => readLastLesson());
+
+  // 从课程页【返回目录】回到本页时，恢复到上次离开时的滚动位置；带 ?q= 从首页搜索进入时不恢复，直接从顶部看结果。
+  useLayoutEffect(() => {
+    if (initialQuery() !== "") return;
+    const y = readSavedScroll(edition);
+    if (y <= 0) return;
+    window.scrollTo(0, y);
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = requestAnimationFrame(() => {
+      window.scrollTo(0, y);
+      raf2 = requestAnimationFrame(() => {
+        if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+      });
+    });
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, [edition]);
+
+  useEffect(() => {
+    let raf = 0;
+    const save = () => {
+      raf = 0;
+      writeSavedScroll(edition, window.scrollY);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(save);
+    };
+    const flush = () => {
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+      save();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pagehide", flush);
+    window.addEventListener("beforeunload", flush);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pagehide", flush);
+      window.removeEventListener("beforeunload", flush);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [edition]);
 
   const normalizedQuery = query.trim().toLocaleLowerCase("zh-CN");
   const searched = useMemo(
