@@ -85,36 +85,45 @@ body {
   transform: translateX(-2px);
 }
 
+/* 教材版本切换：高对比黄色底座 + 深色当前项，醒目防误选（浅/深主题同一套配色） */
 .cd-edition-switch {
   display: inline-flex;
   gap: 4px;
   padding: 4px;
-  border: 1px solid var(--cd-line);
+  border: 2px solid #c18500;
   border-radius: 999px;
-  background: var(--cd-surface);
+  background: #ffc93c linear-gradient(180deg, #ffdf6b 0%, #ffc93c 100%);
+  box-shadow:
+    0 6px 18px rgba(193, 133, 0, 0.4),
+    0 0 0 3px rgba(255, 205, 64, 0.2);
 }
 
 .cd-edition-switch a {
+  display: inline-flex;
+  align-items: center;
   padding: 6px 14px;
   border-radius: 999px;
-  color: var(--cd-soft);
+  color: #3a2a00;
   font-size: 0.84rem;
-  font-weight: 800;
+  font-weight: 900;
   text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .cd-edition-switch a:hover {
-  color: var(--cd-ink);
+  background: rgba(255, 255, 255, 0.55);
+  color: #1f1500;
 }
 
 .cd-edition-switch a.is-current {
-  background: var(--cd-blue);
-  color: #ffffff;
+  background: #1c2434;
+  color: #ffd75a;
+  box-shadow: 0 2px 8px rgba(15, 19, 27, 0.35);
 }
 
-html[data-theme="dark"] .cd-edition-switch a.is-current {
-  color: #0b111c;
+.cd-edition-switch a:focus-visible {
+  outline: 3px solid #1c2434;
+  outline-offset: 2px;
 }
 
 .cd-main {
@@ -396,7 +405,7 @@ html[data-theme="dark"] .cd-grade-chips button.active {
 
 .cd-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
