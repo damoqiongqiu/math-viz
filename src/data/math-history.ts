@@ -1040,118 +1040,38 @@ const assign = (kind: HistoryTopic, slugs: readonly string[]) => {
   for (const slug of slugs) PAGE_TOPICS[slug] = kind;
 };
 
-assign("parentheses", [
-  "mixed-ops-2", "four-operations", "sj-mixed-ops-2", "sj-mixed-ops-2-2", "sj-four-operations-3"
-]);
-assign("zero", [
-  "num-1to5", "sj-num-1to5", "sj-num-6to10-2"
-]);
-assign("place-value", [
-  "num-100", "big-number", "num-10000", "sj-num-100", "sj-num-10000", "sj-num-10000-2", "sj-big-number",
-  "sj-big-number-2","sj-num-10000-3", "sj-num-100-2"
-]);
-assign("negative", [
-  "negative", "sj-negative"
-]);
-assign("fraction", [
-  "frac-intro", "frac-meaning", "sj-frac-intro", "sj-frac-meaning", "frac-addsub", "frac-mul", "frac-div",
-  "sj-frac-addsub","sj-frac-mul", "sj-frac-div"
-]);
-assign("equation", [
-  "equation", "sj-equation", "sj-equation-2", "sj-equation-3"
-]);
-assign("circle", [
-  "circle", "sj-circle"
-]);
-assign("area", [
-  "polygon-area", "sj-polygon-area", "area-intro", "sj-area-intro", "rectangle-square", "sj-rectangle-square",
-  "sj-rectangle-square-2","parallelogram-trapezoid", "sj-parallelogram-trapezoid"
-]);
-assign("time", [
-  "time-hm", "clock", "time-second", "sj-time-second"
-]);
-assign("chicken", [
-  "chicken-rabbit"
-]);
-assign("chart", [
-  "pie-chart", "bar-chart", "line-chart", "sj-bar-chart", "sj-bar-chart-2", "sj-line-chart",
-  "double-stat-table","average-chart", "sj-average-chart", "data-collect", "sj-data-collect",
-  "sj-data-collect-2","sj-data-collect-3", "sj-data-collect-4", "sj-data-collect-5", "sj-data-collect-6",
-  "sj-data-collect-7","sj-data-collect-8"
-]);
-assign("tangram", [
-  "sj-shapes-2-2", "sj-shapes-compose"
-]);
-assign("binary", [
-  "sj-big-number-3"
-]);
-assign("golden", [
-  "sj-ratio-2"
-]);
-assign("measurement", [
-  "gram-kg", "sj-gram-kg", "length-unit", "measure-grade3", "sj-length-unit", "sj-length-unit-2",
-  "sj-measure-grade3","sj-measure-grade3-2", "hectare-km2"
-]);
-assign("triangle", [
-  "triangle", "sj-triangle"
-]);
-assign("probability", [
-  "probability", "sj-probability"
-]);
-assign("counting", [
-  "prep-count", "sj-prep-count", "sj-prep-count-2", "num-6to10", "num-11to20", "sj-num-6to10", "sj-num-11to20"
-]);
-assign("abacus", [
-  "addsub-100", "addsub-100b", "addsub-10000a", "addsub-10000b", "carry-add", "sub-borrow", "sj-addsub-100",
-  "sj-addsub-100-2","sj-addsub-100b", "sj-addsub-10000a", "sj-addsub-10000b", "sj-carry-add", "sj-carry-add-2",
-  "sj-sub-borrow"
-]);
-assign("multiplication", [
-  "mult-1", "mult-2", "mult-one-digit", "mult-two-digit", "mult-3x2", "sj-mult-1", "sj-mult-2",
-  "sj-mult-one-digit","sj-mult-one-digit-2", "sj-mult-two-digit", "sj-mult-3x2", "sj-mult-3x2-2", "division-1",
-  "division-2","division-one-digit", "division-2digit", "division-remainder", "sj-division-1", "sj-division-2",
-  "sj-division-one-digit","sj-division-one-digit-2", "sj-division-2digit", "sj-division-remainder",
-  "times-meaning","sj-times-meaning", "sj-times-meaning-2"
-]);
-assign("decimal", [
-  "decimal-intro", "decimal-meaning", "decimal-add-sub", "dec-mul", "dec-div", "sj-decimal-meaning",
-  "sj-decimal-add-sub","sj-dec-mul", "sj-dec-mul-2", "sj-dec-div", "sj-dec-div-2"
-]);
-assign("percent", [
-  "percent-1", "percent-2", "sj-percent-2", "sj-percent-2-2"
-]);
-assign("proportion", [
-  "ratio", "proportion", "sj-ratio", "sj-proportion", "sj-proportion-2", "sj-proportion-3"
-]);
-assign("angles", [
-  "angle", "angle-measure", "sj-angle", "sj-angle-measure"
-]);
-assign("symmetry", [
-  "motion-1", "motion-2", "motion-3", "sj-motion-1", "sj-motion-1-2", "sj-motion-3", "sj-shapes-2-3"
-]);
-assign("coordinates", [
-  "position", "position-pair", "position-dir-2", "direction-1", "sj-position", "sj-direction-1",
-  "sj-direction-1-2","sj-position-dir-2"
-]);
-assign("primes", [
-  "factor-multiple", "sj-factor-multiple", "sj-factor-multiple-2"
-]);
-assign("volume", [
-  "cuboid", "cylinder-cone", "shapes-1", "sj-shapes-1", "sj-cuboid", "sj-cuboid-2", "sj-cuboid-3",
-  "sj-cuboid-4","sj-cylinder-cone"
-]);
-assign("money", [
-  "money", "sj-money"
-]);
-assign("logic", [
-  "set-venn", "reasoning"
-]);
-assign("calendar", [
-  "date-calendar", "sj-date-calendar", "sj-date-calendar-2"
-]);
-assign("patterns", [
-  "pattern", "sj-pattern", "sj-pattern-2", "num-shape", "sj-num-shape"
-]);
+assign("parentheses", ["sj-mixed-ops-2"]);
+assign("zero", ["sj-num-1to5"]);
+assign("place-value", ["sj-big-number"]);
+assign("negative", ["sj-negative"]);
+assign("fraction", ["sj-frac-intro"]);
+assign("equation", ["sj-equation"]);
+assign("circle", ["sj-circle"]);
+assign("area", ["sj-polygon-area"]);
+assign("time", ["sj-time-second"]);
+assign("chicken", ["chicken-rabbit"]);
+assign("chart", ["sj-data-collect"]);
+assign("tangram", ["sj-shapes-2-2"]);
+assign("binary", ["sj-big-number-3"]);
+assign("golden", ["sj-ratio-2"]);
+assign("measurement", ["sj-gram-kg"]);
+assign("triangle", ["sj-triangle"]);
+assign("probability", ["sj-probability"]);
+assign("counting", ["sj-prep-count"]);
+assign("abacus", ["sj-addsub-100"]);
+assign("multiplication", ["sj-mult-one-digit-2"]);
+assign("decimal", ["sj-decimal-meaning"]);
+assign("percent", ["sj-percent-2"]);
+assign("proportion", ["sj-ratio"]);
+assign("angles", ["sj-angle-measure"]);
+assign("symmetry", ["sj-motion-1"]);
+assign("coordinates", ["sj-position-dir-2"]);
+assign("primes", ["sj-factor-multiple"]);
+assign("volume", ["sj-cuboid-2"]);
+assign("money", ["sj-money"]);
+assign("logic", ["set-venn"]);
+assign("calendar", ["sj-date-calendar"]);
+assign("patterns", ["sj-pattern"]);
 
 /** 统一把页面 id / sourcePath / currentId 归一成 slug（如 renjiao/page-038.html → page-038）。 */
 export function historySlugOf(pageIdOrPath: string): string {

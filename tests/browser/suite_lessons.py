@@ -600,7 +600,7 @@ def run(ctx: Any) -> None:
 
     page.goto(base + "renjiao/mixed-ops-2.html", wait_until="networkidle")
     page.wait_for_timeout(550)
-    reporter.check_equal(page.locator(".history-title").first.inner_text().strip(), "圆括号是怎么来的？", "人教版混合运算页共用同一括号小史")
+    reporter.check_equal(page.locator(".history-section").count(), 0, "去重校验：人教版混合运算页不再重复出现同一括号小史")
     page.goto(base + "sujiao/sj-circle.html", wait_until="networkidle")
     page.wait_for_timeout(550)
     reporter.check_equal(page.locator(".history-title").first.inner_text().strip(), "圆周率 π 的千年探索", "圆页小史第一屏标题为圆周率千年探索")
@@ -642,7 +642,7 @@ def run(ctx: Any) -> None:
         "图文相符：曹冲称象配图换成水中亚洲象（不再用 19 世纪黄铜天平），alt/署名/图注与图片一致",
         str(kg_hist),
     )
-    page.goto(base + "sujiao/sj-position.html", wait_until="networkidle")
+    page.goto(base + "sujiao/sj-position-dir-2.html", wait_until="networkidle")
     page.wait_for_timeout(550)
     pos_hist = page.evaluate("""() => {
       const secs = [...document.querySelectorAll('.history-section')];
@@ -660,23 +660,23 @@ def run(ctx: Any) -> None:
     page.wait_for_timeout(550)
     frac_first = page.evaluate("""() => { const sec = document.querySelector('.history-section'); return { caption: sec ? sec.querySelector('figcaption')?.innerText.trim() : '', alt: sec ? sec.querySelector('img.history-photo')?.getAttribute('alt') : '' }; }""")
     reporter.check("莱因德纸草书" in frac_first["caption"] and "圆" not in frac_first["caption"], "图文相符：分数第一屏图注改为描述《莱因德纸草书》，不再描述图中不存在的等分圆", str(frac_first))
-    page.goto(base + "renjiao/dec-mul.html", wait_until="networkidle")
+    page.goto(base + "sujiao/sj-decimal-meaning.html", wait_until="networkidle")
     page.wait_for_timeout(550)
-    reporter.check_equal(page.locator(".history-title").count(), 1, "小数乘法页新增单屏小史（小数来历）")
+    reporter.check_equal(page.locator(".history-title").count(), 1, "小数的意义和性质页挂载单屏小史（小数来历）")
     reporter.check_equal(page.locator(".history-title").first.inner_text().strip(), "小数是怎样写出来的？", "小数主题标题")
     reporter.check(
         "decimal.jpg" in (page.locator(".history-section img.history-photo").first.get_attribute("src") or "")
         and page.evaluate("() => { const i = document.querySelector('.history-section img.history-photo'); return !!i && i.complete && i.naturalWidth > 0; }"),
         "小数主题使用本地化的斯蒂文肖像 decimal.jpg 且加载成功",
     )
-    page.goto(base + "renjiao/mult-1.html", wait_until="networkidle")
+    page.goto(base + "sujiao/sj-mult-one-digit-2.html", wait_until="networkidle")
     page.wait_for_timeout(550)
-    reporter.check_equal(page.locator(".history-title").count(), 2, "表内乘法页新增 2 屏小史（九九表 + 纳皮尔筹）")
+    reporter.check_equal(page.locator(".history-title").count(), 2, "两、三位数乘一位数页挂载 2 屏小史（九九表 + 纳皮尔筹）")
     reporter.check_equal(page.locator(".history-title").nth(1).inner_text().strip(), "纳皮尔筹怎样帮人做乘法？", "乘法小史第二屏为纳皮尔筹")
-    page.goto(base + "sujiao/sj-shapes-2-3.html", wait_until="networkidle")
+    page.goto(base + "sujiao/sj-motion-1.html", wait_until="networkidle")
     page.wait_for_timeout(550)
-    reporter.check_equal(page.locator(".history-title").count(), 2, "密铺页新增 2 屏小史（对称 + 密铺）")
-    reporter.check_equal(page.locator(".history-title").nth(1).inner_text().strip(), "瓷砖为什么要摆成密铺？", "密铺小史第二屏讲瓷砖密铺")
+    reporter.check_equal(page.locator(".history-title").count(), 2, "图形的运动页挂载 2 屏小史（对称 + 密铺）")
+    reporter.check_equal(page.locator(".history-title").nth(1).inner_text().strip(), "瓷砖为什么要摆成密铺？", "对称小史第二屏讲瓷砖密铺")
     page.goto(base + "renjiao/observe-1.html", wait_until="networkidle")
     page.wait_for_timeout(550)
     reporter.check_equal(page.locator(".history-section").count(), 0, "未配置小史条目的页面不渲染空屏")

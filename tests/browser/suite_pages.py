@@ -82,6 +82,7 @@ SMOKE_JS = r"""() => {
       });
       return bad;
     })(),
+    historyKeys: [...document.querySelectorAll('.history-section .history-title')].map(el => (el.textContent || '').trim()).filter(Boolean),
     version: badge ? badge.textContent.trim() : null,
   };
 }"""
@@ -125,6 +126,7 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
     stats = {"lesson": 0, "boost": 0, "game": 0, "catalog": 0}
     box_problems: list[str] = []
     history_problems: list[str] = []
+    history_entries: list[tuple[str, str]] = []
 
     def check(cond: bool, uid: str, message: str) -> None:
         nonlocal passed
@@ -224,13 +226,15 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
                 box_problems.append(f"{uid}: {violation}")
             for violation in info.get("historyViolations", []):
                 history_problems.append(f"{uid}: {violation}")
+            for title in info.get("historyKeys", []):
+                history_entries.append((uid, title))
             refs = page.evaluate(ASSET_JS)
             broken = _check_refs(port, page.url, refs)
             if broken:
                 link_problems.append(f"{uid}: {broken[:4]}")
         ctx.close()
         browser.close()
-    return {"failures": failures, "passed": passed, "loaded": loaded, "links": link_problems, "boxes": box_problems, "history": history_problems, "stats": stats}
+    return {"failures": failures, "passed": passed, "loaded": loaded, "links": link_problems, "boxes": box_problems, "history": history_problems, "historyEntries": history_entries, "stats": stats}
 
 
 def _items(manifest: dict[str, Any]) -> list[dict[str, Any]]:
@@ -261,12 +265,21 @@ def run(ctx: Any) -> None:
     reporter.check(total_loaded == len(items), f"{len(items)} 个 URL 全部完成加载", f"实际加载 {total_loaded}")
     box_problems: list[str] = []
     history_problems: list[str] = []
+    history_entries: list[tuple[str, str]] = []
     for result in results:
         reporter.merge(result["failures"], result["passed"])
         for link_problem in result["links"]:
             reporter.check(False, "站内链接/资源引用有效", link_problem)
         box_problems.extend(result.get("boxes", []))
         history_problems.extend(result.get("history", []))
+        history_entries.extend(result.get("historyEntries", []))
+    hist_titles = [title for _, title in history_entries]
+    hist_pages = {uid for uid, _ in history_entries}
+    reporter.check(
+        len(history_entries) == 48 and len(set(hist_titles)) == 48 and len(hist_pages) == 32,
+        "数学小史全站去重：32 页 / 48 屏，每屏标题唯一、同一内容不重复出现",
+        f"entries={len(history_entries)} titles={len(set(hist_titles))} pages={len(hist_pages)}",
+    )
     reporter.check(
         not history_problems,
         "数学小史各屏结构合规（4–5 段短段落、每段 ≤50 字、标题/图片/署名/维基百科来源，多屏带进度标签）",
