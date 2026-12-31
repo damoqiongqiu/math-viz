@@ -868,3 +868,98 @@ def run(ctx: Any) -> None:
     reporter.check(len(bundle_btns) >= 2 and _spread(bundle_btns, "h") <= 1, "手机 390：小棒捆绑格与『放一捆』格子等高", str(bundle_btns[:3]))
     reporter.check(not H.errors_of(errs_m), "视觉一致性手机检查无控制台错误", H.errors_of(errs_m))
     ctx_m.close()
+
+    # ---------------- 苏教版三年级上册：交互增强（拖拽投放 / 拖动倍数条 / 落点反馈） ----------------
+    reporter.section("苏教版三年级上册交互增强：拖拽月份/砝码/调查卡/运算符/倍数条，保留点击流程")
+
+    def _mouse_drag(pg: Any, source_sel: str, target_sel: str | None = None, dx: float = 0.0, dy: float = 0.0) -> None:
+        src = pg.locator(source_sel).first
+        src.scroll_into_view_if_needed()
+        pg.wait_for_timeout(200)
+        box = src.bounding_box()
+        assert box is not None
+        sx, sy = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+        if target_sel:
+            tgt = pg.locator(target_sel).first
+            tbox = tgt.bounding_box()
+            assert tbox is not None
+            tx, ty = tbox["x"] + tbox["width"] / 2, tbox["y"] + tbox["height"] / 2
+        else:
+            tx, ty = sx + dx, sy + dy
+        pg.mouse.move(sx, sy)
+        pg.mouse.down()
+        for i in range(1, 13):
+            pg.mouse.move(sx + (tx - sx) * i / 12, sy + (ty - sy) * i / 12)
+            pg.wait_for_timeout(12)
+        pg.mouse.up()
+        pg.wait_for_timeout(260)
+
+    ctx_g3 = H.new_context(browser, 1440, 900)
+    page = ctx_g3.new_page()
+    errs_g3 = H.attach_error_collectors(page)
+
+    page.goto(base + "sujiao/sj-date-calendar.html", wait_until="networkidle")
+    page.wait_for_timeout(600)
+    _mouse_drag(page, '[data-month="1"]', '[data-month-bin="big"]')
+    reporter.check_equal(page.locator(".month-card.placed").count(), 1, "拖拽月份卡投放：1月拖进31天盒成功归类")
+    reporter.check_equal(page.locator("#stageLabel").inner_text().strip(), "已整理 1 / 12", "拖拽月份卡后整理进度更新为 1 / 12")
+    reporter.check(page.locator(".drag-ghost, .drop-ready, .drop-hover").count() == 0 and page.evaluate("!document.documentElement.classList.contains('is-drag-placing')"), "拖拽结束后拖影与投放高亮清理干净")
+    _mouse_drag(page, '[data-month="4"]', '[data-month-bin="feb"]')
+    reporter.check("不属于该天数盒" in page.locator("#stageMessage").inner_text() and page.locator(".month-card.placed").count() == 1, "拖到错误天数盒：保留提示且不误归类")
+    page.locator('[data-month="2"]').click()
+    page.wait_for_timeout(150)
+    page.locator('[data-month-bin="feb"]').click()
+    page.wait_for_timeout(200)
+    reporter.check_equal(page.locator(".month-card.placed").count(), 2, "点击流程保留：点2月再点二月盒同样归类")
+
+    page.goto(base + "sujiao/sj-gram-kg.html", wait_until="networkidle")
+    page.wait_for_timeout(600)
+    _mouse_drag(page, '[data-add-weight="0"]', "#weightPan")
+    reporter.check_equal(page.locator("#gramStat").inner_text().strip(), "1000 g", "拖1kg砝码进秤盘：右盘读数变为 1000 g")
+    _mouse_drag(page, "#weightPan .weight-chip", "#weightRack")
+    reporter.check_equal(page.locator("#gramStat").inner_text().strip(), "0 g", "从秤盘把砝码拖回砝码架：读数回到 0 g")
+    page.locator('[data-add-weight="1"]').click()
+    page.wait_for_timeout(200)
+    reporter.check_equal(page.locator("#gramStat").inner_text().strip(), "500 g", "点击流程保留：点500g砝码同样上秤")
+    reporter.check(page.locator(".drag-ghost, .drop-ready, .drop-hover").count() == 0, "砝码拖拽后拖影与高亮清理干净")
+
+    page.goto(base + "sujiao/sj-data-collect.html", wait_until="networkidle")
+    page.wait_for_timeout(600)
+    _mouse_drag(page, '[data-record="0"]', '[data-tally-bin="cat"]')
+    reporter.check_equal(page.locator("#stageLabel").inner_text().strip(), "已记录 1 / 10", "拖拽调查卡进统计栏：已记录 1 / 10")
+    page.locator('[data-record="1"]').click()
+    page.wait_for_timeout(150)
+    page.locator('[data-tally-bin="dog"]').click()
+    page.wait_for_timeout(200)
+    reporter.check_equal(page.locator("#stageLabel").inner_text().strip(), "已记录 2 / 10", "点击流程保留：点调查卡再点栏目同样记录")
+    reporter.check(page.locator(".drag-ghost, .drop-ready, .drop-hover").count() == 0, "调查卡拖拽后拖影与高亮清理干净")
+
+    page.goto(base + "sujiao/sj-data-collect-2.html", wait_until="networkidle")
+    page.wait_for_timeout(600)
+    _mouse_drag(page, '[data-record="2"]', '[data-tally-bin="cat"]')
+    reporter.check_equal(page.locator("#stageLabel").inner_text().strip(), "已记录 1 / 10", "《了解你的好朋友》同样支持拖拽调查卡记录")
+
+    page.goto(base + "sujiao/sj-times-meaning-2.html", wait_until="networkidle")
+    page.wait_for_timeout(600)
+    before_times = page.locator("#timesOut").inner_text().strip()
+    _mouse_drag(page, "[data-add-segment]", None, dx=140)
+    after_times = page.locator("#timesOut").inner_text().strip()
+    reporter.check(before_times != after_times and page.locator("#compareTrack .unit-segment").count() > 4, "拖动虚线段向右：倍数条一次延伸多份并同步算式", f"{before_times} -> {after_times}")
+    after_count = page.locator("#compareTrack .unit-segment").count()
+    page.locator("#compareTrack .unit-segment").last.click()
+    page.wait_for_timeout(250)
+    reporter.check_equal(page.locator("#compareTrack .unit-segment").count(), after_count - 1, "点击橙色段减少一份的原有操作保留")
+    reporter.check(page.locator(".drag-ghost, .is-dragging-steps").count() == 0, "倍数条拖动结束后状态清理干净")
+
+    page.goto(base + "sujiao/sj-mixed-ops-2.html", wait_until="networkidle")
+    page.wait_for_timeout(600)
+    _mouse_drag(page, '[data-order-choice="1"]', ".order-step.active")
+    reporter.check("运算级别不对" in page.locator("#stageMessage").inner_text() and page.locator("#stepOut").inner_text().strip() == "未开始", "拖错运算符到步骤槽：给出运算级别提示且不推进")
+    _mouse_drag(page, '[data-order-choice="3"]', ".order-step.active")
+    reporter.check("4×3＝12" in page.locator("#actionText").inner_text() and page.locator("#stepOut").inner_text().strip() == "已完成1步", "把 × 拖到第1步槽：正确推进并显示部分积 4×3＝12")
+    page.locator('[data-order-choice="1"]').click()
+    page.wait_for_timeout(250)
+    reporter.check_equal(page.locator("#stepOut").inner_text().strip(), "已完成2步", "点击运算符的原有操作保留并完成第2步")
+    reporter.check(page.locator(".drag-ghost, .drop-ready, .drop-hover").count() == 0, "运算符拖拽后拖影与高亮清理干净")
+    reporter.check(not H.errors_of(errs_g3), "苏教版三年级上册交互增强无控制台错误", H.errors_of(errs_g3))
+    ctx_g3.close()

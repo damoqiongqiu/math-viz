@@ -270,3 +270,17 @@ button:focus-visible,input:focus-visible{outline:3px solid rgba(57,125,166,.3);o
   .big-digit-strip .big-digit{flex:0 1 46px;min-width:28px}
   .big-digit-strip .digit-cut{flex:0 1 24px;min-width:12px}
 }
+
+/* 交互增强（2026-12-31）：拖拽投放、倍数条拖动与操作反馈，不改变页面文字与顺序 */
+.lab-stage .month-card,.lab-stage .data-card,.lab-stage .weight-chip.direct,.lab-stage .add-segment,.lab-stage .unit-segment.direct{touch-action:none}
+.lab-stage .month-card:active,.lab-stage .month-bin:active,.lab-stage .data-card:active,.lab-stage .tally-bin:active,.lab-stage .weight-chip.direct:active,.lab-stage .unit-segment.direct:active,.lab-stage .add-segment:active{transform:scale(.95)}
+.month-card,.data-card,.weight-chip.direct{cursor:grab}
+.is-dragging{opacity:.3}
+.drag-ghost{position:fixed;left:0;top:0;z-index:9999;margin:0!important;pointer-events:none;opacity:.92;transform-origin:center;box-shadow:0 12px 26px color-mix(in srgb,var(--ink) 26%,transparent)}
+.drop-ready{outline:2px dashed var(--grade);outline-offset:6px;border-radius:14px}
+.drop-hover{outline:3px solid var(--grade);outline-offset:2px;box-shadow:0 0 0 4px color-mix(in srgb,var(--grade) 28%,transparent)}
+html.is-drag-placing,html.is-drag-placing *{cursor:grabbing!important;user-select:none}
+.is-dragging-steps .unit-segment,.is-dragging-steps .add-segment{transition:none}
+@keyframes labSuccessPop{0%{transform:scale(.985)}60%{transform:scale(1.012)}100%{transform:scale(1)}}
+.stage-message.success{animation:labSuccessPop .32s ease}
+@media (prefers-reduced-motion:reduce){.stage-message.success{animation:none}}
