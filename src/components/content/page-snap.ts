@@ -261,6 +261,21 @@ function initPageSnap(modeKey: string): () => void {
           }
         }
       }
+      // 三关屏没有实验台栅格可压：顶部已为固定【返回目录】预留空间，触屏下 44px 按钮会让内容再高几像素，
+      // 这里优先轻缩三关栅格而不是整屏 transform 缩放（后者在 1024×768 触屏上会落到 0.99 的无谓缩放）。
+      if (actual > allotted + 2) {
+        const quizGrid = screen.querySelector<HTMLElement>(".challenge-grid");
+        if (quizGrid) {
+          const qh = quizGrid.getBoundingClientRect().height;
+          const need = actual - allotted;
+          const factor = Math.max(0.86, Math.min(1, (qh - need - 4) / Math.max(1, qh)));
+          if (factor < 0.995) {
+            quizGrid.style.setProperty("zoom", factor.toFixed(3));
+            local.push(quizGrid);
+            actual = screen.getBoundingClientRect().height;
+          }
+        }
+      }
     }
 
     // 拔高专题页：内容偏高时优先略缩实验台/练习区，保留课头与说明文字原始字号

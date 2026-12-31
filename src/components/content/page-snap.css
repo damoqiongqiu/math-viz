@@ -60,12 +60,24 @@ html[data-page-snap="lesson"] .lesson-shell {
   padding-bottom: 0;
 }
 
+/* 【返回目录】固定在视口左上角：整屏滚动到任意一屏都能一键返回目录，不随内容滚走。
+   水平位置与 .lesson-shell 内容左边缘对齐（宽屏居中、窄屏贴 body 内边距 14px）。 */
 html[data-page-snap="lesson"] .lesson-shell > .back-link {
-  position: absolute;
-  top: 12px;
-  left: 0;
-  z-index: 6;
+  position: fixed;
+  top: 8px;
+  left: max(20px, calc((100% - 1120px) / 2));
+  z-index: 40;
   margin: 0;
+  padding: 6px 14px;
+  box-shadow:
+    0 6px 18px color-mix(in srgb, var(--grade) 22%, transparent),
+    0 1px 2px rgba(15, 19, 27, 0.16);
+}
+
+@media (max-width: 780px) {
+  html[data-page-snap="lesson"] .lesson-shell > .back-link {
+    left: 14px;
+  }
 }
 
 html[data-page-snap="lesson"] .snap-screen.lesson-hero {
@@ -74,12 +86,14 @@ html[data-page-snap="lesson"] .snap-screen.lesson-hero {
   padding-bottom: clamp(26px, 4.2vh, 46px);
 }
 
+/* 章节屏顶部至少留出固定返回按钮的高度（按钮底部 44px + 6px 间隙），
+   底部内边距收到 0 以抵消顶部增量，避免挤压内容触发整屏缩放。 */
 html[data-page-snap="lesson"] .snap-screen.lesson-section {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-top: clamp(14px, 2.8vh, 36px);
-  padding-bottom: clamp(14px, 2.8vh, 36px);
+  padding-top: clamp(50px, 5.8vh, 60px);
+  padding-bottom: 0;
 }
 
 html[data-page-snap="lesson"] .section-heading {
@@ -834,4 +848,10 @@ html[data-page-snap="game"] .sokoban-app .board {
     display: inline-flex;
     align-items: center;
   }
+
+  /* 触屏下返回按钮热区 44px：上移到 2px 使底边仍停在 46px，不挤占章节屏顶部预留 */
+  html[data-page-snap="lesson"] .lesson-shell > .back-link {
+    top: 2px;
+  }
+
 }

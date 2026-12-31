@@ -247,6 +247,78 @@ def run(ctx: Any) -> None:
     reporter.check(not H.errors_of(errors), "苏教版目录页无控制台错误", H.errors_of(errors))
     context.close()
 
+    # ---------------- 固定返回目录按钮 ----------------
+    reporter.section("课程页固定【返回目录】：整屏滚动中始终浮动在视口左上角")
+    BACK_PROBE = r"""() => {
+      const back = document.querySelector('.back-link');
+      const b = back.getBoundingClientRect();
+      const el = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+      const hit = el === back || back.contains(el);
+      const screen = Array.from(document.querySelectorAll('.snap-screen')).find(sc => Math.abs(sc.getBoundingClientRect().top) < 8);
+      let overlap = 0;
+      if (screen) {
+        for (const n of screen.querySelectorAll('*')) {
+          if (!(n instanceof HTMLElement)) continue;
+          const hasText = Array.from(n.childNodes).some(x => x.nodeType === 3 && x.textContent.trim().length > 0);
+          if (!hasText) continue;
+          const st = getComputedStyle(n);
+          if (st.display === 'none' || st.visibility === 'hidden') continue;
+          const r = n.getBoundingClientRect();
+          if (Math.min(r.right, b.right) - Math.max(r.left, b.left) > 1 && Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top) > 1) overlap++;
+        }
+      }
+      return { top: Math.round(b.top), left: Math.round(b.left), bottom: Math.round(b.bottom), hit, overlap };
+    }"""
+
+    context = H.new_context(browser, 1440, 900)
+    page = context.new_page()
+    errors = H.attach_error_collectors(page)
+    page.goto(base + "renjiao/percent-2.html", wait_until="networkidle")
+    page.wait_for_timeout(500)
+    reporter.check_equal(
+        page.evaluate("getComputedStyle(document.querySelector('.back-link')).position"),
+        "fixed",
+        "【返回目录】采用 fixed 定位固定在视口",
+    )
+    screen_count = page.locator(".snap-screen").count()
+    reporter.check(screen_count >= 3, "percent-2 具备多个整屏章节", str(screen_count))
+    for idx in range(screen_count):
+        page.evaluate("i => document.querySelectorAll('.snap-screen')[i].scrollIntoView({ block: 'start', behavior: 'instant' })", idx)
+        page.wait_for_timeout(220)
+        pos = page.evaluate(BACK_PROBE)
+        reporter.check(
+            pos["hit"] and 0 <= pos["top"] <= 12 and pos["bottom"] <= 56,
+            f"滚到第 {idx + 1} 屏后返回按钮仍固定在视口左上角且可点击",
+            pos,
+        )
+        reporter.check_equal(pos["overlap"], 0, f"第 {idx + 1} 屏返回按钮不与章节文字重叠")
+    # 滚到中间屏后点击返回按钮，仍能回到独立目录页
+    page.evaluate("() => document.querySelectorAll('.snap-screen')[1].scrollIntoView({ block: 'start', behavior: 'instant' })")
+    page.wait_for_timeout(250)
+    page.locator(".back-link").click()
+    page.wait_for_timeout(550)
+    reporter.check(page.url.endswith("/renjiao/catalog.html"), "滚到中间屏后点击【返回目录】回到独立目录页", page.url)
+    reporter.check(not H.errors_of(errors), "固定返回目录按钮交互无控制台错误", H.errors_of(errors))
+    context.close()
+
+    context = H.new_context(browser, 390, 844, touch=True, mobile=True)
+    page = context.new_page()
+    errors = H.attach_error_collectors(page)
+    page.goto(base + "sujiao/sj-num-100.html", wait_until="networkidle")
+    page.wait_for_timeout(500)
+    reporter.check_equal(
+        page.evaluate("getComputedStyle(document.querySelector('.back-link')).position"),
+        "fixed",
+        "窄屏（390×844 触屏）【返回目录】同样 fixed 定位",
+    )
+    page.evaluate("() => document.querySelectorAll('.snap-screen')[1].scrollIntoView({ block: 'start', behavior: 'instant' })")
+    page.wait_for_timeout(300)
+    pos = page.evaluate(BACK_PROBE)
+    reporter.check(pos["hit"] and 0 <= pos["top"] <= 12, "窄屏滚到第二屏后返回按钮仍在左上角可点击", pos)
+    reporter.check_equal(pos["overlap"], 0, "窄屏第二屏返回按钮不与章节文字重叠")
+    reporter.check(not H.errors_of(errors), "窄屏固定返回按钮无控制台错误", H.errors_of(errors))
+    context.close()
+
     # ---------------- 拔高专题页 ----------------
     reporter.section("拔高专题页：proportional-allocation（标签/滑杆/随机/三题）")
     context = H.new_context(browser, 1440, 900)
