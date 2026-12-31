@@ -313,6 +313,32 @@ def run(ctx: Any) -> None:
     reporter.check(not H.errors_of(errors), "根 catalog.html 默认跳转无控制台错误", H.errors_of(errors))
     context.close()
 
+    # 目录页记住上次滚动位置：滚到中部 → 进入课程 → 返回目录 → 恢复
+    context = H.new_context(browser, 1440, 900)
+    page = context.new_page()
+    errors = H.attach_error_collectors(page)
+    for ed, target_idx in (("renjiao", 35), ("sujiao", 50)):
+        page.goto(base + f"{ed}/catalog.html", wait_until="networkidle")
+        page.wait_for_timeout(500)
+        card = page.locator(".cd-card").nth(target_idx)
+        card.scroll_into_view_if_needed()
+        page.wait_for_timeout(350)
+        saved_y = page.evaluate("Math.round(window.scrollY)")
+        reporter.check(saved_y > 800, f"{ed} 目录页可滚动到中部（滚动记忆测试前置）", str(saved_y))
+        card.click()
+        page.wait_for_timeout(600)
+        reporter.check("/catalog.html" not in page.url and page.url.endswith(".html"), f"{ed} 点击目录卡片进入课程页", page.url)
+        page.locator(".back-link").click()
+        page.wait_for_timeout(650)
+        restored_y = page.evaluate("Math.round(window.scrollY)")
+        reporter.check(abs(restored_y - saved_y) <= 2, f"{ed} 目录页【返回目录】恢复上次滚动位置（{saved_y}px）", f"restored={restored_y}")
+        page.goto(base + f"{ed}/catalog.html?q=" + urllib.parse.quote("百分数"), wait_until="networkidle")
+        page.wait_for_timeout(600)
+        q_y = page.evaluate("Math.round(window.scrollY)")
+        reporter.check(q_y == 0 and page.locator(".cd-search input").input_value() == "百分数", f"{ed} 带 ?q= 从首页搜索进入目录页时不恢复旧滚动位置", f"y={q_y}")
+    reporter.check(not H.errors_of(errors), "目录页滚动记忆交互无控制台错误", H.errors_of(errors))
+    context.close()
+
     # ---------------- 固定返回目录按钮 ----------------
     reporter.section("课程页固定【返回目录】：整屏滚动中始终浮动在视口左上角")
     BACK_PROBE = r"""() => {
