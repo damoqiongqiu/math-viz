@@ -11,21 +11,21 @@ export function run(): void {
     $("clockMarks").innerHTML = Array.from({ length: 60 }, (_, index) => {
       const angle = index * 6;
       const major = index % 5 === 0;
-      return `<line class="analog-tick ${major ? "major" : ""}" x1="160" y1="${major ? 16 : 20}" x2="160" y2="${major ? 30 : 27}" transform="rotate(${angle} 160 160)"></line>`;
+      return `<line class="analog-tick ${major ? "major" : ""}" x1="160" y1="${major ? 16 : 20}" x2="160" y2="${major ? 30 : 27}" transform="rotate(${angle} 160 160)" style="stroke:#3f6074"></line>`;
     }).join("");
     $("clockMinuteNumbers").innerHTML = Array.from({ length: 12 }, (_, index) => {
       const value = (index + 1) * 5;
       const angle = (value * Math.PI) / 30;
       const x = 160 + Math.sin(angle) * 119;
       const y = 160 - Math.cos(angle) * 119;
-      return `<text class="analog-minute-number" x="${x.toFixed(2)}" y="${y.toFixed(2)}">${value}</text>`;
+      return `<text class="analog-minute-number" x="${x.toFixed(2)}" y="${y.toFixed(2)}" style="fill:#77571f">${value}</text>`;
     }).join("");
     $("clockNumbers").innerHTML = Array.from({ length: 12 }, (_, index) => {
       const value = index + 1;
       const angle = (value * Math.PI) / 6;
       const x = 160 + Math.sin(angle) * 95;
       const y = 160 - Math.cos(angle) * 95;
-      return `<text class="analog-number" x="${x.toFixed(2)}" y="${y.toFixed(2)}">${value}</text>`;
+      return `<text class="analog-number" x="${x.toFixed(2)}" y="${y.toFixed(2)}" style="fill:#233b49">${value}</text>`;
     }).join("");
   }
 

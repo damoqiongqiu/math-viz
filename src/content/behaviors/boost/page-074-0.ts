@@ -24,12 +24,12 @@ function drawStrip(N,T){
     h+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(isN?R+4:R)+'" fill="'+col+'" '+(isN?'stroke="#f6b93b" stroke-width="4"':'opacity="0.9"')+'/>';
     h+='<text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" font-family="Consolas,monospace" font-weight="700" font-size="12" fill="#fff">'+realIdx+'</text>';
     const gp=pos(realIdx,T);
-    h+='<text x="'+cx+'" y="'+(cy+R+22)+'" text-anchor="middle" font-family="Consolas,monospace" font-weight="700" font-size="11" fill="'+(isN?'#6a34b0':'#7a6c8c')+'">'+gp+'</text>';
+    h+='<text x="'+cx+'" y="'+(cy+R+22)+'" text-anchor="middle" font-family="Consolas,monospace" font-weight="700" font-size="12" class="pos-label'+(isN?' now':'')+'">'+gp+'</text>';
   }
   if(N>12){
-    h+='<text x="'+pad+'" y="24" font-family="Consolas,monospace" font-size="11" fill="#7a6c8c">…前面还有 '+(N-12)+' 个，规律相同</text>';
+    h+='<text x="'+pad+'" y="24" font-family="Consolas,monospace" font-size="12" class="pos-note">…前面还有 '+(N-12)+' 个，规律相同</text>';
   }
-  h+='<text x="'+(W-pad)+'" y="'+(cy+R+42)+'" text-anchor="end" font-family="Consolas,monospace" font-size="10" fill="#7a6c8c">↑ 数字＝这组里第几个</text>';
+  h+='<text x="'+(W-pad)+'" y="'+(cy+R+42)+'" text-anchor="end" font-family="Consolas,monospace" font-size="11" class="pos-note">↑ 数字＝这组里第几个</text>';
   strip.innerHTML=h;
 }
 function render(){

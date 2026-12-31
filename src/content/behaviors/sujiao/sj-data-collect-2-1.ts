@@ -43,11 +43,11 @@ window.SujiaoLesson?.enableDragPlace?.({ source: "#dataPool", itemSelector: "[da
     const plotH = Math.max(10, baseY - padT);
     const maxVal = Math.max(4, ...counts);
     const line = css("--line") || "rgba(128,128,128,.4)";
-    const ink = css("--ink-soft") || "#8a8f99";
+    const ink = css("--ink") || "#4b5b6b";
     const colors = [css("--accent") || "#d9613b", css("--blue") || "#3f78b5", css("--green") || "#5c9a6a"];
     const stepY = plotH / maxVal;
     ctx.save();
-    ctx.font = "700 11px system-ui, sans-serif";
+    ctx.font = "700 12px system-ui, sans-serif";
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
     ctx.fillStyle = ink;
@@ -93,9 +93,9 @@ window.SujiaoLesson?.enableDragPlace?.({ source: "#dataPool", itemSelector: "[da
         ctx.fill();
       }
       ctx.fillStyle = ink;
-      ctx.font = "700 12px system-ui, sans-serif";
+      ctx.font = "700 13px system-ui, sans-serif";
       ctx.fillText(NAMES[i], cx, baseY + 14);
-      ctx.font = "800 12px system-ui, sans-serif";
+      ctx.font = "800 13px system-ui, sans-serif";
       ctx.fillStyle = colors[i];
       if (counts[i] > 0) ctx.fillText(String(counts[i]), cx, Math.max(11, baseY - h - 4));
     }

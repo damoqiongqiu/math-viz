@@ -20,9 +20,9 @@ function svgAxes(){
   g+='</g>';
   g+=`<line x1="${x0}" y1="${y0}" x2="${xR}" y2="${y0}" stroke="#5b7d7a" stroke-width="2"/>`;
   g+=`<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${yT}" stroke="#5b7d7a" stroke-width="2"/>`;
-  g+=`<text x="${xR}" y="${y0+26}" fill="#597571" font-size="13" font-weight="700" text-anchor="end" font-family="Consolas,monospace">x</text>`;
-  g+=`<text x="${x0-26}" y="${yT+10}" fill="#597571" font-size="13" font-weight="700" font-family="Consolas,monospace">y</text>`;
-  g+=`<text x="${x0-8}" y="${y0+4}" fill="#597571" font-size="11" text-anchor="end" font-family="Consolas,monospace">0</text>`;
+  g+=`<text x="${xR}" y="${y0+26}" class="axis-label" font-size="13" font-weight="700" text-anchor="end" font-family="Consolas,monospace">x</text>`;
+  g+=`<text x="${x0-26}" y="${yT+10}" class="axis-label" font-size="13" font-weight="700" font-family="Consolas,monospace">y</text>`;
+  g+=`<text x="${x0-8}" y="${y0+4}" class="axis-label" font-size="11" text-anchor="end" font-family="Consolas,monospace">0</text>`;
   return g;
 }
 function directCurve(k){

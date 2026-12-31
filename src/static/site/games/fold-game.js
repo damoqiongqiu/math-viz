@@ -92,7 +92,7 @@ function renderNet(){
   const svg=$("net");svg.setAttribute("viewBox",`${minX} ${minY} ${maxX-minX} ${maxY-minY}`);svg.setAttribute("aria-label",`${state.mission.solidName}可选择面的展开图`);
   svg.innerHTML=`<defs><filter id="soft-shadow"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-opacity=".16"/></filter></defs>${renderConnectors(analysis,centers)}${state.mission.faces.map(face=>{
     const center=centers[face.label];
-    return `<g class="${faceClass(face.label,analysis)}" data-label="${face.label}" role="button" tabindex="${state.solved?"-1":"0"}" aria-label="选择${face.label}面"><polygon points="${face.points.map(p=>p.join(",")).join(" ")}"></polygon><text x="${center[0]}" y="${center[1]+2}">${face.label}</text></g>`;
+    return `<g class="${faceClass(face.label,analysis)}" data-label="${face.label}" role="button" tabindex="${state.solved?"-1":"0"}" aria-label="选择${face.label}面"><polygon points="${face.points.map(p=>p.join(",")).join(" ")}"></polygon><text x="${center[0]}" y="${center[1]+2}" style="fill:#1d304b">${face.label}</text></g>`;
   }).join("")}`;
   svg.querySelectorAll(".net-face").forEach(face=>{face.addEventListener("click",()=>toggleFace(face.dataset.label));face.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();toggleFace(face.dataset.label);}});});
 }

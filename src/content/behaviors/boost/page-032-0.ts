@@ -24,17 +24,17 @@ function buildTree(m,n){
   const W=560,rowH=Math.max(28,Math.min(54,300/(m*n))),leaves=m*n;
   const H=Math.max(160,leaves*rowH),xStart=40,xA=210,xLeaf=W-30;
   let edges='',nodes='';
-  nodes+=`<circle class="tnode start" cx="${xStart}" cy="${H/2}" r="15"/><text class="tlabel" x="${xStart}" y="${H/2+4}" text-anchor="middle" fill="#fff">A</text>`;
+  nodes+=`<circle class="tnode start" cx="${xStart}" cy="${H/2}" r="15" style="fill:#33556f;stroke:#2b475e"/><text class="tlabel" x="${xStart}" y="${H/2+4}" text-anchor="middle" style="fill:#ffffff">A</text>`;
   const bandH=H/m,pad=(H-leaves*rowH)/2;
   let leafIdx=0;
   for(let i=0;i<m;i++){
     const yA=bandH*i+bandH/2;
     edges+=`<path class="tedge hot" d="M${xStart+15} ${H/2} C ${(xStart+xA)/2} ${H/2}, ${(xStart+xA)/2} ${yA}, ${xA-13} ${yA}"/>`;
-    nodes+=`<circle class="tnode a" cx="${xA}" cy="${yA}" r="13"/><text class="tlabel" x="${xA}" y="${yA+4}" text-anchor="middle">B${i+1}</text>`;
+    nodes+=`<circle class="tnode a" cx="${xA}" cy="${yA}" r="13"/><text class="tlabel" x="${xA}" y="${yA+4}" text-anchor="middle" style="fill:#2a2620">B${i+1}</text>`;
     for(let j=0;j<n;j++){
       const yL=rowH*leafIdx+rowH/2+pad;
       edges+=`<path class="tedge" d="M${xA+13} ${yA} C ${(xA+xLeaf)/2} ${yA}, ${(xA+xLeaf)/2} ${yL}, ${xLeaf-16} ${yL}"/>`;
-      nodes+=`<circle class="tnode leaf" cx="${xLeaf}" cy="${yL}" r="9"/><text class="tlabel" x="${xLeaf}" y="${yL+3}" text-anchor="middle" font-size="9">${i+1}·${j+1}</text>`;
+      nodes+=`<circle class="tnode leaf" cx="${xLeaf}" cy="${yL}" r="9"/><text class="tlabel" x="${xLeaf}" y="${yL+3}" text-anchor="middle" style="fill:#2a2620;font-size:11px">${i+1}·${j+1}</text>`;
       leafIdx++;
     }
   }

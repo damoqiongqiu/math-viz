@@ -1243,3 +1243,116 @@ def run(ctx: Any) -> None:
     reporter.check(ren_info["objects"] == 4 and ren_info["mass"] == 4 and ren_info["weights"] == 3 and ren_info["real"] == 1 and not ren_info["bad"], "人教版《克和千克》同步修复：物品/砝码插画与真实天平一致，无饭碗/杯子 emoji", str(ren_info))
     reporter.check(not H.errors_of(errs_bal), "真实双盘天平交互无控制台错误", H.errors_of(errs_bal))
     ctx_bal.close()
+
+    # ---------------- 详情页图形标签可读性（深浅主题） ----------------
+    reporter.section("详情页图形标签可读性：SVG 文字不再被深色主题反转成浅字（路径树/图形拼割/周期问题/正反比例/钟面/时秒；奶瓶/米袋插画无微缩文字）")
+    import re as _re
+    ctx_svg = H.new_context(browser, 1440, 900)
+    page_svg = ctx_svg.new_page()
+    errs_svg = H.attach_error_collectors(page_svg)
+
+    def _min_contrast(fill: str, bgs: list[str]) -> float:
+        return min(_contrast_ratio(fill, bg) for bg in bgs)
+
+    def _rgb_tokens(text: str) -> list[str]:
+        return _re.findall(r"rgb\([^)]*\)", text or "")
+
+    def _with_theme(url_path: str, theme: str, js: str, action=None):
+        page_svg.goto(base + url_path, wait_until="networkidle")
+        if theme == "light":
+            page_svg.evaluate("document.documentElement.setAttribute('data-theme','light')")
+        page_svg.wait_for_timeout(450)
+        if action:
+            action()
+            page_svg.wait_for_timeout(450)
+        return page_svg.evaluate(js)
+
+    # 1) 加法原理路径树：A/B/叶子节点文字与节点底色对比
+    def _tree_action():
+        page_svg.locator("button", has_text="路径树").first.click()
+    tree_js = """() => {
+      const svg = document.querySelector('.treebox svg');
+      const texts = [...svg.querySelectorAll('text')];
+      const pick = pred => { const t = texts.find(pred); const c = getComputedStyle(t); const node = t.previousElementSibling; return { fill: c.fill, node: getComputedStyle(node).fill, size: parseFloat(c.fontSize) }; };
+      return { a: pick(t => t.textContent === 'A'), b: pick(t => t.textContent.startsWith('B')), leaf: pick(t => t.textContent.includes('·')) };
+    }"""
+    tree_results = {th: _with_theme("boost/addition-and-multiplication-principles.html", th, tree_js, _tree_action) for th in ("dark", "light")}
+    tree_ok = all(
+        _contrast_ratio(r[k]["fill"], r[k]["node"]) >= 4.5
+        for r in tree_results.values() for k in ("a", "b", "leaf")
+    ) and all(r["leaf"]["size"] >= 11 for r in tree_results.values())
+    reporter.check(tree_ok, "加法原理·路径树：A/B/叶子节点文字深浅主题下对比度 ≥4.5，叶子序号字号 ≥11px", str(tree_results))
+
+    # 2) 图形的组合与分割：说明文字走主题色
+    shape_js = """() => {
+      const t = document.querySelector('.cut-svg .cut-caption');
+      const stage = t.closest('.stage');
+      const c = getComputedStyle(t), s = getComputedStyle(stage);
+      return { fill: c.fill, bg: s.backgroundImage + ' ' + s.backgroundColor };
+    }"""
+    shape_results = {th: _with_theme("boost/shape-composition-and-splitting.html", th, shape_js) for th in ("dark", "light")}
+    shape_ok = all(_min_contrast(r["fill"], _rgb_tokens(r["bg"])) >= 4.5 for r in shape_results.values())
+    reporter.check(shape_ok, "图形的组合与分割：SVG 说明文字在深/浅主题下与舞台底色对比度 ≥4.5", str(shape_results))
+
+    # 3) 周期问题：阶段图序号/高亮序号/说明文字
+    period_js = """() => {
+      const stage = document.querySelector('.stage');
+      const pick = sel => { const t = document.querySelector(sel); const c = getComputedStyle(t); return { fill: c.fill, size: parseFloat(c.fontSize) }; };
+      const s = getComputedStyle(stage);
+      return { bg: s.backgroundImage + ' ' + s.backgroundColor, label: pick('.pos-label:not(.now)'), now: pick('.pos-label.now'), note: pick('.pos-note') };
+    }"""
+    period_results = {th: _with_theme("boost/periodicity-problems.html", th, period_js) for th in ("dark", "light")}
+    period_ok = all(_min_contrast(r[k]["fill"], _rgb_tokens(r["bg"])) >= 4.5 for r in period_results.values() for k in ("label", "now", "note"))
+    reporter.check(period_ok, "周期问题阶段图：组内序号、高亮序号与说明文字深浅主题下对比度 ≥4.5", str(period_results))
+
+    # 4) 正反比例问题：暗色图表卡坐标轴标签
+    prop_js = """() => {
+      const svg = [...document.querySelectorAll('svg')].find(s => s.parentElement && /plot/.test(s.parentElement.className));
+      const labels = [...svg.querySelectorAll('text')].map(t => { const c = getComputedStyle(t); return { text: t.textContent, fill: c.fill, size: parseFloat(c.fontSize) }; });
+      return { labels, bg: getComputedStyle(svg.closest('.stage')).backgroundColor };
+    }"""
+    prop_results = {th: _with_theme("boost/direct-inverse-proportion-problems.html", th, prop_js) for th in ("dark", "light")}
+    prop_ok = all(
+        len(r["labels"]) >= 3 and all(_contrast_ratio(x["fill"], r["bg"]) >= 4.5 for x in r["labels"])
+        for r in prop_results.values()
+    )
+    reporter.check(prop_ok, "正反比例问题：暗色图表卡坐标轴 x/y/0 标签对比度 ≥4.5", str(prop_results))
+
+    # 5) 钟面数字 / 模拟钟刻度（人教 + 苏教）
+    clock_js = """() => { const t = document.querySelector('svg .clock-number'); const c = getComputedStyle(t); return { fill: c.fill, size: parseFloat(c.fontSize) }; }"""
+    clock_results = {th: _with_theme("renjiao/clock.html", th, clock_js) for th in ("dark", "light")}
+    analog_js = """() => {
+      const n = document.querySelector('.analog-number'), m = document.querySelector('.analog-minute-number'), k = document.querySelector('.analog-tick');
+      const cn = getComputedStyle(n), cm = getComputedStyle(m), ck = getComputedStyle(k);
+      return { num: { fill: cn.fill, size: parseFloat(cn.fontSize) }, minute: { fill: cm.fill, size: parseFloat(cm.fontSize) }, tick: ck.stroke };
+    }"""
+    analog_results = {}
+    for path in ("renjiao/time-second.html", "sujiao/sj-time-second.html"):
+        for th in ("dark", "light"):
+            analog_results[f"{path}:{th}"] = _with_theme(path, th, analog_js)
+    clock_ok = all(_contrast_ratio(r["fill"], "rgb(255,250,240)") >= 4.5 for r in clock_results.values()) and all(
+        _contrast_ratio(r["num"]["fill"], "rgb(255,246,229)") >= 4.5
+        and _contrast_ratio(r["minute"]["fill"], "rgb(255,246,229)") >= 4.5
+        and _contrast_ratio(r["tick"], "rgb(255,246,229)") >= 4.5
+        and r["num"]["size"] >= 24 and r["minute"]["size"] >= 12
+        for r in analog_results.values()
+    )
+    reporter.check(clock_ok, "钟面刻度：认识钟表与时分秒模拟钟（人教+苏教）深/浅主题下数字、分钟刻度与刻度线均为深色高对比（≥4.5）", str({"clock": clock_results, "analog": analog_results}))
+
+    # 6) 物品插画内微缩文字：奶瓶去掉 9px「奶」字改为奶滴图形，米袋「米」字放大
+    icon_js = """() => {
+      const icons = [...document.querySelectorAll('#objectList .lesson-object-icon, #massObjects .lesson-object-icon')];
+      const texts = icons.flatMap(s => [...s.querySelectorAll('text')].map(t => ({ text: t.textContent, size: parseFloat(t.getAttribute('font-size') || '0') })));
+      const milk = icons.find(s => s.innerHTML.includes('M18 10h12v6'));
+      return { texts, milkHasText: !!milk && !!milk.querySelector('text'), milkHasDrop: !!milk && milk.innerHTML.includes('#3f78b5') };
+    }"""
+    icon_results = {}
+    for path in ("sujiao/sj-gram-kg.html", "renjiao/gram-kg.html"):
+        icon_results[path] = _with_theme(path, "dark", icon_js)
+    icons_ok = all(
+        not r["milkHasText"] and r["milkHasDrop"] and all(t["text"] != "奶" and t["size"] >= 14 for t in r["texts"])
+        for r in icon_results.values()
+    )
+    reporter.check(icons_ok, "克和千克插画：奶瓶用奶滴图形取代 4.5px 微缩「奶」字，米袋「米」字放大到 ≥14（不再出现看不清的微缩文字）", str(icon_results))
+    reporter.check(not H.errors_of(errs_svg), "图形标签可读性检查过程无控制台错误", H.errors_of(errs_svg))
+    ctx_svg.close()

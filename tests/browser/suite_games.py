@@ -15,6 +15,18 @@ def _new_lines(before: str, after: str) -> list[str]:
     return [line.strip() for line in after.splitlines() if line.strip() and line.strip() not in old]
 
 
+def _contrast_ratio(fg: str, bg: str) -> float:
+    def luminance(color: str) -> float:
+        nums = [float(x) for x in color[color.index("(") + 1:color.index(")")].replace("/", ",").split(",")[:3]]
+        channels = []
+        for value in nums[:3]:
+            v = value / 255
+            channels.append(v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4)
+        return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+    a, b = luminance(fg), luminance(bg)
+    return (max(a, b) + 0.05) / (min(a, b) + 0.05)
+
+
 def _open(ctx: Any, slug: str):
     context = H.new_context(ctx.browser, 1440, 900)
     page = context.new_page()
@@ -253,6 +265,23 @@ def run(ctx: Any) -> None:
     page.locator(".level").nth(1).click()
     page.wait_for_timeout(400)
     reporter.check(bool(_new_lines(before, _body(page))), "切换第 2 种立体后任务更新")
+    def _face_label_style():
+        return page.evaluate("""() => {
+          const t = document.querySelector('svg text');
+          const face = t.previousElementSibling;
+          const cs = getComputedStyle(t), fs = getComputedStyle(face);
+          return { fill: cs.fill, face: fs.fill, size: parseFloat(cs.fontSize) };
+        }""")
+    fold_dark = _face_label_style()
+    page.evaluate("document.documentElement.setAttribute('data-theme', 'light')")
+    page.wait_for_timeout(150)
+    fold_light = _face_label_style()
+    page.evaluate("document.documentElement.setAttribute('data-theme', 'dark')")
+    reporter.check(
+        _contrast_ratio(fold_dark["fill"], fold_dark["face"]) >= 4.5 and _contrast_ratio(fold_light["fill"], fold_light["face"]) >= 4.5 and fold_dark["size"] >= 20,
+        "展开图面标签（甲乙丙丁…）深/浅主题下均为深墨字压在浅色面上（对比度 ≥4.5）",
+        str([fold_dark, fold_light]),
+    )
     _finish(reporter, page, errors, "展开图推演")
     context.close()
 
@@ -301,6 +330,22 @@ def run(ctx: Any) -> None:
     page.locator("#btn-next").click()
     page.wait_for_timeout(400)
     reporter.check(bool(_new_lines(before, _body(page))), "『换一题』更换图形")
+    def _vlabel_style():
+        return page.evaluate("""() => {
+          const t = document.querySelector('svg .v-label');
+          const c = getComputedStyle(t), v = getComputedStyle(t.previousElementSibling);
+          return { fill: c.fill, vertex: v.fill, size: parseFloat(c.fontSize) };
+        }""")
+    euler_dark = _vlabel_style()
+    page.evaluate("document.documentElement.setAttribute('data-theme', 'light')")
+    page.wait_for_timeout(150)
+    euler_light = _vlabel_style()
+    page.evaluate("document.documentElement.setAttribute('data-theme', 'dark')")
+    reporter.check(
+        _contrast_ratio(euler_dark["fill"], euler_dark["vertex"]) >= 4.5 and _contrast_ratio(euler_light["fill"], euler_light["vertex"]) >= 4.5 and euler_dark["size"] >= 14,
+        "一笔画顶点字母（A/B/C/D）深/浅主题下均为深墨字压在浅色圆上（对比度 ≥4.5）",
+        str([euler_dark, euler_light]),
+    )
     _finish(reporter, page, errors, "一笔画")
     context.close()
 
