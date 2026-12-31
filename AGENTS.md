@@ -179,6 +179,7 @@ src/
 
 - 新应用样式在 `src/styles/app.css`；课程共享样式在 `src/components/lesson/*.css`；人教版公共样式在 `src/static/site/assets/*.css`（随站点发布，页面通过 `styleLinks` 引用，注意顺序 `renjiao-lesson.css` 在前）。
 - 首页 `index.html` 已精简为单屏落地页（`CatalogPage` 只渲染 `.catalog-hero`：搜索框 + 其正下方【开始学习】按钮 + 右侧学习入口卡片；旧「按年级找课」`.catalog-workspace`/`.grade-rail`/`.grade-collapse`/`.topic-link` 的 DOM 与全部样式已删除，不要恢复）。【开始学习】是 `<a class="hero-start">`，`href` 为当前版本目录页，输入关键词时带 `?q=<关键词>`；`CourseCatalogPage` 的 `initialQuery()` 读取 `?q=` 预填搜索框。`page-snap.ts` 的 home 分支只挂 `[.catalog-hero]` 并把 `.site-footer` 作为 attached。
+- 数学小史整屏 `.history-section`：数据在 `src/data/math-history.ts`（`ENTRIES` 17 主题、`PAGE_TOPICS` slug 映射 50 页），组件 `MathHistorySection.tsx` + `HistoryArt.tsx`（内联 SVG，仅用 `--paper-light/--ink/--ink-soft/--grade*/--gold/--accent/--forest/--blue` 变量，深色自动适配）+ `MathHistorySection.css`。内容页由 `ContentLessonPage` 的 `withMathHistory()` 在 `<main>` 末注入 `["math-history", {"data-page": slug}, []]`（`ContentNodes` 特判渲染），手写页由 `RenjiaoLessonLayout`/`SujiaoLessonLayout` 的 `pageId` 渲染；无条目返回 null。新增/改文案保持 2 段短句、依据维基百科条目简化改写并保留 `source` 标注；新增页面需同时加 `PAGE_TOPICS` 映射并在 `tests/browser/suite_lessons.py` 抽查。
 - 独立目录页右上角教材版本切换 `.cd-edition-switch` 用固定的高对比黄色配色（底座 `#ffc93c` 渐变 + `2px #c18500` 边框与外发光，未选项深棕字 `#3a2a00`，当前项 `#1c2434` 深色胶囊 + `#ffd75a` 字），不随主题换回低对比的灰/蓝；改色必须保证两项文字在深/浅主题下对比度均 ≥4.5（`suite_lessons.py` 有断言）。
 - 独立目录页 `CourseCatalogPage.css` 的 `.cd-cards` 固定两列 `repeat(2, minmax(0, 1fr))`（`>760px`，宽屏单卡约 584px、页面自然纵向滚动，`≤760px` 在媒体查询里折为单列）；不要再改回 `auto-fill/minmax(248px, 1fr)` 的四列自适应。
 - 课程详情页不再挂载左侧目录侧栏（`CourseSidebar` 及其 CSS 已移除）；课程目录由独立目录页 `renjiao/catalog.html`、`sujiao/catalog.html` 承担（共享组件 `CourseCatalogPage` + `CourseCatalogPage.css`），详情页统一用 `<a class="back-link" href="catalog.html">` 返回目录，并在底部由共享组件 `CoursePager` 提供上一课/下一课/查看完整目录；目录数据只在 `src/data/catalog.json` 与 `src/data/catalog-sujiao.json` 维护。
@@ -246,7 +247,7 @@ src/
 3. **新增手写原生页**：新建 `features/<domain>/`（人教版）或 `features/sujiao/<domain>/`（苏教版）与页面组件，在 `page-manifest.json` 登记条目（不含 `dataModule`），人教版同步更新 `verify_direct_manipulation.mjs` 的 `reactSources` 与测试。
 4. **新增/修改苏教版页面**：只改 `sujiao` 目录下的内容树数据、行为模块、手写特性库、`SujiaoLessonLayout` 样式或 `sujiao-*` 资源；不得引用 `renjiao` 页面、内容、行为、特性或样式，也不得为苏教版新增 `sourceId` 之类的映射字段。
 5. **重命名/改 URL**：按 5.1 一次性更新清单、目录、侧栏、大厅脚本、陪练键、内容树链接、静态资源目录、校验脚本与测试；`verify:pages` 与 `content-pages.test.mjs` 会检查残留。
-6. **页面数量变化**：同步更新 `verify_*` 中的计数、测试断言（354 个 `.tsx`、285/345、312 等）与 README/docs 中的统计。
+6. **页面数量变化**：同步更新 `verify_*` 中的计数、测试断言（356 个 `.tsx`、285/345、312 等）与 README/docs 中的统计。
 
 ### 6.6 共享脚本与图片资源
 
@@ -270,14 +271,14 @@ src/
 
 ### 7.2 数量硬约束（改动时需同步）
 
-- 312 页（renjiao 93 / sujiao 127 / boost 77 / games 11）；285 个内容树模块（renjiao 84 / sujiao 114 / boost 76 / games 11）；345 个行为模块（renjiao 110 / sujiao 148 / boost 77 / games 10）；23 个手写页（renjiao 9 / sujiao 13 / boost 1）；354 个 `.tsx` 组件文件。
+- 312 页（renjiao 93 / sujiao 127 / boost 77 / games 11）；285 个内容树模块（renjiao 84 / sujiao 114 / boost 76 / games 11）；345 个行为模块（renjiao 110 / sujiao 148 / boost 77 / games 10）；23 个手写页（renjiao 9 / sujiao 13 / boost 1）；356 个 `.tsx` 组件文件。
 - 人教版 93 页 × 3 题 = 279 道挑战题；16 组游戏断言；当前 39 条 React 测试。
 - `verify:pages` 期望产物目录 `assets/`、`renjiao/`、`sujiao/`、`boost/`、`games/` 及 312 个 `assets/chunks/*.js`。
 
 ### 7.3 浏览器与 iPad 验收
 
 - 推荐在 `npm run build` 后用无头 Chromium（Playwright）加载 `dist/` 静态服务；至少覆盖视口：`768×1024`、`820×1180`、`1024×768`、`1024×1366`、`1180×820`、`1366×1024`、`1440×900`，外加 `390×844` 手机回归。
-- **端到端浏览器回归套件**：`tests/browser/`（Python Playwright，零新增 npm 依赖；说明见 `tests/browser/README.md`）。运行：`/Users/felix/.workbuddy/binaries/python/envs/default/bin/python3 tests/browser/run_regression.py`（支持 `--list` / `--only pages,home_lab,lessons,games,theme,audits` / `--base-url`）。用例集：`pages`（315 URL 冒烟+死链+标题/主题/三关卡片）、`home_lab`、`lessons`、`games`、`theme`、`audits`（315 页深色对比度 + 6 视口×315 页布局矩阵 + 电视遥控器）。改动样式/主题/交互后至少跑 `pages,theme,audits`，发布前跑全量；最近一次全量：6 组全绿、6,384 条断言通过。
+- **端到端浏览器回归套件**：`tests/browser/`（Python Playwright，零新增 npm 依赖；说明见 `tests/browser/README.md`）。运行：`/Users/felix/.workbuddy/binaries/python/envs/default/bin/python3 tests/browser/run_regression.py`（支持 `--list` / `--only pages,home_lab,lessons,games,theme,audits` / `--base-url`）。用例集：`pages`（315 URL 冒烟+死链+标题/主题/三关卡片）、`home_lab`、`lessons`、`games`、`theme`、`audits`（315 页深色对比度 + 6 视口×315 页布局矩阵 + 电视遥控器）。改动样式/主题/交互后至少跑 `pages,theme,audits`，发布前跑全量；最近一次全量：6 组全绿、6,401 条断言通过。
 - 每页检查：HTTP 200、无 console error / pageerror、页面横向溢出 `documentElement.scrollWidth - innerWidth ≤ 1`、无侧栏按钮遮挡课头/返回链接、无非预期内部滚动容器。
 - 重点页人工截图复核：`index.html`（目录卡片）、`index.html#/lab`、人教版手写页与内容树页各一、拔高大厅与专题、游戏大厅与代表游戏；参考 2026-12-30 的 iPad 审计结论（0 溢出、0 遮挡）。
 
