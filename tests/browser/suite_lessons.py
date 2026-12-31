@@ -189,6 +189,40 @@ def run(ctx: Any) -> None:
     reporter.check_equal(page.locator(".cd-grade").count(), 6, "人教版目录页按 6 个年级分组")
     reporter.check_equal(page.locator(".cd-home").get_attribute("href"), "../index.html", "目录页『返回首页』链接")
     reporter.check_equal(page.locator(".cd-edition-switch a.is-current").inner_text().strip(), "人教版", "版本切换控件高亮当前人教版")
+    SWITCH_STYLE_JS = r"""() => {
+      const parse = s => s.match(/rgba?\(([^)]+)\)/)[1].split(/[,\s/]+/).map(Number);
+      const lum = c => {
+        const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+        return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
+      };
+      const ratio = (a, b) => { const l1 = lum(a), l2 = lum(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); };
+      const nav = document.querySelector('.cd-edition-switch');
+      const navBg = parse(getComputedStyle(nav).backgroundColor);
+      const out = { bg: getComputedStyle(nav).backgroundColor, ratios: {} };
+      for (const a of nav.querySelectorAll('a')) {
+        const cs = getComputedStyle(a);
+        const own = parse(cs.backgroundColor);
+        const bg = own.length === 3 || own[3] > 0.05 ? own : navBg;
+        out.ratios[a.textContent.trim()] = Math.round(ratio(parse(cs.color), bg) * 100) / 100;
+      }
+      return out;
+    }"""
+    dark_switch = page.evaluate(SWITCH_STYLE_JS)
+    reporter.check(
+        "rgba(0, 0, 0, 0)" not in dark_switch["bg"] and all(v >= 4.5 for v in dark_switch["ratios"].values()),
+        "深色下版本切换为实底醒目配色且两项文字对比度 ≥4.5",
+        dark_switch,
+    )
+    page.evaluate("() => { document.documentElement.dataset.theme = 'light'; }")
+    page.wait_for_timeout(200)
+    light_switch = page.evaluate(SWITCH_STYLE_JS)
+    reporter.check(
+        all(v >= 4.5 for v in light_switch["ratios"].values()),
+        "浅色下版本切换两项文字对比度 ≥4.5",
+        light_switch,
+    )
+    page.evaluate("() => { document.documentElement.dataset.theme = 'dark'; }")
+    page.wait_for_timeout(200)
     grid_cols = page.evaluate("getComputedStyle(document.querySelector('.cd-cards')).gridTemplateColumns.split(' ').filter(Boolean).length")
     reporter.check_equal(grid_cols, 2, "桌面目录页卡片网格一行 2 张（>760px）")
     max_per_row = page.evaluate("""() => {

@@ -178,6 +178,7 @@ src/
 ### 5.4 样式与响应式
 
 - 新应用样式在 `src/styles/app.css`；课程共享样式在 `src/components/lesson/*.css`；人教版公共样式在 `src/static/site/assets/*.css`（随站点发布，页面通过 `styleLinks` 引用，注意顺序 `renjiao-lesson.css` 在前）。
+- 独立目录页右上角教材版本切换 `.cd-edition-switch` 用固定的高对比黄色配色（底座 `#ffc93c` 渐变 + `2px #c18500` 边框与外发光，未选项深棕字 `#3a2a00`，当前项 `#1c2434` 深色胶囊 + `#ffd75a` 字），不随主题换回低对比的灰/蓝；改色必须保证两项文字在深/浅主题下对比度均 ≥4.5（`suite_lessons.py` 有断言）。
 - 独立目录页 `CourseCatalogPage.css` 的 `.cd-cards` 固定两列 `repeat(2, minmax(0, 1fr))`（`>760px`，宽屏单卡约 584px、页面自然纵向滚动，`≤760px` 在媒体查询里折为单列）；不要再改回 `auto-fill/minmax(248px, 1fr)` 的四列自适应。
 - 课程详情页不再挂载左侧目录侧栏（`CourseSidebar` 及其 CSS 已移除）；课程目录由独立目录页 `renjiao/catalog.html`、`sujiao/catalog.html` 承担（共享组件 `CourseCatalogPage` + `CourseCatalogPage.css`），详情页统一用 `<a class="back-link" href="catalog.html">` 返回目录，并在底部由共享组件 `CoursePager` 提供上一课/下一课/查看完整目录；目录数据只在 `src/data/catalog.json` 与 `src/data/catalog-sujiao.json` 维护。
 - 课程详情页【返回目录】在整屏滚动下固定浮动于视口左上角：`page-snap.css` 中 `html[data-page-snap="lesson"] .lesson-shell > .back-link` 为 `position: fixed; top: 8px; left: max(20px, calc((100% - 1120px) / 2))`（≤780px 为 14px；`pointer: coarse` 下热区 44px 且 `top: 2px`，底边仍 ≤46px），章节屏 `.snap-screen.lesson-section` 顶部预留 `clamp(50px, 5.8vh, 60px)`、底部 0 以免按钮压住章节标题；该预留不要随意加大——`fitScreen` 在三关屏会优先轻缩 `.challenge-grid`（下限 0.86）而不是整屏 `transform` 缩放，1024×768 触屏页必须保持 `scaled=0`。拔高大厅的 `.back-link` 有意保持随首屏滚走，不要一并改成 fixed。
@@ -275,7 +276,7 @@ src/
 ### 7.3 浏览器与 iPad 验收
 
 - 推荐在 `npm run build` 后用无头 Chromium（Playwright）加载 `dist/` 静态服务；至少覆盖视口：`768×1024`、`820×1180`、`1024×768`、`1024×1366`、`1180×820`、`1366×1024`、`1440×900`，外加 `390×844` 手机回归。
-- **端到端浏览器回归套件**：`tests/browser/`（Python Playwright，零新增 npm 依赖；说明见 `tests/browser/README.md`）。运行：`/Users/felix/.workbuddy/binaries/python/envs/default/bin/python3 tests/browser/run_regression.py`（支持 `--list` / `--only pages,home_lab,lessons,games,theme,audits` / `--base-url`）。用例集：`pages`（315 URL 冒烟+死链+标题/主题/三关卡片）、`home_lab`、`lessons`、`games`、`theme`、`audits`（315 页深色对比度 + 6 视口×315 页布局矩阵 + 电视遥控器）。改动样式/主题/交互后至少跑 `pages,theme,audits`，发布前跑全量；最近一次全量：6 组全绿、6,371 条断言通过。
+- **端到端浏览器回归套件**：`tests/browser/`（Python Playwright，零新增 npm 依赖；说明见 `tests/browser/README.md`）。运行：`/Users/felix/.workbuddy/binaries/python/envs/default/bin/python3 tests/browser/run_regression.py`（支持 `--list` / `--only pages,home_lab,lessons,games,theme,audits` / `--base-url`）。用例集：`pages`（315 URL 冒烟+死链+标题/主题/三关卡片）、`home_lab`、`lessons`、`games`、`theme`、`audits`（315 页深色对比度 + 6 视口×315 页布局矩阵 + 电视遥控器）。改动样式/主题/交互后至少跑 `pages,theme,audits`，发布前跑全量；最近一次全量：6 组全绿、6,373 条断言通过。
 - 每页检查：HTTP 200、无 console error / pageerror、页面横向溢出 `documentElement.scrollWidth - innerWidth ≤ 1`、无侧栏按钮遮挡课头/返回链接、无非预期内部滚动容器。
 - 重点页人工截图复核：`index.html`（目录卡片）、`index.html#/lab`、人教版手写页与内容树页各一、拔高大厅与专题、游戏大厅与代表游戏；参考 2026-12-30 的 iPad 审计结论（0 溢出、0 遮挡）。
 
