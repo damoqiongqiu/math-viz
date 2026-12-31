@@ -623,6 +623,43 @@ def run(ctx: Any) -> None:
     reporter.check_equal(page.locator(".history-title").first.inner_text().strip(), "数字 0 是谁想出来的？", "手写页 sj-num-1to5 同样挂载小史（0 的来历）")
     reporter.check_equal(page.locator(".history-section.snap-screen").count(), 2, "手写页小史 2 屏都进入整屏吸附")
     reporter.check(page.locator(".history-section img.history-photo").count() == 2 and "公有领域" in (page.locator(".history-credit").first.inner_text() or ""), "手写页小史同样渲染历史图片与许可署名")
+    page.goto(base + "sujiao/sj-gram-kg.html", wait_until="networkidle")
+    page.wait_for_timeout(550)
+    reporter.check_equal(page.locator(".history-title").first.inner_text().strip(), "称大象的故事：曹冲称象", "曹冲称象小史标题保持不变")
+    kg_hist = page.evaluate("""() => {
+      const sec = document.querySelector('.history-section');
+      const img = sec ? sec.querySelector('img.history-photo') : null;
+      return {
+        src: img ? img.getAttribute('src') : '',
+        alt: img ? img.getAttribute('alt') : '',
+        loaded: !!img && img.complete && img.naturalWidth > 0,
+        credit: sec ? (sec.querySelector('.history-credit')?.innerText || '') : '',
+        caption: sec ? (sec.querySelector('figcaption')?.innerText || '') : '',
+      };
+    }""")
+    reporter.check(
+        kg_hist["src"] == "../assets/history/measurement.jpg" and kg_hist["loaded"] and "亚洲象" in kg_hist["alt"] and "Basile Morin" in kg_hist["credit"] and "曹冲" in kg_hist["caption"] and "大象" in kg_hist["caption"],
+        "图文相符：曹冲称象配图换成水中亚洲象（不再用 19 世纪黄铜天平），alt/署名/图注与图片一致",
+        str(kg_hist),
+    )
+    page.goto(base + "sujiao/sj-position.html", wait_until="networkidle")
+    page.wait_for_timeout(550)
+    pos_hist = page.evaluate("""() => {
+      const secs = [...document.querySelectorAll('.history-section')];
+      return secs.map(sec => {
+        const img = sec.querySelector('img.history-photo');
+        return { title: sec.querySelector('.history-title')?.innerText.trim(), src: img?.getAttribute('src'), alt: img?.getAttribute('alt'), loaded: !!img && img.complete && img.naturalWidth > 0, credit: sec.querySelector('.history-credit')?.innerText || '', caption: sec.querySelector('figcaption')?.innerText || '' };
+      });
+    }""")
+    reporter.check(
+        len(pos_hist) == 2 and pos_hist[1]["title"] == "没有坐标时，人们怎样辨认方向？" and pos_hist[1]["src"] == "../assets/history/coordinates-2.jpg" and pos_hist[1]["loaded"] and "司南" in pos_hist[1]["alt"] and "Relammik" in pos_hist[1]["credit"] and "司南" in pos_hist[1]["caption"],
+        "图文相符：辨认方向配图换成司南模型（不再用现代指南针），alt/署名/图注与图片一致",
+        str(pos_hist[1] if len(pos_hist) > 1 else pos_hist),
+    )
+    page.goto(base + "sujiao/sj-frac-intro.html", wait_until="networkidle")
+    page.wait_for_timeout(550)
+    frac_first = page.evaluate("""() => { const sec = document.querySelector('.history-section'); return { caption: sec ? sec.querySelector('figcaption')?.innerText.trim() : '', alt: sec ? sec.querySelector('img.history-photo')?.getAttribute('alt') : '' }; }""")
+    reporter.check("莱因德纸草书" in frac_first["caption"] and "圆" not in frac_first["caption"], "图文相符：分数第一屏图注改为描述《莱因德纸草书》，不再描述图中不存在的等分圆", str(frac_first))
     page.goto(base + "renjiao/dec-mul.html", wait_until="networkidle")
     page.wait_for_timeout(550)
     reporter.check_equal(page.locator(".history-title").count(), 1, "小数乘法页新增单屏小史（小数来历）")
