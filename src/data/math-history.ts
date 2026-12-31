@@ -4,7 +4,7 @@
  * 键为页面 slug（输出文件名去掉 .html），同一主题可映射多个页面（人教/苏教、不同册次）。
  */
 
-export type HistoryArtKind =
+export type HistoryTopic =
   | "parentheses"
   | "zero"
   | "place-value"
@@ -23,17 +23,29 @@ export type HistoryArtKind =
   | "triangle"
   | "probability";
 
+export interface MathHistoryImage {
+  readonly src: string;
+  readonly alt: string;
+  readonly credit: string;
+}
+
 export interface MathHistoryEntry {
-  readonly key: HistoryArtKind;
+  readonly key: HistoryTopic;
+  readonly image: MathHistoryImage;
   readonly title: string;
   readonly paragraphs: readonly string[];
   readonly caption: string;
   readonly source: string;
 }
 
-const ENTRIES: Record<HistoryArtKind, MathHistoryEntry> = {
+const ENTRIES: Record<HistoryTopic, MathHistoryEntry> = {
   parentheses: {
     key: "parentheses",
+    image: {
+      src: "../assets/history/parentheses.jpg",
+      alt: "尼科洛·塔尔塔利亚肖像版画",
+      credit: "图：尼科洛·塔尔塔利亚肖像版画，荷兰国立博物馆（Rijksmuseum）藏，CC0"
+    },
     title: "圆括号是怎么来的？",
     paragraphs: [
       "四百多年前，人们写算式时常常分不清先算哪一步。1544 年，德国数学家施蒂费尔在手写笔记里用（ ）把先算的部分括起来；1556 年，意大利数学家塔尔塔利亚在书里也用了圆括号。",
@@ -44,6 +56,11 @@ const ENTRIES: Record<HistoryArtKind, MathHistoryEntry> = {
   },
   zero: {
     key: "zero",
+    image: {
+      src: "../assets/history/zero.jpg",
+      alt: "巴赫沙利手稿残页",
+      credit: "图：巴赫沙利手稿（Bakhshali manuscript），公有领域"
+    },
     title: "数字 0 是谁想出来的？",
     paragraphs: [
       "很久以前，人们计数时只用 1、2、3……，遇到“一个也没有”就空着不写。大约 7 世纪，印度数学家婆罗摩笈多把“空位”当作一个真正的数，写进了计算规则。",
@@ -54,6 +71,11 @@ const ENTRIES: Record<HistoryArtKind, MathHistoryEntry> = {
   },
   "place-value": {
     key: "place-value",
+    image: {
+      src: "../assets/history/place-value.jpg",
+      alt: "古代算板与算筹示意图",
+      credit: "图：《精术算学图会》（1795）中的算板图，公有领域"
+    },
     title: "数字站在不同位置，大小就不一样",
     paragraphs: [
       "古印度人发明了 0～9 十个数字：同一个数字写在不同的位置，表示的大小就不同，这就是“位值制”。大约 7 世纪，这套数字传到阿拉伯地区，又在 12 世纪前后传到欧洲。",
@@ -64,6 +86,11 @@ const ENTRIES: Record<HistoryArtKind, MathHistoryEntry> = {
   },
   negative: {
     key: "negative",
+    image: {
+      src: "../assets/history/negative.jpg",
+      alt: "《九章算术细草图说》书影",
+      credit: "图：清代《九章算术细草图说》书影，公有领域"
+    },
     title: "古人怎样记下“相反”的量？",
     paragraphs: [
       "两千多年前，中国古人用红、黑两种算筹表示相反意义的量，还在《九章算术》里写下了正负数加减的法则。",
@@ -74,6 +101,11 @@ const ENTRIES: Record<HistoryArtKind, MathHistoryEntry> = {
   },
   fraction: {
     key: "fraction",
+    image: {
+      src: "../assets/history/fraction.jpg",
+      alt: "莱因德纸草书局部",
+      credit: "图：古埃及《莱因德纸草书》局部，公有领域"
+    },
     title: "分数最早是怎么写出来的？",
     paragraphs: [
       "四千多年前，古埃及人已经会用分数分面包、量粮食，不过他们大多只使用分子是 1 的“单位分数”。在中国，《九章算术》里很早就有了分数加减乘除的完整方法。",
@@ -84,6 +116,11 @@ const ENTRIES: Record<HistoryArtKind, MathHistoryEntry> = {
   },
   equation: {
     key: "equation",
+    image: {
+      src: "../assets/history/equation.jpg",
+      alt: "阿尔·花拉子米纪念碑雕像",
+      credit: "图：马德里大学城的阿尔·花拉子米纪念碑，Zarateman 摄，CC0"
+    },
     title: "“未知数”是怎样被写出来的？",
     paragraphs: [
       "三千多年前，古埃及纸草书里就有一道求“堆”的题，相当于今天的解方程，不过当时不用字母 x，而用文字来代表未知数。",
@@ -94,6 +131,11 @@ const ENTRIES: Record<HistoryArtKind, MathHistoryEntry> = {
   },
   circle: {
     key: "circle",
+    image: {
+      src: "../assets/history/circle.jpg",
+      alt: "阿基米德肖像画",
+      credit: "图：多梅尼科·费蒂《阿基米德》（约 1620），公有领域"
+    },
     title: "圆周率 π 的千年探索",
     paragraphs: [
       "两千多年前，古希腊数学家阿基米德用圆内接和外切的多边形逼近圆，算出圆周率在 3.10 和 3.14 之间。",
@@ -104,6 +146,11 @@ const ENTRIES: Record<HistoryArtKind, MathHistoryEntry> = {
   },
   area: {
     key: "area",
+    image: {
+      src: "../assets/history/area.jpg",
+      alt: "刘徽画像",
+      credit: "图：刘徽画像（MacTutor 数学史档案），CC BY-SA 4.0"
+    },
     title: "面积公式是从哪里来的？",
     paragraphs: [
       "古埃及的尼罗河每年涨水，冲毁农田的地界。人们为了重新量地，总结出计算长方形、三角形等图形面积的方法，几何学就这样慢慢发展起来。",
@@ -114,6 +161,11 @@ const ENTRIES: Record<HistoryArtKind, MathHistoryEntry> = {
   },
   time: {
     key: "time",
+    image: {
+      src: "../assets/history/time.jpg",
+      alt: "古埃及日晷",
+      credit: "图：古埃及日晷（约公元前 1500 年，巴塞尔大学藏），公有领域"
+    },
     title: "为什么 1 小时有 60 分钟？",
     paragraphs: [
       "四千多年前，古巴比伦人使用六十进制计数。他们观察天空和月亮，把圆分成 360 份，也把 1 小时分成 60 分、1 分分成 60 秒。",
@@ -124,6 +176,11 @@ const ENTRIES: Record<HistoryArtKind, MathHistoryEntry> = {
   },
   chicken: {
     key: "chicken",
+    image: {
+      src: "../assets/history/chicken.jpg",
+      alt: "《孙子算经》清代刻本",
+      credit: "图：清代刻本《孙子算经》书页，公有领域"
+    },
     title: "“鸡兔同笼”是哪本书里的名题？",
     paragraphs: [
       "1500 多年前，中国古代数学书《孙子算经》里提出了著名的“鸡兔同笼”问题：“今有雉兔同笼，上有三十五头，下有九十四足……”",
@@ -134,6 +191,11 @@ const ENTRIES: Record<HistoryArtKind, MathHistoryEntry> = {
   },
   chart: {
     key: "chart",
+    image: {
+      src: "../assets/history/chart.jpg",
+      alt: "普莱费尔绘制的饼图",
+      credit: "图：威廉·普莱费尔《统计简报》中的饼图（1801），公有领域"
+    },
     title: "统计图是谁发明的？",
     paragraphs: [
       "两百多年前，苏格兰人威廉·普莱费尔为了让枯燥的数字更容易看懂，开始用图形来展示数据。1786 年，他画出条形图和折线图；1801 年，又画出了饼图（扇形图）。",
@@ -144,6 +206,11 @@ const ENTRIES: Record<HistoryArtKind, MathHistoryEntry> = {
   },
   tangram: {
     key: "tangram",
+    image: {
+      src: "../assets/history/tangram.jpg",
+      alt: "木制七巧板",
+      credit: "图：木制七巧板，Nevit Dilmen 摄，CC BY-SA 3.0"
+    },
     title: "七巧板是怎样“拼”出来的？",
     paragraphs: [
       "七巧板起源于中国古代的“燕几图”——宋代人用七张不同大小的长方形小桌，拼成各种图案来布置宴席。",
@@ -154,6 +221,11 @@ const ENTRIES: Record<HistoryArtKind, MathHistoryEntry> = {
   },
   binary: {
     key: "binary",
+    image: {
+      src: "../assets/history/binary.jpg",
+      alt: "莱布尼茨肖像画",
+      credit: "图：克里斯托夫·伯恩哈德·弗兰克《莱布尼茨肖像》（约 1695），公有领域"
+    },
     title: "只用 0 和 1 的计数法",
     paragraphs: [
       "17 世纪末到 18 世纪初，德国数学家莱布尼茨研究并推广了二进制。他发现，只用 0 和 1，按“满二进一”的规则，也能表示任何数。",
@@ -164,6 +236,11 @@ const ENTRIES: Record<HistoryArtKind, MathHistoryEntry> = {
   },
   golden: {
     key: "golden",
+    image: {
+      src: "../assets/history/golden.jpg",
+      alt: "雅典帕特农神庙",
+      credit: "图：希腊雅典帕特农神庙，Steve Swayne 摄，CC BY 2.0"
+    },
     title: "0.618 的黄金比是怎么被发现的？",
     paragraphs: [
       "两千多年前，古希腊数学家欧几里得在《几何原本》里写下了“中外比”的作法：把一条线段分成两段，让长段与全段的比等于短段与长段的比。",
@@ -174,6 +251,11 @@ const ENTRIES: Record<HistoryArtKind, MathHistoryEntry> = {
   },
   measurement: {
     key: "measurement",
+    image: {
+      src: "../assets/history/measurement.jpg",
+      alt: "老式天平与砝码",
+      credit: "图：19 世纪黄铜天平与砝码，Poussin jean 摄，CC BY-SA 3.0"
+    },
     title: "称大象的故事：曹冲称象",
     paragraphs: [
       "《三国志》记载，曹操想知道一头大象有多重，却没有那么大的秤。年幼的曹冲说：把大象赶到船上，记下船身下沉的位置；再往船上装石头，装到同样的位置，石头的重量就是大象的重量。",
@@ -184,6 +266,11 @@ const ENTRIES: Record<HistoryArtKind, MathHistoryEntry> = {
   },
   triangle: {
     key: "triangle",
+    image: {
+      src: "../assets/history/triangle.jpg",
+      alt: "欧几里得肖像画",
+      credit: "图：何塞佩·德·里贝拉《欧几里得》（约 1630），公有领域"
+    },
     title: "三角形内角和为什么是 180°？",
     paragraphs: [
       "两千多年前，古希腊数学家就开始研究三角形的角。把三角形纸片的三个角撕下来拼在一起，正好能拼成一个平角，也就是 180°。",
@@ -194,6 +281,11 @@ const ENTRIES: Record<HistoryArtKind, MathHistoryEntry> = {
   },
   probability: {
     key: "probability",
+    image: {
+      src: "../assets/history/probability.jpg",
+      alt: "布莱兹·帕斯卡肖像画",
+      credit: "图：凡尔赛宫藏帕斯卡肖像（约 1690），公有领域"
+    },
     title: "概率是从赌桌问题开始的",
     paragraphs: [
       "17 世纪，法国数学家帕斯卡和费马在通信中讨论了一个赌博问题：两个玩家先到一定分数时，怎样公平分配赌注？在解决这个问题的过程中，他们为“可能性”建立了计算方法。",
@@ -204,9 +296,9 @@ const ENTRIES: Record<HistoryArtKind, MathHistoryEntry> = {
   }
 };
 
-const PAGE_TOPICS: Record<string, HistoryArtKind> = {};
+const PAGE_TOPICS: Record<string, HistoryTopic> = {};
 
-const assign = (kind: HistoryArtKind, slugs: readonly string[]) => {
+const assign = (kind: HistoryTopic, slugs: readonly string[]) => {
   for (const slug of slugs) PAGE_TOPICS[slug] = kind;
 };
 

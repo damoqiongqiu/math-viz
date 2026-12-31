@@ -135,7 +135,7 @@ dist/                     生产构建结果，不提交到 Git
   - 推箱子关卡条在游戏页恢复为可换行胶囊按钮（12 关、最多 12 颗星完整可见），`≤600px` 棋盘按卡片实际内宽 `calc((100vw - 80px - (var(--cols)-1)*2px)/var(--cols))` 计算格子宽度并居中；拔高专题的手写装饰批注 `.scribble` 在 `≤1200px` 收起。
 - 标题与间距使用 `clamp()`，网格使用 `minmax(0, 1fr)` 与 `min-width: 0`，图表和 ICE3 画布容器监听自身尺寸重绘。
 - 课程页第一屏描述 `.lesson-lead` 用 `white-space: pre-line` 渲染 `\n` 换行：内容树页 lead 文本与手写页 `lead` 字符串都按短句分行（2–5 行），避免长句堆叠；描述内容需与该页主题和数学规则一致（如混合运算固定三行规则，不能漏掉有括号的情形）。
-- 数学小史整屏：`src/data/math-history.ts` 维护 17 个主题 / 50 个页面 slug 映射，`MathHistorySection.tsx`（含 `HistoryArt.tsx` 本地内联 SVG）在课程页末尾渲染 `.history-section`（2 段维基百科简化改写短故事 + 插图 + 资料来源）；内容树页经 `ContentLessonPage.withMathHistory()` 注入 `math-history` 占位节点，手写页经两套课程骨架的 `pageId` 挂载；该 section 直接参与现有整屏吸附体系，无条目的页面不渲染。
+- 数学小史整屏：`src/data/math-history.ts` 维护 17 个主题 / 50 个页面 slug 映射，`MathHistorySection.tsx` 在课程页末尾渲染 `.history-section`（2 段维基百科简化改写短故事 + 本地化的维基共享资源历史图片 `assets/history/<key>.jpg` + 图注/许可署名 + 资料来源）；内容树页经 `ContentLessonPage.withMathHistory()` 注入 `math-history` 占位节点，手写页经两套课程骨架的 `pageId` 挂载；该 section 直接参与现有整屏吸附体系，无条目的页面不渲染。
 - 首页为单屏落地页：`CatalogPage` 只保留 `.catalog-hero`（搜索框 + 正下方 `<a class="hero-start">`【开始学习】+ 右侧学习入口卡片），不再渲染旧目录工作区；按钮默认指向当前版本 `catalog.html`，输入关键词后带 `?q=` 跳转，目录页 `CourseCatalogPage` 的 `initialQuery()` 读取后预填搜索框；`page-snap.ts` 的 home 模式仅把 `.catalog-hero` 作为单屏并将 `.site-footer` 作为 attached，桌面/平板 `page-snap-strict` 一屏内展示，手机 `page-snap-soft` 自然滚动。
 - 宽内容只在自身容器内滚动或裁切，不给整页添加 `overflow-x: hidden` 来掩盖溢出；`.multiplication-workbench`、`.big-digit-strip`、`percent-grid` 等模型改为容器内自适应宽度。
 - ICE3 引擎会把 scene / overlay 两层 canvas 绝对定位铺满宿主容器（由容器自身监听 `ResizeObserver` 调 `engine.resize()`），舞台保持明确最小高度，避免 canvas 的固有宽高比在窄屏或单栏布局中反向撑高容器。
@@ -206,7 +206,7 @@ dist/                     生产构建结果，不提交到 Git
 
 - `scripts/lib/page-source.mjs` 的 `readPageSource()`、`renderPageHtml()` 会从内容树还原 HTML、从行为模块还原原始内联脚本，因此 `verify_renjiao_refactor.mjs` 仍对全部 94 个人教版页面校验 279 道题的答案顺序与 `requiredTopics`，`verify_direct_manipulation.mjs` 仍对 94 个人教版页面校验操作标记与交互契约，`tests/games/` 的 16 组断言仍读取页面真实脚本源码。
 - `tests/lessons/content-pages.test.mjs` 守卫工程完整性：312 页全部登记在 `page-manifest.json` 且无迁移期字段（`headHtml`、`contentModule`、`migration`）、285 个结构化数据模块（含苏教版 114 个）、345 个行为模块（含苏教版 148 个）、23 个手写页面（含苏教版 13 个）、不再存在 `LegacyPage`、`dangerouslySetInnerHTML`、`bodyHtml` 字段，并校验图标与样式无外部网络引用；另有专项测试断言苏教版内容、行为、样式、特性库与共享脚本不引用任何人教版资源。
-- 全部 356 个 `.tsx` 组件文件头部都必须有中文注释块（说明主要功能或学习内容），内容树页面的注释由 `scripts/build-content-pages.mjs` 按“区域 · 课名 / 学习内容 / 页面章节 / 组件职责”生成，并由同一测试守卫。
+- 全部 355 个 `.tsx` 组件文件头部都必须有中文注释块（说明主要功能或学习内容），内容树页面的注释由 `scripts/build-content-pages.mjs` 按“区域 · 课名 / 学习内容 / 页面章节 / 组件职责”生成，并由同一测试守卫。
 - 页面清单 `src/generated/page-manifest.json` 只包含 `id`、`kind`、`sourcePath`、`outputPath`、`title`、`description`、`componentModule` 与可选的 `dataModule`；`npm run verify:pages` 同时核对组件、数据模块与 312 个按页代码块。
 - 文档只保留 `README.md`、`AGENTS.md`、`src/content/AGENTS.md` 与本架构文档；旧版 HTML 迁移脚本、历史审计与旧设计文档已清理。
 
