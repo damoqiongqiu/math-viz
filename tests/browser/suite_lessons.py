@@ -189,6 +189,19 @@ def run(ctx: Any) -> None:
     reporter.check_equal(page.locator(".cd-grade").count(), 6, "人教版目录页按 6 个年级分组")
     reporter.check_equal(page.locator(".cd-home").get_attribute("href"), "../index.html", "目录页『返回首页』链接")
     reporter.check_equal(page.locator(".cd-edition-switch a.is-current").inner_text().strip(), "人教版", "版本切换控件高亮当前人教版")
+    grid_cols = page.evaluate("getComputedStyle(document.querySelector('.cd-cards')).gridTemplateColumns.split(' ').filter(Boolean).length")
+    reporter.check_equal(grid_cols, 2, "桌面目录页卡片网格一行 2 张（>760px）")
+    max_per_row = page.evaluate("""() => {
+      const tops = new Map();
+      for (const c of document.querySelectorAll('.cd-cards .cd-card')) {
+        const r = c.getBoundingClientRect();
+        if (r.width < 2) continue;
+        const key = Math.round(r.top);
+        tops.set(key, (tops.get(key) || 0) + 1);
+      }
+      return Math.max(0, ...tops.values());
+    }""")
+    reporter.check_equal(max_per_row, 2, "目录页所有册次的卡片行最多并排 2 张")
     page.locator(".cd-search input").fill("百分数")
     page.wait_for_timeout(350)
     reporter.check_equal(page.locator(".cd-card").count(), 2, "目录页搜索『百分数』命中 2 个知识点")
@@ -317,6 +330,10 @@ def run(ctx: Any) -> None:
     reporter.check(pos["hit"] and 0 <= pos["top"] <= 12, "窄屏滚到第二屏后返回按钮仍在左上角可点击", pos)
     reporter.check_equal(pos["overlap"], 0, "窄屏第二屏返回按钮不与章节文字重叠")
     reporter.check(not H.errors_of(errors), "窄屏固定返回按钮无控制台错误", H.errors_of(errors))
+    page.goto(base + "sujiao/catalog.html", wait_until="networkidle")
+    page.wait_for_timeout(450)
+    mobile_cols = page.evaluate("getComputedStyle(document.querySelector('.cd-cards')).gridTemplateColumns.split(' ').filter(Boolean).length")
+    reporter.check_equal(mobile_cols, 1, "手机（390×844）目录页卡片网格保持单列")
     context.close()
 
     # ---------------- 拔高专题页 ----------------
