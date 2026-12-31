@@ -45,6 +45,12 @@ for (const directory of requiredDirectories) {
 }
 
 const attributePattern = /(?:src|href)\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s"'=<>`]+))/gi;
+// 首页允许引入的外部统计脚本（仅 GTM 容器脚本）；其余绝对地址仍视为破坏 GitHub Pages 子路径。
+const allowedExternalPattern = /^https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-[A-Z0-9]+$/;
+
+function isAllowedExternal(reference) {
+  return allowedExternalPattern.test(reference);
+}
 
 async function verifyReferences(html, documentPath, { requireMinimum = 0, allowPageLinks = true } = {}) {
   let referenceCount = 0;
@@ -53,6 +59,7 @@ async function verifyReferences(html, documentPath, { requireMinimum = 0, allowP
   for (const match of html.matchAll(attributePattern)) {
     const reference = (match[1] ?? match[2] ?? match[3] ?? "").replaceAll("&amp;", "&");
     if (!reference || /^(?:#|data:|mailto:|tel:|javascript:)/i.test(reference)) continue;
+    if (isAllowedExternal(reference)) continue;
     referenceCount += 1;
 
     if (/^(?:[a-z][a-z\d+.-]*:)?\/\//i.test(reference) || reference.startsWith("/")) {

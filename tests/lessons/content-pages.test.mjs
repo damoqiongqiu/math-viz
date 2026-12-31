@@ -216,11 +216,15 @@ test("图标与样式只使用 npm 模块本地打包，不引用网络 CDN 或�
   })(path.join(projectRoot, "src"));
 
   let iconImports = 0;
+  // 唯一允许的外部地址：首页的 Google Tag Manager 统计脚本（仅 index.html）。
+  const analyticsTagPattern = /https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-[A-Z0-9]+/g;
   for (const file of sourceFiles) {
     const source = fs.readFileSync(file, "utf8").replaceAll("http://www.w3.org/2000/svg", "");
     const relative = path.relative(projectRoot, file);
-    assert.ok(!/https?:\/\//i.test(source), `${relative} 引用了网络地址，图标/样式必须走 npm 本地模块`);
-    assert.ok(!/(?:@import\s+url\(\s*["']?\/\/|fonts\.googleapis|cdnjs|unpkg\.com|jsdelivr\.net|use\.fontawesome)/i.test(source), `${relative} 引用了远程字体/CDN`);
+    const checkedSource =
+      relative === "src/index.html" ? source.replace(analyticsTagPattern, "") : source;
+    assert.ok(!/https?:\/\//i.test(checkedSource), `${relative} 引用了网络地址，图标/样式必须走 npm 本地模块`);
+    assert.ok(!/(?:@import\s+url\(\s*["']?\/\/|fonts\.googleapis|cdnjs|unpkg\.com|jsdelivr\.net|use\.fontawesome)/i.test(checkedSource), `${relative} 引用了远程字体/CDN`);
     if (source.includes('from "@ant-design/icons"')) iconImports += 1;
   }
   assert.ok(iconImports >= 6, "首页/页头/实验台/侧栏/三关等组件应统一从 @ant-design/icons 引入图标");
