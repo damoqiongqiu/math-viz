@@ -63,7 +63,7 @@
 
 - **独立课程目录页与底部导航**：课程目录已从详情页侧栏抽成独立页面——共享组件 `CourseCatalogPage` 渲染 `renjiao/catalog.html`（94 个知识点）与 `sujiao/catalog.html`（128 个知识点），支持按年级筛选、搜索（含首页 `?q=` 带入的初始关键词）、继续上次学习、版本切换与返回首页（右上角版本切换为高对比黄色底座 + 深色当前项，避免选错教材版本，浅/深主题均满足 WCAG 对比度）。详情页（人教/苏教 222 页，含手写页与内容树页）不再挂载侧栏或悬浮目录按钮，正文居中显示；底部由共享组件 `CoursePager` 提供「上一课 / 查看完整目录 / 下一课」。两套课程骨架（`LessonLayout.tsx` / `SujiaoLessonLayout.tsx`）与两套静态资源（`renjiao-*` / `sujiao-*`）彼此独立，目录数据只维护 `src/data/catalog.json` 与 `src/data/catalog-sujiao.json`。
 - **实验台骨架**：手写实验页复用 `LabWorkbench` / `LabControls` / `LabStage` / `StatStrip` / `OptionButtons` / `ControlAction`；仅和差问题 `SumDifferenceLab` 因主题化布局保留自定义结构。
-- **三关一屏一卡**：全部 222 个课程页的三关区（尾章 `section.lesson-section` 内的 3 张 `.challenge-card`）由 `page-snap.ts` 的 `splitQuizSection()` 在挂载时拆成 3 个 `.quiz-screen` 整屏，每屏只显示 1 张题卡：首屏保留原 `.section-heading`，后两屏使用 `aria-hidden` 的克隆标题保持视觉锚点，`.score-bar` 移入末屏；每屏网格带 `.challenge-grid-single` 与 `quiz-step-1/2/3`（还原 ② ③ 关卡色与序号：浅色走 `--green`/`--accent`，深色在 `course-dark.css` 覆盖为 `#2f523c`/`#662914` 保持达标对比度），单卡最大宽度 880px 并放大题干/输入框字号。知识卡片区（17 页的 `.knowledge-card` 三卡同屏）保持原样不拆。桌面与 1024 触屏为 3 个独立整屏吸附（`scaled=0`），手机/窄屏每屏 `min-height:100svh` 自然滚动。
+- **三关一屏一卡**：全部 222 个课程页的三关区（尾章 `section.lesson-section` 内的 3 张 `.challenge-card`）由 `page-snap.ts` 的 `splitQuizSection()` 在挂载时拆成 3 个 `.quiz-screen` 整屏，每屏只显示 1 张题卡：首屏保留原 `.section-heading`，后两屏使用 `aria-hidden` 的克隆标题，三屏章节编号按原编号拆成 `3-1 / 3-2 / 3-3`（原 02 则 2-1/2-2/2-3，徽标自适应宽度）；`.score-bar` 移入末屏；每屏网格带 `.challenge-grid-single` 与 `quiz-step-1/2/3`（还原 ② ③ 关卡色与序号：浅色走 `--green`/`--accent`，深色在 `course-dark.css` 覆盖为 `#2f523c`/`#662914` 保持达标对比度）；题卡、标题与得分条宽度 100%，与 01/02 章节实验台同宽（不再单独收窄到 880px），题干/输入框字号放大；题卡内的 `.mini-*` 模型小图限制 `max-width: min(100%, 320px)` 居中，避免随宽卡片等比变高。知识卡片区（17 页的 `.knowledge-card` 三卡同屏）保持原样不拆。桌面与 1024 触屏为 3 个独立整屏吸附（`scaled=0`），手机/窄屏每屏 `min-height:100svh` 自然滚动。
 - **第一屏描述多行短句**：全部 222 个课程页第一屏 `.lesson-lead` 统一用 `\n` 分行（CSS `white-space: pre-line`），每条描述拆成 2–5 行短句，避免小朋友面对一长串句子；内容树页在 lead 字符串里写 `\n`，手写页用 JSX 表达式字符串。同时集中校正了串题/不完整描述：混合运算/四则运算页按「1、有括号时，先算括号里的内容；2、没有括号时，先算乘法、除法，再算加法、减法；3、只有同一级运算时，从左往右依次计算。」三行呈现；三角形页补齐按角分类与内角和 180°；`sj-date-calendar`、`sj-dec-div`、`sj-cuboid`/`-3`/`-4`、`sj-shapes-2-2`/`-3`、`sj-pattern-2`、`sj-big-number-2`/`-3`、`sj-num-10000-3`、`sj-prep-count-2`、`sj-classify-3`、`sj-proportion-2`、`sj-ratio-2`、`sj-motion-3`、`sj-optimize`、`sj-four-operations`/`-2`/`-4`、`sj-percent-2-2` 等原复用模板而跑题的描述已改成与该页主题一致。
 - **数学小史整屏**：50 个课程页（17 个主题：圆括号、0、位值制、负数、分数、方程、圆周率、面积、时间与六十进制、鸡兔同笼、统计图、七巧板、二进制、黄金比、曹冲称象、三角形内角和、概率）在末尾增补一屏 `.history-section`「数学小史」：内容树页由 `ContentLessonPage` 的 `withMathHistory()` 向 `<main>` 末尾注入节点（`ContentNodes` 识别 `math-history` 标签渲染），手写页由 `RenjiaoLessonLayout`/`SujiaoLessonLayout` 的 `pageId` 自动挂载；数据与映射在 `src/data/math-history.ts`，每主题 2 段面向小学生的短故事（依据维基百科相关条目简化改写）+ 本地内联 SVG 插图（`HistoryArt.tsx`，不引用外部图片）与资料来源小字；无条目的页面不渲染。
 - **其他共享件**：`QuizDeck`（三关答题器）、`QuizVisual`（竖式、数位表、百数表、小棒、五格阵、十格阵、凑十圆点等小图）、`RangeControl`（滑杆）。
@@ -487,7 +487,7 @@ npm run build && npm run verify:pages
   | `games` | 游戏大厅筛选与 10 个游戏逐一交互（猜数字、凑 24 点、方块计数、逻辑推理、数独、KenKen、展开图推演、推箱子、一笔画、找规律） |
   | `theme` | 课程页默认 dark、首页开关后新开/已开课程页同步、分包 JS 阻断时首屏内联脚本着色、312 页 HTML 均含引导脚本与 theme-color |
   | `audits` | 315 页深色 WCAG 文本对比度（0 处不达标）；6 视口（360×800/390×844/430×932/820×1180/1024×768/1440×900）× 315 页布局矩阵（横向溢出/左右越界/文字裁切 0，窄屏不缩放，1024 仅少量拔高页、1440 ≤2 页）；电视遥控器 TV 模式交互 |
-- 最近一次全量结果：**6 组用例集全部通过，共 6,887 条断言通过、0 条失败**（约 4.5 分钟）。
+- 最近一次全量结果：**6 组用例集全部通过，共 7,335 条断言通过、0 条失败**（约 4.5 分钟）。
 
 ---
 
