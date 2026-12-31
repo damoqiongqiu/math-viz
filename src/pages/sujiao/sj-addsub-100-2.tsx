@@ -15,7 +15,7 @@ export default function SujiaoSimpleQuantityRelationLesson() {
       grade="g1"
       kicker="一年级下册 · 简单的数量关系（一）"
       title="简单的数量关系：求和、求剩余、比多少"
-      lead="求和就是把两部分合起来，求剩余就是从总数里拿走一部分，比多少就是先把同样多的部分对齐，再比多出的部分。"
+      lead={"求和就是把两部分合起来；\n求剩余就是从总数里拿走一部分；\n比多少就是先把同样多的部分对齐，\n再比多出的部分。"}
       stamp={
         <>
           求和合起

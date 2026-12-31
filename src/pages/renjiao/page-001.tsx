@@ -19,7 +19,7 @@ export default function AddSubWithinOneHundredPartOneLesson() {
           个位找个位，<em>十位找十位</em>
         </>
       }
-      lead="没有进位和退位时，十位积木只和十位积木计算，个位圆点只和个位圆点计算，最后把两部分合起来。"
+      lead={"没有进位和退位时：\n十位积木只和十位积木计算，\n个位圆点只和个位圆点计算，\n最后把两部分合起来。"}
       stamp={
         <>
           相同数位

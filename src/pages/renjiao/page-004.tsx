@@ -19,7 +19,7 @@ export default function NumbersElevenToTwentyLesson() {
           满十根，<em>捆一捆</em>
         </>
       }
-      lead="十根散小棒捆成一捆，就是“一个十”。十几，不是一长串零散的数，而是一个十和几个一。"
+      lead={"十根散小棒捆成一捆，\n就是“一个十”。\n十几不是一个十的长串零散数，\n而是一个十和几个一。"}
       stamp={
         <>
           十位在左

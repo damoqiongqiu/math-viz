@@ -15,7 +15,7 @@ export default function SujiaoBorrowSubtractionLesson() {
       grade="g1"
       kicker="一年级下册 · 进位加法和退位减法"
       title="退位减法：先从 10 里减，再合并剩下"
-      lead="十几减 9、十几减 7、十几减 8：个位不够减，就把十几拆成 10 和几，先用 10 减，再把零散的几加回来。"
+      lead={"十几减 9、十几减 8、十几减 7：\n个位不够减，就把十几拆成 10 和几。\n先用 10 减，再把零散的几加回来。"}
       stamp={
         <>
           先算十减

@@ -19,7 +19,7 @@ export default function SujiaoNumbersTwentyToNinetyNineLesson() {
           先数几个十，<em>再数几个一</em>
         </>
       }
-      lead="几十几可以拆成成捆的小棒和零散的小棒；放进百数表后，向右走一格加 1，向下走一格加 10。"
+      lead={"几十几可以拆成成捆的小棒和零散的小棒。\n放进百数表后，\n向右走一格加 1，向下走一格加 10。"}
       stamp={
         <>
           十位看捆

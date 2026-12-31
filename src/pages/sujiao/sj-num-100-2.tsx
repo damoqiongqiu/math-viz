@@ -15,7 +15,7 @@ export default function SujiaoHowBigIsFiftyLesson() {
       grade="g1"
       kicker="一年级下册 · ☆ 50有多大"
       title="50 有多大：抓一把，数一数，比一比"
-      lead="抓一把小棒先估一估，再十根一捆数清楚；50 就是 5 个十，在百数表里它站在第 5 行的末尾。"
+      lead={"抓一把小棒先估一估，\n再十根一捆数清楚。\n50 就是 5 个十，\n在百数表里它站在第 5 行的末尾。"}
       stamp={
         <>
           先估一估

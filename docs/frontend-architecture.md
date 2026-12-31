@@ -134,6 +134,7 @@ dist/                     生产构建结果，不提交到 Git
   - `pointer: coarse`：课程页与拔高页主要按钮、返回链接、`range` 统一 44px 触控热区，非 range 输入框字号 16px；
   - 推箱子关卡条在游戏页恢复为可换行胶囊按钮（12 关、最多 12 颗星完整可见），`≤600px` 棋盘按卡片实际内宽 `calc((100vw - 80px - (var(--cols)-1)*2px)/var(--cols))` 计算格子宽度并居中；拔高专题的手写装饰批注 `.scribble` 在 `≤1200px` 收起。
 - 标题与间距使用 `clamp()`，网格使用 `minmax(0, 1fr)` 与 `min-width: 0`，图表和 ICE3 画布容器监听自身尺寸重绘。
+- 课程页第一屏描述 `.lesson-lead` 用 `white-space: pre-line` 渲染 `\n` 换行：内容树页 lead 文本与手写页 `lead` 字符串都按短句分行（2–5 行），避免长句堆叠；描述内容需与该页主题和数学规则一致（如混合运算固定三行规则，不能漏掉有括号的情形）。
 - 首页为单屏落地页：`CatalogPage` 只保留 `.catalog-hero`（搜索框 + 正下方 `<a class="hero-start">`【开始学习】+ 右侧学习入口卡片），不再渲染旧目录工作区；按钮默认指向当前版本 `catalog.html`，输入关键词后带 `?q=` 跳转，目录页 `CourseCatalogPage` 的 `initialQuery()` 读取后预填搜索框；`page-snap.ts` 的 home 模式仅把 `.catalog-hero` 作为单屏并将 `.site-footer` 作为 attached，桌面/平板 `page-snap-strict` 一屏内展示，手机 `page-snap-soft` 自然滚动。
 - 宽内容只在自身容器内滚动或裁切，不给整页添加 `overflow-x: hidden` 来掩盖溢出；`.multiplication-workbench`、`.big-digit-strip`、`percent-grid` 等模型改为容器内自适应宽度。
 - ICE3 引擎会把 scene / overlay 两层 canvas 绝对定位铺满宿主容器（由容器自身监听 `ResizeObserver` 调 `engine.resize()`），舞台保持明确最小高度，避免 canvas 的固有宽高比在窄屏或单栏布局中反向撑高容器。

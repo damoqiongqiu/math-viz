@@ -15,7 +15,7 @@ export default function SujiaoMakeTenGameLesson() {
       grade="g1"
       kicker="一年级上册 · ☆ 好玩的“抢10”"
       title="玩“抢10”：怎样凑出 10"
-      lead="在“抢 10”游戏里练习凑十：大数还差几到 10，就从小数里分出几，先凑满一个十，再加剩下的数。"
+      lead={"在“抢 10”游戏里练习凑十：\n大数还差几到 10，就从小数里分出几，\n先凑满一个十，再加剩下的数。"}
       stamp={
         <>
           看大数

@@ -32,6 +32,8 @@ SMOKE_JS = r"""() => {
     backHub: [...document.querySelectorAll('a[href]')].some(a => /(^|\/)hub\.html$/.test(a.getAttribute('href') || '')),
     backCatalog: [...document.querySelectorAll('a[href]')].some(a => a.getAttribute('href') === 'catalog.html'),
     pager: document.querySelectorAll('.lesson-pager').length,
+    leadLines: (() => { const el = document.querySelector('.lesson-lead'); return el ? el.innerText.split('\n').map(s => s.trim()).filter(Boolean).length : 0; })(),
+    leadWhiteSpace: (() => { const el = document.querySelector('.lesson-lead'); return el ? getComputedStyle(el).whiteSpace : null; })(),
     version: badge ? badge.textContent.trim() : null,
   };
 }"""
@@ -120,6 +122,8 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
                 check(info["snap"] == "lesson", uid, f"data-page-snap={info['snap']}")
                 check(info["backCatalog"], uid, "详情页缺少 href=catalog.html 的【返回目录】链接")
                 check(info["pager"] == 1, uid, f"底部上一课/下一课导航数量应为 1，实际 {info['pager']}")
+                check(info["leadLines"] >= 2, uid, f"第一屏描述应分多行，实际 {info['leadLines']} 行")
+                check(info["leadWhiteSpace"] == "pre-line", uid, f"第一屏描述 white-space 应为 pre-line，实际 {info['leadWhiteSpace']}")
             elif kind == "boost":
                 stats["boost"] += 1
                 check(info["pageId"] == item["id"], uid, f"data-page-id={info['pageId']}")

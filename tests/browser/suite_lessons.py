@@ -473,6 +473,45 @@ def run(ctx: Any) -> None:
     reporter.check(not H.errors_of(errors), "手写页三关拆屏与知识卡片页无控制台错误", H.errors_of(errors))
     context.close()
 
+    # ---------------- 第一屏描述：多行短句 + 规则修正 ----------------
+    reporter.section("第一屏描述：长句拆成多行短句，修正不完整的运算规则与串题描述")
+    ctx_lead = H.new_context(browser, 1440, 900)
+    page = ctx_lead.new_page()
+    errs_lead = H.attach_error_collectors(page)
+
+    def lead_lines(path: str) -> list[str]:
+        page.goto(base + path, wait_until="networkidle")
+        page.wait_for_timeout(550)
+        return page.evaluate("() => { const el = document.querySelector('.lesson-lead'); return el ? el.innerText.split('\\n').map(s => s.trim()).filter(Boolean) : []; }")
+
+    RULES = [
+        "1、有括号时，先算括号里的内容；",
+        "2、没有括号时，先算乘法、除法，再算加法、减法；",
+        "3、只有同一级运算时，从左往右依次计算。",
+    ]
+    for path in ("renjiao/mixed-ops-2.html", "sujiao/sj-mixed-ops-2.html", "sujiao/sj-mixed-ops-2-2.html"):
+        lines = lead_lines(path)
+        reporter.check_equal(lines, RULES, f"{path} 三行运算顺序规则完整准确（含括号规则）")
+    page.goto(base + "sujiao/sj-mixed-ops-2.html", wait_until="networkidle")
+    page.wait_for_timeout(500)
+    ws = page.evaluate("getComputedStyle(document.querySelector('.lesson-lead')).whiteSpace")
+    reporter.check_equal(ws, "pre-line", "第一屏描述 white-space:pre-line 让换行生效")
+
+    lines = lead_lines("renjiao/four-operations.html")
+    reporter.check(lines[:3] == RULES and len(lines) == 4, "四则运算页同样采用三行规则 + 每算一步说明", str(lines))
+    lines = lead_lines("sujiao/sj-triangle.html")
+    reporter.check(len(lines) == 3 and "按角分" in lines[0] and "按边分" in lines[1] and "180°" in lines[2], "三角形页描述补齐按角分类与内角和 180°", str(lines))
+    lines = lead_lines("sujiao/sj-date-calendar.html")
+    reporter.check(len(lines) >= 3 and any("24" in l for l in lines) and not any("31天" in l or "31 天" in l for l in lines), "一天的时间页描述改为 24 时记时法（不再写年月日）", str(lines))
+    lines = lead_lines("sujiao/sj-dec-div.html")
+    reporter.check(len(lines) >= 2 and any("小数除以整数" in l for l in lines) and any("小数点" in l for l in lines), "小数除以整数页描述不再写除数是小数", str(lines))
+    lines = lead_lines("sujiao/sj-cuboid-3.html")
+    reporter.check(len(lines) >= 3 and any("涂上颜色" in l for l in lines) and any("小正方体" in l for l in lines), "表面涂色的正方体页描述不再复述普通长方体体积", str(lines))
+    lines = lead_lines("renjiao/percent-1.html")
+    reporter.check(len(lines) >= 3 and page.evaluate("getComputedStyle(document.querySelector('.lesson-lead')).whiteSpace") == "pre-line", "手写页第一屏描述同样分多行（React 字符串换行）", str(lines))
+    reporter.check(not H.errors_of(errs_lead), "第一屏描述检查过程无控制台错误", H.errors_of(errs_lead))
+    ctx_lead.close()
+
     # ---------------- 拔高专题页 ----------------
     reporter.section("拔高专题页：proportional-allocation（标签/滑杆/随机/三题）")
     context = H.new_context(browser, 1440, 900)
