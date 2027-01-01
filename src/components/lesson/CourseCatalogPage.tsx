@@ -204,9 +204,6 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
                 <span>{items[0]?.desc ?? ""}</span>
               </a>
             )}
-            <a className="cd-other cd-map-shortcut" href="mindmap.html">
-              知识点思维导图（{bookCount} 册）→
-            </a>
             <a className="cd-other cd-exam-shortcut" href="exam.html">
               {hasUnitPapers ? `单元测试 ${unitPaperCount} 套 · 期中期末 ${examPaperCount} 套 →` : `期中 / 期末检测卷（${examPaperCount} 套）→`}
             </a>
@@ -329,7 +326,16 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
                   <header className="cd-grade-head">
                     <span className="cd-grade-no">{String(themeIndex).padStart(2, "0")}</span>
                     <h2>{grade}</h2>
-                    <span className="cd-grade-count">{gradeItems.length} 个知识点</span>
+                    <div className="cd-grade-tools">
+                      <a
+                        className="cd-grade-map"
+                        href={`mindmap.html?book=${mindMapBookKey(themeIndex - 1, "上册")}`}
+                        aria-label={`查看${grade}知识点思维导图`}
+                      >
+                        {grade}思维导图 →
+                      </a>
+                      <span className="cd-grade-count">{gradeItems.length} 个知识点</span>
+                    </div>
                   </header>
                   {VOLUMES.map(volume => {
                     const volumeItems = gradeItems.filter(item => item.volume === volume);
@@ -340,13 +346,6 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
                           {grade}
                           {volume}
                           <small>{volumeItems.length} 课</small>
-                          <a
-                            className="cd-volume-map"
-                            href={`mindmap.html?book=${mindMapBookKey(GRADES.indexOf(grade), volume)}`}
-                            aria-label={`查看${grade}${volume}知识点思维导图`}
-                          >
-                            本册思维导图
-                          </a>
                         </h3>
                         <div className="cd-cards">
                           {volumeItems.map(item => {

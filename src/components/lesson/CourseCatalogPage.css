@@ -275,11 +275,6 @@ body {
   outline-offset: 2px;
 }
 
-.cd-map-shortcut {
-  border-color: var(--cd-blue);
-  background: var(--cd-blue-soft);
-}
-
 .cd-toolbar {
   position: sticky;
   top: 60px;
@@ -381,7 +376,8 @@ html[data-theme="dark"] .cd-grade-chips button.active {
 .cd-grade-head {
   display: flex;
   align-items: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
   margin-bottom: 12px;
   padding-bottom: 10px;
   border-bottom: 2px dashed var(--cd-line);
@@ -404,11 +400,52 @@ html[data-theme="dark"] .cd-grade-chips button.active {
   font-size: clamp(1.25rem, 2.4vw, 1.625rem);
 }
 
-.cd-grade-count {
+.cd-grade-tools {
   margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 12px;
+}
+
+.cd-grade-map {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--cd-blue);
+  border-radius: 999px;
+  background: var(--cd-blue-soft);
+  color: var(--cd-blue);
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.16s ease;
+}
+
+.cd-grade-map:hover {
+  background: var(--cd-surface);
+  transform: translateY(-1px);
+}
+
+.cd-grade-map:active {
+  transform: translateY(0);
+}
+
+.cd-grade-map:focus-visible {
+  outline: 3px solid var(--cd-blue);
+  outline-offset: 2px;
+}
+
+.cd-grade-count {
   color: var(--cd-soft);
   font-size: 0.875rem;
   font-weight: 800;
+  white-space: nowrap;
 }
 
 .cd-volume + .cd-volume {
@@ -804,33 +841,10 @@ html[data-theme="dark"] .cd-exams-more {
   transform: translateY(-1px);
 }
 
-/* 本册思维导图入口（目录页每册标题右侧） */
-.cd-volume-map {
-  margin-left: auto;
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  padding: 4px 12px;
-  border: 1.5px solid var(--cd-line-strong);
-  border-radius: 999px;
-  background: var(--cd-surface);
-  color: var(--cd-blue);
-  font-size: 0.8rem;
-  font-weight: 800;
-  text-decoration: none;
-  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
-}
-
-.cd-volume-map:hover {
-  border-color: var(--cd-blue);
-  background: var(--cd-blue-soft);
-  transform: translateY(-1px);
-}
-
 @media (max-width: 760px) {
-  .cd-volume-map {
-    min-height: 44px;
+  .cd-grade-map {
+    min-height: 40px;
     padding: 6px 12px;
+    font-size: 0.8rem;
   }
 }
