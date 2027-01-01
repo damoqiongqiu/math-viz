@@ -1,0 +1,8 @@
+/**
+ * 北师大版 · 倍数与因数
+ * 学习内容：倍数与因数（五年级上册）——如果 a×b＝c（a、b、c 都是非零自然数），那么 a、b 是 c 的因数，c 是 a、b 的倍数。2 的倍数个位是 0、2、4、6、8；5 的倍数个位是 0 或 5；3 的倍数各位数字之和是 3 的倍数。
+ * 组件职责：由 createPilotLessonPage 生成互动课程页外壳，渲染互动实验、三关挑战与单元综合练习。
+ */
+import { createPilotLessonPage } from "../../components/lesson/PilotLessonPage";
+
+export default createPilotLessonPage("beishida/bsd5-factors");
