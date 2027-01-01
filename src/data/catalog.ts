@@ -3,6 +3,7 @@ import rawSujiaoCatalog from "./catalog-sujiao.json";
 import rawBeijingCatalog from "./catalog-beijing.json";
 import rawShanghaiCatalog from "./catalog-shanghai.json";
 import rawBeishidaCatalog from "./catalog-beishida.json";
+import rawQingdaoCatalog from "./catalog-qingdao.json";
 
 export interface CatalogItem {
   readonly id: string;
@@ -17,7 +18,7 @@ export interface CatalogItem {
 }
 
 export type Grade = "一年级" | "二年级" | "三年级" | "四年级" | "五年级" | "六年级";
-export type Edition = "renjiao" | "sujiao" | "beijing" | "shanghai" | "beishida";
+export type Edition = "renjiao" | "sujiao" | "beijing" | "shanghai" | "beishida" | "qingdao";
 
 export interface GradeTheme {
   number: string;
@@ -58,7 +59,8 @@ export const EDITIONS: readonly EditionMeta[] = [
   { id: "sujiao", label: "苏教版", hash: "#/sujiao", featuredId: "sj-frac-intro", stageLabel: "1–6 年级" },
   { id: "beijing", label: "北京版", hash: "#/beijing", featuredId: "bj-prep-count", stageLabel: "1–6 年级" },
   { id: "shanghai", label: "沪教版", hash: "#/shanghai", featuredId: "sh-prep", stageLabel: "1–5 年级（五四制）" },
-  { id: "beishida", label: "北师大版", hash: "#/beishida", featuredId: "bsd1-prep-count", stageLabel: "1–6 年级" }
+  { id: "beishida", label: "北师大版", hash: "#/beishida", featuredId: "bsd1-prep-count", stageLabel: "1–6 年级" },
+  { id: "qingdao", label: "青岛版", hash: "#/qingdao", featuredId: "qd1-kindergarten", stageLabel: "1–6 年级" }
 ];
 
 /** 人教版 94 个知识点（默认教材版本，目录 renjiao/）。 */
@@ -76,11 +78,15 @@ export const shanghaiCatalog = rawShanghaiCatalog as CatalogItem[];
 /** 北师大版（2024 新教材）1–6 年级 12 册 110 个知识点。 */
 export const beishidaCatalog = rawBeishidaCatalog as CatalogItem[];
 
+/** 青岛版（六三制，2024 新教材）1–6 年级 12 册 111 个知识点。 */
+export const qingdaoCatalog = rawQingdaoCatalog as CatalogItem[];
+
 export function editionFromRoute(route: string): Edition {
   if (route === "/sujiao") return "sujiao";
   if (route === "/beijing") return "beijing";
   if (route === "/shanghai") return "shanghai";
   if (route === "/beishida") return "beishida";
+  if (route === "/qingdao") return "qingdao";
   return "renjiao";
 }
 
@@ -93,6 +99,7 @@ export function getCatalog(edition: Edition): readonly CatalogItem[] {
   if (edition === "beijing") return beijingCatalog;
   if (edition === "shanghai") return shanghaiCatalog;
   if (edition === "beishida") return beishidaCatalog;
+  if (edition === "qingdao") return qingdaoCatalog;
   return catalog;
 }
 

@@ -12,7 +12,8 @@ const catalogs = [
   ["sujiao", JSON.parse(fs.readFileSync(path.join(root, "src/data/catalog-sujiao.json"), "utf8"))],
   ["beijing", JSON.parse(fs.readFileSync(path.join(root, "src/data/catalog-beijing.json"), "utf8"))],
   ["shanghai", JSON.parse(fs.readFileSync(path.join(root, "src/data/catalog-shanghai.json"), "utf8"))],
-  ["beishida", JSON.parse(fs.readFileSync(path.join(root, "src/data/catalog-beishida.json"), "utf8"))]
+  ["beishida", JSON.parse(fs.readFileSync(path.join(root, "src/data/catalog-beishida.json"), "utf8"))],
+  ["qingdao", JSON.parse(fs.readFileSync(path.join(root, "src/data/catalog-qingdao.json"), "utf8"))]
 ];
 const expectedKeys = catalogs.flatMap(([edition, list]) => list.map(item => `${edition}/${item.id}`));
 
@@ -28,10 +29,10 @@ function questionText(question) {
   ].join(" ");
 }
 
-test("514 个课程详情页全部有综合练习：3 屏 × 6 题、题干不重复、答案与解析齐全", () => {
+test("625 个课程详情页全部有综合练习：3 屏 × 6 题、题干不重复、答案与解析齐全", () => {
   const keys = listPracticeKeys();
-  assert.equal(expectedKeys.length, 514);
-  assert.deepEqual([...keys].sort(), [...expectedKeys].sort(), "练习配方必须恰好覆盖人教 94 + 苏教 128 + 北京版 110 + 沪教版 72 + 北师大版 110 全部单元");
+  assert.equal(expectedKeys.length, 625);
+  assert.deepEqual([...keys].sort(), [...expectedKeys].sort(), "练习配方必须恰好覆盖人教 94 + 苏教 128 + 北京版 110 + 沪教版 72 + 北师大版 110 + 青岛版 111 全部单元");
   let totalQuestions = 0;
   for (const key of expectedKeys) {
     assert.ok(PRACTICE_SPECS[key]?.length > 0, `${key} 缺少练习配方`);
@@ -66,7 +67,7 @@ test("514 个课程详情页全部有综合练习：3 屏 × 6 题、题干不�
     assert.equal(count, 18, `${key} 应共 18 题`);
     totalQuestions += count;
   }
-  assert.equal(totalQuestions, 514 * 18);
+  assert.equal(totalQuestions, 625 * 18);
 });
 
 test("综合练习答案判定：数值、分数、小数、负数与选择题", () => {
@@ -119,7 +120,10 @@ test("练习内容与单元主题对齐（抽样检查关键词与数量结构�
     ["beishida/bsd3x-perimeter", text => /[周长面积边长]/.test(text)],
     ["beishida/bsd4x-fraction-intro", text => text.includes("/")],
     ["beishida/bsd5x-fraction-mul", text => text.includes("/")],
-    ["beishida/bsd6-circle", text => /[圆周长面积半径直径π]/.test(text)]
+    ["beishida/bsd6-circle", text => /[圆周长面积半径直径π]/.test(text)],
+    ["qingdao/qd2-mult-intro", text => /[×乘几个几倍]/.test(text)],
+    ["qingdao/qd3x-perimeter", text => /[周长面积边长]/.test(text)],
+    ["qingdao/qd6-circle", text => /[圆周长面积半径直径π]/.test(text)]
   ];
   for (const [key, predicate] of checks) {
     const practice = getUnitPractice(key);
