@@ -222,8 +222,8 @@ test("图标与样式只使用 npm 模块本地打包，不引用网络 CDN 或�
   })(path.join(projectRoot, "src"));
 
   let iconImports = 0;
-  // 唯一允许的外部地址：首页的 Google Tag Manager 统计脚本（仅 index.html）。
-  const analyticsTagPattern = /https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-[A-Z0-9]+/g;
+  // 唯一允许的外部地址：GA4 gtag.js（src/index.html 通过 HtmlWebpackPlugin 参数注入测量 ID，生成页由 webpack PageManifestPlugin 注入同一 ID）。
+  const analyticsTagPattern = /https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=(?:G-[A-Z0-9]+|<%= htmlWebpackPlugin\.options\.gaMeasurementId %>)/g;
   for (const file of sourceFiles) {
     const source = fs.readFileSync(file, "utf8").replaceAll("http://www.w3.org/2000/svg", "");
     const relative = path.relative(projectRoot, file);
@@ -234,6 +234,11 @@ test("图标与样式只使用 npm 模块本地打包，不引用网络 CDN 或�
     if (source.includes('from "@ant-design/icons"')) iconImports += 1;
   }
   assert.ok(iconImports >= 6, "首页/页头/实验台/侧栏/三关等组件应统一从 @ant-design/icons 引入图标");
+  const indexHtml = fs.readFileSync(path.join(projectRoot, "src/index.html"), "utf8");
+  const webpackSource = fs.readFileSync(path.join(projectRoot, "webpack.config.cjs"), "utf8");
+  assert.ok(indexHtml.includes("googletagmanager.com/gtag/js?id=") && indexHtml.includes("gaMeasurementId"), "首页应通过 HtmlWebpackPlugin 注入 GA4 gtag.js 测量 ID");
+  assert.ok(webpackSource.includes('G-JKXQ80HN01') && webpackSource.includes("gtag/js?id=") && webpackSource.includes("analyticsHeadHtml"), "webpack 应为全部生成页注入 GA4 gtag.js");
+  assert.ok(!indexHtml.includes("GTM-NFJ6X8L2"), "不应再引用 404 的旧 GTM 容器");
 });
 
 test("课程目录抽成独立目录页，详情页不再挂载侧栏并统一返回 catalog.html", () => {

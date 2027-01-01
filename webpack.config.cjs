@@ -11,6 +11,13 @@ const root = __dirname;
 // 所有页面（首页 + 308 个课程页）首屏绘制前共用的主题引导脚本：默认 dark，读取首页开关写入的偏好。
 const themeBootScript = fs.readFileSync(path.resolve(root, "src/theme-boot.js"), "utf8").trim();
 
+// Google Analytics 4（gs 标签）：全站统一测量 ID；首页模板与每个生成页 head 都注入
+const GA_MEASUREMENT_ID = "G-JKXQ80HN01";
+const analyticsHeadHtml = [
+  `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}"></script>`,
+  `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${GA_MEASUREMENT_ID}");</script>`
+].join("");
+
 // 详情页首屏防闪：内联主题背景 + 轻量骨架屏，CSS/JS 块加载期间不再出现白屏或无样式内容
 const pageCriticalCss = [
   "html{background:#121821;color-scheme:dark}",
@@ -89,6 +96,7 @@ class PageManifestPlugin {
               '<meta name="theme-color" content="#121821">',
               `<script>${this.themeBoot.replaceAll("</script", "<\\/script")}</script>`,
               `<style id="page-critical-style">${pageCriticalCss}</style>`,
+              analyticsHeadHtml,
               cssLinks,
               `<script defer src="${escapeHtml(scriptPath)}"></script>`,
               "</head>",
@@ -165,6 +173,7 @@ module.exports = (_env, argv) => {
         favicon: path.resolve(root, "src/assets/favicon.svg"),
         chunks: ["app"],
         themeBoot: themeBootScript,
+        gaMeasurementId: GA_MEASUREMENT_ID,
         minify: isProduction
       }),
       new PageManifestPlugin(pageManifest, themeBootScript),
