@@ -52,8 +52,8 @@ for (const directory of requiredDirectories) {
 }
 
 const attributePattern = /(?:src|href)\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s"'=<>`]+))/gi;
-// 首页允许引入的外部统计脚本（仅 GTM 容器脚本）；其余绝对地址仍视为破坏 GitHub Pages 子路径。
-const allowedExternalPattern = /^https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-[A-Z0-9]+$/;
+// 全站允许引入的外部统计脚本（GA4 gtag.js，兼容旧 GTM 容器脚本）；其余绝对地址仍视为破坏 GitHub Pages 子路径。
+const allowedExternalPattern = /^https:\/\/www\.googletagmanager\.com\/(?:gtm\.js\?id=GTM-|gtag\/js\?id=G-)[A-Z0-9]+$/;
 
 function isAllowedExternal(reference) {
   return allowedExternalPattern.test(reference);

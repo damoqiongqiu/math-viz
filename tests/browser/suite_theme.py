@@ -109,7 +109,7 @@ def run(ctx: Any) -> None:
     page = context.new_page()
     page.goto(base + "index.html", wait_until="networkidle")
     page.wait_for_timeout(400)
-    # 首页 head 可能还有带 src 的外部统计脚本（GTM），这里只取内联主题引导脚本
+    # 首页 head 可能还有外部统计脚本（GA4 gtag.js 及其内联 config），这里只取内联主题引导脚本
     home_script = page.locator("head script:not([src])").first.inner_text()
     reporter.check("math-viz:theme" in home_script, "首页 head 含主题引导脚本")
     reporter.check(page.locator('meta[name="theme-color"]').count() == 1, "首页含 meta theme-color")

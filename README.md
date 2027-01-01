@@ -281,6 +281,17 @@
 - **全站搜索索引**：`scripts/build-search-index.mjs` 在 `prestart/prewatch/prebuild` 前运行，把九版 891 个知识点 + 拔高 77 页 + 思维训练游戏 11 页编成 `src/generated/search-index.json`（979 条，构建时复制到 `dist/search-index.json`，体积约 460KB，仅搜索时懒加载）；`src/data/search-engine.ts` 实现纯函数分词（中文单字 + 相邻二元组、英文数字按词）、`buildPostingEntries()` 倒排表、`intersectPostingLists()` 多词求交、`rankSearchCandidates()` 标题/副标题/正文加权排序。首次聚焦搜索框时 `primeGlobalSearch()` 拉取语料并把倒排表写入 IndexedDB（`searchPostings` 8,087 条），后续查询直接走 IndexedDB 倒排表，失败自动回退内存倒排。
 - **首页交互**（`CatalogPage.tsx` + `GlobalSearch.css`）：搜索框输入时并行显示原有「按回车或点【开始学习】到本版本目录页筛选 N 个知识点」与新的**全站搜索面板**（跨九版教材/拔高/游戏，展示前 8 条，标注「找到 N 条」与「本地索引 979 条 · IndexedDB 已缓存」）；结果卡片带版本徽标与标题/副标题直达页面；无结果有空状态；搜索框为空但有历史时显示「最近搜索」chips（可点击重用 / 清除）与「最近看过」IndexedDB 学习记录；`学习活动` 由 `rememberLesson()` 在进入任意课程页时自动写入 IndexedDB。
 - **验证**：新增 `tests/lessons/search-engine.test.mjs` 4 条（分词/倒排检索排序/979 条语料与版本哈希/Cookie 安全降级），React 测试 14 文件 61 条；`suite_home_lab.py` 新增全站搜索 13 条断言（17 条结果跨版本、IndexedDB 5 store 与 979 条语料/倒排表、点击结果跳转、最近搜索与最近学习、清除历史清空 IDB、Cookie 最近版本），主题测试新增 Cookie 写入与清除 localStorage 后 Cookie 回退保持浅色断言；`verify:pages` 将 `search-index.json` 列入必需产物。
+### 2.29 Google Analytics 数据未上报排查与修复（2027-01-01）
+
+- **原因**：
+  1. `src/index.html` 只引用了旧 GTM 容器脚本 `https://www.googletagmanager.com/gtm.js?id=GTM-NFJ6X8L2`，该容器 ID 实际返回 **HTTP 404**（容器不存在/写错），GA 管理后台从未收到任何请求；
+  2. 该脚本只写在首页 `index.html`，其余 1006 个由 `PageManifestPlugin` 生成的目录页 / 试卷页 / 思维导图页 / 课程页完全没有统计代码；
+  3. 当前 GA4 数据流「math-viz」对应的测量 ID 为 `G-JKXQ80HN01`（数据流 ID 16660808680），代码中从未出现该 ID。
+- **修复**：改用 **GA4 gtag.js**，测量 ID 统一为常量 `GA_MEASUREMENT_ID = "G-JKXQ80HN01"`：
+  - `src/index.html` 改为 `gtag/js?id=<%= htmlWebpackPlugin.options.gaMeasurementId %>` + `gtag("js", new Date()); gtag("config", ...)`，测量 ID 来自 `webpack.config.cjs` 的 `HtmlWebpackPlugin` 参数；
+  - `PageManifestPlugin` 在每个生成页 `<head>` 注入同一段 `gtag/js` 与 `config` 脚本（全站 1006 页均上报）；
+  - `scripts/verify-pages-build.mjs` 外部脚本白名单放行 `googletagmanager.com/gtag/js?id=G-…`（兼容旧 GTM 格式），`tests/lessons/content-pages.test.mjs` 外链守卫同步放行首页模板占位符并断言 webpack 注入同一测量 ID、不再引用 404 旧容器。
+- **验证**：本地浏览器加载课程页/目录页收到 `googletagmanager.com/gtag/js?id=G-JKXQ80HN01`（200）并发起 `google-analytics.com/g/collect?...tid=G-JKXQ80HN01` 上报请求，`window.gtag` 可用、`dataLayer` 已初始化、无控制台错误。
 ### 2.5 学习进度持久化
 
 - 进入任意课程页（人教版 / 苏教版 / 拔高区 / 游戏区）时，写入浏览器 `localStorage`：
