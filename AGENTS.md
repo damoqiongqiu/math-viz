@@ -29,13 +29,13 @@
 | 三维引擎 / 模型资产 | 运行时 `ice3@0.2.5`（实验台 `SpatialCube` 程序化几何）；需要制作 3D 模型资产时使用自研 [ICE3 Studio](https://github.com/ice-3d/ice3-studio) 建模并导出 Prepared GLB / Runtime Tileset |
 | 公共运行时 | `src/components/content/`（`ContentNodes`、`ContentLessonPage`、`createContentPage`、`props.ts`、`shared-scripts.ts`、`content-page.css`） |
 | 单元综合练习 | 891 个课程详情页/试点课程页每页 6 屏 × 6 题 = 36 题（基础巩固 3 屏 / 变式提升 2 屏 / 综合应用 1 屏，九版合计 32,076 题）排在数学小史之后；组件 `UnitPracticeSection` + `src/data/practice/`（`specs.ts` 891 个单元配方、`generators-*.ts` 40 类生成器、`index.ts` 确定性生成与缓存），单元测试 `tests/lessons/unit-practice.test.mjs` |
-| 期中 / 期末在线试卷 | 9 页（`<edition>/exam.html`）承载九版共 104 册 840 套试卷：期中/期末 208 套（人教/苏教/北师大版/青岛版/西南大学版/冀教版各 12 册、北京版 1–6 年级 12 册、沪教版 1–5 年级 10 册；每册期中、期末各 1 套，六大题 32 小题 100 分、60/80/90 分钟）+ 单元测试卷 632 套（青岛版 12 册 108 个单元 + 北师大版 12 册 107 个单元 + 北京版 12 册 96 个单元 + 沪教版 10 册 69 个单元 + 西南大学版 12 册 88 个单元 + 冀教版 12 册 74 个单元各 1 套，四大题 20 小题每题 5 分 100 分、40/45/50 分钟，ID `<edition>-g<1-6>-<shang|xia>-u<单元序号>`，`exams.ts` 的 `buildUnitExam` 优先本单元练习配方、不足时从本册已学单元补充）；组件 `ExamPaperPage` + `src/data/practice/exam-scopes.ts` / `exams.ts` / `exam-grade.ts`；支持在线作答、计时、自动阅卷、逐题解析、重做与 `localStorage` 最好成绩（`math-viz:exam-best`）；入口在首页学习入口卡片与各版目录页每册标题行（`.cd-volume-head` 内紧随 `.cd-volume-map`「本册思维导图」之后的 `.cd-exam-vol`：期中/期末 `.cd-exam-link`，青岛版/北师大版/北京版/沪教版另有 `.cd-unit-links` 单元测试胶囊），原独立 `.cd-exams` 区块已移除；测试 `tests/lessons/exam-papers.test.mjs` + 浏览器 `suite_exams.py` / `suite_pilot.py` |
+| 期中 / 期末在线试卷 | 9 页（`<edition>/exam.html`）承载九版共 104 册 840 套试卷：期中/期末 208 套（人教/苏教/北师大版/青岛版/西南大学版/冀教版各 12 册、北京版 1–6 年级 12 册、沪教版 1–5 年级 10 册；每册期中、期末各 1 套，六大题 32 小题 100 分、60/80/90 分钟）+ 单元测试卷 632 套（青岛版 12 册 108 个单元 + 北师大版 12 册 107 个单元 + 北京版 12 册 96 个单元 + 沪教版 10 册 69 个单元 + 西南大学版 12 册 88 个单元 + 冀教版 12 册 74 个单元各 1 套，四大题 20 小题每题 5 分 100 分、40/45/50 分钟，ID `<edition>-g<1-6>-<shang|xia>-u<单元序号>`，`exams.ts` 的 `buildUnitExam` 优先本单元练习配方、不足时从本册已学单元补充）；组件 `ExamPaperPage` + `src/data/practice/exam-scopes.ts` / `exams.ts` / `exam-grade.ts`；支持在线作答、计时、自动阅卷、逐题解析、重做与 `localStorage` 最好成绩（`math-viz:exam-best`）；入口在首页学习入口卡片与各版目录页每册标题行（`.cd-volume-head` 内紧随 `.cd-volume-map`「本册思维导图」之后的 `.cd-exam-vol`：期中/期末 `.cd-exam-link`，青岛版/北师大版/北京版/沪教版另有 `.cd-unit-links` 单元测试胶囊），原独立 `.cd-exams` 区块已移除；测试 `tests/lessons/exam-papers.test.mjs` + 浏览器 `suite_exams.py` / `suite_pilot.py`；**各地区真题库**（`regional-papers.ts`，100 套 2025—2026/2026—2027 学年 2024 新教材地区卷，含地区/年份/原卷标题/来源链接）在每版试卷页底部由 `RegionalPaperBank` 展示，可按年份/地市/年级/期中期末筛选，点击生成同范围 32 题仿真训练卷（`getRegionalExamPaper`） |
 | 多版本试点课程 | 669 页（冀教版 82 + 西南大学版 90 + 青岛版 111 + 青岛版（五四制）94 + 北师大版 110 + 北京版 1–6 年级 110 + 沪教版 1–5 年级 72，手写 React 页 `createPilotLessonPage` 薄壳 + `PilotLessonPage` / `PilotLabs` / `PilotLabsAdvanced` 共享组件与 `PilotLessonPage.css`）；数据 `src/data/pilot-lessons.ts`（`PILOT_LESSONS_BASE` 北京版一年级 16 + 沪教版一年级 13）、`src/data/pilot-lessons-beijing.ts`（94 页）、`src/data/pilot-lessons-shanghai.ts`（59 页）与 `src/data/pilot-lessons-beishida.ts`（北师大版 1–6 年级 12 册 110 页），含课头/实验小节/三关题源/页脚记忆语；`PilotLabs` 9 类基础舞台 + `PilotLabsAdvanced` 13 类高级舞台（新增 `algebra letter/balance`、`ratio split`、`solid cylinder/cone`）；每页 3 张 `.challenge-card` + `UnitPracticeSection` 3 屏 + `CoursePager`；目录页 `beishida/catalog.html`、`beijing/catalog.html`、`shanghai/catalog.html`；测试 `tests/lessons/pilot-editions.test.mjs` + 浏览器 `suite_pilot.py` |
 | URL 方案 | 全英文 slug：`renjiao/<catalog-id>.html`、`sujiao/<slug>.html`、`beijing/<slug>.html`、`shanghai/<slug>.html`、`boost/<english-topic>.html`、`games/<english-game>.html`、`<edition>/catalog.html`、`<edition>/exam.html`（`?paper=<edition>-g<1-6>-<shang\|xia>-<mid\|final>`；北京版/沪教版另有 `-u<单元序号>` 单元测试卷直链）、`catalog.html`、`index.html` |
 | 配色系统 | 「晨光纸墨」浅色（纸底 `#f6f2e9` / 墨蓝 `#1d3245` / 海蓝 `#2e63c4` / 陶土橙 `#b34823`）+「夜墨」深色（画布 `#121821` / 表面 `#1a222e` / 墨白 `#e9eef6` / 低饱和强调 `#8aabf5`·`#f69176`·`#5fd0aa`）；令牌集中在 `app.css`、`course-dark.css`、`CourseCatalogPage.css`、`ExamPaperPage.css`、`renjiao/sujiao-lesson.css`、`LessonLayout.css` / `SujiaoLessonLayout.css`，`theme.ts` / `theme-boot.js` / `webpack.config.cjs` 同步 `theme-color`；守卫 `tests/lessons/palette.test.mjs`（令牌一致 + WCAG AA/AAA），浏览器 `suite_audits.py` 深/浅双主题对比度门禁 |
 | 知识点思维导图 | 9 页（`<edition>/mindmap.html`）：`src/data/mindmap.ts` 按九版目录生成 104 册 / 891 个知识点（每叶 `{id,title,action,desc,href}`），`layoutMindMap()` 确定性布局（奇右偶左、贝塞尔连线、折叠重排）、`wrapMindMapText()` 两行均衡折行；页面 `MindMapPage.tsx/.css` 支持 `?book=g<1-6>-<shang\|xia>`、单元折叠（点击 / Enter / Space）、折叠/展开全部、导图视图与目录大纲视图（≤1023px 默认大纲）、打印；入口在首页学习入口卡片（`.desk-map-link`）、目录页每个年级标题栏的 `.cd-grade-map` 胶囊（「X年级思维导图 →」，指向该年级上册导图，页内可切换上/下册）与每册标题行的 `.cd-volume-map` 胶囊（「本册思维导图」，指向该册；旧全站快捷入口 `.cd-map-shortcut` 已移除）；守卫 `tests/lessons/mindmap.test.mjs` + `suite_mindmap.py` |
 | 全站设计基础层 | `src/styles/design-base.css`（`main.tsx` / `page-runtime.tsx` 入口引入）：`--focus-ring` 焦点环变量、`:focus-visible` 3px 实色轮廓、`overflow-x: clip` 兜底、标题折行平衡、数字等宽与 `prefers-reduced-motion` 全局兜底；样式改动须保持深浅主题对比度与 360 视口 0 越界 |
-| 校验入口 | `npm run check`（56 条 React 测试 + 93 页/279 题 + 93 页直接操作契约 + 16 组游戏断言 + 构建 + 产物校验）；浏览器全量回归 9 组 29,392 条断言 |
+| 校验入口 | `npm run check`（57 条 React 测试 + 93 页/279 题 + 93 页直接操作契约 + 16 组游戏断言 + 构建 + 产物校验）；浏览器全量回归 9 组 29,408 条断言 |
 
 ## 2. 工具链与命令
 
@@ -63,7 +63,7 @@ node -v && npm -v   # v24.22.1 / 11.19.1
 | `npm run build:dark` | 生成课程页共享深色样式与共享变量表 | 改共享课程 CSS 后 |
 | `npm run version:bump -- <patch\|minor\|major\|x.y.z>` | 按 SemVer 更新 `package.json` 并同步 `package-lock.json`（可加 `--dry-run`） | 发布/里程碑节点 |
 | `npm run typecheck` | `tsc --noEmit` | 任何 TS/TSX 改动 |
-| `npm run test:react` | `tests/lessons/*.test.mjs`（13 文件 56 条） | 模型/内容/路径/版本/练习配方/试卷/配色令牌/试点版/思维导图改动 |
+| `npm run test:react` | `tests/lessons/*.test.mjs`（13 文件 57 条） | 模型/内容/路径/版本/练习配方/试卷/配色令牌/试点版/思维导图改动 |
 | `npm run test:content` | 93 页 279 题内容回归 + 93 页直接操作契约 | 页面/内容/行为/校验脚本改动 |
 | `npm run test:games` | 16 组游戏断言 | 游戏行为/游戏断言改动 |
 | `npm run verify:pages` | 校验 `dist/` 结构、URL、资源、ASCII 路径 | 构建后或改路径/静态资源后 |
@@ -261,7 +261,7 @@ src/
 3. **新增手写原生页**：新建 `features/<domain>/`（人教版）或 `features/sujiao/<domain>/`（苏教版）与页面组件，在 `page-manifest.json` 登记条目（不含 `dataModule`），人教版同步更新 `verify_direct_manipulation.mjs` 的 `reactSources` 与测试。
 4. **新增/修改苏教版页面**：只改 `sujiao` 目录下的内容树数据、行为模块、手写特性库、`SujiaoLessonLayout` 样式或 `sujiao-*` 资源；不得引用 `renjiao` 页面、内容、行为、特性或样式，也不得为苏教版新增 `sourceId` 之类的映射字段。
 5. **重命名/改 URL**：按 5.1 一次性更新清单、目录、侧栏、大厅脚本、陪练键、内容树链接、静态资源目录、校验脚本与测试；`verify:pages` 与 `content-pages.test.mjs` 会检查残留。
-6. **页面数量变化**：同步更新 `verify_*` 中的计数、测试断言（1056 个 `.tsx`、285/345、731 等）与 README/docs 中的统计；新增或调整课程页时必须同步 `src/data/practice/specs.ts`（每页 6 屏 × 6 题，当前覆盖 891 个单元/试点页）；新增或调整教材版本元数据（名称 / 路由 / 首课 / 出版社说明 / 目录页导语 / 年级数）时只改 `src/data/edition-meta.ts`（其余位置均从此派生）；新增或调整教材目录/册次时需要同步 `src/data/catalog-<edition>.json`、`page-manifest.json`、`src/data/practice/exam-scopes.ts`（以及试点版的 `pilot-lessons.ts` / `pilot-lessons-beijing.ts` / `pilot-lessons-shanghai.ts` / `pilot-lessons-beishida.ts`）并重跑 `pilot-editions.test.mjs`、`unit-practice.test.mjs`、`exam-papers.test.mjs`、`mindmap.test.mjs`；思维导图叶节点 `href` 必须与 `page-manifest.json` 的 `outputPath` 对应；改配色必须五套令牌同步（app.css / course-dark.css / 目录页 / 试卷页 / 课程页浅色）并重跑 `tests/lessons/palette.test.mjs`、`npm run build:dark` 与 `suite_audits.py`。
+6. **页面数量变化**：同步更新 `verify_*` 中的计数、测试断言（1057 个 `.tsx`、285/345、731 等）与 README/docs 中的统计；新增或调整课程页时必须同步 `src/data/practice/specs.ts`（每页 6 屏 × 6 题，当前覆盖 891 个单元/试点页）；新增或调整教材版本元数据（名称 / 路由 / 首课 / 出版社说明 / 目录页导语 / 年级数）时只改 `src/data/edition-meta.ts`（其余位置均从此派生）；新增或调整教材目录/册次时需要同步 `src/data/catalog-<edition>.json`、`page-manifest.json`、`src/data/practice/exam-scopes.ts`（以及试点版的 `pilot-lessons.ts` / `pilot-lessons-beijing.ts` / `pilot-lessons-shanghai.ts` / `pilot-lessons-beishida.ts`）并重跑 `pilot-editions.test.mjs`、`unit-practice.test.mjs`、`exam-papers.test.mjs`、`mindmap.test.mjs`；思维导图叶节点 `href` 必须与 `page-manifest.json` 的 `outputPath` 对应；改配色必须五套令牌同步（app.css / course-dark.css / 目录页 / 试卷页 / 课程页浅色）并重跑 `tests/lessons/palette.test.mjs`、`npm run build:dark` 与 `suite_audits.py`。
 
 ### 6.6 共享脚本与图片资源
 
@@ -277,7 +277,7 @@ src/
 | --- | --- | --- |
 | 依赖锁定 | 19 个直接依赖、Node/npm 版本、`.npmrc` | `scripts/check-dependencies.mjs` |
 | 类型检查 | 全部 TS/TSX | `tsc --noEmit` |
-| React 课程测试 | 模型、随机、三关、迁移守卫、注释、英文路径、苏教版覆盖与独立性、主题默认值、课程页深色编译、版本号一致性、配色令牌与 WCAG 对比度、单元综合练习、840 套在线试卷（208 套期中期末 + 632 套单元测试卷）与阅卷、北师大版/北京版/沪教版 669 页试点数据、9 版 104 册 891 知识点思维导图 | `tests/lessons/*.test.mjs`（13 文件 56 条） |
+| React 课程测试 | 模型、随机、三关、迁移守卫、注释、英文路径、苏教版覆盖与独立性、主题默认值、课程页深色编译、版本号一致性、配色令牌与 WCAG 对比度、单元综合练习、840 套在线试卷（208 套期中期末 + 632 套单元测试卷）与阅卷、北师大版/北京版/沪教版 669 页试点数据、9 版 104 册 891 知识点思维导图 | `tests/lessons/*.test.mjs`（13 文件 57 条） |
 | 人教版内容回归 | 93 页、279 题答案顺序、`requiredTopics`、资源与脚本语法 | `scripts/verify_renjiao_refactor.mjs` |
 | 直接操作契约 | 93 页操作标记、交互契约、防答案泄露 | `scripts/verify_direct_manipulation.mjs` |
 | 游戏断言 | 16 组出题器/ported 逻辑/内容一致性 | `tests/games/verify_*.mjs` |
@@ -285,14 +285,14 @@ src/
 
 ### 7.2 数量硬约束（改动时需同步）
 
-- 1006 页（kind：renjiao 94 / sujiao 128 / beijing 110 / shanghai 72 / beishida 110 / boost 77 / games 11 / catalog 5 / exam 5 / mindmap 5）；285 个内容树模块（renjiao 84 / sujiao 114 / boost 76 / games 11）；345 个行为模块（renjiao 110 / sujiao 148 / boost 77 / games 10）；25 个手写课程页（renjiao 10 / sujiao 14 / boost 1）+ 669 个试点课程页（北师大版 110 / 北京版 110 / 沪教版 72）+ 目录页 5 + 试卷页 5 + 思维导图页 5；1056 个 `.tsx` 组件文件。
-- 人教版 93 页 × 3 题 = 279 道挑战题；891 个课程页/试点页的单元综合练习 6 屏 × 6 题 = 32,076 题（`src/data/practice/specs.ts`，`tests/lessons/unit-practice.test.mjs` 覆盖）；208 套期中/期末试卷（104 册 × 2，每套 32 题 100 分）+ 632 套单元测试卷（北师大版 107 + 北京版 96 + 沪教版 69，每套四大题 20 题 100 分，`src/data/practice/exams.ts` 的 `buildUnitExam`，`tests/lessons/exam-papers.test.mjs` 覆盖 840 套）；16 组游戏断言；当前 56 条 React 测试。
+- 1006 页（kind：renjiao 94 / sujiao 128 / beijing 110 / shanghai 72 / beishida 110 / boost 77 / games 11 / catalog 5 / exam 5 / mindmap 5）；285 个内容树模块（renjiao 84 / sujiao 114 / boost 76 / games 11）；345 个行为模块（renjiao 110 / sujiao 148 / boost 77 / games 10）；25 个手写课程页（renjiao 10 / sujiao 14 / boost 1）+ 669 个试点课程页（北师大版 110 / 北京版 110 / 沪教版 72）+ 目录页 5 + 试卷页 5 + 思维导图页 5；1057 个 `.tsx` 组件文件。
+- 人教版 93 页 × 3 题 = 279 道挑战题；891 个课程页/试点页的单元综合练习 6 屏 × 6 题 = 32,076 题（`src/data/practice/specs.ts`，`tests/lessons/unit-practice.test.mjs` 覆盖）；208 套期中/期末试卷（104 册 × 2，每套 32 题 100 分）+ 632 套单元测试卷（北师大版 107 + 北京版 96 + 沪教版 69，每套四大题 20 题 100 分，`src/data/practice/exams.ts` 的 `buildUnitExam`，`tests/lessons/exam-papers.test.mjs` 覆盖 840 套）；16 组游戏断言；当前 57 条 React 测试。
 - `verify:pages` 期望产物目录 `assets/`、`renjiao/`、`sujiao/`、`beijing/`、`shanghai/`、`beishida/`、`qingdao/`、`boost/`、`games/` 及 1006 个 `assets/chunks/*.js`。
 
 ### 7.3 浏览器与 iPad 验收
 
 - 推荐在 `npm run build` 后用无头 Chromium（Playwright）加载 `dist/` 静态服务；至少覆盖视口：`768×1024`、`820×1180`、`1024×768`、`1024×1366`、`1180×820`、`1366×1024`、`1440×900`，外加 `390×844` 手机回归。
-- **端到端浏览器回归套件**：`tests/browser/`（Python Playwright，零新增 npm 依赖；说明见 `tests/browser/README.md`）。运行：`/Users/felix/.workbuddy/binaries/python/envs/default/bin/python3 tests/browser/run_regression.py`（支持 `--list` / `--only pages,home_lab,lessons,games,theme,audits,exams,mindmap,pilot` / `--base-url`）。用例集：`pages`（1009 URL 冒烟+死链+标题/主题/三关卡片/试卷页/思维导图页/试点页）、`home_lab`、`lessons`、`games`、`theme`、`audits`（1009 页深色对比度 + 浅色主题对比度 + 11 视口×1009 页布局矩阵 + 电视遥控器与目录页版本下拉）、`exams`（期中/期末入口、24 套试卷选择、在线作答与自动阅卷、重做与最好成绩、主题与手机端）、`mindmap`（9 版导图入口、书册切换、折叠/大纲、键盘、移动端与主题）、`pilot`（北师大版/北京版/沪教版试点首页与目录、互动实验、三关、综合练习、试卷与移动端）。改动样式/主题/交互后至少跑 `pages,theme,audits`，发布前跑全量；最近一次全绿：9 组全绿、29,392 条断言通过。
+- **端到端浏览器回归套件**：`tests/browser/`（Python Playwright，零新增 npm 依赖；说明见 `tests/browser/README.md`）。运行：`/Users/felix/.workbuddy/binaries/python/envs/default/bin/python3 tests/browser/run_regression.py`（支持 `--list` / `--only pages,home_lab,lessons,games,theme,audits,exams,mindmap,pilot` / `--base-url`）。用例集：`pages`（1009 URL 冒烟+死链+标题/主题/三关卡片/试卷页/思维导图页/试点页）、`home_lab`、`lessons`、`games`、`theme`、`audits`（1009 页深色对比度 + 浅色主题对比度 + 11 视口×1009 页布局矩阵 + 电视遥控器与目录页版本下拉）、`exams`（期中/期末入口、24 套试卷选择、在线作答与自动阅卷、重做与最好成绩、主题与手机端）、`mindmap`（9 版导图入口、书册切换、折叠/大纲、键盘、移动端与主题）、`pilot`（北师大版/北京版/沪教版试点首页与目录、互动实验、三关、综合练习、试卷与移动端）。改动样式/主题/交互后至少跑 `pages,theme,audits`，发布前跑全量；最近一次全绿：9 组全绿、29,408 条断言通过。
 - 每页检查：HTTP 200、无 console error / pageerror、页面横向溢出 `documentElement.scrollWidth - innerWidth ≤ 1`、无侧栏按钮遮挡课头/返回链接、无非预期内部滚动容器。
 - 重点页人工截图复核：`index.html`（目录卡片）、`index.html#/lab`、人教版手写页与内容树页各一、拔高大厅与专题、游戏大厅与代表游戏；参考 2026-12-30 的 iPad 审计结论（0 溢出、0 遮挡）。
 
