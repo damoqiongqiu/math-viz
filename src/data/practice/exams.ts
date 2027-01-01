@@ -10,7 +10,7 @@ import type { PracticeRng } from "./rng.ts";
 import { createRng, fmtDecimal } from "./rng.ts";
 import { GENERATORS } from "./generators.ts";
 import { PRACTICE_SPECS } from "./specs.ts";
-import { EXAM_ID_PATTERN, EXAM_VOLUMES, UNIT_TEST_EDITIONS } from "./exam-scopes.ts";
+import { countUnitExamPapersByEdition, EXAM_ID_PATTERN, EXAM_VOLUMES, listExamVolumesByEdition, UNIT_TEST_EDITIONS } from "./exam-scopes.ts";
 import { getRegionalPaper, regionalAreaLabel } from "./regional-papers.ts";
 import type { RegionalPaper } from "./regional-papers.ts";
 import type { ExamEdition, ExamVolume } from "./exam-scopes.ts";
@@ -869,8 +869,7 @@ export function getUnitExamPaper(edition: ExamEdition, book: string, unitIndex: 
 
 /** 该版本单元测试卷总数（人教/苏教为 0）。 */
 export function countUnitExamPapers(edition: ExamEdition): number {
-  if (!UNIT_TEST_EDITIONS.includes(edition)) return 0;
-  return listExamVolumes(edition).reduce((sum, v) => sum + v.units.length, 0);
+  return countUnitExamPapersByEdition(edition);
 }
 
 export function getExamPaper(edition: ExamEdition, book: string, term: ExamTerm): ExamPaper | null {
@@ -879,7 +878,7 @@ export function getExamPaper(edition: ExamEdition, book: string, term: ExamTerm)
 }
 
 export function listExamVolumes(edition: ExamEdition): readonly ExamVolume[] {
-  return EXAM_VOLUMES.filter(v => v.edition === edition);
+  return listExamVolumesByEdition(edition);
 }
 
 export function listExamPapers(edition: ExamEdition): ExamPaper[] {

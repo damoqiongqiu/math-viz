@@ -1,12 +1,28 @@
 /**
  * 应用根组件：读取 URL hash 路由，在首页课程目录与可视化实验台之间切换，并提供全站页头、页脚与主题容器。
  */
+import { Suspense, lazy } from "react";
 import { AppHeader } from "./components/AppHeader";
 import { CatalogPage } from "./components/CatalogPage";
-import { LabPage } from "./components/LabPage";
 import { useHashRoute } from "./hooks/useHashRoute";
 import { usePageSnap } from "./components/content/page-snap";
 import { EDITIONS, editionFromRoute, getCatalog, getEditionMeta } from "./data/catalog";
+import type { Edition } from "./data/catalog";
+
+// 实验台只在 #/lab 路由需要，懒加载把 ECharts / ICE3 从首页首屏包中拆出。
+const LabPage = lazy(() => import("./components/LabPage").then(module => ({ default: module.LabPage })));
+
+/** 首页路由：目录内容同步渲染，挂载后立即接入整屏吸附。 */
+function HomeRoute({ edition }: { readonly edition: Edition }) {
+  usePageSnap(`app:home:${edition}`);
+  return <CatalogPage key={edition} edition={edition} />;
+}
+
+/** 实验台路由：放在 Suspense 内，等懒加载组件真正挂载后再初始化整屏吸附。 */
+function LabRoute() {
+  usePageSnap("app:lab");
+  return <LabPage />;
+}
 
 export default function App() {
   const route = useHashRoute();
@@ -14,13 +30,11 @@ export default function App() {
   const edition = editionFromRoute(route);
   const editionMeta = getEditionMeta(edition);
 
-  usePageSnap(isLab ? "app:lab" : `app:home:${edition}`);
-
   return (
     <div className="app-frame">
       <AppHeader route={isLab ? "/lab" : route} />
       <main>
-        {isLab ? <LabPage /> : <CatalogPage key={edition} edition={edition} />}
+        <Suspense fallback={null}>{isLab ? <LabRoute /> : <HomeRoute edition={edition} />}</Suspense>
       </main>
       <footer className="site-footer">
         <div>

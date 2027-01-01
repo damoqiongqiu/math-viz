@@ -289,7 +289,7 @@ src/
 
 - 1006 页（kind：renjiao 94 / sujiao 128 / beijing 110 / shanghai 72 / beishida 110 / boost 77 / games 11 / catalog 5 / exam 5 / mindmap 5）；285 个内容树模块（renjiao 84 / sujiao 114 / boost 76 / games 11）；345 个行为模块（renjiao 110 / sujiao 148 / boost 77 / games 10）；25 个手写课程页（renjiao 10 / sujiao 14 / boost 1）+ 669 个试点课程页（北师大版 110 / 北京版 110 / 沪教版 72）+ 目录页 5 + 试卷页 5 + 思维导图页 5；1057 个 `.tsx` 组件文件。
 - 人教版 93 页 × 3 题 = 279 道挑战题；891 个课程页/试点页的单元综合练习 6 屏 × 6 题 = 32,076 题（`src/data/practice/specs.ts`，`tests/lessons/unit-practice.test.mjs` 覆盖）；208 套期中/期末试卷（104 册 × 2，每套 32 题 100 分）+ 632 套单元测试卷（北师大版 107 + 北京版 96 + 沪教版 69，每套四大题 20 题 100 分，`src/data/practice/exams.ts` 的 `buildUnitExam`，`tests/lessons/exam-papers.test.mjs` 覆盖 840 套）；16 组游戏断言；当前 61 条 React 测试。
-- `verify:pages` 期望产物目录 `assets/`、`renjiao/`、`sujiao/`、`beijing/`、`shanghai/`、`beishida/`、`qingdao/`、`boost/`、`games/` 及 1006 个 `assets/chunks/*.js`。
+- `verify:pages` 期望产物目录 `assets/`、`renjiao/`、`sujiao/`、`beijing/`、`shanghai/`、`beishida/`、`qingdao/`、`boost/`、`games/` 及 1006 个 `assets/chunks/page-*.js`（生产构建将跨页共享依赖拆为同目录其他 chunk 与 `assets/css/` 异步样式，不计入按页块）。
 
 ### 7.3 浏览器与 iPad 验收
 
