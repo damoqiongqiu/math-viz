@@ -296,7 +296,15 @@ body {
   transform: translateY(-2px);
   border-color: var(--ex-blue);
   box-shadow: var(--ex-shadow);
-  outline: none;
+}
+
+.exam-paper-card:focus-visible {
+  outline: 3px solid var(--ex-blue);
+  outline-offset: 2px;
+}
+
+.exam-paper-card:active {
+  transform: translateY(0);
 }
 
 .exam-term-tag {
@@ -492,6 +500,10 @@ body {
   transform: translateY(-1px);
 }
 
+.exam-btn:active {
+  transform: translateY(1px);
+}
+
 .exam-btn-primary {
   border-color: var(--ex-blue);
   background: var(--ex-blue);
@@ -630,6 +642,30 @@ body {
   border: 1.5px solid var(--ex-line);
   border-radius: 16px;
   background: var(--ex-surface-2);
+  transition: border-color 0.18s ease;
+}
+
+.exam-q:focus-within {
+  border-color: var(--ex-blue);
+}
+
+.exam-toolbar .exam-progress-meter {
+  flex: 1 0 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ex-surface-2);
+  border: 1px solid var(--ex-line);
+}
+
+.exam-progress-meter i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ex-blue);
+  transform-origin: left center;
+  transition: transform 0.22s ease;
 }
 
 .exam-q[data-state="correct"] {

@@ -253,9 +253,20 @@
   border-color: var(--grade);
 }
 
-.practice-choice:focus-visible {
-  outline: 2px solid var(--grade);
-  outline-offset: 1px;
+.practice-choice:focus-visible,
+.practice-check:focus-visible,
+.practice-reset:focus-visible {
+  outline: 3px solid var(--grade-text, var(--grade));
+  outline-offset: 2px;
+}
+
+.practice-card:focus-within {
+  border-color: var(--grade);
+}
+
+.practice-check:active:not(:disabled),
+.practice-reset:active {
+  transform: translateY(1px);
 }
 
 .practice-choice-letter {

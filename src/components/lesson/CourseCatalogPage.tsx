@@ -9,6 +9,7 @@ import { EDITIONS, GRADES, editionHomeHref, getCatalog, getEditionMeta } from ".
 import type { CatalogItem, Edition, Grade } from "../../data/catalog";
 import { displayLessonTitle, readLastLesson } from "../../data/learning-progress";
 import { UNIT_TEST_EDITIONS } from "../../data/practice/exam-scopes";
+import { mindMapBookKey } from "../../data/mindmap";
 import { countUnitExamPapers, getExamPaperId, getUnitExamPaperId, listExamVolumes } from "../../data/practice/exams";
 import type { ExamTerm } from "../../data/practice/exams";
 import "./CourseCatalogPage.css";
@@ -203,6 +204,9 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
                 <span>{items[0]?.desc ?? ""}</span>
               </a>
             )}
+            <a className="cd-other cd-map-shortcut" href="mindmap.html">
+              知识点思维导图（{bookCount} 册）→
+            </a>
             <a className="cd-other cd-exam-shortcut" href="exam.html">
               {hasUnitPapers ? `单元测试 ${unitPaperCount} 套 · 期中期末 ${examPaperCount} 套 →` : `期中 / 期末检测卷（${examPaperCount} 套）→`}
             </a>
@@ -336,6 +340,13 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
                           {grade}
                           {volume}
                           <small>{volumeItems.length} 课</small>
+                          <a
+                            className="cd-volume-map"
+                            href={`mindmap.html?book=${mindMapBookKey(GRADES.indexOf(grade), volume)}`}
+                            aria-label={`查看${grade}${volume}知识点思维导图`}
+                          >
+                            本册思维导图
+                          </a>
                         </h3>
                         <div className="cd-cards">
                           {volumeItems.map(item => {
@@ -370,6 +381,7 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
       <footer className="cd-footer">
         <span>看得见的数学 · {meta.label}课程目录</span>
         <span>
+          <a href="mindmap.html">知识点思维导图</a>
           <a href="exam.html">期中期末试卷</a>
           <a href={homeHref}>返回首页</a>
           {otherEdition ? <a href={`../${otherEdition.id}/catalog.html`}>切换到{otherEdition.label}</a> : null}

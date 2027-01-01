@@ -1,0 +1,54 @@
+/**
+ * 全站设计基础层（首页应用与所有静态页面共用）：键盘焦点可见、标题平衡折行、数字等宽对齐、
+ * 减弱动效偏好与横向溢出兜底；各页面自己的主题令牌在各自样式表中定义。
+ */
+:root {
+  --focus-ring: #2e63c4;
+}
+
+html[data-theme="dark"] {
+  --focus-ring: #8aabf5;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+:where(h1, h2, h3) {
+  overflow-wrap: break-word;
+}
+
+:where(h1, h2) {
+  text-wrap: balance;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+:where(.hero-stats, .cd-stats, .exam-stats, .mm-stats, .practice-scorebar, .exam-timer, .exam-paper-meta, .exam-result-score) b,
+:where(.pilot-equation, .exam-q-prompt, .stat-strip, .exam-progress) {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

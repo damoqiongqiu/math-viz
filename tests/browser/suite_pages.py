@@ -30,6 +30,10 @@ SMOKE_JS = r"""() => {
     pageRoot: document.querySelectorAll('.page-root').length,
     pilotLabs: document.querySelectorAll('.pilot-lab').length,
     pilotChallenges: document.querySelectorAll('.challenge-card.pilot-challenge').length,
+    mindmapRoot: document.querySelectorAll('.mindmap-page').length,
+    mindmapUnits: document.querySelectorAll('.mm-unit').length,
+    mindmapLeaves: document.querySelectorAll('.mm-leaf').length,
+    mindmapOutlineUnits: document.querySelectorAll('.mm-outline-unit').length,
     hubLevels: document.querySelectorAll('main#levels').length,
     backHub: [...document.querySelectorAll('a[href]')].some(a => /(^|\/)hub\.html$/.test(a.getAttribute('href') || '')),
     backCatalog: [...document.querySelectorAll('a[href]')].some(a => a.getAttribute('href') === 'catalog.html'),
@@ -150,7 +154,7 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
     passed = 0
     loaded = 0
     link_problems: list[str] = []
-    stats = {"lesson": 0, "boost": 0, "game": 0, "catalog": 0, "exam": 0, "pilot": 0}
+    stats = {"lesson": 0, "boost": 0, "game": 0, "catalog": 0, "exam": 0, "pilot": 0, "mindmap": 0}
     box_problems: list[str] = []
     history_problems: list[str] = []
     history_entries: list[tuple[str, str]] = []
@@ -253,6 +257,14 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
                 check(info["pilotChallenges"] == 3, uid, f"三关挑战卡片应为 3，实际 {info['pilotChallenges']}")
                 check(info["practiceScreens"] == 3, uid, f"综合练习应为 3 屏，实际 {info['practiceScreens']} 屏")
                 check(not info["practiceViolations"], uid, f"综合练习结构异常：{info['practiceViolations'][:4]}")
+            elif kind == "mindmap":
+                stats["mindmap"] += 1
+                check(info["pageId"] == item["id"], uid, f"data-page-id={info['pageId']}")
+                check(info["title"] == item["title"], uid, f"标题不一致：{info['title']}")
+                check(info["snap"] in (None, ""), uid, f"思维导图页不应启用整屏吸附，实际 {info['snap']}")
+                check(info["pager"] == 0, uid, "思维导图页不应带详情页底部导航")
+                check(info["mindmapRoot"] == 1, uid, f"思维导图页根容器数量 {info['mindmapRoot']}")
+                check(info["mindmapUnits"] >= 1 and info["mindmapLeaves"] >= 1, uid, f"思维导图默认应渲染单元与知识点：units={info['mindmapUnits']} leaves={info['mindmapLeaves']}")
             elif kind == "games":
                 stats["game"] += 1
                 check(info["pageId"] == item["id"], uid, f"data-page-id={info['pageId']}")
@@ -336,7 +348,7 @@ def run(ctx: Any) -> None:
         "同排/等宽控件尺寸一致（运算符按钮、百数表、乘法表、数位按钮、统计条、图形工具栏、竖式按钮）",
         "; ".join(box_problems[:8]),
     )
-    stats = {"lesson": 0, "boost": 0, "game": 0, "catalog": 0, "exam": 0, "pilot": 0}
+    stats = {"lesson": 0, "boost": 0, "game": 0, "catalog": 0, "exam": 0, "pilot": 0, "mindmap": 0}
     for result in results:
         for key, value in result["stats"].items():
             stats[key] += value
@@ -346,6 +358,7 @@ def run(ctx: Any) -> None:
     reporter.check(stats["catalog"] == 4, "独立课程目录页 4 个全部覆盖", str(stats))
     reporter.check(stats["exam"] == 4, "期中期末试卷页 4 个全部覆盖", str(stats))
     reporter.check(stats["pilot"] == 182, "北京版 / 沪教版试点课程页 182 个全部覆盖（北京版 110 + 沪教版 72）", str(stats))
+    reporter.check(stats["mindmap"] == 4, "版本知识点思维导图页 4 个全部覆盖", str(stats))
     reporter.check(
         sum(len(r["links"]) for r in results) == 0,
         "全部站内链接与静态资源引用均可解析（无死链）",

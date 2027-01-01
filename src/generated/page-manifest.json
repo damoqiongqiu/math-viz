@@ -4784,6 +4784,42 @@
       "title": "沪教版期中期末试卷｜看得见的数学",
       "description": "沪教版（五四制）小学数学 1–5 年级 10 册单元测试卷（69 套，每套 20 题 100 分）与期中、期末在线检测卷（20 套，每套 32 题 100 分）：按教材单元范围出题，在线作答自动阅卷并给出逐题解析。",
       "componentModule": "src/pages/exam/shanghai.tsx"
+    },
+    {
+      "id": "mindmap/renjiao",
+      "kind": "mindmap",
+      "sourcePath": "renjiao/mindmap.html",
+      "outputPath": "renjiao/mindmap.html",
+      "title": "人教版知识点思维导图｜看得见的数学",
+      "description": "人教版小学数学 1–6 年级 12 册知识点思维导图：按年级、册次、单元梳理知识脉络，支持单元折叠、目录大纲与打印，点击知识点直达互动课堂。",
+      "componentModule": "src/pages/mindmap/renjiao.tsx"
+    },
+    {
+      "id": "mindmap/sujiao",
+      "kind": "mindmap",
+      "sourcePath": "sujiao/mindmap.html",
+      "outputPath": "sujiao/mindmap.html",
+      "title": "苏教版知识点思维导图｜看得见的数学",
+      "description": "苏教版小学数学 1–6 年级 12 册知识点思维导图：按年级、册次、单元梳理知识脉络，支持单元折叠、目录大纲与打印，点击知识点直达互动课堂。",
+      "componentModule": "src/pages/mindmap/sujiao.tsx"
+    },
+    {
+      "id": "mindmap/beijing",
+      "kind": "mindmap",
+      "sourcePath": "beijing/mindmap.html",
+      "outputPath": "beijing/mindmap.html",
+      "title": "北京版知识点思维导图｜看得见的数学",
+      "description": "北京版小学数学 1–6 年级 12 册知识点思维导图：按年级、册次、单元梳理知识脉络，支持单元折叠、目录大纲与打印，点击知识点直达互动课堂。",
+      "componentModule": "src/pages/mindmap/beijing.tsx"
+    },
+    {
+      "id": "mindmap/shanghai",
+      "kind": "mindmap",
+      "sourcePath": "shanghai/mindmap.html",
+      "outputPath": "shanghai/mindmap.html",
+      "title": "沪教版知识点思维导图｜看得见的数学",
+      "description": "沪教版（五四制）小学数学 1–5 年级 10 册知识点思维导图：按年级、册次、单元梳理知识脉络，支持单元折叠、目录大纲与打印，点击知识点直达互动课堂。",
+      "componentModule": "src/pages/mindmap/shanghai.tsx"
     }
   ]
 }

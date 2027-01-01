@@ -5,7 +5,7 @@
  */
 import { useMemo, useState } from "react";
 import { Input } from "antd";
-import { ArrowRightOutlined, ReadOutlined, SearchOutlined } from "@ant-design/icons";
+import { ApartmentOutlined, ArrowRightOutlined, BulbOutlined, FileTextOutlined, ReadOutlined, RocketOutlined, SearchOutlined } from "@ant-design/icons";
 import { getCatalog, getEditionMeta } from "../data/catalog";
 import type { CatalogItem, Edition } from "../data/catalog";
 import {
@@ -43,6 +43,7 @@ export function CatalogPage({ edition }: CatalogPageProps) {
   const editionMeta = getEditionMeta(edition);
   const hasUnitPapers = UNIT_TEST_EDITIONS.includes(edition);
   const examPaperTotal = listExamVolumes(edition).length * 2 + countUnitExamPapers(edition);
+  const bookTotal = new Set(items.map(item => `${item.grade}${item.volume}`)).size;
   const fractionLesson = items.find(item => item.id === editionMeta.featuredId) ?? items[0]!;
   const [lastLesson, setLastLesson] = useState<LastLesson | null>(() => initialLastLesson(items));
   const [query, setQuery] = useState("");
@@ -126,23 +127,42 @@ export function CatalogPage({ edition }: CatalogPageProps) {
           )}
           <div className="desk-options">
             <a href="boost/hub.html">
-              <span>
-                <strong>拔高专题</strong>
-                <small>按思维能力逐级挑战</small>
+              <span className="desk-option-main">
+                <i className="desk-option-icon" aria-hidden="true"><RocketOutlined /></i>
+                <span className="desk-option-text">
+                  <strong>拔高专题</strong>
+                  <small>按思维能力逐级挑战</small>
+                </span>
               </span>
               <b>76</b>
             </a>
             <a href="games/hub.html">
-              <span>
-                <strong>思维训练营</strong>
-                <small>逻辑、空间、数感、规律、策略</small>
+              <span className="desk-option-main">
+                <i className="desk-option-icon" aria-hidden="true"><BulbOutlined /></i>
+                <span className="desk-option-text">
+                  <strong>思维训练营</strong>
+                  <small>逻辑、空间、数感、规律、策略</small>
+                </span>
               </span>
               <b>10</b>
             </a>
+            <a href={`${edition}/mindmap.html`} className="desk-map-link">
+              <span className="desk-option-main">
+                <i className="desk-option-icon" aria-hidden="true"><ApartmentOutlined /></i>
+                <span className="desk-option-text">
+                  <strong>知识点思维导图</strong>
+                  <small>每册一张知识地图，按单元串起知识点</small>
+                </span>
+              </span>
+              <b>{bookTotal}</b>
+            </a>
             <a href={`${edition}/exam.html`} className="desk-exam-link">
-              <span>
-                <strong>{hasUnitPapers ? "单元测试 · 期中期末试卷" : "期中期末试卷"}</strong>
-                <small>{hasUnitPapers ? "按单元和册次检测，自动阅卷解析" : "按册在线检测，自动阅卷解析"}</small>
+              <span className="desk-option-main">
+                <i className="desk-option-icon" aria-hidden="true"><FileTextOutlined /></i>
+                <span className="desk-option-text">
+                  <strong>{hasUnitPapers ? "单元测试 · 期中期末试卷" : "期中期末试卷"}</strong>
+                  <small>{hasUnitPapers ? "按单元和册次检测，自动阅卷解析" : "按册在线检测，自动阅卷解析"}</small>
+                </span>
               </span>
               <b>{examPaperTotal}</b>
             </a>

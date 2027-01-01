@@ -59,7 +59,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 [tabindex]:focus-visible {
-  outline: 3px solid rgba(46, 99, 196, 0.4);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -577,6 +577,11 @@ input:focus-visible,
   transform: translateY(-2px);
 }
 
+.hero-start:active {
+  transform: translateY(1px);
+  box-shadow: 3px 4px 0 color-mix(in srgb, var(--blue) 28%, transparent);
+}
+
 .hero-start:hover .anticon {
   transform: translateX(3px);
 }
@@ -651,6 +656,15 @@ input:focus-visible,
   background-color: #10273c;
 }
 
+.desk-feature:active {
+  transform: translateY(-1px);
+}
+
+.desk-feature:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
 .desk-feature small,
 .desk-feature strong,
 .desk-feature span {
@@ -679,8 +693,9 @@ input:focus-visible,
 
 .desk-options {
   display: grid;
-  gap: 1px;
-  margin-top: 17px;
+  gap: 2px;
+  margin-top: 14px;
+  padding-top: 8px;
   border-top: 1px dashed var(--line-strong);
 }
 
@@ -688,14 +703,51 @@ input:focus-visible,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 16px 3px 9px;
+  gap: 14px;
+  padding: 10px;
+  margin: 0 -10px;
+  border-radius: 13px;
   text-decoration: none;
+  transition: background-color 0.18s ease, transform 0.16s ease;
 }
 
-.desk-options a + a {
-  padding-top: 13px;
-  border-top: 1px dashed var(--line);
+.desk-options a:hover {
+  background: var(--paper-blue);
+}
+
+.desk-options a:active {
+  transform: translateY(1px);
+}
+
+.desk-options a:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.desk-option-main {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.desk-option-icon {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--paper-blue);
+  color: var(--blue-deep);
+  font-size: 1.05rem;
+  font-style: normal;
+}
+
+.desk-option-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
 }
 
 .desk-options strong,
@@ -705,20 +757,25 @@ input:focus-visible,
 
 .desk-options strong {
   font-size: 0.9375rem;
+  font-weight: 800;
+  line-height: 1.35;
 }
 
 .desk-options small {
-  margin-top: 4px;
+  margin-top: 0;
   color: var(--ink-soft);
-  font-size: 0.875rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
 }
 
 .desk-options b {
-  min-width: 46px;
+  flex: 0 0 auto;
+  min-width: 42px;
   color: var(--blue);
   font-family: var(--display);
-  font-size: 1.375rem;
+  font-size: 1.3rem;
   text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .desk-options a:hover strong {
@@ -1335,7 +1392,7 @@ input:focus-visible,
 :root[data-theme="dark"] button:focus-visible,
 :root[data-theme="dark"] input:focus-visible,
 :root[data-theme="dark"] [tabindex]:focus-visible {
-  outline-color: rgba(138, 171, 245, 0.6);
+  outline-color: var(--focus-ring);
 }
 
 /* Header */

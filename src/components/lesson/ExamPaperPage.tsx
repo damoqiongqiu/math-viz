@@ -505,6 +505,20 @@ function PaperView({
             换一套试卷
           </button>
         </div>
+        <div
+          className="exam-progress-meter"
+          role="progressbar"
+          aria-label="答题进度"
+          aria-valuemin={0}
+          aria-valuemax={questions.length}
+          aria-valuenow={answeredCount}
+        >
+          <i
+            style={{
+              transform: `scaleX(${questions.length ? answeredCount / questions.length : 0})`
+            }}
+          />
+        </div>
       </div>
 
       {result ? (

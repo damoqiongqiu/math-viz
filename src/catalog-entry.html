@@ -3,9 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="看得见的数学课程目录入口：按教材版本进入人教版、苏教版、北京版、沪教版小学数学互动课程目录。" />
     <meta http-equiv="refresh" content="0; url=./sujiao/catalog.html" />
     <title>看得见的数学</title>
     <style>
+      :root {
+        color-scheme: light dark;
+      }
       html,
       body {
         height: 100%;
@@ -14,9 +18,9 @@
       body {
         display: grid;
         place-items: center;
-        background: #f4eddd;
-        color: #20384a;
-        font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: #f6f2e9;
+        color: #1d3245;
+        font-family: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       }
       .redirect {
         display: grid;
@@ -29,12 +33,32 @@
         font-size: 1.35rem;
       }
       .redirect span {
-        color: #61707b;
+        color: #536574;
       }
       .redirect a {
-        color: #d9653d;
+        color: #2e63c4;
         font-weight: 800;
         text-decoration: none;
+      }
+      .redirect a:focus-visible {
+        outline: 3px solid #2e63c4;
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #121821;
+          color: #e9eef6;
+        }
+        .redirect span {
+          color: #a9b5c5;
+        }
+        .redirect a {
+          color: #8aabf5;
+        }
+        .redirect a:focus-visible {
+          outline-color: #8aabf5;
+        }
       }
     </style>
     <script>

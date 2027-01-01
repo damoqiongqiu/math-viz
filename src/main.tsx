@@ -8,6 +8,7 @@ import { App as AntdApp, ConfigProvider, theme as antdTheme } from "antd";
 import App from "./App";
 import { ThemeProvider, useTheme } from "./components/ThemeProvider";
 import { initTvRemote } from "./tv-remote";
+import "./styles/design-base.css";
 import "./styles/app.css";
 
 initTvRemote();
