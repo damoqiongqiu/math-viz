@@ -1,4 +1,4 @@
-"""用例集 8：北京版 / 沪教版（一年级试点）—— 首页路由与版本切换、目录页、互动课程页实验与三关、期中期末试卷、移动端与主题。"""
+"""用例集 8：北京版（一年级试点）/ 沪教版（1–5 年级 10 册）—— 首页路由与版本切换、目录页、互动课程页实验与三关、期中期末试卷、移动端与主题。"""
 from __future__ import annotations
 
 from typing import Any
@@ -80,14 +80,14 @@ def run(ctx: Any) -> None:
     page = context.new_page()
     errors = H.attach_error_collectors(page)
 
-    for edition, label, count, featured, title in (
-        ("beijing", "北京版", 16, "beijing/bj-prep-count.html", "数一数 · 比多少"),
-        ("shanghai", "沪教版", 13, "shanghai/sh-prep.html", "我是小学生 · 数学游戏"),
+    for edition, label, count, featured, title, stage in (
+        ("beijing", "北京版", 16, "beijing/bj-prep-count.html", "数一数 · 比多少", "一年级"),
+        ("shanghai", "沪教版", 72, "shanghai/sh-prep.html", "我是小学生 · 数学游戏", "1–5 年级"),
     ):
         page.goto(base + f"index.html#/{edition}", wait_until="networkidle")
         page.wait_for_timeout(500)
         kicker = page.locator(".hero-kicker").inner_text()
-        reporter.check(label in kicker and "一年级" in kicker, f"{label}首页眉题含版本与一年级试点", kicker)
+        reporter.check(label in kicker and stage in kicker, f"{label}首页眉题含版本与{stage}", kicker)
         reporter.check_equal(page.locator(".desk-feature").get_attribute("href"), featured, f"{label}首页学习入口指向首课")
         reporter.check(title[:3] in page.locator(".desk-feature").inner_text(), f"{label}首页学习入口展示首课标题", page.locator(".desk-feature").inner_text()[:40])
         reporter.check_equal(page.locator(".hero-start").get_attribute("href"), f"{edition}/catalog.html", f"{label}首页【开始学习】指向 {edition}/catalog.html")
@@ -119,24 +119,24 @@ def run(ctx: Any) -> None:
     page.wait_for_timeout(500)
     reporter.check("#/shanghai" in page.url and "沪教版" in page.locator(".edition-nav-button").inner_text(), "版本下拉切到沪教版后路由与按钮同步", page.url)
 
-    # 目录页：北京版 16 / 沪教版 13，统计与试卷入口随版本变化
-    for edition, label, count, first_href, book_count in (
-        ("beijing", "北京版", 16, "beijing/bj-prep-count.html", "2 册教材 1 个年级 16 个知识点"),
-        ("shanghai", "沪教版", 13, "shanghai/sh-prep.html", "2 册教材 1 个年级 13 个知识点"),
+    # 目录页：北京版一年级 16 页 2 册 / 沪教版 1–5 年级 72 页 10 册，统计与试卷入口随版本变化
+    for edition, label, count, first_href, book_count, grade_count, volume_count, exam_count in (
+        ("beijing", "北京版", 16, "beijing/bj-prep-count.html", "2 册教材 1 个年级 16 个知识点", 1, 2, 4),
+        ("shanghai", "沪教版", 72, "shanghai/sh-prep.html", "10 册教材 5 个年级 72 个知识点", 5, 10, 20),
     ):
         page.goto(base + f"{edition}/catalog.html", wait_until="networkidle")
         page.wait_for_timeout(500)
         reporter.check_equal(page.locator("h1").inner_text().strip(), f"{label}课程目录", f"{label}目录页标题")
         reporter.check_equal(page.locator(".cd-card").count(), count, f"{label}目录页列出 {count} 个知识点")
-        reporter.check_equal(page.locator(".cd-grade").count(), 1, f"{label}目录页按 1 个年级分组")
-        reporter.check_equal(page.locator(".cd-volume").count(), 2, f"{label}目录页列出上下册 2 册")
+        reporter.check_equal(page.locator(".cd-grade").count(), grade_count, f"{label}目录页按 {grade_count} 个年级分组")
+        reporter.check_equal(page.locator(".cd-volume").count(), volume_count, f"{label}目录页列出上下册 {volume_count} 册")
         stats = page.locator(".cd-stats").inner_text().replace("\n", " ").replace("  ", " ").strip()
         reporter.check(all(piece in stats for piece in book_count.split(" ")), f"{label}目录页概况显示 {book_count}", stats)
         reporter.check_equal(page.locator(".cd-edition-switch a").count(), 4, f"{label}目录页版本切换提供 4 个版本")
         reporter.check_equal(page.locator(".cd-edition-switch a.is-current").inner_text().strip(), label, f"{label}目录页高亮当前版本")
-        reporter.check_equal(page.locator(".cd-exam-vol").count(), 2, f"{label}目录页试卷区按 2 册分组")
-        reporter.check_equal(page.locator(".cd-exam-link").count(), 4, f"{label}目录页列出 4 套期中/期末卷入口")
-        reporter.check("4 套" in page.locator(".cd-exam-shortcut").inner_text(), f"{label}目录页快捷入口显示 4 套试卷", page.locator(".cd-exam-shortcut").inner_text())
+        reporter.check_equal(page.locator(".cd-exam-vol").count(), volume_count, f"{label}目录页试卷区按 {volume_count} 册分组")
+        reporter.check_equal(page.locator(".cd-exam-link").count(), exam_count, f"{label}目录页列出 {exam_count} 套期中/期末卷入口")
+        reporter.check(f"{exam_count} 套" in page.locator(".cd-exam-shortcut").inner_text(), f"{label}目录页快捷入口显示 {exam_count} 套试卷", page.locator(".cd-exam-shortcut").inner_text())
         first_href_attr = page.locator(".cd-card").first.get_attribute("href")
         reporter.check(first_href_attr == f"../{first_href}", f"{label}目录页首张卡片指向 {first_href}", str(first_href_attr))
         page.locator(".cd-card").first.click()
@@ -343,11 +343,133 @@ def run(ctx: Any) -> None:
     page.wait_for_timeout(100)
     reporter.check("good" in (body_lab.locator(".pilot-feedback").get_attribute("class") or ""), "教室的长选『用步量』正确")
 
+    # ---------------- 沪教版二至五年级：高级互动实验抽样 ----------------
+    reporter.section("沪教版二至五年级：13 类高级互动实验（乘除、大数、分钟、小数、分数、面积、统计、因数、长方体、数对、搭配、计算器）")
+
+    page.goto(base + "shanghai/sh2-mult-basic.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    table_lab = page.locator('[data-lab="multdiv"][data-mode="table"]').first
+    reporter.check_equal(table_lab.locator(".pilot-equation").get_attribute("data-result"), "12", "沪教版二上 3×4 点阵得 12")
+    reporter.check_equal(table_lab.locator(".adv-dot-row").count(), 3, "乘法点阵按行摆出 3 行")
+    table_lab.locator('[aria-label="第一个乘数 增加 1"]').click()
+    page.wait_for_timeout(100)
+    reporter.check_equal(table_lab.locator(".pilot-equation").get_attribute("data-result"), "16", "第一个乘数 +1 后 4×4 得 16")
+
+    page.goto(base + "shanghai/sh2-div-intro.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    div_lab = page.locator('[data-lab="multdiv"][data-mode="divide"]').first
+    reporter.check_equal(div_lab.locator(".pilot-equation").get_attribute("data-result"), "4", "沪教版二下 24÷6 得 4")
+    reporter.check_equal(div_lab.locator(".adv-group-box").count(), 6, "除法按 6 份平均分")
+
+    page.goto(base + "shanghai/sh2-addsub-10000.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    big_add = page.locator('[data-lab="addsub"][data-mode="big"]').first
+    reporter.check_equal(big_add.locator(".pilot-equation").get_attribute("data-result"), "734", "沪教版二下 456＋278 得 734")
+    big_add.locator('[aria-label="第二个数 增加 1"]').click()
+    page.wait_for_timeout(100)
+    reporter.check_equal(big_add.locator(".pilot-equation").get_attribute("data-result"), "735", "三位数加法第二个数 +1 得数 +1")
+
+    page.goto(base + "shanghai/sh2-time.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    minute_clock = page.locator('[data-lab="clock"][data-mode="minute"]').first
+    reporter.check_equal(minute_clock.locator(".pilot-equation").get_attribute("data-clock"), "3:20", "沪教版二下分钟钟面初始 3:20")
+    minute_clock.locator('[aria-label="拨快 5 分钟"]').click()
+    page.wait_for_timeout(100)
+    reporter.check_equal(minute_clock.locator(".pilot-equation").get_attribute("data-clock"), "3:25", "拨快 5 分钟后 3:25")
+
+    page.goto(base + "shanghai/sh3-calendar.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    cal = page.locator('[data-lab="calendar"]').first
+    reporter.check_equal(cal.locator("[data-days]").get_attribute("data-days"), "31", "2026 年 3 月有 31 天")
+    cal.locator('[aria-label="下一个月"]').click()
+    page.wait_for_timeout(100)
+    reporter.check_equal(cal.locator("[data-days]").get_attribute("data-days"), "30", "4 月有 30 天")
+
+    page.goto(base + "shanghai/sh3-perimeter.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    rect_lab = page.locator('[data-lab="geometry"][data-mode="rect"]').first
+    reporter.check_equal(rect_lab.locator(".pilot-equation").get_attribute("data-perimeter"), "20", "长 6 宽 4 的周长是 20")
+    reporter.check_equal(rect_lab.locator(".pilot-equation").get_attribute("data-area"), "24", "长 6 宽 4 的面积是 24")
+
+    page.goto(base + "shanghai/sh3-calculator.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    calc = page.locator('[data-lab="calculator"]')
+    for key in ("7", "乘", "8", "等于"):
+        calc.locator(f'[aria-label="{key}"]').click()
+        page.wait_for_timeout(40)
+    reporter.check_equal(calc.locator("[data-display]").get_attribute("data-display"), "56", "计算器 7×8 得 56")
+
+    page.goto(base + "shanghai/sh4-direction.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    coords = page.locator('[data-lab="direction"][data-mode="coords"]')
+    reporter.check_equal(coords.locator(".pilot-equation").get_attribute("data-result"), "3,4", "沪教版四上数对初始 (3,4)")
+    coords.locator('[aria-label="向右移动一列"]').click()
+    page.wait_for_timeout(100)
+    reporter.check_equal(coords.locator(".pilot-equation").get_attribute("data-result"), "4,4", "向右移一列后数对 (4,4)")
+
+    page.goto(base + "shanghai/sh4-dec.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    dec_place = page.locator('[data-lab="decimals"][data-mode="place"]')
+    reporter.check_equal(dec_place.locator(".pilot-equation").get_attribute("data-result"), "3.45", "小数数位表 3 个一、4 个十分之一、5 个百分之一是 3.45")
+    dec_add = page.locator('[data-lab="decimals"][data-mode="addsub"]')
+    reporter.check_equal(dec_add.locator(".pilot-equation").get_attribute("data-result"), "4.6", "3.4＋1.2 得 4.6")
+
+    page.goto(base + "shanghai/sh4-sports.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    rr = page.locator('[data-lab="combo"][data-mode="roundrobin"]')
+    reporter.check_equal(rr.locator(".pilot-equation").get_attribute("data-result"), "10", "5 队单循环赛共 10 场")
+    ko = page.locator('[data-lab="combo"][data-mode="knockout"]')
+    reporter.check_equal(ko.locator(".pilot-equation").get_attribute("data-result"), "7", "8 队淘汰赛共 7 场")
+
+    page.goto(base + "shanghai/sh4-line-chart.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    line = page.locator('[data-lab="stats"][data-mode="line"]').first
+    reporter.check_equal(line.locator(".adv-line-dot").count(), 5, "折线图有 5 个数据点")
+    line.locator('[aria-label="1月 增加 1"]').click()
+    page.wait_for_timeout(100)
+    reporter.check("13" in line.locator(".adv-stat-ctl").first.inner_text(), "折线图 1 月数据 +1 后显示 13", line.locator(".adv-stat-ctl").first.inner_text())
+
+    page.goto(base + "shanghai/sh5-average.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    avg = page.locator('[data-lab="stats"][data-mode="average"]').first
+    reporter.check_equal(avg.locator(".pilot-equation").get_attribute("data-result"), "8", "6、9、7、10 的平均数是 8")
+    avg.locator('[aria-label="第一组 增加 1"]').click()
+    page.wait_for_timeout(100)
+    reporter.check_equal(avg.locator(".pilot-equation").get_attribute("data-result"), "8.25", "第一组加 1 后平均数变为 8.25")
+
+    page.goto(base + "shanghai/sh5-area.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    para = page.locator('[data-lab="geometry"][data-mode="parallelogram"]')
+    reporter.check_equal(para.locator(".pilot-equation").get_attribute("data-result"), "24", "平行四边形 6×4 面积 24")
+    tri = page.locator('[data-lab="geometry"][data-mode="triangle"]')
+    reporter.check_equal(tri.locator(".pilot-equation").get_attribute("data-result"), "20", "三角形 8×5÷2 面积 20")
+    trap = page.locator('[data-lab="geometry"][data-mode="trapezoid"]')
+    reporter.check_equal(trap.locator(".pilot-equation").get_attribute("data-result"), "20", "梯形（3＋7）×4÷2 面积 20")
+
+    page.goto(base + "shanghai/sh5-factor.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    fac = page.locator('[data-lab="factors"]').first
+    reporter.check_equal(fac.locator(".pilot-tip").first.get_attribute("data-factors"), "1,2,3,4,6,12", "12 的因数是 1、2、3、4、6、12")
+    fac.locator('[aria-label="研究的数 增加 1"]').click()
+    page.wait_for_timeout(100)
+    reporter.check_equal(fac.locator(".pilot-tip").first.get_attribute("data-factors"), "1,13", "13 是素数，因数只有 1 和 13")
+
+    page.goto(base + "shanghai/sh5-frac-basic.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    frac_concept = page.locator('[data-lab="fractions"][data-mode="concept"]')
+    reporter.check_equal(frac_concept.locator(".pilot-equation").get_attribute("data-result"), "3/4", "分数条 4 份取 3 份是 3/4")
+    reporter.check_equal(frac_concept.locator(".adv-frac-cell.is-filled").count(), 3, "分数条涂色 3 格")
+
+    page.goto(base + "shanghai/sh5-cuboid-volume.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    solid = page.locator('[data-lab="solid"][data-mode="volume"]').first
+    reporter.check_equal(solid.locator(".pilot-equation").get_attribute("data-result"), "24", "长 4 宽 3 高 2 的长方体体积 24")
+
     reporter.check(not H.errors_of(errors), "试点互动课程页流程无控制台错误", H.errors_of(errors))
     context.close()
 
     # ---------------- 试点试卷与主题/移动端 ----------------
-    reporter.section("试点期中/期末试卷：4 套/版选择、直链打开与全对 100 分")
+    reporter.section("试点期中/期末试卷：北京版 4 套 / 沪教版 20 套选择、直链打开与全对 100 分")
     context = H.new_context(browser, 1440, 900)
     page = context.new_page()
     errors = H.attach_error_collectors(page)
@@ -366,11 +488,24 @@ def run(ctx: Any) -> None:
     page.locator(".exam-toolbar .exam-btn-primary").click()
     page.wait_for_timeout(450)
     reporter.check_equal(page.locator(".exam-result").get_attribute("data-total"), "100", "北京版期中卷全部答对得 100 分")
+    page.goto(base + "shanghai/exam.html", wait_until="networkidle")
+    page.wait_for_timeout(500)
+    reporter.check_equal(page.locator("h1").inner_text().strip(), "沪教版期中 · 期末检测卷", "沪教版试卷页标题")
+    reporter.check_equal(page.locator(".exam-paper-card").count(), 20, "沪教版试卷页列出 20 套试卷（10 册 × 期中/期末）")
+    reporter.check_equal(page.locator(".exam-stats b").first.inner_text().strip(), "10", "沪教版试卷页概况显示 10 册教材")
+    page.locator('.exam-paper-card[data-paper-id="shanghai-g5-xia-final"]').click()
+    page.wait_for_timeout(500)
+    reporter.check_equal(page.locator("h1").inner_text().strip(), "沪教版 五年级下册 数学期末检测卷", "沪教版试卷页可打开五年级下册期末卷")
+    reporter.check("第 1–5 单元" in page.locator(".exam-scope").inner_text(), "沪教版五下期末范围覆盖全册 5 个单元", page.locator(".exam-scope").inner_text()[:60])
     page.goto(base + "shanghai/exam.html?paper=shanghai-g1-xia-final", wait_until="networkidle")
     page.wait_for_timeout(500)
     reporter.check_equal(page.locator("h1").inner_text().strip(), "沪教版 一年级下册 数学期末检测卷", "沪教版试卷页直链打开一年级下册期末卷")
     reporter.check("第 1–7 单元" in page.locator(".exam-scope").inner_text(), "沪教版一下期末范围覆盖全册 7 个单元", page.locator(".exam-scope").inner_text()[:60])
     reporter.check_equal(page.locator(".exam-q").count(), 32, "沪教版期末卷 32 小题")
+    page.goto(base + "shanghai/exam.html?paper=shanghai-g2-shang-mid", wait_until="networkidle")
+    page.wait_for_timeout(500)
+    reporter.check_equal(page.locator("h1").inner_text().strip(), "沪教版 二年级上册 数学期中检测卷", "沪教版试卷页直链打开二年级上册期中卷")
+    reporter.check("第 1–4 单元" in page.locator(".exam-scope").inner_text(), "沪教版二上期中范围覆盖前 4 个单元", page.locator(".exam-scope").inner_text()[:60])
     reporter.check(not H.errors_of(errors), "试点试卷流程无控制台错误", H.errors_of(errors))
     context.close()
 
@@ -383,6 +518,7 @@ def run(ctx: Any) -> None:
     page.wait_for_timeout(500)
     reporter.check(page.evaluate("document.documentElement.scrollWidth - window.innerWidth") <= 1, "手机 390 试点目录页无横向溢出")
     reporter.check(page.evaluate("document.querySelector('.cd-topbar').scrollWidth - document.querySelector('.cd-topbar').clientWidth") <= 1, "手机 390 目录页 4 版本切换不撑破顶栏")
+    reporter.check_equal(page.locator(".cd-card").count(), 72, "手机 390 沪教版目录仍列出 72 个知识点")
     page.goto(base + "shanghai/sh-pattern.html", wait_until="networkidle")
     page.wait_for_timeout(450)
     reporter.check(page.evaluate("document.documentElement.scrollWidth - window.innerWidth") <= 1, "手机 390 试点课程页无横向溢出")
@@ -392,7 +528,11 @@ def run(ctx: Any) -> None:
     page.goto(base + "beijing/exam.html", wait_until="networkidle")
     page.wait_for_timeout(450)
     reporter.check(page.evaluate("document.documentElement.scrollWidth - window.innerWidth") <= 1, "手机 390 试点试卷页无横向溢出")
-    reporter.check_equal(page.locator(".exam-paper-card").count(), 4, "手机端试点试卷页展示 4 套试卷")
+    reporter.check_equal(page.locator(".exam-paper-card").count(), 4, "手机端北京版试卷页展示 4 套试卷")
+    page.goto(base + "shanghai/exam.html", wait_until="networkidle")
+    page.wait_for_timeout(450)
+    reporter.check(page.evaluate("document.documentElement.scrollWidth - window.innerWidth") <= 1, "手机 390 沪教版试卷页无横向溢出")
+    reporter.check_equal(page.locator(".exam-paper-card").count(), 20, "手机端沪教版试卷页展示 20 套试卷")
     reporter.check(not H.errors_of(errors), "手机端试点页流程无控制台错误", H.errors_of(errors))
     context.close()
 

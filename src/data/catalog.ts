@@ -37,7 +37,7 @@ export interface EditionMeta {
   readonly hash: string;
   /** 首页「学习入口」推荐的课程 id。 */
   readonly featuredId: string;
-  /** 页面上展示的年级范围（试点版本只上线一年级时写作「一年级（试点）」）。 */
+  /** 页面上展示的年级范围（未补全的试点版本只上线一年级时写作「一年级（试点）」）。 */
   readonly stageLabel: string;
 }
 
@@ -56,7 +56,7 @@ export const EDITIONS: readonly EditionMeta[] = [
   { id: "renjiao", label: "人教版", hash: "#/", featuredId: "frac-intro", stageLabel: "1–6 年级" },
   { id: "sujiao", label: "苏教版", hash: "#/sujiao", featuredId: "sj-frac-intro", stageLabel: "1–6 年级" },
   { id: "beijing", label: "北京版", hash: "#/beijing", featuredId: "bj-prep-count", stageLabel: "一年级（试点）" },
-  { id: "shanghai", label: "沪教版", hash: "#/shanghai", featuredId: "sh-prep", stageLabel: "一年级（试点 · 五四制）" }
+  { id: "shanghai", label: "沪教版", hash: "#/shanghai", featuredId: "sh-prep", stageLabel: "1–5 年级（五四制）" }
 ];
 
 /** 人教版 94 个知识点（默认教材版本，目录 renjiao/）。 */
@@ -68,7 +68,7 @@ export const sujiaoCatalog = rawSujiaoCatalog as CatalogItem[];
 /** 北京版（2024 新教材）一年级上下册试点知识点。 */
 export const beijingCatalog = rawBeijingCatalog as CatalogItem[];
 
-/** 沪教版（五四制，2024 新教材）一年级上下册试点知识点（上海小学为 1–5 年级）。 */
+/** 沪教版（五四制，2024 新教材）1–5 年级 10 册知识点（上海小学为 1–5 年级，不设六年级）。 */
 export const shanghaiCatalog = rawShanghaiCatalog as CatalogItem[];
 
 export function editionFromRoute(route: string): Edition {

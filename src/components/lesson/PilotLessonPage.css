@@ -1221,3 +1221,468 @@ html[data-theme="dark"] .challenge-card {
     font-size: 16px;
   }
 }
+
+/* ===== 中高年级扩展实验（乘除/分数/小数/几何/统计/运算律/因数/长方体/年月日/方向/搭配/运动/计算器） ===== */
+.adv-dot-array {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  margin: 6px 0 10px;
+  padding: 12px;
+  border: 1.5px solid var(--pl-line);
+  border-radius: 14px;
+  background: var(--pl-paper);
+}
+
+.adv-dot-row {
+  display: flex;
+  gap: 6px;
+}
+
+.adv-group-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 10px;
+}
+
+.adv-group-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 110px;
+  padding: 8px;
+  border: 1.5px dashed var(--pl-line-strong);
+  border-radius: 12px;
+  background: var(--pl-paper);
+}
+
+.adv-frac-bar {
+  display: flex;
+  gap: 2px;
+  width: min(100%, 420px);
+  height: 42px;
+  padding: 4px;
+  border: 2px solid var(--pl-ink);
+  border-radius: 10px;
+  background: var(--pl-paper);
+  margin: 4px 0 8px;
+}
+
+.adv-frac-cell {
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 4px;
+  background: var(--pl-surface-2);
+}
+
+.adv-frac-cell.is-filled {
+  background: var(--grade);
+}
+
+.adv-frac-stack {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 8px;
+}
+
+.adv-frac-stack small {
+  display: block;
+  color: var(--pl-soft);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.adv-place-table {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 10px;
+}
+
+.adv-place-table > div {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 54px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--pl-line-strong);
+  border-radius: 12px;
+  background: var(--pl-paper);
+}
+
+.adv-place-table small {
+  color: var(--pl-soft);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.adv-place-table b {
+  color: var(--grade-text);
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+.adv-geo-stage,
+.adv-solid-stage,
+.adv-motion-stage {
+  display: grid;
+  place-items: center;
+  min-height: 130px;
+  margin: 6px 0 10px;
+  padding: 10px;
+  border: 1.5px solid var(--pl-line);
+  border-radius: 14px;
+  background: var(--pl-paper);
+  overflow: hidden;
+}
+
+.adv-geo-svg {
+  width: min(100%, 330px);
+  height: auto;
+  max-height: 190px;
+}
+
+.adv-geo-shape {
+  fill: color-mix(in srgb, var(--grade) 28%, var(--pl-paper));
+  stroke: var(--pl-ink);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+
+.adv-geo-dash {
+  stroke: var(--pl-soft);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+.adv-geo-line {
+  stroke: var(--pl-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.adv-geo-line.alt {
+  stroke: var(--pl-blue);
+}
+
+.adv-geo-pin {
+  fill: var(--pl-blue);
+}
+
+.adv-geo-label {
+  fill: var(--pl-ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.adv-rect {
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  border: 3px solid var(--pl-blue);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--pl-blue) 14%, var(--pl-paper));
+  color: var(--pl-ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.adv-solid-top {
+  fill: color-mix(in srgb, var(--pl-blue) 28%, var(--pl-paper));
+  stroke: var(--pl-ink);
+  stroke-width: 2.2;
+}
+
+.adv-solid-front {
+  fill: color-mix(in srgb, var(--grade) 30%, var(--pl-paper));
+  stroke: var(--pl-ink);
+  stroke-width: 2.2;
+}
+
+.adv-solid-side {
+  fill: color-mix(in srgb, var(--pl-blue) 18%, var(--pl-paper));
+  stroke: var(--pl-ink);
+  stroke-width: 2.2;
+}
+
+.adv-stat-bars {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+  min-height: 150px;
+  margin: 6px 0 10px;
+  padding: 12px 10px 6px;
+  border: 1.5px solid var(--pl-line);
+  border-radius: 14px;
+  background: var(--pl-paper);
+}
+
+.adv-stat-col {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 44px;
+}
+
+.adv-stat-val {
+  color: var(--pl-ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.adv-stat-bar {
+  display: block;
+  width: 30px;
+  max-height: 130px;
+  border-radius: 6px 6px 0 0;
+  background: var(--pl-blue);
+}
+
+.adv-stat-col small {
+  color: var(--pl-soft);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.adv-stat-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 8px;
+}
+
+.adv-stat-ctl {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--pl-soft);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.adv-line-wrap {
+  margin: 6px 0 10px;
+  padding: 8px;
+  border: 1.5px solid var(--pl-line);
+  border-radius: 14px;
+  background: var(--pl-paper);
+}
+
+.adv-line-svg {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.adv-axis {
+  stroke: var(--pl-line-strong);
+  stroke-width: 1.8;
+}
+
+.adv-line-poly {
+  fill: none;
+  stroke: var(--pl-blue);
+  stroke-width: 2.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.adv-line-dot {
+  fill: var(--pl-blue);
+  stroke: var(--pl-surface);
+  stroke-width: 1.5;
+}
+
+.adv-calendar-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 4px 0 10px;
+  color: var(--pl-ink);
+  font-size: 0.92rem;
+}
+
+.adv-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  width: min(100%, 336px);
+  padding: 8px;
+  border: 1.5px solid var(--pl-line);
+  border-radius: 12px;
+  background: var(--pl-paper);
+}
+
+.adv-cal-cell {
+  display: grid;
+  place-items: center;
+  min-height: 28px;
+  border-radius: 6px;
+  background: var(--pl-surface);
+  color: var(--pl-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.adv-coord-grid,
+.adv-gridmap {
+  display: grid;
+  gap: 3px;
+  width: min(100%, 300px);
+  margin: 4px 0 10px;
+  padding: 8px;
+  border: 1.5px solid var(--pl-line);
+  border-radius: 12px;
+  background: var(--pl-paper);
+}
+
+.adv-coord-grid {
+  grid-template-columns: 1fr;
+}
+
+.adv-coord-row {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.adv-coord-cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: var(--pl-surface);
+  color: var(--pl-blue);
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.adv-gridmap {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: min(100%, 220px);
+}
+
+.adv-map-cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: var(--pl-surface);
+  color: var(--pl-blue);
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.adv-map-cell.is-here,
+.adv-coord-cell.is-here {
+  background: var(--grade-soft);
+}
+
+.adv-compass {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: min(100%, 280px);
+  margin: 4px 0 10px;
+}
+
+.adv-compass .pilot-btn {
+  padding: 6px 4px;
+  font-size: 0.88rem;
+}
+
+.adv-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 4px 0 10px;
+  padding: 10px;
+  border: 1.5px solid var(--pl-line);
+  border-radius: 12px;
+  background: var(--pl-paper);
+}
+
+.adv-tree {
+  position: relative;
+  display: inline-block;
+  width: 16px;
+  height: 34px;
+}
+
+.adv-tree::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  bottom: 0;
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--pl-gold);
+}
+
+.adv-tree::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16px;
+  height: 22px;
+  border-radius: 50% 50% 46% 46%;
+  background: var(--pl-green);
+}
+
+.adv-calc-display {
+  display: block;
+  width: 100%;
+  margin: 4px 0 10px;
+  padding: 10px 14px;
+  border: 2px solid var(--pl-line-strong);
+  border-radius: 12px;
+  background: var(--pl-paper);
+  color: var(--pl-ink);
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-align: right;
+  min-height: 48px;
+  overflow-wrap: anywhere;
+}
+
+.adv-calc-keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  width: min(100%, 300px);
+}
+
+.adv-calc-keys .pilot-btn {
+  min-height: 40px;
+  padding: 4px;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+@media (max-width: 620px) {
+  .adv-dot-array {
+    padding: 8px;
+  }
+
+  .adv-stat-bars {
+    gap: 8px;
+  }
+
+  .adv-stat-bar {
+    width: 22px;
+  }
+
+  .adv-calc-keys {
+    width: 100%;
+  }
+}

@@ -3,6 +3,7 @@
  * 认识钟表、认识人民币、数据分类、找规律、长度测量共 8 类可点击互动舞台，全部为纯 React 状态驱动。
  */
 import { useState } from "react";
+import { PilotAdvancedLab } from "./PilotLabsAdvanced";
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
@@ -139,25 +140,51 @@ function CountLab({ lab }: { lab: any }) {
   const [value, setValue] = useState<number>(clamp(lab.start, 0, lab.max));
   const tens = Math.floor(value / 10);
   const ones = value % 10;
+  const isBig = lab.max > 99;
+  const units = ["个", "十", "百", "千", "万", "十万", "百万", "千万", "亿"];
+  const bigDigits = String(value).split("").map((ch, index, arr) => ({
+    digit: Number(ch),
+    unit: units[arr.length - 1 - index] ?? ""
+  })).reverse();
+  const expanded = bigDigits.filter(item => item.digit !== 0).reverse().map(item => `${item.digit} 个${item.unit}`).join("、");
   return (
     <div className="pilot-lab-body" data-lab="count" data-mode="place">
-      <p className="pilot-lab-prompt">每 10 根捆成 1 捆。点击加一或减一，观察十位和个位怎样变化。</p>
-      <div className="pilot-place" role="group" aria-label="小棒组成">
-        {tens > 0 ? (
-          <div className="pilot-rods">
-            {Array.from({ length: tens }, (_, i) => (
-              <span key={i} className="pilot-rod" aria-hidden="true" />
-            ))}
-          </div>
-        ) : null}
-        <div className="pilot-ones">
-          {Array.from({ length: ones }, (_, i) => (
-            <span key={i} className="pilot-one" aria-hidden="true" />
+      <p className="pilot-lab-prompt">{isBig ? "从右往左依次是个位、十位、百位、千位……每个数位上的数字表示几个这样的计数单位。" : "每 10 根捆成 1 捆。点击加一或减一，观察十位和个位怎样变化。"}</p>
+      {isBig ? (
+        <div className="adv-place-table" role="group" aria-label="数位表">
+          {bigDigits.map((item, i) => (
+            <div key={`${item.unit}-${i}`}>
+              <small>{item.unit}位</small>
+              <b>{item.digit}</b>
+            </div>
           ))}
         </div>
-      </div>
+      ) : (
+        <div className="pilot-place" role="group" aria-label="小棒组成">
+          {tens > 0 ? (
+            <div className="pilot-rods">
+              {Array.from({ length: tens }, (_, i) => (
+                <span key={i} className="pilot-rod" aria-hidden="true" />
+              ))}
+            </div>
+          ) : null}
+          <div className="pilot-ones">
+            {Array.from({ length: ones }, (_, i) => (
+              <span key={i} className="pilot-one" aria-hidden="true" />
+            ))}
+          </div>
+        </div>
+      )}
       <p className="pilot-equation" data-value={value}>
-        <b>{tens}</b> 个十和 <b>{ones}</b> 个一，合起来是 <strong>{value}</strong>。
+        {isBig ? (
+          <>
+            {expanded || "0"}，合起来是 <strong>{value}</strong>。
+          </>
+        ) : (
+          <>
+            <b>{tens}</b> 个十和 <b>{ones}</b> 个一，合起来是 <strong>{value}</strong>。
+          </>
+        )}
       </p>
       <div className="pilot-controls-row">
         <button type="button" className="pilot-btn" aria-label="减少 1" disabled={value <= 0} onClick={() => setValue(v => clamp(v - 1, 0, lab.max))}>
@@ -225,21 +252,21 @@ function AddSubLab({ lab }: { lab: any }) {
   const mode = lab.mode as string;
   const isCarry = mode === "carry";
   const isBorrow = mode === "borrow";
-  const isHundred = mode === "within100";
+  const isBig = mode === "big";
+  const isHundred = mode === "within100" || isBig;
   const opFixed = isCarry || isBorrow;
-  const aMin = isBorrow ? 11 : isCarry ? 6 : 1;
-  const aMax = isBorrow ? 18 : isCarry ? 9 : isHundred ? 90 : 10;
-  const bMin = isCarry || isBorrow ? 2 : 1;
-  const bMax = isBorrow ? 9 : isHundred ? 70 : isCarry ? 9 : 9;
+  const aMin = isBorrow ? 11 : isCarry ? 6 : isBig ? 100 : 1;
+  const aMax = isBorrow ? 18 : isCarry ? 9 : isBig ? 900 : isHundred ? 90 : 10;
+  const bMax = isBorrow ? 9 : isHundred ? (isBig ? 800 : 70) : isCarry ? 9 : 9;
   const [a, setA] = useState<number>(lab.a);
   const [b, setB] = useState<number>(lab.b);
   const [op, setOp] = useState<"+" | "-">(lab.op);
   const effectiveOp: "+" | "-" = opFixed ? lab.op : op;
   const safeA = clamp(a, aMin, aMax);
-  const limitB = isBorrow ? 9 : isHundred ? 70 : mode === "within10" ? Math.max(1, 10 - safeA) : 9;
+  const limitB = isBorrow ? 9 : isBig ? 800 : isHundred ? 70 : mode === "within10" ? Math.max(1, 10 - safeA) : 9;
   const safeB = clamp(b, 1, limitB);
   const raw = effectiveOp === "+" ? safeA + safeB : safeA - safeB;
-  const result = isHundred ? clamp(raw, 0, 100) : raw >= 0 ? raw : 0;
+  const result = isHundred ? clamp(raw, 0, isBig ? 1000 : 100) : raw >= 0 ? raw : 0;
   const changeOp = (next: "+" | "-") => {
     setOp(next);
     if (next === "+") {
@@ -253,17 +280,19 @@ function AddSubLab({ lab }: { lab: any }) {
   return (
     <div className="pilot-lab-body" data-lab="addsub" data-mode={mode}>
       <p className="pilot-lab-prompt">
-        {isCarry ? "用凑十法：先把大数凑成 10，再加剩下的数。" : isBorrow ? "个位不够减，就用 10 去减，再加剩下的个位数。" : isHundred ? "十位和十位相加，个位和个位相加；个位满十向十位进一。" : "摆一摆，合起来用加法，去掉一部分用减法。"}
+        {isCarry ? "用凑十法：先把大数凑成 10，再加剩下的数。" : isBorrow ? "个位不够减，就用 10 去减，再加剩下的个位数。" : isBig ? "相同数位对齐，从个位算起；哪一位满十向前一位进一，不够减向前一位退一。" : isHundred ? "十位和十位相加，个位和个位相加；个位满十向十位进一。" : "摆一摆，合起来用加法，去掉一部分用减法。"}
       </p>
-      <div className="pilot-dots-stage" aria-hidden="true">
-        {Array.from({ length: Math.min(safeA, isHundred ? 9 : 20) }, (_, i) => (
-          <span key={`a-${i}`} className="pilot-dot pilot-dot-left" />
-        ))}
-        <span className="pilot-dots-op">{effectiveOp === "+" ? "＋" : "－"}</span>
-        {Array.from({ length: Math.min(safeB, isHundred ? 9 : 20) }, (_, i) => (
-          <span key={`b-${i}`} className={`pilot-dot pilot-dot-right${effectiveOp === "-" ? " is-removed" : ""}`} />
-        ))}
-      </div>
+      {!isBig ? (
+        <div className="pilot-dots-stage" aria-hidden="true">
+          {Array.from({ length: Math.min(safeA, isHundred ? 9 : 20) }, (_, i) => (
+            <span key={`a-${i}`} className="pilot-dot pilot-dot-left" />
+          ))}
+          <span className="pilot-dots-op">{effectiveOp === "+" ? "＋" : "－"}</span>
+          {Array.from({ length: Math.min(safeB, isHundred ? 9 : 20) }, (_, i) => (
+            <span key={`b-${i}`} className={`pilot-dot pilot-dot-right${effectiveOp === "-" ? " is-removed" : ""}`} />
+          ))}
+        </div>
+      ) : null}
       <p className="pilot-equation" data-result={result} data-a={safeA} data-b={safeB} data-op={effectiveOp}>
         {safeA} {effectiveOp} {safeB} ＝ <strong>{result}</strong>
       </p>
@@ -289,7 +318,7 @@ function AddSubLab({ lab }: { lab: any }) {
           </div>
         ) : null}
         <div className="pilot-controls-row">
-          <Stepper label="第一个数" value={safeA} onChange={setA} min={isBorrow ? 11 : isHundred ? 10 : 1} max={aMax} testId="a" />
+          <Stepper label="第一个数" value={safeA} onChange={setA} min={isBorrow ? 11 : isBig ? 100 : isHundred ? 10 : 1} max={aMax} testId="a" />
           <Stepper label="第二个数" value={safeB} onChange={setB} min={1} max={limitB} testId="b" />
         </div>
       </div>
@@ -396,17 +425,18 @@ function ShapesLab({ lab }: { lab: any }) {
 
 function ClockLab({ lab }: { lab: any }) {
   const mode = lab.mode as string;
-  const [minutes, setMinutes] = useState<number>(mode === "half" ? 210 : 180);
-  const step = mode === "hour" ? 60 : 30;
+  const isMinute = mode === "minute";
+  const [minutes, setMinutes] = useState<number>(isMinute ? 200 : mode === "half" ? 210 : 180);
   const shift = (delta: number) => setMinutes(current => (current + delta + 12 * 60) % (12 * 60));
   const hour = Math.floor(minutes / 60) % 12 || 12;
-  const isHalf = minutes % 60 === 30;
+  const minuteValue = minutes % 60;
+  const isHalf = minuteValue === 30;
   const hourAngle = ((minutes / 60) % 12) * 30;
-  const minuteAngle = (minutes % 60) * 6;
+  const minuteAngle = minuteValue * 6;
   return (
     <div className="pilot-lab-body" data-lab="clock" data-mode={mode}>
       <p className="pilot-lab-prompt">
-        {mode === "hour" ? "分针指向 12，时针指向几就是几时。" : "分针指向 12 是整时；分针指向 6，时针走过几就是几时半。"}
+        {mode === "hour" ? "分针指向 12，时针指向几就是几时。" : isMinute ? "钟面上有 12 个大格，每个大格是 5 分钟；分针走一小格是 1 分钟。" : "分针指向 12 是整时；分针指向 6，时针走过几就是几时半。"}
       </p>
       <div className="pilot-clock-stage">
         <svg viewBox="0 0 200 200" className="pilot-clock-svg" role="img" aria-label={`钟面显示 ${hour} 时${isHalf ? "半" : ""}`}>
@@ -432,33 +462,46 @@ function ClockLab({ lab }: { lab: any }) {
           <circle cx="100" cy="100" r="6" className="pilot-clock-pin" />
         </svg>
         <div className="pilot-clock-readout">
-          <p className="pilot-equation" data-clock={`${hour}:${isHalf ? "30" : "00"}`}>
-            <b>{hour}</b> 时{isHalf ? <b>半</b> : null}
+          <p className="pilot-equation" data-clock={`${hour}:${String(minuteValue).padStart(2, "0")}`}>
+            {isMinute ? (
+              <><b>{hour}</b> 时 <b>{minuteValue}</b> 分</>
+            ) : (
+              <><b>{hour}</b> 时{isHalf ? <b>半</b> : null}</>
+            )}
           </p>
-          <p className="pilot-tip">{isHalf ? `分针指向 6，时针走过 ${hour}，是 ${hour} 时半。` : `分针指向 12，时针指向 ${hour}，是 ${hour} 时。`}</p>
+          <p className="pilot-tip">
+            {isMinute
+              ? `分针指向 ${minuteValue} 分的位置，时针在 ${hour} 和 ${hour % 12 + 1} 之间，是 ${hour} 时 ${minuteValue} 分。`
+              : isHalf
+                ? `分针指向 6，时针走过 ${hour}，是 ${hour} 时半。`
+                : `分针指向 12，时针指向 ${hour}，是 ${hour} 时。`}
+          </p>
         </div>
       </div>
       <div className="pilot-actions">
-        {mode !== "half" ? (
+        {isMinute ? (
           <>
-            <button type="button" className="pilot-btn" aria-label="拨慢 1 小时" onClick={() => shift(-60)}>
-              −1 小时
-            </button>
-            <button type="button" className="pilot-btn pilot-btn-primary" aria-label="拨快 1 小时" onClick={() => shift(60)}>
-              +1 小时
-            </button>
+            <button type="button" className="pilot-btn" aria-label="拨慢 5 分钟" onClick={() => shift(-5)}>−5 分</button>
+            <button type="button" className="pilot-btn" aria-label="拨慢 1 分钟" onClick={() => shift(-1)}>−1 分</button>
+            <button type="button" className="pilot-btn pilot-btn-primary" aria-label="拨快 1 分钟" onClick={() => shift(1)}>+1 分</button>
+            <button type="button" className="pilot-btn pilot-btn-primary" aria-label="拨快 5 分钟" onClick={() => shift(5)}>+5 分</button>
           </>
-        ) : null}
-        {mode !== "hour" ? (
+        ) : (
           <>
-            <button type="button" className="pilot-btn" aria-label="拨慢半时" onClick={() => shift(-30)}>
-              −半时
-            </button>
-            <button type="button" className="pilot-btn pilot-btn-primary" aria-label="拨快半时" onClick={() => shift(30)}>
-              +半时
-            </button>
+            {mode !== "half" ? (
+              <>
+                <button type="button" className="pilot-btn" aria-label="拨慢 1 小时" onClick={() => shift(-60)}>−1 小时</button>
+                <button type="button" className="pilot-btn pilot-btn-primary" aria-label="拨快 1 小时" onClick={() => shift(60)}>+1 小时</button>
+              </>
+            ) : null}
+            {mode !== "hour" ? (
+              <>
+                <button type="button" className="pilot-btn" aria-label="拨慢半时" onClick={() => shift(-30)}>−半时</button>
+                <button type="button" className="pilot-btn pilot-btn-primary" aria-label="拨快半时" onClick={() => shift(30)}>+半时</button>
+              </>
+            ) : null}
           </>
-        ) : null}
+        )}
       </div>
     </div>
   );
@@ -775,6 +818,9 @@ export function PilotLabView({ lab }: { lab: any }) {
       {lab.kind === "classify" ? <ClassifyLab lab={lab} /> : null}
       {lab.kind === "pattern" ? <PatternLab lab={lab} /> : null}
       {lab.kind === "measure" ? <MeasureLab lab={lab} /> : null}
+      {!["count", "split", "addsub", "shapes", "clock", "money", "classify", "pattern", "measure"].includes(lab.kind) ? (
+        <PilotAdvancedLab lab={lab} />
+      ) : null}
     </div>
   );
 }
