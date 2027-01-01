@@ -144,6 +144,74 @@ def run(ctx: Any) -> None:
     reporter.check(not H.errors_of(errors), "首页交互过程无控制台错误", H.errors_of(errors))
     context.close()
 
+    # ---------------- 全站搜索：IndexedDB 倒排索引 + 搜索历史 + 最近学习 ----------------
+    reporter.section("首页全站搜索：IndexedDB 倒排索引（979 条）、跨版本结果、搜索历史与最近学习")
+    context = H.new_context(browser, 1440, 900)
+    page = context.new_page()
+    errors = H.attach_error_collectors(page)
+    page.goto(base + "index.html", wait_until="networkidle")
+    page.wait_for_timeout(450)
+    gs_input = page.locator(".hero-search input").first
+    gs_input.click()
+    gs_input.fill("观察物体")
+    page.wait_for_selector(".hero-search-result", timeout=8000)
+    page.wait_for_timeout(300)
+    gs_head = page.locator(".hero-global-head").inner_text().replace("\n", " ")
+    reporter.check("找到" in gs_head and "17 条" in gs_head, "全站搜索跨九版教材/拔高/游戏返回 17 条结果", gs_head)
+    reporter.check("本地索引 979 条" in gs_head and "IndexedDB 已缓存" in gs_head, "搜索结果面板展示 IndexedDB 本地索引状态", gs_head)
+    reporter.check_equal(page.locator(".hero-search-result").count(), 8, "全站搜索面板展示前 8 条结果")
+    gs_editions = sorted(set(page.locator(".hero-search-result").evaluate_all("els => els.map(e => e.dataset.edition)")))
+    reporter.check(len(gs_editions) >= 3, "全站搜索结果跨多个教材版本", str(gs_editions))
+    first_gs = page.locator(".hero-search-result").first
+    first_href = first_gs.get_attribute("href")
+    reporter.check(bool(first_href and first_href.endswith(".html")), "全站搜索结果链接指向具体页面", str(first_href))
+    # IndexedDB 持久化结构
+    idb_info = page.evaluate("""() => new Promise(resolve => {
+      const req = indexedDB.open("math-viz-client");
+      req.onsuccess = () => {
+        const db = req.result;
+        const out = { stores: [...db.objectStoreNames].sort() };
+        const tx = db.transaction(["meta", "searchPostings", "searchEntries"], "readonly");
+        tx.objectStore("meta").get("searchIndex").onsuccess = e => { out.meta = e.target.result && e.target.result.value; };
+        tx.objectStore("searchPostings").count().onsuccess = e => { out.postings = e.target.result; };
+        tx.objectStore("searchEntries").count().onsuccess = e => { out.entries = e.target.result; };
+        tx.oncomplete = () => resolve(out);
+        tx.onerror = () => resolve(out);
+      };
+      req.onerror = () => resolve({ err: "open-failed" });
+    })""")
+    reporter.check(
+        idb_info.get("stores") == ["activity", "meta", "searchEntries", "searchHistory", "searchPostings"]
+        and idb_info.get("entries") == 979 and idb_info.get("postings", 0) > 1000
+        and idb_info.get("meta", {}).get("entries") == 979,
+        "IndexedDB 持久化 979 条语料与倒排表（searchEntries/searchPostings/meta 等 5 个 store）",
+        str(idb_info)[:220],
+    )
+    first_gs.click()
+    page.wait_for_timeout(700)
+    reporter.check(page.url.endswith("/" + first_href), "点击全站搜索结果跳转到对应课程页", page.url)
+    page.goto(base + "index.html", wait_until="networkidle")
+    page.wait_for_timeout(600)
+    recent_text = page.locator(".hero-recent").inner_text().replace("\n", " ")
+    reporter.check("最近搜索" in recent_text and "观察物体" in recent_text, "返回首页后显示最近搜索（搜索历史持久化）", recent_text[:120])
+    reporter.check("最近看过" in recent_text, "返回首页后显示最近学习活动（IndexedDB activity）", recent_text[:120])
+    reporter.check("math-viz-edition=" in page.evaluate("document.cookie"), "访问课程后写入最近教材版本 Cookie", page.evaluate("document.cookie"))
+    page.locator(".hero-recent-clear").click()
+    page.wait_for_timeout(350)
+    after_clear = page.locator(".hero-recent").inner_text().replace("\n", " ")
+    reporter.check("最近搜索" not in after_clear and "最近看过" in after_clear, "清除最近搜索后保留最近学习记录", after_clear[:120])
+    history_count = page.evaluate("""() => new Promise(resolve => {
+      const req = indexedDB.open("math-viz-client");
+      req.onsuccess = () => {
+        const tx = req.result.transaction("searchHistory", "readonly");
+        tx.objectStore("searchHistory").count().onsuccess = e => resolve(e.target.result);
+      };
+      req.onerror = () => resolve(-1);
+    })""")
+    reporter.check_equal(history_count, 0, "清除最近搜索同时清空 IndexedDB searchHistory")
+    reporter.check(not H.errors_of(errors), "全站搜索与本地状态流程无控制台错误", H.errors_of(errors))
+    context.close()
+
     # ---------------- 主题开关（首页） ----------------
     reporter.section("首页：主题开关与持久化")
     context = H.new_context(browser, 1440, 900)
@@ -167,14 +235,17 @@ def run(ctx: Any) -> None:
     )
     reporter.check(icons_light["sun"] == "1" and icons_light["moon"] == "0", "浅色模式下太阳图标变换到正面、月亮隐藏", str(icons_light))
     reporter.check_equal(page.evaluate("localStorage.getItem('math-viz:theme')"), "light", "浅色偏好写入 math-viz:theme")
+    reporter.check("math-viz-theme=light" in page.evaluate("document.cookie"), "浅色偏好同步写入 Cookie（本地存储兜底）", page.evaluate("document.cookie"))
     light_bg = page.evaluate("getComputedStyle(document.body).backgroundColor")
     reporter.check(light_bg in ("rgb(246, 242, 233)", "rgb(255, 253, 248)") or light_bg.startswith("rgb(24"), "浅色模式下页面底色变浅", light_bg)
+    page.evaluate("localStorage.removeItem('math-viz:theme')")
     page.reload(wait_until="networkidle")
     page.wait_for_timeout(400)
-    reporter.check_equal(page.evaluate("document.documentElement.dataset.theme"), "light", "刷新后保持浅色")
+    reporter.check_equal(page.evaluate("document.documentElement.dataset.theme"), "light", "清除 localStorage 后刷新仍由 Cookie 保持浅色")
     page.locator(".theme-toggle").click()
     page.wait_for_timeout(350)
     reporter.check_equal(page.evaluate("document.documentElement.dataset.theme"), "dark", "再次点击切回深色")
+    reporter.check("math-viz-theme=dark" in page.evaluate("document.cookie"), "深色偏好同步回写 Cookie", page.evaluate("document.cookie"))
     reporter.check(not H.errors_of(errors), "主题切换过程无控制台错误", H.errors_of(errors))
     context.close()
 

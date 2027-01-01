@@ -14,6 +14,7 @@ import { mindMapBookKey } from "../../data/mindmap";
 import { countUnitExamPapers, getExamPaperId, getUnitExamPaperId, listExamVolumes } from "../../data/practice/exams";
 import type { ExamTerm } from "../../data/practice/exams";
 import { EditionDropdown } from "./EditionDropdown";
+import { rememberLastEdition } from "../../storage/client-store";
 import "./CourseCatalogPage.css";
 
 export interface CourseCatalogPageProps {
@@ -65,6 +66,10 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
   const [query, setQuery] = useState(initialQuery);
   const [selectedGrade, setSelectedGrade] = useState<"全部" | Grade>("全部");
   const [lastLesson] = useState(() => readLastLesson());
+  useEffect(() => {
+    rememberLastEdition(edition);
+  }, [edition]);
+
   // 从课程页【返回目录】回到本页时，恢复到上次离开时的滚动位置；带 ?q= 从首页搜索进入时不恢复，直接从顶部看结果。
   useLayoutEffect(() => {
     if (initialQuery() !== "") return;
