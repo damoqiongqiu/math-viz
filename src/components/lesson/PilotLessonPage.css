@@ -1692,3 +1692,33 @@ html[data-theme="dark"] .challenge-card {
     width: 100%;
   }
 }
+
+/* 按比分配长条（北师大版六下比的应用） */
+.adv-ratio-bar {
+  display: flex;
+  width: 100%;
+  min-height: 40px;
+  overflow: hidden;
+  border: 1.5px solid var(--pl-line-strong);
+  border-radius: 12px;
+  background: var(--pl-surface);
+}
+
+.adv-ratio-bar span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  color: var(--pl-ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.adv-ratio-bar span:first-child {
+  background: var(--grade-soft);
+  color: var(--grade-text);
+}
+
+.adv-ratio-bar span + span {
+  border-left: 2px solid var(--pl-surface);
+}

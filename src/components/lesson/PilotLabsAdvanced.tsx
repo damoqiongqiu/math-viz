@@ -759,6 +759,40 @@ function AlgebraLab({ lab }: { lab: any }) {
   const [a, setA] = useState<number>(lab.a ?? 3);
   const [b, setB] = useState<number>(lab.b ?? 4);
   const [c, setC] = useState<number>(lab.c ?? 2);
+  const [n, setN] = useState<number>(lab.n ?? 2);
+  if (mode === "letter") {
+    const coef = lab.coef ?? 3;
+    const constant = lab.const ?? 1;
+    const result = coef * n + constant;
+    return (
+      <div className="pilot-lab-body" data-lab="algebra" data-mode="letter">
+        <p className="pilot-lab-prompt">用字母表示数：{coef}n＋{constant} 表示 n 的 {coef} 倍再加 {constant}。</p>
+        <p className="pilot-equation" data-result={result}>
+          当 n＝{n} 时，{coef}n＋{constant}＝{coef}×{n}＋{constant}＝<strong>{result}</strong>
+        </p>
+        <p className="pilot-tip">把字母表示的数代入式子，就能求出式子的值；字母表示的数要根据实际情况确定范围。</p>
+        <div className="pilot-controls-row">
+          <AdvStepper label="n" value={n} onChange={setN} min={1} max={12} />
+        </div>
+      </div>
+    );
+  }
+  if (mode === "balance") {
+    const result = a * b;
+    return (
+      <div className="pilot-lab-body" data-lab="algebra" data-mode="balance">
+        <p className="pilot-lab-prompt">等量代换：1 个西瓜换 {a} 个苹果，1 个苹果换 {b} 个橘子，1 个西瓜能换几个橘子？</p>
+        <p className="pilot-equation" data-result={result}>
+          1 个西瓜＝{a} 个苹果，1 个苹果＝{b} 个橘子，所以 1 个西瓜＝{a}×{b}＝<strong>{result}</strong> 个橘子
+        </p>
+        <p className="pilot-tip">先找到相等的中间量，再用乘法一步一步替换，这就是等量代换。</p>
+        <div className="pilot-controls-row">
+          <AdvStepper label="苹果个数" value={a} onChange={setA} min={1} max={9} />
+          <AdvStepper label="橘子个数" value={b} onChange={setB} min={1} max={9} />
+        </div>
+      </div>
+    );
+  }
   const left = mode === "commute" ? a + b : mode === "associate" ? (a + b) + c : mode === "distribute" ? a * (b + c) : a - b - c;
   const right = mode === "commute" ? b + a : mode === "associate" ? a + (b + c) : mode === "distribute" ? a * b + a * c : a - (b + c);
   return (
@@ -829,6 +863,52 @@ function SolidLab({ lab }: { lab: any }) {
   const [l, setL] = useState<number>(lab.l ?? 4);
   const [w, setW] = useState<number>(lab.w ?? 3);
   const [h, setH] = useState<number>(lab.h ?? 2);
+  const [r, setR] = useState<number>(lab.r ?? 3);
+  if (mode === "cylinder" || mode === "cone") {
+    const PI = 3.14;
+    const base = PI * r * r;
+    const round = (value: number) => fmtNum(value, 2);
+    const isCone = mode === "cone";
+    const volume = isCone ? (base * h) / 3 : base * h;
+    const lateral = 2 * PI * r * h;
+    return (
+      <div className="pilot-lab-body" data-lab="solid" data-mode={mode}>
+        <p className="pilot-lab-prompt">
+          {isCone
+            ? "圆锥体积是与它等底等高的圆柱体积的 1/3：V＝1/3×πr²×h。"
+            : "圆柱侧面展开是长方形：表面积＝2πr²＋2πrh，体积＝πr²h。"}
+        </p>
+        <div className="adv-solid-stage">
+          <svg viewBox="0 0 220 130" className="adv-geo-svg" role="img" aria-label={`${isCone ? "圆锥" : "圆柱"} 半径 ${r} 高 ${h}`}>
+            {isCone ? (
+              <>
+                <polygon points="110,18 58,100 162,100" className="adv-solid-front" />
+                <ellipse cx="110" cy="100" rx="52" ry="14" className="adv-solid-top" />
+                <line x1="110" y1="18" x2="110" y2="100" className="adv-geo-dash" />
+              </>
+            ) : (
+              <>
+                <rect x="64" y="30" width="92" height="72" className="adv-solid-front" />
+                <ellipse cx="110" cy="30" rx="46" ry="12" className="adv-solid-top" />
+                <ellipse cx="110" cy="102" rx="46" ry="12" className="adv-solid-top" />
+                <line x1="110" y1="30" x2="110" y2="102" className="adv-geo-dash" />
+              </>
+            )}
+            <text x="120" y="72" className="adv-geo-label">r＝{r}，h＝{h}</text>
+          </svg>
+        </div>
+        <p className="pilot-equation" data-result={round(volume)}>
+          {isCone
+            ? `圆锥体积＝1/3×3.14×${r}×${r}×${h}＝${round(volume)}`
+            : `表面积＝2×3.14×${r}×${r}＋2×3.14×${r}×${h}＝${round(2 * base + lateral)}；体积＝3.14×${r}×${r}×${h}＝${round(volume)}`}
+        </p>
+        <div className="pilot-controls-row">
+          <AdvStepper label="底面半径" value={r} onChange={setR} min={1} max={9} />
+          <AdvStepper label="高" value={h} onChange={setH} min={1} max={9} />
+        </div>
+      </div>
+    );
+  }
   const surface = 2 * (l * w + l * h + w * h);
   const volume = l * w * h;
   return (
@@ -1124,8 +1204,35 @@ function CalculatorLab(_props: { lab: any }) {
   );
 }
 
+/* ---------------- 比与按比分配 ---------------- */
+function RatioLab({ lab }: { lab: any }) {
+  const a = lab.a ?? 2;
+  const b = lab.b ?? 3;
+  const [total, setTotal] = useState<number>(lab.total ?? 100);
+  const parts = a + b;
+  const partA = (total * a) / parts;
+  const partB = (total * b) / parts;
+  return (
+    <div className="pilot-lab-body" data-lab="ratio" data-mode="split">
+      <p className="pilot-lab-prompt">按比分配：把总数按 {a}∶{b} 分成两部分，先求一份是多少，再分别乘份数。</p>
+      <div className="adv-ratio-bar" aria-hidden="true">
+        <span style={{ flexGrow: a }}>前项 {fmtNum(partA, 2)}</span>
+        <span style={{ flexGrow: b }}>后项 {fmtNum(partB, 2)}</span>
+      </div>
+      <p className="pilot-equation" data-result={`${fmtNum(partA, 2)}-${fmtNum(partB, 2)}`}>
+        总份数＝{a}＋{b}＝{parts}；每份 {fmtNum(total / parts, 2)}，前项 {fmtNum(partA, 2)}、后项 {fmtNum(partB, 2)}
+      </p>
+      <p className="pilot-tip">按比分配可以先求总份数，再求每份数；也可以用分数乘法，先求各部分占总数的几分之几。</p>
+      <div className="pilot-controls-row">
+        <AdvStepper label="总数量" value={total} onChange={setTotal} min={parts} max={240} />
+      </div>
+    </div>
+  );
+}
+
 export function PilotAdvancedLab({ lab }: { lab: any }) {
   if (lab.kind === "multidiv") return <CalcLab lab={lab} />;
+  if (lab.kind === "ratio") return <RatioLab lab={lab} />;
   if (lab.kind === "fractions") return <FractionLab lab={lab} />;
   if (lab.kind === "decimals") return <DecimalLab lab={lab} />;
   if (lab.kind === "geometry") return <GeometryLab lab={lab} />;

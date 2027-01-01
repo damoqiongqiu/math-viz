@@ -1,0 +1,8 @@
+/**
+ * 北师大版 · 有趣的立体图形
+ * 学习内容：有趣的立体图形（一年级上册）——正方体、长方体、圆柱和球都是立体图形，它们都有平平的或弯弯的面。搭一搭、滚一滚，能发现不同立体图形的特点。
+ * 组件职责：由 createPilotLessonPage 生成互动课程页外壳，渲染互动实验、三关挑战与单元综合练习。
+ */
+import { createPilotLessonPage } from "../../components/lesson/PilotLessonPage";
+
+export default createPilotLessonPage("beishida/bsd1-solid");
