@@ -58,7 +58,7 @@ function writeBestMap(map: BestMap): void {
 function initialPaperId(): string | null {
   if (typeof window === "undefined") return null;
   const raw = new URLSearchParams(window.location.search).get("paper");
-  return raw && /^(renjiao|sujiao|beijing|shanghai|beishida|qingdao|qingdao54|xinan)-g[1-6]-(shang|xia)-(mid|final|u[1-9]\d*)$/.test(raw) ? raw : null;
+  return raw && /^(renjiao|sujiao|beijing|shanghai|beishida|qingdao|qingdao54|xinan|jijiao)-g[1-6]-(shang|xia)-(mid|final|u[1-9]\d*)$/.test(raw) ? raw : null;
 }
 
 function formatClock(totalSeconds: number): string {

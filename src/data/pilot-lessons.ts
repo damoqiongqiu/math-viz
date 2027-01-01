@@ -3,7 +3,7 @@
  * 北京版 / 沪教版（五四制）一年级课程数据（两版各一年级上、下册，共 29 页）：北京版二至六年级 94 页见
  * pilot-lessons-beijing.ts，沪教版二至五年级 59 页见 pilot-lessons-shanghai.ts；每页包含互动实验、三关挑战与单元综合练习。
  */
-export type PilotEdition = "beijing" | "shanghai" | "beishida" | "qingdao" | "qingdao54" | "xinan";
+export type PilotEdition = "beijing" | "shanghai" | "beishida" | "qingdao" | "qingdao54" | "xinan" | "jijiao";
 
 export type PilotLab =
   | { kind: "count"; mode: "count"; target: number; label: string }
@@ -409,9 +409,10 @@ import { BEISHIDA_LESSONS } from "./pilot-lessons-beishida.ts";
 import { QINGDAO_LESSONS } from "./pilot-lessons-qingdao.ts";
 import { QINGDAO54_LESSONS } from "./pilot-lessons-qingdao54.ts";
 import { XINAN_LESSONS } from "./pilot-lessons-xinan.ts";
+import { JIJIAO_LESSONS } from "./pilot-lessons-jijiao.ts";
 
-/** 北京版 110 + 沪教版 72 + 北师大版 110 + 青岛版 111 + 青岛版（五四制）94 + 西南大学版 90（共 587 页试点课程） */
-export const PILOT_LESSONS: readonly PilotLesson[] = [...PILOT_LESSONS_BASE, ...BEIJING_LESSONS, ...SHANGHAI_LESSONS, ...BEISHIDA_LESSONS, ...QINGDAO_LESSONS, ...QINGDAO54_LESSONS, ...XINAN_LESSONS];
+/** 北京版 110 + 沪教版 72 + 北师大版 110 + 青岛版 111 + 青岛版（五四制）94 + 西南大学版 90 + 冀教版 81（共 668 页试点课程） */
+export const PILOT_LESSONS: readonly PilotLesson[] = [...PILOT_LESSONS_BASE, ...BEIJING_LESSONS, ...SHANGHAI_LESSONS, ...BEISHIDA_LESSONS, ...QINGDAO_LESSONS, ...QINGDAO54_LESSONS, ...XINAN_LESSONS, ...JIJIAO_LESSONS];
 
 const byKey = new Map(PILOT_LESSONS.map(lesson => [lesson.key, lesson]));
 
