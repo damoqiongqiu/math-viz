@@ -4764,7 +4764,7 @@
       "sourcePath": "beijing/exam.html",
       "outputPath": "beijing/exam.html",
       "title": "北京版期中期末试卷｜看得见的数学",
-      "description": "北京版小学数学 1–6 年级 12 册期中、期末在线检测卷（24 套，每套 32 题 100 分）：按教材单元范围出题，在线作答自动阅卷并给出逐题解析。",
+      "description": "北京版小学数学 1–6 年级 12 册单元测试卷（96 套，每套 20 题 100 分）与期中、期末在线检测卷（24 套，每套 32 题 100 分）：按教材单元范围出题，在线作答自动阅卷并给出逐题解析。",
       "componentModule": "src/pages/exam/beijing.tsx"
     },
     {
@@ -4782,7 +4782,7 @@
       "sourcePath": "shanghai/exam.html",
       "outputPath": "shanghai/exam.html",
       "title": "沪教版期中期末试卷｜看得见的数学",
-      "description": "沪教版（五四制）小学数学 1–5 年级 10 册期中、期末在线检测卷（20 套，每套 32 题 100 分）：按教材单元范围出题，在线作答自动阅卷并给出逐题解析。",
+      "description": "沪教版（五四制）小学数学 1–5 年级 10 册单元测试卷（69 套，每套 20 题 100 分）与期中、期末在线检测卷（20 套，每套 32 题 100 分）：按教材单元范围出题，在线作答自动阅卷并给出逐题解析。",
       "componentModule": "src/pages/exam/shanghai.tsx"
     }
   ]

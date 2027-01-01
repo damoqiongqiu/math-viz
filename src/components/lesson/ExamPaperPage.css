@@ -1024,3 +1024,46 @@ body {
     width: calc(100% - 24px);
   }
 }
+
+/* 单元测试卷（北京版 / 沪教版） */
+.exam-unit-block {
+  margin-top: 12px;
+  padding: 12px 14px 14px;
+  border: 1.5px dashed var(--ex-line-strong);
+  border-radius: 16px;
+  background: var(--ex-surface);
+}
+
+.exam-unit-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: var(--ex-ink);
+  font-size: 0.92rem;
+  font-weight: 900;
+}
+
+.exam-unit-title small {
+  color: var(--ex-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.exam-unit-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 10px;
+}
+
+.exam-unit-card {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--ex-surface-2);
+}
+
+.exam-term-unit {
+  background: var(--ex-blue-soft);
+  color: var(--ex-blue);
+}

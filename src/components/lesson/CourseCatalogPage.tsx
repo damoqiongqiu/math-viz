@@ -8,7 +8,8 @@ import { ArrowLeftOutlined, SearchOutlined } from "@ant-design/icons";
 import { EDITIONS, GRADES, editionHomeHref, getCatalog, getEditionMeta } from "../../data/catalog";
 import type { CatalogItem, Edition, Grade } from "../../data/catalog";
 import { displayLessonTitle, readLastLesson } from "../../data/learning-progress";
-import { getExamPaperId, listExamVolumes } from "../../data/practice/exams";
+import { UNIT_TEST_EDITIONS } from "../../data/practice/exam-scopes";
+import { countUnitExamPapers, getExamPaperId, getUnitExamPaperId, listExamVolumes } from "../../data/practice/exams";
 import type { ExamTerm } from "../../data/practice/exams";
 import "./CourseCatalogPage.css";
 
@@ -130,6 +131,8 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
   const otherEdition = EDITIONS.find(item => item.id !== edition);
   const examVolumes = useMemo(() => listExamVolumes(edition), [edition]);
   const examPaperCount = examVolumes.length * 2;
+  const hasUnitPapers = UNIT_TEST_EDITIONS.includes(edition);
+  const unitPaperCount = countUnitExamPapers(edition);
   const leadText =
     edition === "sujiao"
       ? "按 2024 年审定教材整理：从年级、册次到单元，选一课就可以直接进入互动课堂。"
@@ -201,7 +204,7 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
               </a>
             )}
             <a className="cd-other cd-exam-shortcut" href="exam.html">
-              期中 / 期末检测卷（{examPaperCount} 套）→
+              {hasUnitPapers ? `单元测试 ${unitPaperCount} 套 · 期中期末 ${examPaperCount} 套 →` : `期中 / 期末检测卷（${examPaperCount} 套）→`}
             </a>
             {otherEdition ? (
               <a className="cd-other" href={`../${otherEdition.id}/catalog.html`}>
@@ -215,9 +218,11 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
           <header className="cd-exams-head">
             <div>
               <p className="cd-exams-kicker">在线检测 · 2025—2026 学年</p>
-              <h2 id="catalog-exams-title">{meta.label}期中 / 期末检测卷</h2>
+              <h2 id="catalog-exams-title">{hasUnitPapers ? `${meta.label}单元测试 · 期中期末检测卷` : `${meta.label}期中 / 期末检测卷`}</h2>
               <p className="cd-exams-lead">
-                按册次选择期中（前半册）或期末（全册）试卷：每套 32 题、满分 100 分，依据本版教材单元范围出题，在线作答后自动阅卷并附逐题解析。
+                {hasUnitPapers
+                  ? "按教材单元和册次出题：每个单元 1 套单元测试卷（20 题、满分 100 分），每册另有期中（前半册）、期末（全册）检测卷（32 题、满分 100 分）；在线作答后自动阅卷并附逐题解析。"
+                  : "按册次选择期中（前半册）或期末（全册）试卷：每套 32 题、满分 100 分，依据本版教材单元范围出题，在线作答后自动阅卷并附逐题解析。"}
               </p>
             </div>
             <a className="cd-exams-more" href="exam.html">
@@ -241,6 +246,28 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
                     );
                   })}
                 </div>
+                {hasUnitPapers ? (
+                  <div className="cd-unit-links">
+                    <span className="cd-unit-label">单元测试</span>
+                    <div className="cd-unit-chips">
+                      {volume.units.map((unitItem, unitIndex) => {
+                        const unitPaperId = getUnitExamPaperId(edition, volume.book, unitIndex + 1);
+                        if (!unitPaperId) return null;
+                        return (
+                          <a
+                            key={unitPaperId}
+                            className="cd-unit-link"
+                            href={`exam.html?paper=${unitPaperId}`}
+                            title={`第 ${unitIndex + 1} 单元 ${unitItem.name}`}
+                            data-unit={unitIndex + 1}
+                          >
+                            第{unitIndex + 1}单元
+                          </a>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : null}
               </div>
             ))}
           </div>

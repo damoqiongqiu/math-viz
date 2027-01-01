@@ -724,3 +724,44 @@ html[data-theme="dark"] .cd-exams-more {
     font-size: 0.74rem;
   }
 }
+
+/* 单元测试卷入口（北京版 / 沪教版） */
+.cd-unit-links {
+  display: grid;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--cd-line);
+}
+
+.cd-unit-label {
+  color: var(--cd-soft);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.cd-unit-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cd-unit-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 3px 9px;
+  border: 1.5px solid var(--cd-line-strong);
+  border-radius: 999px;
+  background: var(--cd-surface);
+  color: var(--cd-blue);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.cd-unit-link:hover,
+.cd-unit-link:focus-visible {
+  border-color: var(--cd-blue);
+  transform: translateY(-1px);
+}

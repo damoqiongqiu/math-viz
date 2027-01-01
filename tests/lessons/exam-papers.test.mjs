@@ -1,10 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { EXAM_VOLUMES } from "../../src/data/practice/exam-scopes.ts";
+import { EXAM_VOLUMES, UNIT_TEST_EDITIONS } from "../../src/data/practice/exam-scopes.ts";
 import {
+  countUnitExamPapers,
+  examDuration,
   getExamPaper,
   getExamPaperById,
   getExamPaperId,
+  getUnitExamPaper,
+  getUnitExamPaperId,
   listExamIds,
   listExamVolumes
 } from "../../src/data/practice/exams.ts";
@@ -19,6 +23,7 @@ const VOLUMES = ["上册", "下册"];
 const SECTION_IDS = ["fill", "judge", "choice", "calc", "operation", "application"];
 const SECTION_COUNTS = [8, 5, 6, 6, 2, 5];
 const SECTION_POINTS = [2, 2, 2, 4, 4, 6];
+const UNIT_SECTION_IDS = ["fill", "judge", "choice", "solve"];
 const BAD_TEXT = /undefined|NaN|\[object|"略"/;
 
 function allText(question) {
@@ -42,7 +47,7 @@ function correctAnswers(paper) {
   return answers;
 }
 
-test("46 册试卷范围覆盖四版教材（人教/苏教/北京版 1–6 年级 + 沪教版 1–5 年级），期中取前 midUnits 单元、期末取全册", () => {
+test("46 册试卷范围覆盖四版教材（人教/苏教/北京版 1–6 年级 + 沪教版 1–5 年级）；北京版/沪教版另按教材单元提供单元测试卷", () => {
   assert.equal(EXAM_VOLUMES.length, 46);
   for (const edition of EDITIONS) {
     const volumes = listExamVolumes(edition);
@@ -73,34 +78,77 @@ test("46 册试卷范围覆盖四版教材（人教/苏教/北京版 1–6 年�
         assert.ok(id && id.startsWith(`${edition}-g`), `${v.book} ${term} 未生成合法试卷 id`);
         assert.ok(listExamIds().includes(id), `${id} 未出现在 listExamIds()`);
       }
+      if (UNIT_TEST_EDITIONS.includes(edition)) {
+        v.units.forEach((unit, index) => {
+          const unitId = getUnitExamPaperId(edition, v.book, index + 1);
+          assert.ok(unitId && unitId.endsWith(`-u${index + 1}`), `${v.book} 第 ${index + 1} 单元 id 异常`);
+          assert.ok(listExamIds().includes(unitId), `${unitId} 未出现在 listExamIds()`);
+          assert.ok(getUnitExamPaper(edition, v.book, index + 1), `${v.book} 第 ${index + 1} 单元（${unit.name}）单元测试卷生成失败`);
+        });
+        assert.equal(getUnitExamPaperId(edition, v.book, 0), null, `${v.book} 不存在的单元序号应返回 null`);
+        assert.equal(getUnitExamPaperId(edition, v.book, v.units.length + 1), null, `${v.book} 越界单元序号应返回 null`);
+      } else {
+        assert.equal(getUnitExamPaperId(edition, v.book, 1), null, `${edition} 不提供单元测试卷`);
+      }
     }
   }
+  // 单元测试卷只覆盖北京版（96 个单元）与沪教版（69 个单元），共 165 套；加期中/期末 92 套共 257 套
+  assert.equal(countUnitExamPapers("beijing"), 96);
+  assert.equal(countUnitExamPapers("shanghai"), 69);
+  assert.equal(countUnitExamPapers("renjiao"), 0);
+  assert.equal(countUnitExamPapers("sujiao"), 0);
   const ids = listExamIds();
-  assert.equal(ids.length, 92);
-  assert.equal(new Set(ids).size, 92, "92 套试卷 id 必须唯一");
+  assert.equal(ids.length, 257);
+  assert.equal(new Set(ids).size, 257, "257 套试卷 id 必须唯一");
 });
 
-test("92 套试卷结构统一：六大题 32 小题 100 分、题号连续、题干唯一、答案与解析齐全", () => {
+test("257 套试卷结构统一：期中/期末六大题 32 小题、单元测试卷四大题 20 小题，均为 100 分、题号连续、题干唯一、答案与解析齐全", () => {
   let totalQuestions = 0;
+  let midFinalPapers = 0;
+  let unitPapers = 0;
   for (const id of listExamIds()) {
     const paper = getExamPaperById(id);
     assert.ok(paper, `${id} 生成失败`);
     assert.equal(paper.id, id);
     assert.equal(paper.totalPoints, 100, `${id} 满分应为 100`);
-    assert.equal(paper.sections.length, 6, `${id} 应有六大题`);
-    assert.deepEqual(paper.sections.map(s => s.id), SECTION_IDS, `${id} 大题顺序异常`);
-    assert.deepEqual(paper.sections.map(s => s.questions.length), SECTION_COUNTS, `${id} 各大题题量异常`);
-    assert.deepEqual(paper.sections.map(s => s.pointsPerQuestion), SECTION_POINTS, `${id} 各大题分值异常`);
     assert.equal(paper.yearLabel, "2025—2026 学年", `${id} 学年标识应为近两年学年`);
-    assert.equal(paper.duration, /g[12]-/.test(id) ? 60 : /g[34]-/.test(id) ? 80 : 90, `${id} 考试时长异常`);
-    assert.ok(paper.title.includes(paper.termLabel) && paper.title.includes(paper.book), `${id} 标题应包含册次与期中/期末`);
     assert.ok(paper.subtitle.includes("2025—2026 学年"));
-
     const v = EXAM_VOLUMES.find(item => item.edition === paper.edition && item.book === paper.book);
     assert.ok(v, `${id} 找不到对应册次范围`);
-    const expectedUnits = (paper.term === "mid" ? v.units.slice(0, v.midUnits) : v.units).map(u => u.name);
-    assert.deepEqual([...paper.scopeUnits], expectedUnits, `${id} 考试范围单元不符`);
-    assert.ok(paper.scopeSummary.startsWith(`第 1–${expectedUnits.length} 单元：`), `${id} 范围摘要异常`);
+
+    const isUnit = paper.term === "unit";
+    if (isUnit) {
+      unitPapers += 1;
+      assert.ok(UNIT_TEST_EDITIONS.includes(paper.edition), `${id} 只有北京版/沪教版提供单元测试卷`);
+      assert.ok(Number.isInteger(paper.unitIndex) && paper.unitIndex >= 1 && paper.unitIndex <= v.units.length, `${id} unitIndex 异常`);
+      const unit = v.units[paper.unitIndex - 1];
+      assert.equal(paper.unitName, unit.name, `${id} unitName 与教材单元不一致`);
+      assert.equal(paper.termLabel, `第${paper.unitIndex}单元测试卷`, `${id} termLabel 异常`);
+      assert.ok(paper.title.includes(paper.termLabel) && paper.title.includes(paper.book), `${id} 标题应包含册次与单元测试卷`);
+      assert.ok(paper.subtitle.includes("单元"), `${id} 单元测试卷副标题应说明单元范围`);
+      assert.deepEqual([...paper.scopeUnits], [unit.name], `${id} 考试范围应为单个教材单元`);
+      assert.equal(paper.scopeSummary, `第 ${paper.unitIndex} 单元：${unit.name}`, `${id} 范围摘要异常`);
+      assert.equal(paper.duration, examDuration("unit", paper.grade), `${id} 单元测试时长异常`);
+      assert.equal(paper.duration, /g[12]-/.test(id) ? 40 : /g[34]-/.test(id) ? 45 : 50, `${id} 单元测试时长按 40/45/50 分钟`);
+      assert.ok(paper.sections.length >= 3 && paper.sections.length <= 4, `${id} 单元测试卷应为 3–4 道大题`);
+      assert.ok(paper.sections.every(section => UNIT_SECTION_IDS.includes(section.id)), `${id} 单元测试大题类型异常`);
+      const sortedIds = [...paper.sections.map(s => s.id)].sort((a, b) => UNIT_SECTION_IDS.indexOf(a) - UNIT_SECTION_IDS.indexOf(b));
+      assert.deepEqual(paper.sections.map(s => s.id), sortedIds, `${id} 单元测试大题顺序异常`);
+      assert.equal(paper.sections.reduce((sum, section) => sum + section.questions.length, 0), 20, `${id} 单元测试卷应为 20 小题`);
+      assert.ok(paper.sections.every(section => section.pointsPerQuestion === 5), `${id} 单元测试每题应为 5 分`);
+      assert.equal(paper.sections[0].id, "fill", `${id} 单元测试第一道大题应为填空题`);
+    } else {
+      midFinalPapers += 1;
+      assert.equal(paper.sections.length, 6, `${id} 应有六大题`);
+      assert.deepEqual(paper.sections.map(s => s.id), SECTION_IDS, `${id} 大题顺序异常`);
+      assert.deepEqual(paper.sections.map(s => s.questions.length), SECTION_COUNTS, `${id} 各大题题量异常`);
+      assert.deepEqual(paper.sections.map(s => s.pointsPerQuestion), SECTION_POINTS, `${id} 各大题分值异常`);
+      assert.equal(paper.duration, /g[12]-/.test(id) ? 60 : /g[34]-/.test(id) ? 80 : 90, `${id} 考试时长异常`);
+      assert.ok(paper.title.includes(paper.termLabel) && paper.title.includes(paper.book), `${id} 标题应包含册次与期中/期末`);
+      const expectedUnits = (paper.term === "mid" ? v.units.slice(0, v.midUnits) : v.units).map(u => u.name);
+      assert.deepEqual([...paper.scopeUnits], expectedUnits, `${id} 考试范围单元不符`);
+      assert.ok(paper.scopeSummary.startsWith(`第 1–${expectedUnits.length} 单元：`), `${id} 范围摘要异常`);
+    }
 
     const prompts = new Set();
     const questionIds = new Set();
@@ -108,6 +156,7 @@ test("92 套试卷结构统一：六大题 32 小题 100 分、题号连续、�
     let points = 0;
     for (const section of paper.sections) {
       assert.ok(section.title.trim().length > 0 && section.instruction.trim().length > 0, `${id} ${section.id} 缺少标题或说明`);
+      assert.ok(section.instruction.includes(`共 ${section.questions.length * section.pointsPerQuestion} 分`), `${id} ${section.id} 说明中的满分与题量不符`);
       for (const q of section.questions) {
         totalQuestions += 1;
         assert.equal(q.number, expectedNumber, `${id} 题号不连续`);
@@ -140,13 +189,15 @@ test("92 套试卷结构统一：六大题 32 小题 100 分、题号连续、�
         }
       }
     }
-    assert.equal(expectedNumber, 33, `${id} 题目总数应为 32`);
+    assert.equal(expectedNumber - 1, isUnit ? 20 : 32, `${id} 题目总数异常`);
     assert.equal(points, 100, `${id} 各题分值之和应为 100`);
   }
-  assert.equal(totalQuestions, 92 * 32);
+  assert.equal(midFinalPapers, 92);
+  assert.equal(unitPapers, 165);
+  assert.equal(totalQuestions, 92 * 32 + 165 * 20);
 });
 
-test("getExamPaper 按册次与期中/期末取卷一致，重复生成结果确定", () => {
+test("getExamPaper 按册次与期中/期末取卷一致、单元测试卷按册与单元取卷一致，重复生成结果确定", () => {
   for (const v of EXAM_VOLUMES) {
     for (const term of ["mid", "final"]) {
       const byBook = getExamPaper(v.edition, v.book, term);
@@ -156,24 +207,52 @@ test("getExamPaper 按册次与期中/期末取卷一致，重复生成结果确
       assert.deepEqual(byBook, byId, `${byBook.id} 按册取卷与按 id 取卷结果不一致`);
       assert.equal(byBook, byId, `${byBook.id} 重复取卷应命中缓存`);
     }
+    if (UNIT_TEST_EDITIONS.includes(v.edition)) {
+      for (let index = 1; index <= v.units.length; index += 1) {
+        const unitId = getUnitExamPaperId(v.edition, v.book, index);
+        const byUnit = getUnitExamPaper(v.edition, v.book, index);
+        const byId = getExamPaperById(unitId);
+        assert.ok(byUnit && byId, `${unitId} 取卷失败`);
+        assert.equal(byUnit.id, unitId);
+        assert.deepEqual(byUnit, byId, `${unitId} 按单元取卷与按 id 取卷结果不一致`);
+        assert.equal(byUnit, byId, `${unitId} 重复取卷应命中缓存`);
+      }
+    }
   }
   assert.equal(getExamPaper("renjiao", "不存在的册次", "mid"), null);
+  assert.equal(getExamPaper("beijing", "一年级上册", "unit"), null);
   assert.equal(getExamPaperById("renjiao-g9-shang-mid"), null);
   assert.equal(getExamPaperById("sujiao-g3-shang-unknown"), null);
+  assert.equal(getExamPaperById("renjiao-g1-shang-u1"), null, "人教/苏教不提供单元测试卷");
+  assert.equal(getExamPaperById("sujiao-g1-shang-u1"), null, "人教/苏教不提供单元测试卷");
+  assert.equal(getExamPaperById("beijing-g1-shang-u99"), null, "越界单元 id 应返回 null");
+  assert.equal(getExamPaperById("beijing-g1-shang-u0"), null, "非法单元 id 应返回 null");
   assert.equal(getExamPaperId("renjiao", "不存在的册次", "final"), null);
+  assert.equal(getUnitExamPaperId("renjiao", "一年级上册", 1), null);
+  assert.equal(getUnitExamPaperId("beijing", "不存在的册次", 1), null);
 });
 
-test("自动阅卷：全对 100 分、全空 0 分、错一题按该题分值扣分", () => {
-  for (const id of ["renjiao-g1-shang-mid", "renjiao-g3-shang-mid", "sujiao-g4-xia-final", "sujiao-g5-shang-mid", "renjiao-g6-xia-final", "beijing-g1-shang-mid", "beijing-g1-xia-final", "shanghai-g1-shang-final", "shanghai-g1-xia-mid", "shanghai-g2-shang-mid", "shanghai-g3-xia-final", "shanghai-g4-shang-mid", "shanghai-g5-xia-final", "beijing-g2-shang-mid", "beijing-g3-xia-final", "beijing-g4-shang-mid", "beijing-g5-xia-final", "beijing-g6-shang-mid"]) {
+test("自动阅卷：全对 100 分、全空 0 分、错一题按该题分值扣分（含单元测试卷）", () => {
+  const sampleIds = [
+    "renjiao-g1-shang-mid", "renjiao-g3-shang-mid", "sujiao-g4-xia-final", "sujiao-g5-shang-mid", "renjiao-g6-xia-final",
+    "beijing-g1-shang-mid", "beijing-g1-xia-final", "shanghai-g1-shang-final", "shanghai-g1-xia-mid",
+    "shanghai-g2-shang-mid", "shanghai-g3-xia-final", "shanghai-g4-shang-mid", "shanghai-g5-xia-final",
+    "beijing-g2-shang-mid", "beijing-g3-xia-final", "beijing-g4-shang-mid", "beijing-g5-xia-final", "beijing-g6-shang-mid",
+    "beijing-g1-shang-u3", "beijing-g2-shang-u1", "beijing-g4-shang-u5", "beijing-g6-xia-u2",
+    "shanghai-g1-shang-u2", "shanghai-g2-shang-u3", "shanghai-g5-xia-u1"
+  ];
+  for (const id of sampleIds) {
     const paper = getExamPaperById(id);
     assert.ok(paper, `${id} 生成失败`);
+    const isUnit = paper.term === "unit";
+    const expectedCount = isUnit ? 20 : 32;
     const all = correctAnswers(paper);
     const full = gradeExam(paper, all);
     assert.equal(full.total, 100, `${id} 全对应得 100 分`);
     assert.equal(full.fullScore, 100);
-    assert.equal(full.correctCount, 32);
-    assert.equal(full.totalCount, 32);
-    assert.equal(full.answeredCount, 32);
+    assert.equal(full.correctCount, expectedCount);
+    assert.equal(full.totalCount, expectedCount);
+    assert.equal(full.answeredCount, expectedCount);
     assert.ok(full.sections.every(s => s.score === s.points && s.correct === s.total), `${id} 各题型得分应满分`);
     assert.ok(Object.values(full.results).every(Boolean));
 
@@ -183,25 +262,29 @@ test("自动阅卷：全对 100 分、全空 0 分、错一题按该题分值扣
     assert.ok(blank.sections.every(s => s.score === 0));
     assert.ok(Object.values(blank.results).every(v => v === false));
 
-    const target = paper.sections[4].questions[0];
+    const targetSection = isUnit ? paper.sections[paper.sections.length - 1] : paper.sections[4];
+    const target = targetSection.questions[0];
     const partial = gradeExam(paper, { ...all, [target.id]: "错误答案" });
     assert.equal(partial.total, 100 - target.points, `${id} 错一题应扣 ${target.points} 分`);
     assert.equal(partial.results[target.id], false);
-    assert.equal(partial.answeredCount, 32);
-    const sectionScore = partial.sections.find(s => s.id === "operation");
-    assert.equal(sectionScore.correct, 1);
+    assert.equal(partial.answeredCount, expectedCount);
+    const sectionScore = partial.sections.find(s => s.id === targetSection.id);
+    assert.equal(sectionScore.correct, targetSection.questions.length - 1);
     assert.equal(sectionScore.score, sectionScore.points - target.points);
 
     // 未作答的题目既不计分也不算已作答
     const skipped = gradeExam(paper, { ...all, [target.id]: "   " });
     assert.equal(skipped.total, 100 - target.points);
-    assert.equal(skipped.answeredCount, 31);
+    assert.equal(skipped.answeredCount, expectedCount - 1);
 
-    // 判断题只接受“对/错”
-    const judgeQ = paper.sections[1].questions[0];
-    const judgeRight = gradeExam(paper, { [judgeQ.id]: judgeQ.answer });
-    assert.equal(judgeRight.results[judgeQ.id], true);
-    const judgeWrong = gradeExam(paper, { [judgeQ.id]: judgeQ.answer === "对" ? "错" : "对" });
-    assert.equal(judgeWrong.results[judgeQ.id], false);
+    // 判断题只接受“对/错”（单元测试卷可能没有判断题大题）
+    const judgeSection = paper.sections.find(section => section.id === "judge");
+    if (judgeSection) {
+      const judgeQ = judgeSection.questions[0];
+      const judgeRight = gradeExam(paper, { [judgeQ.id]: judgeQ.answer });
+      assert.equal(judgeRight.results[judgeQ.id], true);
+      const judgeWrong = gradeExam(paper, { [judgeQ.id]: judgeQ.answer === "对" ? "错" : "对" });
+      assert.equal(judgeWrong.results[judgeQ.id], false);
+    }
   }
 });
