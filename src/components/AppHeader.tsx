@@ -35,18 +35,6 @@ const resourceDestinations = [
   { href: "games/hub.html", label: "思维训练营", icon: <BulbOutlined aria-hidden="true" /> }
 ] as const;
 
-const EDITION_NOTES: Readonly<Record<string, string>> = {
-  renjiao: "人民教育出版社 · 12 册",
-  sujiao: "江苏凤凰教育出版社 · 12 册",
-  beijing: "北京出版社 · 1–6 年级（12 册）",
-  shanghai: "上海教育出版社 · 五四制 · 1–5 年级（10 册）",
-  beishida: "北京师范大学出版社 · 1–6 年级（12 册）",
-  qingdao: "青岛出版社 · 六三制 · 1–6 年级（12 册）",
-  qingdao54: "青岛出版社 · 五四学制 · 1–5 年级（10 册）",
-  xinan: "西南大学出版社 · 1–6 年级（12 册）",
-  jijiao: "河北教育出版社 · 1–6 年级（12 册）"
-};
-
 export function AppHeader({ route }: AppHeaderProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [editionMenuOpen, setEditionMenuOpen] = useState(false);
@@ -56,7 +44,7 @@ export function AppHeader({ route }: AppHeaderProps) {
   const dark = mode === "dark";
   const edition = editionFromRoute(route);
   const editionMeta = getEditionMeta(edition);
-  const mathActive = route === "/" || route === "/sujiao" || route === "/beijing" || route === "/shanghai" || route === "/beishida" || route === "/qingdao" || route === "/qingdao54" || route === "/xinan" || route === "/jijiao";
+  const mathActive = EDITIONS.some(item => item.hash === `#${route}`);
   const themeLabel = dark ? "当前为深色模式，点击切换为浅色模式" : "当前为浅色模式，点击切换为深色模式";
 
   // 路由变化（切换教材版本 / 进入其它页面）后收起版本菜单
@@ -115,7 +103,7 @@ export function AppHeader({ route }: AppHeaderProps) {
           </span>
           <span className="edition-menu-text">
             <strong>{item.label}</strong>
-            <small>{EDITION_NOTES[item.id] ?? "小学数学教材"}</small>
+            <small>{item.notes}</small>
           </span>
           {item.id === edition ? <em className="edition-menu-current">当前</em> : null}
         </a>

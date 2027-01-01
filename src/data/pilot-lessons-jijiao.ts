@@ -2,22 +2,10 @@
 /**
  * 冀教版（2024 新教材）小学 1–6 年级 12 册课程数据：82 个知识点页面，覆盖数与代数、图形与几何、统计与概率、综合实践与数学游戏。
  */
-import type { PilotLesson, PilotSection } from "./pilot-lessons.ts";
+import type { PilotLesson } from "./pilot-lessons.ts";
+import { S, createPilotLessonFactory } from "./pilot-lessons-factory.ts";
 
-function S(title: string, body: string, lab: any): PilotSection {
-  return { title, body, lab };
-}
-
-function L(
-  id: string, title: string, grade: string, volume: "上册" | "下册", unit: string, action: string,
-  desc: string, memory: string, lead: string, stamp: string, sections: PilotSection[], challenge: { g: string; p?: Record<string, unknown>; level?: number }
-): PilotLesson {
-  return {
-    key: `jijiao/${id}`, id, edition: "jijiao", title, grade, volume, unit, action,
-    desc, kicker: `${grade}${volume} · ${unit}`, lead, stamp, sections, memory,
-    footerMeta: `冀教版 · ${grade}${volume} · ${unit}`, challenge
-  };
-}
+const L = createPilotLessonFactory("jijiao", "冀教版");
 
 export const JIJIAO_LESSONS: PilotLesson[] = [
   // ================= 一年级上册 =================

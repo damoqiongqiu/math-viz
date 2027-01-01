@@ -3,22 +3,10 @@
  * 青岛版（六三制，2024 新教材）小学 1–6 年级 12 册课程数据：111 个知识点页面，覆盖生活中的数、数与运算、图形与几何、统计与概率、综合实践与数学好玩。
  * 每页包含互动实验、三关挑战与单元综合练习，数据由本文件集中维护。
  */
-import type { PilotLesson, PilotSection } from "./pilot-lessons.ts";
+import type { PilotLesson } from "./pilot-lessons.ts";
+import { S, createPilotLessonFactory } from "./pilot-lessons-factory.ts";
 
-function S(title: string, body: string, lab: any): PilotSection {
-  return { title, body, lab };
-}
-
-function L(
-  id: string, title: string, grade: string, volume: "上册" | "下册", unit: string, action: string,
-  desc: string, memory: string, lead: string, stamp: string, sections: PilotSection[], challenge: { g: string; p?: Record<string, unknown>; level?: number }
-): PilotLesson {
-  return {
-    key: `qingdao/${id}`, id, edition: "qingdao", title, grade, volume, unit, action,
-    desc, kicker: `${grade}${volume} · ${unit}`, lead, stamp, sections, memory,
-    footerMeta: `青岛版 · ${grade}${volume} · ${unit}`, challenge
-  };
-}
+const L = createPilotLessonFactory("qingdao", "青岛版");
 
 export const QINGDAO_LESSONS: PilotLesson[] = [
   // ================= 一年级上册 =================

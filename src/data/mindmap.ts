@@ -2,7 +2,10 @@
  * 知识点思维导图数据与布局工具：按教材版本、年级、册次把课程目录整理成「册 → 单元 → 知识点」三级树，
  * 并计算双向思维导图的节点坐标与连线路径（纯函数，确定性输出，供页面与测试共用）。
  */
-export type MindMapEdition = "renjiao" | "sujiao" | "beijing" | "shanghai" | "beishida" | "qingdao" | "qingdao54" | "xinan" | "jijiao";
+import { EDITIONS } from "./edition-meta.ts";
+import type { Edition } from "./edition-meta.ts";
+
+export type MindMapEdition = Edition;
 export type MindMapVolume = "上册" | "下册";
 
 export interface MindMapCatalogItem {
@@ -43,17 +46,8 @@ export interface MindMapBook {
   readonly leafCount: number;
 }
 
-export const MINDMAP_EDITIONS = [
-  { id: "renjiao", label: "人教版", grades: 6 },
-  { id: "sujiao", label: "苏教版", grades: 6 },
-  { id: "beijing", label: "北京版", grades: 6 },
-  { id: "shanghai", label: "沪教版", grades: 5 },
-  { id: "beishida", label: "北师大版", grades: 6 },
-  { id: "qingdao", label: "青岛版", grades: 6 },
-  { id: "qingdao54", label: "青岛版（五四制）", grades: 5 },
-  { id: "xinan", label: "西南大学版", grades: 6 },
-  { id: "jijiao", label: "冀教版", grades: 6 }
-] as const;
+export const MINDMAP_EDITIONS: readonly { readonly id: MindMapEdition; readonly label: string; readonly grades: number }[] =
+  EDITIONS.map(({ id, label, grades }) => ({ id, label, grades }));
 
 export const MINDMAP_GRADES = ["一年级", "二年级", "三年级", "四年级", "五年级", "六年级"] as const;
 export const MINDMAP_VOLUMES: readonly MindMapVolume[] = ["上册", "下册"];

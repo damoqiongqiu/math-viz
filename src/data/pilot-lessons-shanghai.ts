@@ -3,44 +3,10 @@
  * 沪教版（五四制，2024 新教材）小学二至五年级课程数据：上海小学共 1–5 年级 10 册，
  * 本文件补充二年级上下册、三年级上下册、四年级上下册、五年级上下册 8 册 59 个知识点页面。
  */
-import type { PilotLesson, PilotSection } from "./pilot-lessons.ts";
+import type { PilotLesson } from "./pilot-lessons.ts";
+import { S, createPilotLessonFactoryWithKicker } from "./pilot-lessons-factory.ts";
 
-function L(
-  id: string,
-  title: string,
-  grade: string,
-  volume: "上册" | "下册",
-  unit: string,
-  action: string,
-  desc: string,
-  kicker: string,
-  lead: string,
-  stamp: string,
-  sections: PilotSection[],
-  memory: string,
-  challenge: { g: string; p?: Record<string, unknown>; level?: number }
-): PilotLesson {
-  return {
-    key: `shanghai/${id}`,
-    id,
-    edition: "shanghai",
-    grade,
-    volume,
-    title,
-    unit,
-    action,
-    desc,
-    kicker,
-    lead,
-    stamp,
-    sections,
-    memory,
-    footerMeta: `沪教版 · ${grade}${volume} · ${unit}`,
-    challenge
-  };
-}
-
-const S = (title: string, body: string, lab: any): PilotSection => ({ title, body, lab });
+const L = createPilotLessonFactoryWithKicker("shanghai", "沪教版");
 
 export const SHANGHAI_LESSONS: PilotLesson[] = [
   // ================= 二年级上册 =================

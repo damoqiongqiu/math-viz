@@ -3,44 +3,10 @@
  * 北京版（2024 新教材）小学二至六年级课程数据：北京版 1–6 年级 12 册，本文件补充
  * 二年级至六年级 10 册 94 个知识点页面（一年级 16 页见 pilot-lessons.ts）。
  */
-import type { PilotLesson, PilotSection } from "./pilot-lessons.ts";
+import type { PilotLesson } from "./pilot-lessons.ts";
+import { S, createPilotLessonFactoryWithKicker } from "./pilot-lessons-factory.ts";
 
-function L(
-  id: string,
-  title: string,
-  grade: string,
-  volume: "上册" | "下册",
-  unit: string,
-  action: string,
-  desc: string,
-  kicker: string,
-  lead: string,
-  stamp: string,
-  sections: PilotSection[],
-  memory: string,
-  challenge: { g: string; p?: Record<string, unknown>; level?: number }
-): PilotLesson {
-  return {
-    key: `beijing/${id}`,
-    id,
-    edition: "beijing",
-    grade,
-    volume,
-    title,
-    unit,
-    action,
-    desc,
-    kicker,
-    lead,
-    stamp,
-    sections,
-    memory,
-    footerMeta: `北京版 · ${grade}${volume} · ${unit}`,
-    challenge
-  };
-}
-
-const S = (title: string, body: string, lab: any): PilotSection => ({ title, body, lab });
+const L = createPilotLessonFactoryWithKicker("beijing", "北京版");
 
 export const BEIJING_LESSONS: PilotLesson[] = [
   // ================= 二年级上册 =================

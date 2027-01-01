@@ -19,6 +19,7 @@ const qingdao54Catalog = JSON.parse(fs.readFileSync(path.join(root, "src/data/ca
 const xinanCatalog = JSON.parse(fs.readFileSync(path.join(root, "src/data/catalog-xinan.json"), "utf8"));
 const jijiaoCatalog = JSON.parse(fs.readFileSync(path.join(root, "src/data/catalog-jijiao.json"), "utf8"));
 const catalogSource = fs.readFileSync(path.join(root, "src/data/catalog.ts"), "utf8");
+const editionMetaSource = fs.readFileSync(path.join(root, "src/data/edition-meta.ts"), "utf8");
 
 test("青岛版 / 北师大版 / 北京版 / 沪教版版本元数据、首页路由与目录页齐全（青岛版、北师大版与北京版 1–6 年级、沪教版 1–5 年级）", () => {
   for (const [id, label, hash, featured] of [
@@ -30,14 +31,14 @@ test("青岛版 / 北师大版 / 北京版 / 沪教版版本元数据、首页�
     ["xinan", "西南大学版", "#/xinan", "xn1-kindergarten"],
     ["jijiao", "冀教版", "#/jijiao", "jj1-kindergarten"]
   ]) {
-    assert.match(catalogSource, new RegExp(`id: "${id}", label: "${label}", hash: "${hash}", featuredId: "${featured}"`));
-    assert.ok(catalogSource.includes(`route === "/${id}"`), `缺少 ${id} 首页路由分支`);
+    assert.match(editionMetaSource, new RegExp(`id: "${id}", label: "${label}", hash: "${hash}", featuredId: "${featured}"`));
   }
+  assert.ok(catalogSource.includes("EDITION_BY_ROUTE.get(route)"), "首页路由应从 EDITIONS 的 hash 映射派生");
   assert.ok(catalogSource.includes("editionHomeHref"));
   assert.ok(catalogSource.includes('return meta.hash === "#/" ? "../index.html" : `../index.html${meta.hash}`'));
   const appHeader = fs.readFileSync(path.join(root, "src/components/AppHeader.tsx"), "utf8");
-  assert.ok(appHeader.includes("北京出版社") && appHeader.includes("上海教育出版社") && appHeader.includes("北京师范大学出版社") && appHeader.includes("青岛出版社") && appHeader.includes("五四学制") && appHeader.includes("西南大学出版社") && appHeader.includes("河北教育出版社"));
-  assert.ok(appHeader.includes('route === "/beijing"') && appHeader.includes('route === "/shanghai"') && appHeader.includes('route === "/beishida"') && appHeader.includes('route === "/qingdao"') && appHeader.includes('route === "/qingdao54"') && appHeader.includes('route === "/xinan"') && appHeader.includes('route === "/jijiao"'));
+  assert.ok(editionMetaSource.includes("北京出版社") && editionMetaSource.includes("上海教育出版社") && editionMetaSource.includes("北京师范大学出版社") && editionMetaSource.includes("青岛出版社") && editionMetaSource.includes("五四学制") && editionMetaSource.includes("西南大学出版社") && editionMetaSource.includes("河北教育出版社"));
+  assert.ok(appHeader.includes("item.notes") && appHeader.includes("EDITIONS.some(item => item.hash === `#${route}`)"), "页头版本说明与首页导航高亮应从 EDITIONS 派生");
 
   // 北京版 1–6 年级 12 册 110 页；沪教版五四制 1–5 年级 10 册 72 页（仅一至五年级，不凑六年级）
   assert.equal(beijingCatalog.length, 110);

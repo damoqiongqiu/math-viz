@@ -7,6 +7,11 @@ import rawQingdaoCatalog from "./catalog-qingdao.json";
 import rawQingdao54Catalog from "./catalog-qingdao54.json";
 import rawXinanCatalog from "./catalog-xinan.json";
 import rawJijiaoCatalog from "./catalog-jijiao.json";
+import { EDITIONS, getEditionMeta } from "./edition-meta";
+import type { Edition } from "./edition-meta";
+
+export { EDITIONS, getEditionMeta } from "./edition-meta";
+export type { Edition, EditionMeta } from "./edition-meta";
 
 export interface CatalogItem {
   readonly id: string;
@@ -21,7 +26,6 @@ export interface CatalogItem {
 }
 
 export type Grade = "一年级" | "二年级" | "三年级" | "四年级" | "五年级" | "六年级";
-export type Edition = "renjiao" | "sujiao" | "beijing" | "shanghai" | "beishida" | "qingdao" | "qingdao54" | "xinan" | "jijiao";
 
 export interface GradeTheme {
   number: string;
@@ -35,17 +39,6 @@ export interface GradeTheme {
   darkSoft: string;
 }
 
-export interface EditionMeta {
-  readonly id: Edition;
-  readonly label: string;
-  /** 首页路由 hash，例如 #/ 或 #/sujiao。 */
-  readonly hash: string;
-  /** 首页「学习入口」推荐的课程 id。 */
-  readonly featuredId: string;
-  /** 页面上展示的年级范围（未补全的试点版本只上线一年级时写作「一年级（试点）」）。 */
-  readonly stageLabel: string;
-}
-
 export const GRADES: Grade[] = ["一年级", "二年级", "三年级", "四年级", "五年级", "六年级"];
 
 export const GRADE_THEMES: Record<Grade, GradeTheme> = {
@@ -56,18 +49,6 @@ export const GRADE_THEMES: Record<Grade, GradeTheme> = {
   五年级: { number: "05", color: "#6b4bb0", soft: "#ece3f9", darkInk: "#bda6ff", darkSoft: "#2b2249" },
   六年级: { number: "06", color: "#c54a2b", soft: "#fbe2d9", darkInk: "#ff9f80", darkSoft: "#3d2119" }
 };
-
-export const EDITIONS: readonly EditionMeta[] = [
-  { id: "renjiao", label: "人教版", hash: "#/", featuredId: "frac-intro", stageLabel: "1–6 年级" },
-  { id: "sujiao", label: "苏教版", hash: "#/sujiao", featuredId: "sj-frac-intro", stageLabel: "1–6 年级" },
-  { id: "beijing", label: "北京版", hash: "#/beijing", featuredId: "bj-prep-count", stageLabel: "1–6 年级" },
-  { id: "shanghai", label: "沪教版", hash: "#/shanghai", featuredId: "sh-prep", stageLabel: "1–5 年级（五四制）" },
-  { id: "beishida", label: "北师大版", hash: "#/beishida", featuredId: "bsd1-prep-count", stageLabel: "1–6 年级" },
-  { id: "qingdao", label: "青岛版", hash: "#/qingdao", featuredId: "qd1-kindergarten", stageLabel: "1–6 年级" },
-  { id: "qingdao54", label: "青岛版（五四制）", hash: "#/qingdao54", featuredId: "qd54-1-kindergarten", stageLabel: "1–5 年级（五四学制）" },
-  { id: "xinan", label: "西南大学版", hash: "#/xinan", featuredId: "xn1-kindergarten", stageLabel: "1–6 年级" },
-  { id: "jijiao", label: "冀教版", hash: "#/jijiao", featuredId: "jj1-kindergarten", stageLabel: "1–6 年级" }
-];
 
 /** 人教版 94 个知识点（默认教材版本，目录 renjiao/）。 */
 export const catalog = rawCatalog as CatalogItem[];
@@ -96,32 +77,26 @@ export const xinanCatalog = rawXinanCatalog as CatalogItem[];
 /** 冀教版（2024 新教材）1–6 年级 12 册 82 个知识点。 */
 export const jijiaoCatalog = rawJijiaoCatalog as CatalogItem[];
 
+const EDITION_BY_ROUTE = new Map<string, Edition>(EDITIONS.map(item => [item.hash.slice(1) || "/", item.id]));
+
 export function editionFromRoute(route: string): Edition {
-  if (route === "/sujiao") return "sujiao";
-  if (route === "/beijing") return "beijing";
-  if (route === "/shanghai") return "shanghai";
-  if (route === "/beishida") return "beishida";
-  if (route === "/qingdao") return "qingdao";
-  if (route === "/qingdao54") return "qingdao54";
-  if (route === "/xinan") return "xinan";
-  if (route === "/jijiao") return "jijiao";
-  return "renjiao";
+  return EDITION_BY_ROUTE.get(route) ?? "renjiao";
 }
 
-export function getEditionMeta(edition: Edition): EditionMeta {
-  return EDITIONS.find(item => item.id === edition) ?? EDITIONS[0]!;
-}
+const CATALOGS: Readonly<Record<Edition, readonly CatalogItem[]>> = {
+  renjiao: catalog,
+  sujiao: sujiaoCatalog,
+  beijing: beijingCatalog,
+  shanghai: shanghaiCatalog,
+  beishida: beishidaCatalog,
+  qingdao: qingdaoCatalog,
+  qingdao54: qingdao54Catalog,
+  xinan: xinanCatalog,
+  jijiao: jijiaoCatalog
+};
 
 export function getCatalog(edition: Edition): readonly CatalogItem[] {
-  if (edition === "sujiao") return sujiaoCatalog;
-  if (edition === "beijing") return beijingCatalog;
-  if (edition === "shanghai") return shanghaiCatalog;
-  if (edition === "beishida") return beishidaCatalog;
-  if (edition === "qingdao") return qingdaoCatalog;
-  if (edition === "qingdao54") return qingdao54Catalog;
-  if (edition === "xinan") return xinanCatalog;
-  if (edition === "jijiao") return jijiaoCatalog;
-  return catalog;
+  return CATALOGS[edition] ?? catalog;
 }
 
 /** 课程页/目录页/试卷页顶部「返回首页」的相对地址（首页使用 hash 路由区分教材版本）。 */
