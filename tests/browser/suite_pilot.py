@@ -75,7 +75,7 @@ def run(ctx: Any) -> None:
     base = ctx.base
 
     # ---------------- 首页路由与版本切换 ----------------
-    reporter.section("多版本入口：西南大学版 / 青岛版 / 青岛版五四制 / 北师大版 / 北京版 / 沪教版首页路由、版本下拉、目录页与入口卡片")
+    reporter.section("多版本入口：冀教版 / 西南大学版 / 青岛版 / 青岛版五四制 / 北师大版 / 北京版 / 沪教版首页路由、版本下拉、目录页与入口卡片")
     context = H.new_context(browser, 1440, 900)
     page = context.new_page()
     errors = H.attach_error_collectors(page)
@@ -87,6 +87,7 @@ def run(ctx: Any) -> None:
         ("qingdao", "青岛版", 111, "qingdao/qd1-kindergarten.html", "我的幼儿园 · 数一数比多少", "1–6 年级"),
         ("qingdao54", "青岛版（五四制）", 94, "qingdao54/qd54-1-kindergarten.html", "我的幼儿园 · 数一数比多少", "1–5 年级"),
         ("xinan", "西南大学版", 90, "xinan/xn1-kindergarten.html", "我的幼儿园（开学了）", "1–6 年级"),
+        ("jijiao", "冀教版", 82, "jijiao/jj1-kindergarten.html", "我上学了 · 认识新朋友", "1–6 年级"),
     ):
         page.goto(base + f"index.html#/{edition}", wait_until="networkidle")
         page.wait_for_timeout(500)
@@ -98,7 +99,7 @@ def run(ctx: Any) -> None:
         reporter.check(f"{count} 个课内知识点已就绪" in page.locator(".search-caption").inner_text(), f"{label}首页说明展示 {count} 个知识点", page.locator(".search-caption").inner_text())
         footer = page.locator(".site-footer").inner_text()
         reporter.check(label in footer and f"{count} 个课内知识点" in footer, f"{label}首页页脚展示版本与知识点数", footer.replace("\n", " ")[-50:])
-        expected_exam_total = {"beijing": "120", "shanghai": "89", "beishida": "131", "qingdao": "132", "qingdao54": "110", "xinan": "112"}[edition]
+        expected_exam_total = {"beijing": "120", "shanghai": "89", "beishida": "131", "qingdao": "132", "qingdao54": "110", "xinan": "112", "jijiao": "98"}[edition]
         exam_link_text = page.locator(".desk-exam-link").inner_text().replace("\n", " ")
         reporter.check("单元测试" in exam_link_text and expected_exam_total in exam_link_text, f"{label}首页学习入口含单元测试与期中期末试卷（{expected_exam_total} 套）", exam_link_text[:60])
         search = page.locator(".hero-search input").first
@@ -108,14 +109,14 @@ def run(ctx: Any) -> None:
         search.fill("")
         page.wait_for_timeout(200)
 
-    # 版本下拉：8 个版本可选，切到北京版 / 沪教版 / 北师大版 / 青岛版 / 青岛版五四制 / 西南大学版
+    # 版本下拉：9 个版本可选，切到北京版 / 沪教版 / 北师大版 / 青岛版 / 青岛版五四制 / 西南大学版 / 冀教版
     page.goto(base + "index.html", wait_until="networkidle")
     page.wait_for_timeout(450)
     page.locator(".edition-nav-button").click()
     page.wait_for_timeout(350)
     open_menu = page.locator(".ant-dropdown:not(.ant-dropdown-hidden)")
     menu_labels = [t.strip() for t in open_menu.locator(".edition-menu-link").all_inner_texts()]
-    for label in ("人教版", "苏教版", "北京版", "沪教版", "北师大版", "青岛版", "青岛版（五四制）", "西南大学版"):
+    for label in ("人教版", "苏教版", "北京版", "沪教版", "北师大版", "青岛版", "青岛版（五四制）", "西南大学版", "冀教版"):
         reporter.check(any(label in text for text in menu_labels), f"版本下拉包含『{label}』", str(menu_labels))
     open_menu.locator(".edition-menu-link", has_text="北京版").click()
     page.wait_for_timeout(500)
@@ -145,6 +146,11 @@ def run(ctx: Any) -> None:
     page.locator(".ant-dropdown:not(.ant-dropdown-hidden) .edition-menu-link[href=\"#/xinan\"]").click()
     page.wait_for_timeout(500)
     reporter.check("#/xinan" in page.url and "西南大学版" in page.locator(".edition-nav-button").inner_text(), "版本下拉切到西南大学版后路由与按钮同步", page.url)
+    page.locator(".edition-nav-button").click()
+    page.wait_for_timeout(300)
+    page.locator(".ant-dropdown:not(.ant-dropdown-hidden) .edition-menu-link[href=\"#/jijiao\"]").click()
+    page.wait_for_timeout(500)
+    reporter.check("#/jijiao" in page.url and "冀教版" in page.locator(".edition-nav-button").inner_text(), "版本下拉切到冀教版后路由与按钮同步", page.url)
 
     # 目录页：北京版 1–6 年级 110 页 12 册 / 沪教版 1–5 年级 72 页 10 册，统计与试卷入口随版本变化
     for edition, label, count, first_href, book_count, grade_count, volume_count, exam_count in (
@@ -154,6 +160,7 @@ def run(ctx: Any) -> None:
         ("qingdao", "青岛版", 111, "qingdao/qd1-kindergarten.html", "12 册教材 6 个年级 111 个知识点", 6, 12, 24),
         ("qingdao54", "青岛版（五四制）", 94, "qingdao54/qd54-1-kindergarten.html", "10 册教材 5 个年级 94 个知识点", 5, 10, 20),
         ("xinan", "西南大学版", 90, "xinan/xn1-kindergarten.html", "12 册教材 6 个年级 90 个知识点", 6, 12, 24),
+        ("jijiao", "冀教版", 82, "jijiao/jj1-kindergarten.html", "12 册教材 6 个年级 82 个知识点", 6, 12, 24),
     ):
         page.goto(base + f"{edition}/catalog.html", wait_until="networkidle")
         page.wait_for_timeout(500)
@@ -163,11 +170,11 @@ def run(ctx: Any) -> None:
         reporter.check_equal(page.locator(".cd-volume").count(), volume_count, f"{label}目录页列出上下册 {volume_count} 册")
         stats = page.locator(".cd-stats").inner_text().replace("\n", " ").replace("  ", " ").strip()
         reporter.check(all(piece in stats for piece in book_count.split(" ")), f"{label}目录页概况显示 {book_count}", stats)
-        reporter.check_equal(page.locator(".cd-edition-switch a").count(), 8, f"{label}目录页版本切换提供 8 个版本")
+        reporter.check_equal(page.locator(".cd-edition-switch a").count(), 9, f"{label}目录页版本切换提供 9 个版本")
         reporter.check_equal(page.locator(".cd-edition-switch a.is-current").inner_text().strip(), label, f"{label}目录页高亮当前版本")
         reporter.check_equal(page.locator(".cd-exam-vol").count(), volume_count, f"{label}目录页试卷区按 {volume_count} 册分组")
         reporter.check_equal(page.locator(".cd-exam-link").count(), exam_count, f"{label}目录页列出 {exam_count} 套期中/期末卷入口")
-        unit_links = {"beijing": 96, "shanghai": 69, "beishida": 107, "qingdao": 108, "qingdao54": 90, "xinan": 88}[edition]
+        unit_links = {"beijing": 96, "shanghai": 69, "beishida": 107, "qingdao": 108, "qingdao54": 90, "xinan": 88, "jijiao": 74}[edition]
         reporter.check_equal(page.locator(".cd-unit-link").count(), unit_links, f"{label}目录页列出 {unit_links} 个单元测试卷入口")
         reporter.check_equal(page.locator(".cd-unit-links").count(), volume_count, f"{label}目录页每册都有单元测试分区")
         unit_label = page.locator(".cd-unit-label").first.inner_text().strip()
@@ -657,7 +664,7 @@ def run(ctx: Any) -> None:
     reporter.check_equal(page.locator('.exam-paper-card[data-term="mid"]').count(), 12, "北京版期中检测卷 12 套")
     reporter.check_equal(page.locator('.exam-paper-card[data-term="final"]').count(), 12, "北京版期末检测卷 12 套")
     reporter.check_equal(page.locator('.exam-unit-card[data-paper-id="beijing-g1-shang-u1"]').count(), 1, "北京版单元测试卷卡片包含一年级上册第 1 单元")
-    reporter.check_equal(page.locator(".exam-edition-switch a").count(), 8, "试卷页版本切换含 8 个版本")
+    reporter.check_equal(page.locator(".exam-edition-switch a").count(), 9, "试卷页版本切换含 9 个版本")
     reporter.check_equal(page.locator(".exam-stats b").first.inner_text().strip(), "12", "北京版试卷页概况显示 12 册教材")
     reporter.check_equal(page.locator(".exam-stats b").nth(1).inner_text().strip(), "96", "北京版试卷页概况显示 96 套单元卷")
     reporter.check_equal(page.locator(".exam-stats b").nth(2).inner_text().strip(), "24", "北京版试卷页概况显示 24 套期中期末")

@@ -8573,6 +8573,771 @@
       "title": "西南大学版知识点思维导图｜看得见的数学",
       "description": "西南大学版小学数学 1–6 年级 12 册知识点思维导图：按年级、册次、单元梳理知识脉络，支持单元折叠、目录大纲与打印，点击知识点直达互动课堂。",
       "componentModule": "src/pages/mindmap/xinan.tsx"
+    },
+    {
+      "id": "catalog/jijiao",
+      "kind": "catalog",
+      "sourcePath": "jijiao/catalog.html",
+      "outputPath": "jijiao/catalog.html",
+      "title": "冀教版课程目录｜看得见的数学",
+      "description": "冀教版小学数学 1–6 年级 12 册（82 个知识点）互动课程目录：按年级、册次、单元选择知识点，支持搜索与版本切换。",
+      "componentModule": "src/pages/catalog/jijiao.tsx"
+    },
+    {
+      "id": "exam/jijiao",
+      "kind": "exam",
+      "sourcePath": "jijiao/exam.html",
+      "outputPath": "jijiao/exam.html",
+      "title": "冀教版期中期末试卷｜看得见的数学",
+      "description": "冀教版小学数学 1–6 年级 12 册单元测试卷（74 套，每套 20 题 100 分）与期中、期末在线检测卷（24 套，每套 32 题 100 分）：按教材单元范围出题，在线作答自动阅卷并给出逐题解析。",
+      "componentModule": "src/pages/exam/jijiao.tsx"
+    },
+    {
+      "id": "jijiao/jj1-kindergarten",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj1-kindergarten.html",
+      "outputPath": "jijiao/jj1-kindergarten.html",
+      "title": "我上学了 · 认识新朋友｜冀教版 · 看得见的数学",
+      "description": "幼儿园里的滑梯、皮球和小朋友都可以一个一个数清楚，再用一一对应比出谁多谁少。数东西按顺序点，不重复不遗漏；比多少时一个对一个配起来，有剩余的一边多。",
+      "componentModule": "src/pages/jijiao/jj1-kindergarten.tsx"
+    },
+    {
+      "id": "jijiao/jj1-num09",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj1-num09.html",
+      "outputPath": "jijiao/jj1-num09.html",
+      "title": "认识1~9｜冀教版 · 看得见的数学",
+      "description": "6~10 各数可以分成两部分，两部分合起来还是这个数；0 表示一个也没有。10 以内的加减法可以看图数一数，用分与合算得更快。",
+      "componentModule": "src/pages/jijiao/jj1-num09.tsx"
+    },
+    {
+      "id": "jijiao/jj1-addsub10",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj1-addsub10.html",
+      "outputPath": "jijiao/jj1-addsub10.html",
+      "title": "10以内的加减｜冀教版 · 看得见的数学",
+      "description": "10 以内的加法可以用凑数、数数的方法计算，连加连减和加减混合要从左往右依次算。整理加法表和减法表时，还能发现算式排列的规律。",
+      "componentModule": "src/pages/jijiao/jj1-addsub10.tsx"
+    },
+    {
+      "id": "jijiao/jj1-solid",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj1-solid.html",
+      "outputPath": "jijiao/jj1-solid.html",
+      "title": "认识图形（一）｜冀教版 · 看得见的数学",
+      "description": "正方体、长方体、圆柱和球都是立体图形，它们都有平平的或弯弯的面。搭一搭、滚一滚，能发现不同立体图形的特点。",
+      "componentModule": "src/pages/jijiao/jj1-solid.tsx"
+    },
+    {
+      "id": "jijiao/jj1-num20",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj1-num20.html",
+      "outputPath": "jijiao/jj1-num20.html",
+      "title": "认识11~20｜冀教版 · 看得见的数学",
+      "description": "1 个十和几个一合起来就是十几，十几由 1 个十和几个一组成。10 加几得十几，十几减几得 10，十几减 10 得几。",
+      "componentModule": "src/pages/jijiao/jj1-num20.tsx"
+    },
+    {
+      "id": "jijiao/jj1-add-carry",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj1-add-carry.html",
+      "outputPath": "jijiao/jj1-add-carry.html",
+      "title": "20以内的加法｜冀教版 · 看得见的数学",
+      "description": "计算 9 加几、8 加几时，可以用凑十法：把大数凑成 10，再加剩下的数。也可以把两个加数交换位置，用“想大数加小数”的方法算得快。",
+      "componentModule": "src/pages/jijiao/jj1-add-carry.tsx"
+    },
+    {
+      "id": "jijiao/jj1x-sub20",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj1x-sub20.html",
+      "outputPath": "jijiao/jj1x-sub20.html",
+      "title": "20以内的减法｜冀教版 · 看得见的数学",
+      "description": "十几减 9、8、7 这些退位减法，可以用破十法或想加算减。个位不够减时，先把十几分成 10 和几，用 10 去减再加剩下的数。",
+      "componentModule": "src/pages/jijiao/jj1x-sub20.tsx"
+    },
+    {
+      "id": "jijiao/jj1x-classify",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj1x-classify.html",
+      "outputPath": "jijiao/jj1x-classify.html",
+      "title": "分类（一）｜冀教版 · 看得见的数学",
+      "description": "整理物品时先想好按什么标准分类，再按标准把物品一类一类放好。分类的标准不同，分出的结果也不同；分完还要数出每类各有几个。",
+      "componentModule": "src/pages/jijiao/jj1x-classify.tsx"
+    },
+    {
+      "id": "jijiao/jj1x-num100",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj1x-num100.html",
+      "outputPath": "jijiao/jj1x-num100.html",
+      "title": "不超过100的数｜冀教版 · 看得见的数学",
+      "description": "数小棒时把 10 根捆成 1 捆，10 个十就是 100。一个两位数由几个十和几个一组成，读数和写数都从高位起，比较大小先比十位再比个位。",
+      "componentModule": "src/pages/jijiao/jj1x-num100.tsx"
+    },
+    {
+      "id": "jijiao/jj1x-addsub100a",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj1x-addsub100a.html",
+      "outputPath": "jijiao/jj1x-addsub100a.html",
+      "title": "两位数加减整十数、一位数｜冀教版 · 看得见的数学",
+      "description": "两位数加减整十数或一位数，可以先把十位和十位相加减，再把个位合起来。也可以用数一数、拨一拨的方法算一算。",
+      "componentModule": "src/pages/jijiao/jj1x-addsub100a.tsx"
+    },
+    {
+      "id": "jijiao/jj1x-addsub100b",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj1x-addsub100b.html",
+      "outputPath": "jijiao/jj1x-addsub100b.html",
+      "title": "两位数加两位数｜冀教版 · 看得见的数学",
+      "description": "计算两位数加减两位数时，要相同数位对齐，从个位算起。个位相加满十向十位进一，个位不够减从十位退一当十。",
+      "componentModule": "src/pages/jijiao/jj1x-addsub100b.tsx"
+    },
+    {
+      "id": "jijiao/jj1x-sub2",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj1x-sub2.html",
+      "outputPath": "jijiao/jj1x-sub2.html",
+      "title": "两位数减两位数｜冀教版 · 看得见的数学",
+      "description": "计算两位数加减两位数时，要相同数位对齐，从个位算起。个位相加满十向十位进一，个位不够减从十位退一当十。",
+      "componentModule": "src/pages/jijiao/jj1x-sub2.tsx"
+    },
+    {
+      "id": "jijiao/jj1x-explore",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj1x-explore.html",
+      "outputPath": "jijiao/jj1x-explore.html",
+      "title": "探索乐园｜冀教版 · 看得见的数学",
+      "description": "在方格中填数，使横行、竖行的数符合要求，可以利用 100 以内数的顺序和大小关系推理。先填最容易确定的格子，再一步一步推出其他空格。",
+      "componentModule": "src/pages/jijiao/jj1x-explore.tsx"
+    },
+    {
+      "id": "jijiao/jj2-shopping",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj2-shopping.html",
+      "outputPath": "jijiao/jj2-shopping.html",
+      "title": "快乐购物｜冀教版 · 看得见的数学",
+      "description": "人民币的单位有元、角、分，1 元＝10 角，1 角＝10 分。购物时看清商品价格，算出应付的钱和找回的钱，学会合理付钱。",
+      "componentModule": "src/pages/jijiao/jj2-shopping.tsx"
+    },
+    {
+      "id": "jijiao/jj2-addsub100",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj2-addsub100.html",
+      "outputPath": "jijiao/jj2-addsub100.html",
+      "title": "问题与运算（一）｜冀教版 · 看得见的数学",
+      "description": "两位数加减整十数或一位数，可以先把十位和十位相加减，再把个位合起来。也可以用数一数、拨一拨的方法算一算。",
+      "componentModule": "src/pages/jijiao/jj2-addsub100.tsx"
+    },
+    {
+      "id": "jijiao/jj2-mult-intro",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj2-mult-intro.html",
+      "outputPath": "jijiao/jj2-mult-intro.html",
+      "title": "认识乘法｜冀教版 · 看得见的数学",
+      "description": "求几个相同加数的和，用乘法计算更简便；每行有几个、有几行，就能列出乘法算式。乘法算式中的两个数叫乘数，乘得的结果叫积。",
+      "componentModule": "src/pages/jijiao/jj2-mult-intro.tsx"
+    },
+    {
+      "id": "jijiao/jj2-div-intro",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj2-div-intro.html",
+      "outputPath": "jijiao/jj2-div-intro.html",
+      "title": "认识除法｜冀教版 · 看得见的数学",
+      "description": "把一些物体平均分成几份，求每份是多少，可以用除法计算。除法和乘法是好朋友，想乘法口诀就能求出除法算式的商。",
+      "componentModule": "src/pages/jijiao/jj2-div-intro.tsx"
+    },
+    {
+      "id": "jijiao/jj2-mult-table",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj2-mult-table.html",
+      "outputPath": "jijiao/jj2-mult-table.html",
+      "title": "乘法口诀｜冀教版 · 看得见的数学",
+      "description": "7~9 的乘法口诀句数多、得数大，可以借助相邻口诀推算，比如 7×8 比 7×7 多 7。熟记口诀后，乘法和除法都能快速计算。",
+      "componentModule": "src/pages/jijiao/jj2-mult-table.tsx"
+    },
+    {
+      "id": "jijiao/jj2-shape2",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj2-shape2.html",
+      "outputPath": "jijiao/jj2-shape2.html",
+      "title": "认识图形（二）｜冀教版 · 看得见的数学",
+      "description": "观察校园一角的小路和蜗牛爬行图案，可以发现平移、旋转和图形拼摆的规律。动手移一移、转一转、拼一拼，能创造新的图形图案。",
+      "componentModule": "src/pages/jijiao/jj2-shape2.tsx"
+    },
+    {
+      "id": "jijiao/jj2-div-table",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj2-div-table.html",
+      "outputPath": "jijiao/jj2-div-table.html",
+      "title": "用乘法口诀求商｜冀教版 · 看得见的数学",
+      "description": "用 2~9 的乘法口诀求商，想“除数×几＝被除数”，几就是商。连乘、连除和乘除混合运算按从左往右的顺序依次计算。",
+      "componentModule": "src/pages/jijiao/jj2-div-table.tsx"
+    },
+    {
+      "id": "jijiao/jj2x-time",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj2x-time.html",
+      "outputPath": "jijiao/jj2x-time.html",
+      "title": "时间在哪里｜冀教版 · 看得见的数学",
+      "description": "钟面上分针指着 12、时针指着几就是几时；分针指着 6、时针走过几就是几时半。1 时＝60 分，合理安排时间能让一天更充实。",
+      "componentModule": "src/pages/jijiao/jj2x-time.tsx"
+    },
+    {
+      "id": "jijiao/jj2x-remainder",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj2x-remainder.html",
+      "outputPath": "jijiao/jj2x-remainder.html",
+      "title": "有余数的除法｜冀教版 · 看得见的数学",
+      "description": "把物体平均分后还有剩余，可以用有余数的除法表示：商是每份几个，余数是还剩几个。余数一定要比除数小，验算时用商×除数＋余数＝被除数。",
+      "componentModule": "src/pages/jijiao/jj2x-remainder.tsx"
+    },
+    {
+      "id": "jijiao/jj2x-measure",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj2x-measure.html",
+      "outputPath": "jijiao/jj2x-measure.html",
+      "title": "测量（一）｜冀教版 · 看得见的数学",
+      "description": "量比较短的物体用厘米作单位，量比较长的物体用米作单位。用直尺量物体时，要把物体的一端对准刻度 0，再看另一端对着几；1 米＝100 厘米。",
+      "componentModule": "src/pages/jijiao/jj2x-measure.tsx"
+    },
+    {
+      "id": "jijiao/jj2x-num10000",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj2x-num10000.html",
+      "outputPath": "jijiao/jj2x-num10000.html",
+      "title": "生活中的大数｜冀教版 · 看得见的数学",
+      "description": "数一数、估一估，10 个一百是一千，10 个一千是一万。读、写千以内和万以内的数时，要看清每个数字所在的数位，理解各数位上数字表示的意思。",
+      "componentModule": "src/pages/jijiao/jj2x-num10000.tsx"
+    },
+    {
+      "id": "jijiao/jj2x-classify",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj2x-classify.html",
+      "outputPath": "jijiao/jj2x-classify.html",
+      "title": "分类（二）｜冀教版 · 看得见的数学",
+      "description": "按不同的标准给花朵分类，可以先按颜色分，再按形状分，也可以同时按两个标准分。分类后把数据整理成表格，能更清楚地看出每类有多少。",
+      "componentModule": "src/pages/jijiao/jj2x-classify.tsx"
+    },
+    {
+      "id": "jijiao/jj2x-addsub",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj2x-addsub.html",
+      "outputPath": "jijiao/jj2x-addsub.html",
+      "title": "三位数加减｜冀教版 · 看得见的数学",
+      "description": "计算三位数加减三位数时，要相同数位对齐，从个位算起，哪一位满十向前一位进一，不够减向前一位退一当十。估算时把数看成接近的整百数，能判断结果是否合理。",
+      "componentModule": "src/pages/jijiao/jj2x-addsub.tsx"
+    },
+    {
+      "id": "jijiao/jj3-mass",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj3-mass.html",
+      "outputPath": "jijiao/jj3-mass.html",
+      "title": "称量物体｜冀教版 · 看得见的数学",
+      "description": "曹冲用石头的重量代替大象的重量，因为石头和大象使船下沉到同一水位，它们的重量相等。这种用相等的量互相替换的方法叫等量代换。",
+      "componentModule": "src/pages/jijiao/jj3-mass.tsx"
+    },
+    {
+      "id": "jijiao/jj3-times",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj3-times.html",
+      "outputPath": "jijiao/jj3-times.html",
+      "title": "倍的认识｜冀教版 · 看得见的数学",
+      "description": "解决乘除法问题时，先找出每份是多少、有几份或者总数是多少，再选择乘法或除法。求几个几用乘法，求每份数或份数用除法。",
+      "componentModule": "src/pages/jijiao/jj3-times.tsx"
+    },
+    {
+      "id": "jijiao/jj3-mult-one",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj3-mult-one.html",
+      "outputPath": "jijiao/jj3-mult-one.html",
+      "title": "多位数乘一位数｜冀教版 · 看得见的数学",
+      "description": "计算两位数、三位数乘一位数，要用一位数依次去乘多位数的每一位，哪一位乘得的积满几十就向前一位进几。整十、整百数乘一位数可以先算 0 前面的数，再在积的末尾添 0。",
+      "componentModule": "src/pages/jijiao/jj3-mult-one.tsx"
+    },
+    {
+      "id": "jijiao/jj3-lines",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj3-lines.html",
+      "outputPath": "jijiao/jj3-lines.html",
+      "title": "线和角｜冀教版 · 看得见的数学",
+      "description": "线段有两个端点，射线有一个端点，直线没有端点；过一点可以画无数条直线。量角器的中心与角的顶点重合、0 刻度线与一条边重合，就能量出角的度数；按度数角分为锐角、直角、钝角、平角和周角。",
+      "componentModule": "src/pages/jijiao/jj3-lines.tsx"
+    },
+    {
+      "id": "jijiao/jj3-div-one",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj3-div-one.html",
+      "outputPath": "jijiao/jj3-div-one.html",
+      "title": "多位数除以一位数｜冀教版 · 看得见的数学",
+      "description": "计算除数是一位数的除法，从被除数的最高位除起，除到哪一位就把商写在那一位上面。每次除后余下的数必须比除数小，不够商 1 时要商 0。",
+      "componentModule": "src/pages/jijiao/jj3-div-one.tsx"
+    },
+    {
+      "id": "jijiao/jj3-explore",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj3-explore.html",
+      "outputPath": "jijiao/jj3-explore.html",
+      "title": "探索乐园｜冀教版 · 看得见的数学",
+      "description": "等量代换是用相等的量互相替换：如果 1 个西瓜换 4 个苹果，1 个苹果换 2 个橘子，那么 1 个西瓜就等于 8 个橘子。代换时先找到相等的中间量，再一步一步换。",
+      "componentModule": "src/pages/jijiao/jj3-explore.tsx"
+    },
+    {
+      "id": "jijiao/jj3x-calendar",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj3x-calendar.html",
+      "outputPath": "jijiao/jj3x-calendar.html",
+      "title": "年月日的奥秘｜冀教版 · 看得见的数学",
+      "description": "一年有 12 个月，大月 31 天，小月 30 天，2 月平年 28 天、闰年 29 天。判断平年闰年看公历年份，一般 4 年一闰，整百年必须是 400 的倍数。",
+      "componentModule": "src/pages/jijiao/jj3x-calendar.tsx"
+    },
+    {
+      "id": "jijiao/jj3x-mixed",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj3x-mixed.html",
+      "outputPath": "jijiao/jj3x-mixed.html",
+      "title": "问题与运算（二）｜冀教版 · 看得见的数学",
+      "description": "算式里既有加减法又有乘除法时，先算乘除、后算加减；有小括号的先算小括号里面的。脱式计算要一步一步写，每步把没算的部分照写下来。",
+      "componentModule": "src/pages/jijiao/jj3x-mixed.tsx"
+    },
+    {
+      "id": "jijiao/jj3x-observe",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj3x-observe.html",
+      "outputPath": "jijiao/jj3x-observe.html",
+      "title": "观察物体｜冀教版 · 看得见的数学",
+      "description": "从不同位置观察同一物体，看到的形状可能不同。观察时要说清从哪面看（前面、上面、侧面），并想象看不到的部分。",
+      "componentModule": "src/pages/jijiao/jj3x-observe.tsx"
+    },
+    {
+      "id": "jijiao/jj3x-mult2",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj3x-mult2.html",
+      "outputPath": "jijiao/jj3x-mult2.html",
+      "title": "多位数乘法｜冀教版 · 看得见的数学",
+      "description": "计算两位数乘整十数，可以先算两位数乘几再在积末尾添 0；两位数乘两位数的笔算，先用第二个乘数个位上的数去乘，再用十位上的数去乘，最后把两次乘得的积相加。",
+      "componentModule": "src/pages/jijiao/jj3x-mult2.tsx"
+    },
+    {
+      "id": "jijiao/jj3x-measure2",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj3x-measure2.html",
+      "outputPath": "jijiao/jj3x-measure2.html",
+      "title": "测量（二）｜冀教版 · 看得见的数学",
+      "description": "认识毫米、分米和千米：1 厘米＝10 毫米，1 分米＝10 厘米，1 千米＝1000 米。测量不同物体要选合适的长度单位，长距离用千米。",
+      "componentModule": "src/pages/jijiao/jj3x-measure2.tsx"
+    },
+    {
+      "id": "jijiao/jj3x-data",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj3x-data.html",
+      "outputPath": "jijiao/jj3x-data.html",
+      "title": "数据收集和整理｜冀教版 · 看得见的数学",
+      "description": "整理数据时可以画“正”字记录，也可以画条形统计图：直条越长表示数量越多，直条越短表示数量越少。看统计图时先读清横轴、纵轴和每格表示的数量。",
+      "componentModule": "src/pages/jijiao/jj3x-data.tsx"
+    },
+    {
+      "id": "jijiao/jj3x-decimal",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj3x-decimal.html",
+      "outputPath": "jijiao/jj3x-decimal.html",
+      "title": "生活中的小数｜冀教版 · 看得见的数学",
+      "description": "像 0.5、1.2 这样的数叫小数，小数点左边是整数部分，右边是十分位、百分位。1 角＝0.1 元，1 分米＝0.1 米；小数加减法要把小数点对齐，也就是相同数位对齐。",
+      "componentModule": "src/pages/jijiao/jj3x-decimal.tsx"
+    },
+    {
+      "id": "jijiao/jj3x-motion",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj3x-motion.html",
+      "outputPath": "jijiao/jj3x-motion.html",
+      "title": "图形的运动（一）｜冀教版 · 看得见的数学",
+      "description": "把一张图形沿直线对折，两边能完全重合的图形是轴对称图形；沿着直线移动是平移，绕一个点转动是旋转。平移和旋转都不改变图形的形状和大小。",
+      "componentModule": "src/pages/jijiao/jj3x-motion.tsx"
+    },
+    {
+      "id": "jijiao/jj4-units",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj4-units.html",
+      "outputPath": "jijiao/jj4-units.html",
+      "title": "度量衡的故事｜冀教版 · 看得见的数学",
+      "description": "古代人们用步、拃等身体尺测量，后来统一了长度、质量和时间单位。1 千米＝1000 米，1 米＝10 分米＝100 厘米，1 千克＝1000 克；统一单位便于交流和比较。",
+      "componentModule": "src/pages/jijiao/jj4-units.tsx"
+    },
+    {
+      "id": "jijiao/jj4-div2",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj4-div2.html",
+      "outputPath": "jijiao/jj4-div2.html",
+      "title": "除数是两位数的除法｜冀教版 · 看得见的数学",
+      "description": "计算除数是两位数的除法，先看被除数的前两位，不够除再看前三位，把商写在对应的数位上。试商时可以把除数看作整十数，余数必须比除数小。",
+      "componentModule": "src/pages/jijiao/jj4-div2.tsx"
+    },
+    {
+      "id": "jijiao/jj4-polygon",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj4-polygon.html",
+      "outputPath": "jijiao/jj4-polygon.html",
+      "title": "多边形的认识｜冀教版 · 看得见的数学",
+      "description": "三角形按角分有锐角三角形、直角三角形和钝角三角形，按边分有等腰三角形和等边三角形。三角形内角和是 180°，三角形任意两边之和大于第三边；四边形可以按对边是否平行分类。",
+      "componentModule": "src/pages/jijiao/jj4-polygon.tsx"
+    },
+    {
+      "id": "jijiao/jj4-big-number",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj4-big-number.html",
+      "outputPath": "jijiao/jj4-big-number.html",
+      "title": "认识更大的数｜冀教版 · 看得见的数学",
+      "description": "数位从右往左依次是个位、十位、百位、千位、万位……每相邻两个计数单位之间的进率是 10。读大数时先分级，从高位读起；求近似数可以用四舍五入法。",
+      "componentModule": "src/pages/jijiao/jj4-big-number.tsx"
+    },
+    {
+      "id": "jijiao/jj4-perimeter",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj4-perimeter.html",
+      "outputPath": "jijiao/jj4-perimeter.html",
+      "title": "周长｜冀教版 · 看得见的数学",
+      "description": "围成图形一周的长度就是它的周长。计算长方形周长可以用（长＋宽）×2，正方形周长＝边长×4；不规则图形可以数一数每条边的长度再相加。",
+      "componentModule": "src/pages/jijiao/jj4-perimeter.tsx"
+    },
+    {
+      "id": "jijiao/jj4-average",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj4-average.html",
+      "outputPath": "jijiao/jj4-average.html",
+      "title": "平均数｜冀教版 · 看得见的数学",
+      "description": "把一组数据的和平均分给每一个数据，得到的数叫平均数；平均数＝总数量÷总份数。平均数容易受极大或极小数据影响，表示一组数据的整体水平。",
+      "componentModule": "src/pages/jijiao/jj4-average.tsx"
+    },
+    {
+      "id": "jijiao/jj4x-treasure",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj4x-treasure.html",
+      "outputPath": "jijiao/jj4x-treasure.html",
+      "title": "寻找“宝藏”｜冀教版 · 看得见的数学",
+      "description": "寻找宝藏需要根据方向和距离确定位置，再按路线一步一步找到目标。在方格图上可以用数对表示位置，先写列再写行；说路线时要说清方向和距离。",
+      "componentModule": "src/pages/jijiao/jj4x-treasure.tsx"
+    },
+    {
+      "id": "jijiao/jj4x-mixed",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj4x-mixed.html",
+      "outputPath": "jijiao/jj4x-mixed.html",
+      "title": "四则运算和数量关系｜冀教版 · 看得见的数学",
+      "description": "算式里既有加减法又有乘除法时，先算乘除、后算加减；有小括号的先算小括号里面的。脱式计算要一步一步写，每步把没算的部分照写下来。",
+      "componentModule": "src/pages/jijiao/jj4x-mixed.tsx"
+    },
+    {
+      "id": "jijiao/jj4x-laws",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj4x-laws.html",
+      "outputPath": "jijiao/jj4x-laws.html",
+      "title": "运算定律｜冀教版 · 看得见的数学",
+      "description": "加法交换律、加法结合律、乘法交换律、乘法结合律和乘法分配律可以让计算更简便。运用运算律前先观察数的特点，把能凑成整十、整百的数结合在一起。",
+      "componentModule": "src/pages/jijiao/jj4x-laws.tsx"
+    },
+    {
+      "id": "jijiao/jj4x-bar",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj4x-bar.html",
+      "outputPath": "jijiao/jj4x-bar.html",
+      "title": "条形统计图｜冀教版 · 看得见的数学",
+      "description": "条形统计图用直条的长短表示数量的多少，能一眼看出哪类最多、哪类最少。制作时先分级确定每格表示的数量，再按数据画出直条并标数。",
+      "componentModule": "src/pages/jijiao/jj4x-bar.tsx"
+    },
+    {
+      "id": "jijiao/jj4x-travel",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj4x-travel.html",
+      "outputPath": "jijiao/jj4x-travel.html",
+      "title": "问题与运算（三）｜冀教版 · 看得见的数学",
+      "description": "解决速度、时间、路程的问题，先弄清速度×时间＝路程，路程÷速度＝时间，路程÷时间＝速度。两步计算时可以先求总路程，再求时间或速度。",
+      "componentModule": "src/pages/jijiao/jj4x-travel.tsx"
+    },
+    {
+      "id": "jijiao/jj4x-area",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj4x-area.html",
+      "outputPath": "jijiao/jj4x-area.html",
+      "title": "面积｜冀教版 · 看得见的数学",
+      "description": "物体的表面或封闭图形的大小叫面积，常用的面积单位有平方厘米、平方分米、平方米。长方形面积＝长×宽，正方形面积＝边长×边长；面积单位之间进率是 100。",
+      "componentModule": "src/pages/jijiao/jj4x-area.tsx"
+    },
+    {
+      "id": "jijiao/jj4x-frac",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj4x-frac.html",
+      "outputPath": "jijiao/jj4x-frac.html",
+      "title": "分数｜冀教版 · 看得见的数学",
+      "description": "把单位“1”平均分成若干份，表示这样一份或几份的数叫分数，分母表示平均分的份数，分子表示取的份数。分子相同看分母，分母越小每份越大；分母相同看分子，分子大的分数大。",
+      "componentModule": "src/pages/jijiao/jj4x-frac.tsx"
+    },
+    {
+      "id": "jijiao/jj5-decimal-meaning",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj5-decimal-meaning.html",
+      "outputPath": "jijiao/jj5-decimal-meaning.html",
+      "title": "小数的意义和近似数｜冀教版 · 看得见的数学",
+      "description": "把单位“1”平均分成 10 份、100 份、1000 份……表示其中的一份或几份可以用小数表示。小数的末尾添上 0 或去掉 0，小数的大小不变；小数点向右移动一位，小数就扩大到原来的 10 倍。",
+      "componentModule": "src/pages/jijiao/jj5-decimal-meaning.tsx"
+    },
+    {
+      "id": "jijiao/jj5-decimal-addsub",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj5-decimal-addsub.html",
+      "outputPath": "jijiao/jj5-decimal-addsub.html",
+      "title": "小数加减｜冀教版 · 看得见的数学",
+      "description": "小数加减法与整数加减法一样要相同数位对齐，也就是小数点对齐，从最低位算起。计算时要注意进位和退位，结果末尾有 0 通常要去掉；整数加法运算律对小数同样适用。",
+      "componentModule": "src/pages/jijiao/jj5-decimal-addsub.tsx"
+    },
+    {
+      "id": "jijiao/jj5-motion",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj5-motion.html",
+      "outputPath": "jijiao/jj5-motion.html",
+      "title": "图形的运动（二）｜冀教版 · 看得见的数学",
+      "description": "把一个图形沿着一条直线对折，两边能完全重合，这个图形就是轴对称图形。平移、旋转和轴对称都不改变图形的形状和大小，只改变位置或方向，利用它们可以设计美丽的图案。",
+      "componentModule": "src/pages/jijiao/jj5-motion.tsx"
+    },
+    {
+      "id": "jijiao/jj5-decimal-mul",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj5-decimal-mul.html",
+      "outputPath": "jijiao/jj5-decimal-mul.html",
+      "title": "小数乘法｜冀教版 · 看得见的数学",
+      "description": "计算小数乘法，先按整数乘法算出积，再看两个因数一共有几位小数，就从积的右边起数出几位点上小数点。积的小数位数不够时，要在前面用 0 补足。",
+      "componentModule": "src/pages/jijiao/jj5-decimal-mul.tsx"
+    },
+    {
+      "id": "jijiao/jj5-probability",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj5-probability.html",
+      "outputPath": "jijiao/jj5-probability.html",
+      "title": "随机现象发生的可能性｜冀教版 · 看得见的数学",
+      "description": "有些事情一定发生，有些事情不可能发生，还有些事情可能发生。用“一定”“可能”“不可能”描述事件发生的可能性；数量多的球摸到的可能性更大，转盘上面积大的区域指针停在可能性更大。",
+      "componentModule": "src/pages/jijiao/jj5-probability.tsx"
+    },
+    {
+      "id": "jijiao/jj5-decimal-app",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj5-decimal-app.html",
+      "outputPath": "jijiao/jj5-decimal-app.html",
+      "title": "小数应用问题｜冀教版 · 看得见的数学",
+      "description": "除数是整数的小数除法，商的小数点要和被除数的小数点对齐；除数是小数时，先把除数变成整数，被除数小数点也向右移动相同的位数。商的小数部分可能除不尽，可以按要求取近似数。",
+      "componentModule": "src/pages/jijiao/jj5-decimal-app.tsx"
+    },
+    {
+      "id": "jijiao/jj5-area",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj5-area.html",
+      "outputPath": "jijiao/jj5-area.html",
+      "title": "多边形的面积｜冀教版 · 看得见的数学",
+      "description": "平行四边形面积＝底×高，三角形面积＝底×高÷2，梯形面积＝（上底＋下底）×高÷2。推导这些公式时，可以用割补、拼摆的方法把新图形转化成学过的图形。",
+      "componentModule": "src/pages/jijiao/jj5-area.tsx"
+    },
+    {
+      "id": "jijiao/jj5x-motion",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj5x-motion.html",
+      "outputPath": "jijiao/jj5x-motion.html",
+      "title": "图形的运动（二）｜冀教版 · 看得见的数学",
+      "description": "图形的平移、旋转和轴对称都不改变图形的形状和大小，只改变位置或方向。画旋转后的图形时，先找关键点，再按方向和角度依次旋转，最后连线。",
+      "componentModule": "src/pages/jijiao/jj5x-motion.tsx"
+    },
+    {
+      "id": "jijiao/jj5x-frac-addsub",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj5x-frac-addsub.html",
+      "outputPath": "jijiao/jj5x-frac-addsub.html",
+      "title": "异分母分数加减法｜冀教版 · 看得见的数学",
+      "description": "同分母分数相加减，分母不变，只把分子相加减，结果能约分的要约成最简分数。异分母分数加减要先通分，变成同分母分数后再把分子相加减。",
+      "componentModule": "src/pages/jijiao/jj5x-frac-addsub.tsx"
+    },
+    {
+      "id": "jijiao/jj5x-cuboid",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj5x-cuboid.html",
+      "outputPath": "jijiao/jj5x-cuboid.html",
+      "title": "长方体和正方体｜冀教版 · 看得见的数学",
+      "description": "长方体有 6 个面，相对的面完全相同；有 12 条棱，相对的棱长度相等。长方体表面积＝（长×宽＋长×高＋宽×高）×2，体积＝长×宽×高；正方体表面积＝棱长×棱长×6，体积＝棱长×棱长×棱长。",
+      "componentModule": "src/pages/jijiao/jj5x-cuboid.tsx"
+    },
+    {
+      "id": "jijiao/jj5x-fraction-mul",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj5x-fraction-mul.html",
+      "outputPath": "jijiao/jj5x-fraction-mul.html",
+      "title": "分数乘法｜冀教版 · 看得见的数学",
+      "description": "分数乘整数，用分子与整数相乘的积作分子，分母不变；分数乘分数，分子乘分子作分子，分母乘分母作分母。能约分的要先约分，再计算，结果要化成最简分数。",
+      "componentModule": "src/pages/jijiao/jj5x-fraction-mul.tsx"
+    },
+    {
+      "id": "jijiao/jj5x-volume",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj5x-volume.html",
+      "outputPath": "jijiao/jj5x-volume.html",
+      "title": "长方体和正方体的体积｜冀教版 · 看得见的数学",
+      "description": "物体所占空间的大小叫体积，容器所能容纳物体的体积叫容积。长方体体积＝长×宽×高，正方体体积＝棱长×棱长×棱长；1 立方分米＝1000 立方厘米，1 升＝1000 毫升。",
+      "componentModule": "src/pages/jijiao/jj5x-volume.tsx"
+    },
+    {
+      "id": "jijiao/jj5x-fraction-div",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj5x-fraction-div.html",
+      "outputPath": "jijiao/jj5x-fraction-div.html",
+      "title": "分数除法｜冀教版 · 看得见的数学",
+      "description": "分数除以整数（0 除外），等于分数乘这个整数的倒数；一个数除以分数，等于乘这个分数的倒数。计算时先变除为乘，能约分的先约分，结果化成最简分数。",
+      "componentModule": "src/pages/jijiao/jj5x-fraction-div.tsx"
+    },
+    {
+      "id": "jijiao/jj5x-line-chart",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj5x-line-chart.html",
+      "outputPath": "jijiao/jj5x-line-chart.html",
+      "title": "折线统计图｜冀教版 · 看得见的数学",
+      "description": "折线统计图既能表示数量的多少，又能清楚显示数量增减变化的趋势。看统计图时先读清横轴的年份或月份、纵轴每格表示的数量，再分析变化趋势。",
+      "componentModule": "src/pages/jijiao/jj5x-line-chart.tsx"
+    },
+    {
+      "id": "jijiao/jj6-letters",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj6-letters.html",
+      "outputPath": "jijiao/jj6-letters.html",
+      "title": "含有字母的式子｜冀教版 · 看得见的数学",
+      "description": "用字母可以表示数、数量关系和运算定律，例如路程 s＝vt，正方形周长 C＝4a。含有字母的式子既能表示结果，也能表示数量之间的关系；字母表示的数要根据实际情况确定范围。",
+      "componentModule": "src/pages/jijiao/jj6-letters.tsx"
+    },
+    {
+      "id": "jijiao/jj6-fraction-mul",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj6-fraction-mul.html",
+      "outputPath": "jijiao/jj6-fraction-mul.html",
+      "title": "分数乘法｜冀教版 · 看得见的数学",
+      "description": "分数乘整数，用分子与整数相乘的积作分子，分母不变；分数乘分数，分子乘分子作分子，分母乘分母作分母。能约分的要先约分，再计算，结果要化成最简分数。",
+      "componentModule": "src/pages/jijiao/jj6-fraction-mul.tsx"
+    },
+    {
+      "id": "jijiao/jj6-fraction-div",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj6-fraction-div.html",
+      "outputPath": "jijiao/jj6-fraction-div.html",
+      "title": "分数除法｜冀教版 · 看得见的数学",
+      "description": "分数除以整数（0 除外），等于分数乘这个整数的倒数；一个数除以分数，等于乘这个分数的倒数。计算时先变除为乘，能约分的先约分，结果化成最简分数。",
+      "componentModule": "src/pages/jijiao/jj6-fraction-div.tsx"
+    },
+    {
+      "id": "jijiao/jj6-position",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj6-position.html",
+      "outputPath": "jijiao/jj6-position.html",
+      "title": "用数对表示位置｜冀教版 · 看得见的数学",
+      "description": "确定位置时，先看方向，再看距离：从观测点出发，沿着某个方向量出距离就能确定物体位置。在平面图上可以用方向和距离描述路线，也可以用数对表示点的位置。",
+      "componentModule": "src/pages/jijiao/jj6-position.tsx"
+    },
+    {
+      "id": "jijiao/jj6-fraction-app",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj6-fraction-app.html",
+      "outputPath": "jijiao/jj6-fraction-app.html",
+      "title": "分数应用问题｜冀教版 · 看得见的数学",
+      "description": "解决分数应用题时，先找准单位“1”，再判断单位“1”已知还是未知：已知用乘法，未知用除法或列方程。画线段图可以帮助理清数量关系，找到对应分率；求比单位“1”多或少几分之几的数，用单位“1”的量乘（1±分率）。",
+      "componentModule": "src/pages/jijiao/jj6-fraction-app.tsx"
+    },
+    {
+      "id": "jijiao/jj6-ratio",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj6-ratio.html",
+      "outputPath": "jijiao/jj6-ratio.html",
+      "title": "比和比例｜冀教版 · 看得见的数学",
+      "description": "两个数相除又叫做两个数的比，比的前项除以后项所得的商叫比值。比的基本性质是前项和后项同时乘或除以相同的数（0 除外），比值不变；化简比要化成最简整数比。",
+      "componentModule": "src/pages/jijiao/jj6-ratio.tsx"
+    },
+    {
+      "id": "jijiao/jj6-circle",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj6-circle.html",
+      "outputPath": "jijiao/jj6-circle.html",
+      "title": "圆｜冀教版 · 看得见的数学",
+      "description": "圆心决定圆的位置，半径决定圆的大小；在同一个圆里，直径是半径的 2 倍。圆的周长 C＝πd＝2πr，圆的面积 S＝πr²，π 通常取 3.14。",
+      "componentModule": "src/pages/jijiao/jj6-circle.tsx"
+    },
+    {
+      "id": "jijiao/jj6-percent",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj6-percent.html",
+      "outputPath": "jijiao/jj6-percent.html",
+      "title": "百分数｜冀教版 · 看得见的数学",
+      "description": "表示一个数是另一个数的百分之几的数叫百分数，百分数也叫做百分率或百分比。把分数、小数化成百分数要乘 100%；求一个数的百分之几是多少用乘法，已知一个数的百分之几是多少求这个数用除法。",
+      "componentModule": "src/pages/jijiao/jj6-percent.tsx"
+    },
+    {
+      "id": "jijiao/jj6x-direction",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj6x-direction.html",
+      "outputPath": "jijiao/jj6x-direction.html",
+      "title": "方向与位置｜冀教版 · 看得见的数学",
+      "description": "确定位置时，先看方向，再看距离：从观测点出发，沿着某个方向量出距离就能确定物体位置。在平面图上可以用方向和距离描述路线，也可以用数对表示点的位置。",
+      "componentModule": "src/pages/jijiao/jj6x-direction.tsx"
+    },
+    {
+      "id": "jijiao/jj6x-percent-app",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj6x-percent-app.html",
+      "outputPath": "jijiao/jj6x-percent-app.html",
+      "title": "百分数问题｜冀教版 · 看得见的数学",
+      "description": "折扣、纳税、利息和百分率都是百分数在生活中的应用。求折扣价用原价×折扣率，求利息用本金×利率×时间；解决问题时先找准单位“1”的量。",
+      "componentModule": "src/pages/jijiao/jj6x-percent-app.tsx"
+    },
+    {
+      "id": "jijiao/jj6x-cylinder",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj6x-cylinder.html",
+      "outputPath": "jijiao/jj6x-cylinder.html",
+      "title": "圆柱和圆锥｜冀教版 · 看得见的数学",
+      "description": "圆柱有上下两个完全相同的圆形底面和一个曲面侧面，表面积＝2πr²＋2πrh，体积＝πr²h。圆锥有一个圆形底面和一个顶点，等底等高的圆锥体积是圆柱体积的 1/3，圆锥体积＝1/3×πr²×h。",
+      "componentModule": "src/pages/jijiao/jj6x-cylinder.tsx"
+    },
+    {
+      "id": "jijiao/jj6x-scale",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj6x-scale.html",
+      "outputPath": "jijiao/jj6x-scale.html",
+      "title": "比例尺｜冀教版 · 看得见的数学",
+      "description": "图上距离∶实际距离＝比例尺，比例尺一般写成前项是 1 的比。已知比例尺和图上距离可以求实际距离，已知比例尺和实际距离可以求图上距离；求比例尺时先统一单位再化简。",
+      "componentModule": "src/pages/jijiao/jj6x-scale.tsx"
+    },
+    {
+      "id": "jijiao/jj6x-review-num",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj6x-review-num.html",
+      "outputPath": "jijiao/jj6x-review-num.html",
+      "title": "总复习·数与代数｜冀教版 · 看得见的数学",
+      "description": "数的认识、数的运算、式与方程、比和比例是小学数与代数的核心内容。复习时把零散知识连成网络，理解整数、小数、分数之间的联系，掌握常见数量关系。",
+      "componentModule": "src/pages/jijiao/jj6x-review-num.tsx"
+    },
+    {
+      "id": "jijiao/jj6x-review-shape",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj6x-review-shape.html",
+      "outputPath": "jijiao/jj6x-review-shape.html",
+      "title": "总复习·图形与几何｜冀教版 · 看得见的数学",
+      "description": "图形与几何包括图形的认识、测量、运动和位置。复习时区分周长与面积、长方体和圆柱圆锥的表面积与体积，并会用数对和方向描述位置。",
+      "componentModule": "src/pages/jijiao/jj6x-review-shape.tsx"
+    },
+    {
+      "id": "jijiao/jj6x-review-stats",
+      "kind": "jijiao",
+      "sourcePath": "jijiao/jj6x-review-stats.html",
+      "outputPath": "jijiao/jj6x-review-stats.html",
+      "title": "总复习·统计与概率｜冀教版 · 看得见的数学",
+      "description": "统计与概率包括数据的收集整理、统计图表、平均数和可能性。读统计图要先看清标题、图例和单位，再比较数量、分析趋势并作出合理判断。",
+      "componentModule": "src/pages/jijiao/jj6x-review-stats.tsx"
+    },
+    {
+      "id": "mindmap/jijiao",
+      "kind": "mindmap",
+      "sourcePath": "jijiao/mindmap.html",
+      "outputPath": "jijiao/mindmap.html",
+      "title": "冀教版知识点思维导图｜看得见的数学",
+      "description": "冀教版小学数学 1–6 年级 12 册知识点思维导图：按年级、册次、单元梳理知识脉络，支持单元折叠、目录大纲与打印，点击知识点直达互动课堂。",
+      "componentModule": "src/pages/mindmap/jijiao.tsx"
     }
   ]
 }

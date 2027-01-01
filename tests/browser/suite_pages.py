@@ -246,7 +246,7 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
                 check(info["title"] == item["title"], uid, f"标题不一致：{info['title']}")
                 check(info["snap"] in (None, ""), uid, f"试卷页不应启用整屏吸附，实际 {info['snap']}")
                 check(info["pager"] == 0, uid, "试卷页不应带详情页底部导航")
-            elif kind in ("beijing", "shanghai", "beishida", "qingdao", "qingdao54", "xinan"):
+            elif kind in ("beijing", "shanghai", "beishida", "qingdao", "qingdao54", "xinan", "jijiao"):
                 stats["pilot"] += 1
                 check(info["pageId"] == item["id"], uid, f"data-page-id={info['pageId']}")
                 check(info["title"] == item["title"], uid, f"标题不一致：{info['title']}")
@@ -355,10 +355,10 @@ def run(ctx: Any) -> None:
     reporter.check(stats["lesson"] == 222, "人教+苏教课程页 222 个全部覆盖", str(stats))
     reporter.check(stats["boost"] == 77, "拔高页 77 个全部覆盖", str(stats))
     reporter.check(stats["game"] == 11, "游戏页 11 个全部覆盖", str(stats))
-    reporter.check(stats["catalog"] == 8, "独立课程目录页 8 个全部覆盖", str(stats))
-    reporter.check(stats["exam"] == 8, "期中期末试卷页 8 个全部覆盖", str(stats))
-    reporter.check(stats["pilot"] == 587, "西南大学版 / 青岛版 / 青岛版五四制 / 北师大版 / 北京版 / 沪教版试点课程页 587 个全部覆盖（西南大学版 90 + 青岛版 111 + 青岛版五四制 94 + 北师大版 110 + 北京版 110 + 沪教版 72）", str(stats))
-    reporter.check(stats["mindmap"] == 8, "版本知识点思维导图页 8 个全部覆盖", str(stats))
+    reporter.check(stats["catalog"] == 9, "独立课程目录页 9 个全部覆盖", str(stats))
+    reporter.check(stats["exam"] == 9, "期中期末试卷页 9 个全部覆盖", str(stats))
+    reporter.check(stats["pilot"] == 669, "冀教版 / 西南大学版 / 青岛版 / 青岛版五四制 / 北师大版 / 北京版 / 沪教版试点课程页 669 个全部覆盖（冀教版 82 + 西南大学版 90 + 青岛版 111 + 青岛版五四制 94 + 北师大版 110 + 北京版 110 + 沪教版 72）", str(stats))
+    reporter.check(stats["mindmap"] == 9, "版本知识点思维导图页 9 个全部覆盖", str(stats))
     reporter.check(
         sum(len(r["links"]) for r in results) == 0,
         "全部站内链接与静态资源引用均可解析（无死链）",

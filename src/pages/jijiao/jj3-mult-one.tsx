@@ -1,0 +1,8 @@
+/**
+ * 冀教版 · 多位数乘一位数
+ * 学习内容：二 多位数乘一位数（三年级上册）——计算两位数、三位数乘一位数，要用一位数依次去乘多位数的每一位，哪一位乘得的积满几十就向前一位进几。整十、整百数乘一位数可以先算 0 前面的数，再在积的末尾添 0。
+ * 组件职责：由 createPilotLessonPage 生成互动课程页外壳，渲染互动实验、三关挑战与单元综合练习。
+ */
+import { createPilotLessonPage } from "../../components/lesson/PilotLessonPage";
+
+export default createPilotLessonPage("jijiao/jj3-mult-one");

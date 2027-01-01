@@ -1,0 +1,8 @@
+/**
+ * 冀教版 · 小数加减
+ * 学习内容：一 小数的认识与加减法（五年级上册）——小数加减法与整数加减法一样要相同数位对齐，也就是小数点对齐，从最低位算起。计算时要注意进位和退位，结果末尾有 0 通常要去掉；整数加法运算律对小数同样适用。
+ * 组件职责：由 createPilotLessonPage 生成互动课程页外壳，渲染互动实验、三关挑战与单元综合练习。
+ */
+import { createPilotLessonPage } from "../../components/lesson/PilotLessonPage";
+
+export default createPilotLessonPage("jijiao/jj5-decimal-addsub");
