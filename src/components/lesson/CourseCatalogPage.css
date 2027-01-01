@@ -452,12 +452,19 @@ html[data-theme="dark"] .cd-grade-chips button.active {
   margin-top: 18px;
 }
 
+.cd-volume-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 10px;
+}
+
 .cd-volume h3 {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 8px;
-  margin: 0 0 10px;
+  gap: 8px;
+  margin: 0;
   color: var(--cd-ink);
   font-size: 0.9375rem;
   font-weight: 800;
@@ -467,6 +474,113 @@ html[data-theme="dark"] .cd-grade-chips button.active {
   color: var(--cd-soft);
   font-size: 0.875rem;
   font-weight: 700;
+}
+
+.cd-volume-tools {
+  flex: 1 1 420px;
+  min-width: 0;
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px 8px;
+}
+
+/* 每册思维导图入口（册次标题行内，试卷入口之前） */
+.cd-volume-map {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 4px 11px;
+  border: 1.5px solid var(--cd-line-strong);
+  border-radius: 999px;
+  background: var(--cd-surface);
+  color: var(--cd-blue);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.16s ease;
+}
+
+.cd-volume-map:hover {
+  border-color: var(--cd-blue);
+  background: var(--cd-blue-soft);
+  transform: translateY(-1px);
+}
+
+.cd-volume-map:active {
+  transform: translateY(0);
+}
+
+.cd-volume-map:focus-visible {
+  outline: 3px solid var(--cd-blue);
+  outline-offset: 2px;
+}
+
+/* 本册试卷入口：紧跟在“本册思维导图”后，期中 / 期末 / 单元测试排在同一行并自动换行 */
+.cd-exam-vol {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.cd-exam-links {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cd-exam-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 4px 11px;
+  border: 1.5px solid var(--cd-line-strong);
+  border-radius: 999px;
+  background: var(--cd-surface);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.16s ease;
+}
+
+.cd-exam-link:hover,
+.cd-exam-link:focus-visible {
+  border-color: var(--cd-blue);
+  background: var(--cd-blue-soft);
+  transform: translateY(-1px);
+}
+
+.cd-exam-link:active {
+  transform: translateY(0);
+}
+
+.cd-exam-link:focus-visible {
+  outline: 3px solid var(--cd-blue);
+  outline-offset: 2px;
+}
+
+.cd-exam-link span {
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.cd-exam-mid span {
+  color: var(--cd-accent-ink);
+}
+
+.cd-exam-final span {
+  color: var(--cd-blue);
 }
 
 .cd-cards {
@@ -618,132 +732,6 @@ html[data-theme="dark"] .cd-empty button {
   text-decoration: underline;
 }
 
-/* 期中 / 期末在线检测卷入口：按册列出期中、期末各一套，点击进入试卷页 */
-.cd-exams {
-  margin-top: 22px;
-  padding: clamp(16px, 2.6vw, 26px);
-  border: 1.5px solid var(--cd-line);
-  border-radius: 24px;
-  background: var(--cd-surface);
-  box-shadow: var(--cd-shadow);
-}
-
-.cd-exams-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 10px 18px;
-  margin-bottom: 16px;
-}
-
-.cd-exams-kicker {
-  margin: 0 0 6px;
-  color: var(--cd-accent-ink);
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-}
-
-.cd-exams-head h2 {
-  margin: 0;
-  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
-}
-
-.cd-exams-lead {
-  max-width: 720px;
-  margin: 8px 0 0;
-  color: var(--cd-soft);
-  font-size: 0.875rem;
-  line-height: 1.65;
-}
-
-.cd-exams-more {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  padding: 6px 16px;
-  border: 1.5px solid var(--cd-blue);
-  border-radius: 999px;
-  background: var(--cd-blue);
-  color: #ffffff;
-  font-size: 0.875rem;
-  font-weight: 800;
-  text-decoration: none;
-  transition: transform 0.18s ease;
-}
-
-html[data-theme="dark"] .cd-exams-more {
-  color: #121821;
-}
-
-.cd-exams-more:hover {
-  transform: translateX(2px);
-}
-
-.cd-exams-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.cd-exam-vol {
-  display: grid;
-  gap: 8px;
-  padding: 12px 14px;
-  border: 1.5px solid var(--cd-line);
-  border-radius: 16px;
-  background: var(--cd-surface-2);
-}
-
-.cd-exam-book {
-  font-size: 0.95rem;
-  font-weight: 800;
-  color: var(--cd-ink);
-}
-
-.cd-exam-links {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.cd-exam-link {
-  display: grid;
-  gap: 2px;
-  padding: 8px 10px;
-  border: 1.5px solid var(--cd-line-strong);
-  border-radius: 12px;
-  background: var(--cd-surface);
-  text-decoration: none;
-  transition: border-color 0.18s ease, transform 0.18s ease;
-}
-
-.cd-exam-link:hover {
-  border-color: var(--cd-blue);
-  transform: translateY(-1px);
-}
-
-.cd-exam-link span {
-  font-size: 0.85rem;
-  font-weight: 800;
-}
-
-.cd-exam-mid span {
-  color: var(--cd-accent-ink);
-}
-
-.cd-exam-final span {
-  color: var(--cd-blue);
-}
-
-.cd-exam-link small {
-  color: var(--cd-soft);
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
 @media (max-width: 760px) {
   .cd-topbar {
     padding: 8px 14px;
@@ -763,10 +751,6 @@ html[data-theme="dark"] .cd-exams-more {
   }
 
   .cd-cards {
-    grid-template-columns: 1fr;
-  }
-
-  .cd-exams-grid {
     grid-template-columns: 1fr;
   }
 
@@ -800,21 +784,25 @@ html[data-theme="dark"] .cd-exams-more {
   }
 }
 
-/* 单元测试卷入口（北京版 / 沪教版） */
+/* 单元测试卷入口（北京版 / 沪教版）：与期中 / 期末、本册思维导图同排 */
 .cd-unit-links {
-  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
-  padding-top: 8px;
-  border-top: 1px dashed var(--cd-line);
 }
 
 .cd-unit-label {
   color: var(--cd-soft);
   font-size: 0.78rem;
   font-weight: 800;
+  white-space: nowrap;
 }
 
 .cd-unit-chips {
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -846,5 +834,14 @@ html[data-theme="dark"] .cd-exams-more {
     min-height: 40px;
     padding: 6px 12px;
     font-size: 0.8rem;
+  }
+
+  .cd-volume-head {
+    align-items: flex-start;
+  }
+
+  .cd-volume-tools {
+    flex-basis: 100%;
+    justify-content: flex-start;
   }
 }

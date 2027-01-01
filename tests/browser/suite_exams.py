@@ -93,7 +93,7 @@ def run(ctx: Any) -> None:
     for edition, label, count in (("renjiao", "人教版", 94), ("sujiao", "苏教版", 128)):
         page.goto(base + f"{edition}/catalog.html", wait_until="networkidle")
         page.wait_for_timeout(450)
-        reporter.check(page.locator(".cd-exams").is_visible(), f"{label}目录页展示期中/期末检测卷区域")
+        reporter.check_equal(page.locator(".cd-volume-head .cd-exam-vol").count(), 12, f"{label}目录页每册标题行内嵌本册试卷入口")
         links = page.locator(".cd-exam-link")
         reporter.check_equal(links.count(), 24, f"{label}目录页列出 24 套检测卷（12 册 × 期中/期末）")
         reporter.check_equal(page.locator(".cd-exam-vol").count(), 12, f"{label}目录页按 12 册分组")
@@ -101,7 +101,12 @@ def run(ctx: Any) -> None:
         reporter.check(all(h.startswith("exam.html?paper=") and h.split("=")[1].startswith(edition + "-") for h in hrefs), f"{label}目录页试卷链接均带本版试卷 id", str(hrefs[:3]))
         reporter.check(hrefs[0] == f"exam.html?paper={edition}-g1-shang-mid" and hrefs[1] == f"exam.html?paper={edition}-g1-shang-final", f"{label}目录页首册依次为期中、期末", str(hrefs[:4]))
         reporter.check(any(h == f"exam.html?paper={edition}-g6-xia-final" for h in hrefs), f"{label}目录页包含六年级下册期末卷")
-        reporter.check_equal(page.locator(".cd-exams-more").get_attribute("href"), "exam.html", f"{label}目录页『打开试卷中心』指向 exam.html")
+        order_ok = page.evaluate("""() => [...document.querySelectorAll('.cd-volume-head')].every(head => {
+            const map = head.querySelector(':scope > .cd-volume-tools > .cd-volume-map');
+            const exams = head.querySelector(':scope > .cd-volume-tools > .cd-exam-vol');
+            return !!map && !!exams && !!(map.compareDocumentPosition(exams) & Node.DOCUMENT_POSITION_FOLLOWING);
+        })""")
+        reporter.check(order_ok, f"{label}目录页每册试卷入口位于「本册思维导图」之后")
         reporter.check_equal(page.locator(".cd-exam-shortcut").get_attribute("href"), "exam.html", f"{label}目录页首屏快捷入口指向 exam.html")
         reporter.check(any(a == "exam.html" for a in page.evaluate("() => [...document.querySelectorAll('.cd-footer a')].map(a => a.getAttribute('href'))")), f"{label}目录页页脚含试卷入口")
         reporter.check_equal(page.locator(".cd-card").count(), count, f"{label}目录页知识点卡片数量不受试卷区影响")
