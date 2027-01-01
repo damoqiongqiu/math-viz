@@ -163,35 +163,23 @@ button:focus-visible,
 }
 
 .mm-edition-switch {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 999px;
-  border: 1.5px solid var(--mm-line-strong);
-  background: var(--mm-surface);
-}
-
-.mm-edition-switch a {
-  min-height: 36px;
-  padding: 6px 13px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  color: var(--mm-ink);
-  font-size: 0.86rem;
-  font-weight: 800;
-  text-decoration: none;
-  transition: background-color 0.18s ease, color 0.18s ease;
-}
-
-.mm-edition-switch a:hover {
-  background: var(--mm-surface-2);
-}
-
-.mm-edition-switch a.is-current {
-  background: var(--mm-ink);
-  color: var(--mm-bg);
+  --edition-trigger-bg: var(--mm-surface);
+  --edition-trigger-image: none;
+  --edition-trigger-border: var(--mm-line-strong);
+  --edition-trigger-hover-border: var(--mm-blue);
+  --edition-trigger-color: var(--mm-ink);
+  --edition-trigger-label: var(--mm-soft);
+  --edition-trigger-caret: var(--mm-soft);
+  --edition-trigger-shadow: none;
+  --edition-focus: var(--mm-blue);
+  --edition-menu-bg: var(--mm-surface);
+  --edition-menu-border: var(--mm-line-strong);
+  --edition-menu-ink: var(--mm-ink);
+  --edition-menu-hover: var(--mm-surface-2);
+  --edition-menu-current-bg: var(--mm-blue-soft);
+  --edition-menu-accent: var(--mm-accent-ink);
+  --edition-menu-check: var(--mm-blue);
+  --edition-menu-shadow: var(--mm-shadow);
 }
 
 .mm-main {
@@ -833,16 +821,6 @@ button:focus-visible,
     font-size: 0.82rem;
   }
 
-  .mm-edition-switch {
-    padding: 3px;
-  }
-
-  .mm-edition-switch a {
-    min-height: 34px;
-    padding: 5px 10px;
-    font-size: 0.8rem;
-  }
-
   .mm-hero {
     padding: 2px 0 14px;
   }
@@ -923,11 +901,6 @@ button:focus-visible,
 }
 
 @media (max-width: 420px) {
-  .mm-edition-switch a {
-    padding: 5px 8px;
-    font-size: 0.76rem;
-  }
-
   .mm-book-links {
     grid-template-columns: 1fr;
   }
@@ -935,7 +908,6 @@ button:focus-visible,
 
 @media (prefers-reduced-motion: reduce) {
   .mm-home,
-  .mm-edition-switch a,
   .mm-book-link,
   .mm-view-toggle button,
   .mm-control-btn,

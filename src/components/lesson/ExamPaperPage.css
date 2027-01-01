@@ -115,37 +115,14 @@ body {
 }
 
 .exam-edition-switch {
-  display: inline-flex;
-  gap: 4px;
-  padding: 4px;
-  border: 2px solid #c18500;
-  border-radius: 999px;
-  background: #ffc93c linear-gradient(180deg, #ffdf6b 0%, #ffc93c 100%);
-  box-shadow:
-    0 6px 18px rgba(193, 133, 0, 0.4),
-    0 0 0 3px rgba(255, 205, 64, 0.2);
-}
-
-.exam-edition-switch a {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 14px;
-  border-radius: 999px;
-  color: #3a2a00;
-  font-size: 0.875rem;
-  font-weight: 900;
-  text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.exam-edition-switch a:hover {
-  background: rgba(255, 255, 255, 0.55);
-  color: #1f1500;
-}
-
-.exam-edition-switch a.is-current {
-  background: #1c2434;
-  color: #ffd75a;
+  --edition-menu-bg: var(--ex-surface);
+  --edition-menu-border: var(--ex-line-strong);
+  --edition-menu-ink: var(--ex-ink);
+  --edition-menu-hover: var(--ex-surface-2);
+  --edition-menu-current-bg: var(--ex-blue-soft);
+  --edition-menu-accent: var(--ex-accent-ink);
+  --edition-menu-check: var(--ex-blue);
+  --edition-menu-shadow: var(--ex-shadow);
 }
 
 .exam-main {
@@ -979,25 +956,6 @@ body {
     flex: 1 1 auto;
     min-width: 0;
     justify-content: flex-end;
-  }
-
-  .exam-edition-switch {
-    gap: 2px;
-    padding: 3px;
-    max-width: 100%;
-    overflow-x: auto;
-    border-width: 1.5px;
-    scrollbar-width: none;
-  }
-
-  .exam-edition-switch::-webkit-scrollbar {
-    display: none;
-  }
-
-  .exam-edition-switch a {
-    flex: 0 0 auto;
-    padding: 4px 7px;
-    font-size: 0.74rem;
   }
 
   .exam-main {

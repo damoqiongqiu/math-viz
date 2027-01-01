@@ -5,7 +5,8 @@
  */
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { ArrowLeftOutlined, ClockCircleOutlined, FileTextOutlined } from "@ant-design/icons";
-import { EDITIONS, editionHomeHref, getEditionMeta } from "../../data/catalog";
+import { EditionDropdown } from "./EditionDropdown";
+import { editionHomeHref, getEditionMeta } from "../../data/catalog";
 import type { Edition } from "../../data/catalog";
 import { EXAM_ID_PATTERN, EXAM_VOLUMES, UNIT_TEST_EDITIONS } from "../../data/practice/exam-scopes";
 import type { ExamVolume } from "../../data/practice/exam-scopes";
@@ -611,15 +612,6 @@ export function ExamPaperPage({ edition }: { readonly edition: Edition }) {
   const [paperId, setPaperId] = useState<string | null>(initialPaperId);
   const [best, setBest] = useState<BestMap>(() => readBestMap());
   const baseTitleRef = useRef<string>(typeof document !== "undefined" ? document.title : "");
-  const editionSwitchRef = useRef<HTMLSpanElement>(null);
-
-  // 窄屏（≤340px）版本胶囊横向滚动时，把当前版本滚到中间，避免选中版本藏在屏外
-  useEffect(() => {
-    const wrap = editionSwitchRef.current;
-    const current = wrap?.querySelector<HTMLElement>("a.is-current");
-    if (!wrap || !current || wrap.scrollWidth <= wrap.clientWidth + 1) return;
-    wrap.scrollLeft = Math.max(0, current.offsetLeft - (wrap.clientWidth - current.offsetWidth) / 2);
-  }, [edition]);
 
   const paper = useMemo(() => {
     if (!paperId) return null;
@@ -686,18 +678,7 @@ export function ExamPaperPage({ edition }: { readonly edition: Edition }) {
             <FileTextOutlined aria-hidden="true" />
             课程目录
           </a>
-          <span className="exam-edition-switch" role="group" aria-label="切换教材版本" ref={editionSwitchRef}>
-            {EDITIONS.map(item => (
-              <a
-                key={item.id}
-                href={`../${item.id}/exam.html`}
-                className={edition === item.id ? "is-current" : ""}
-                aria-current={edition === item.id ? "page" : undefined}
-              >
-                {item.label}
-              </a>
-            ))}
-          </span>
+          <EditionDropdown edition={edition} prefix="exam-edition" hrefFor={id => `../${id}/exam.html`} ariaLabel="选择教材版本" />
         </nav>
       </header>
 
