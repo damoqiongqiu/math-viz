@@ -39,7 +39,7 @@ const EDITION_NOTES: Readonly<Record<string, string>> = {
   renjiao: "人民教育出版社 · 12 册",
   sujiao: "江苏凤凰教育出版社 · 12 册",
   beijing: "北京出版社 · 一年级试点（2 册）",
-  shanghai: "上海教育出版社 · 五四制 · 一年级试点（2 册）"
+  shanghai: "上海教育出版社 · 五四制 · 1–5 年级（10 册）"
 };
 
 export function AppHeader({ route }: AppHeaderProps) {

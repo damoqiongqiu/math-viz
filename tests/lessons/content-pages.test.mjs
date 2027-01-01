@@ -56,8 +56,8 @@ function collectFiles(directory, pattern) {
   return files.sort();
 }
 
-test("347 个页面全部为 React 组件，旧 HTML 字符串模块与 LegacyPage 已清零", () => {
-  assert.equal(manifest.pages.length, 347);
+test("406 个页面全部为 React 组件，旧 HTML 字符串模块与 LegacyPage 已清零", () => {
+  assert.equal(manifest.pages.length, 406);
   const counts = { renjiao: 0, boost: 0, games: 0, sujiao: 0, catalog: 0, exam: 0, beijing: 0, shanghai: 0 };
   const dataPages = [];
   const handwritten = [];
@@ -80,10 +80,10 @@ test("347 个页面全部为 React 组件，旧 HTML 字符串模块与 LegacyPa
       assert.ok(!componentSource.includes("createContentPage"), `${page.id} 手写页面不应走内容树工厂`);
     }
   }
-  assert.deepEqual(counts, { renjiao: 94, boost: 77, games: 11, sujiao: 128, catalog: 4, exam: 4, beijing: 16, shanghai: 13 });
+  assert.deepEqual(counts, { renjiao: 94, boost: 77, games: 11, sujiao: 128, catalog: 4, exam: 4, beijing: 16, shanghai: 72 });
   assert.equal(dataPages.length, 285);
   assert.equal(dataPages.filter(page => page.kind === "sujiao").length, 114);
-  assert.equal(handwritten.length, 62);
+  assert.equal(handwritten.length, 121);
   assert.equal(handwritten.filter(page => page.kind === "sujiao").length, 14);
   assert.ok(!fs.existsSync(path.join(projectRoot, "src/components/LegacyPage.tsx")));
   assert.ok(!fs.existsSync(path.join(projectRoot, "src/types/legacy.ts")));
@@ -127,7 +127,7 @@ test("结构化内容页：内容树可还原完整页面，行为模块与样�
 
 test("每个 React 组件文件头部都有中文功能/学习内容注释", () => {
   const files = collectTsxFiles(path.join(projectRoot, "src"));
-  assert.equal(files.length, 394, "组件数量变化时请同步检查注释覆盖");
+  assert.equal(files.length, 454, "组件数量变化时请同步检查注释覆盖");
   for (const file of files) {
     const source = fs.readFileSync(file, "utf8");
     const relative = path.relative(projectRoot, file);

@@ -3373,6 +3373,537 @@
       "componentModule": "src/pages/shanghai/sh-pattern.tsx"
     },
     {
+      "id": "shanghai/sh2-addsub-100",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh2-addsub-100.html",
+      "outputPath": "shanghai/sh2-addsub-100.html",
+      "title": "100以内数的加减法（二）｜沪教版 · 看得见的数学",
+      "description": "两位数加两位数个位满十向十位进一，两位数减两位数个位不够减从十位退一，还能解决两步的加减问题。",
+      "componentModule": "src/pages/shanghai/sh2-addsub-100.tsx"
+    },
+    {
+      "id": "shanghai/sh2-money",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh2-money.html",
+      "outputPath": "shanghai/sh2-money.html",
+      "title": "欢乐购物街 · 认识人民币｜沪教版 · 看得见的数学",
+      "description": "认识 1 元、5 角、1 角的人民币，知道 1 元＝10 角，在购物中学会付钱、找钱。",
+      "componentModule": "src/pages/shanghai/sh2-money.tsx"
+    },
+    {
+      "id": "shanghai/sh2-mult-basic",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh2-mult-basic.html",
+      "outputPath": "shanghai/sh2-mult-basic.html",
+      "title": "乘法的初步认识与 2~6 的乘法口诀｜沪教版 · 看得见的数学",
+      "description": "把相同加数的和写成乘法算式，认识乘号、乘数和积，编出 2~6 的乘法口诀。",
+      "componentModule": "src/pages/shanghai/sh2-mult-basic.tsx"
+    },
+    {
+      "id": "shanghai/sh2-mult-table",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh2-mult-table.html",
+      "outputPath": "shanghai/sh2-mult-table.html",
+      "title": "7、8、9 的乘法口诀与乘法表｜沪教版 · 看得见的数学",
+      "description": "编出 7、8、9 的乘法口诀，整理完整的乘法口诀表，熟练计算表内乘法。",
+      "componentModule": "src/pages/shanghai/sh2-mult-table.tsx"
+    },
+    {
+      "id": "shanghai/sh2-direction",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh2-direction.html",
+      "outputPath": "shanghai/sh2-direction.html",
+      "title": "东南西北与我的学校｜沪教版 · 看得见的数学",
+      "description": "辨认东、南、西、北四个方向，辨认东北、西北、东南、西南，用方向描述物体的位置。",
+      "componentModule": "src/pages/shanghai/sh2-direction.tsx"
+    },
+    {
+      "id": "shanghai/sh2-classify",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh2-classify.html",
+      "outputPath": "shanghai/sh2-classify.html",
+      "title": "分类的标准与逐层分类｜沪教版 · 看得见的数学",
+      "description": "按给定的标准把物品分类，再按另一个标准逐层分类，数出每一类的个数。",
+      "componentModule": "src/pages/shanghai/sh2-classify.tsx"
+    },
+    {
+      "id": "shanghai/sh2-pattern",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh2-pattern.html",
+      "outputPath": "shanghai/sh2-pattern.html",
+      "title": "数学广场 · 找规律与幻方｜沪教版 · 看得见的数学",
+      "description": "观察图形和数字的排列规律并补出下一个，再认识三阶幻方，发现每行每列每条对角线上的和相等。",
+      "componentModule": "src/pages/shanghai/sh2-pattern.tsx"
+    },
+    {
+      "id": "shanghai/sh2-div-intro",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh2-div-intro.html",
+      "outputPath": "shanghai/sh2-div-intro.html",
+      "title": "表内除法（平均分与用口诀求商）｜沪教版 · 看得见的数学",
+      "description": "理解平均分，认识除号和除法算式，用 2~9 的乘法口诀求商。",
+      "componentModule": "src/pages/shanghai/sh2-div-intro.tsx"
+    },
+    {
+      "id": "shanghai/sh2-div-remainder",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh2-div-remainder.html",
+      "outputPath": "shanghai/sh2-div-remainder.html",
+      "title": "余数的认识与有余数的除法｜沪教版 · 看得见的数学",
+      "description": "分物品有剩余时用有余数的除法表示，认识余数，理解余数一定要比除数小。",
+      "componentModule": "src/pages/shanghai/sh2-div-remainder.tsx"
+    },
+    {
+      "id": "shanghai/sh2-num-10000",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh2-num-10000.html",
+      "outputPath": "shanghai/sh2-num-10000.html",
+      "title": "万以内数的认识｜沪教版 · 看得见的数学",
+      "description": "认识千以内和万以内的数，借助数位表读写数、说数的组成，比较相邻数、整十数与整百数。",
+      "componentModule": "src/pages/shanghai/sh2-num-10000.tsx"
+    },
+    {
+      "id": "shanghai/sh2-addsub-10000",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh2-addsub-10000.html",
+      "outputPath": "shanghai/sh2-addsub-10000.html",
+      "title": "两、三位数的加减法｜沪教版 · 看得见的数学",
+      "description": "口算两三位数加减法，笔算三位数加法和减法，学会相同数位对齐、从个位算起。",
+      "componentModule": "src/pages/shanghai/sh2-addsub-10000.tsx"
+    },
+    {
+      "id": "shanghai/sh2-time",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh2-time.html",
+      "outputPath": "shanghai/sh2-time.html",
+      "title": "时间在哪里 · 时分秒｜沪教版 · 看得见的数学",
+      "description": "制作钟面，读出钟面上的时刻，感受分和秒，学习合理安排时间。",
+      "componentModule": "src/pages/shanghai/sh2-time.tsx"
+    },
+    {
+      "id": "shanghai/sh2-pattern-2",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh2-pattern-2.html",
+      "outputPath": "shanghai/sh2-pattern-2.html",
+      "title": "数学广场 · 周期问题与搭配｜沪教版 · 看得见的数学",
+      "description": "按规律排列的图形或数字中，用除法找周期、求第几个是什么；选两类物品搭配时做到不重复、不遗漏。",
+      "componentModule": "src/pages/shanghai/sh2-pattern-2.tsx"
+    },
+    {
+      "id": "shanghai/sh3-mixed-ops",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh3-mixed-ops.html",
+      "outputPath": "shanghai/sh3-mixed-ops.html",
+      "title": "两步四则运算与应用题｜沪教版 · 看得见的数学",
+      "description": "在两步四则运算中先乘除后加减，有小括号先算括号里的，并能列综合算式解决两步应用题。",
+      "componentModule": "src/pages/shanghai/sh3-mixed-ops.tsx"
+    },
+    {
+      "id": "shanghai/sh3-mult-one",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh3-mult-one.html",
+      "outputPath": "shanghai/sh3-mult-one.html",
+      "title": "用一位数乘｜沪教版 · 看得见的数学",
+      "description": "口算一位数乘整十数、整百数，笔算一位数乘两位数、三位数，学会估算。",
+      "componentModule": "src/pages/shanghai/sh3-mult-one.tsx"
+    },
+    {
+      "id": "shanghai/sh3-shapes",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh3-shapes.html",
+      "outputPath": "shanghai/sh3-shapes.html",
+      "title": "三角形与四边形、角的初步认识｜沪教版 · 看得见的数学",
+      "description": "认识角和直角、锐角、钝角，认识三角形、四边形，知道三角形按角分类。",
+      "componentModule": "src/pages/shanghai/sh3-shapes.tsx"
+    },
+    {
+      "id": "shanghai/sh3-div-one",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh3-div-one.html",
+      "outputPath": "shanghai/sh3-div-one.html",
+      "title": "用一位数除｜沪教版 · 看得见的数学",
+      "description": "口算一位数除整十数、整百数，笔算一位数除两位数、三位数，理解“倍”和“单价、数量、总价”。",
+      "componentModule": "src/pages/shanghai/sh3-div-one.tsx"
+    },
+    {
+      "id": "shanghai/sh3-calendar",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh3-calendar.html",
+      "outputPath": "shanghai/sh3-calendar.html",
+      "title": "年、月、日的秘密｜沪教版 · 看得见的数学",
+      "description": "认识大月、小月、平年和闰年，会制作作息时间表和月历牌。",
+      "componentModule": "src/pages/shanghai/sh3-calendar.tsx"
+    },
+    {
+      "id": "shanghai/sh3-perimeter",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh3-perimeter.html",
+      "outputPath": "shanghai/sh3-perimeter.html",
+      "title": "长方形与正方形的周长｜沪教版 · 看得见的数学",
+      "description": "理解周长的含义，测量并计算长方形、正方形的周长，能解决简单的周长问题。",
+      "componentModule": "src/pages/shanghai/sh3-perimeter.tsx"
+    },
+    {
+      "id": "shanghai/sh3-km",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh3-km.html",
+      "outputPath": "shanghai/sh3-km.html",
+      "title": "千米的认识与路线长度｜沪教版 · 看得见的数学",
+      "description": "认识千米，知道 1 千米＝1000 米，能估测和计算路线的长度，读懂马拉松路线。",
+      "componentModule": "src/pages/shanghai/sh3-km.tsx"
+    },
+    {
+      "id": "shanghai/sh3-tangram",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh3-tangram.html",
+      "outputPath": "shanghai/sh3-tangram.html",
+      "title": "数学广场 · 七巧板与篱笆问题｜沪教版 · 看得见的数学",
+      "description": "用七巧板拼出各种图形，在“围篱笆”问题中灵活运用长方形、正方形的周长。",
+      "componentModule": "src/pages/shanghai/sh3-tangram.tsx"
+    },
+    {
+      "id": "shanghai/sh3-mixed-area",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh3-mixed-area.html",
+      "outputPath": "shanghai/sh3-mixed-area.html",
+      "title": "带小括号的四则运算与面积估测｜沪教版 · 看得见的数学",
+      "description": "复习带小括号的四则运算，认识平方分米、平方米，学习估测和计算组合图形的面积。",
+      "componentModule": "src/pages/shanghai/sh3-mixed-area.tsx"
+    },
+    {
+      "id": "shanghai/sh3-mult-two",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh3-mult-two.html",
+      "outputPath": "shanghai/sh3-mult-two.html",
+      "title": "两位数乘除法与速度时间路程｜沪教版 · 看得见的数学",
+      "description": "口算整十数乘两位数，笔算两位数乘两位数、两位数除两三位数，理解速度×时间＝路程。",
+      "componentModule": "src/pages/shanghai/sh3-mult-two.tsx"
+    },
+    {
+      "id": "shanghai/sh3-bar",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh3-bar.html",
+      "outputPath": "shanghai/sh3-bar.html",
+      "title": "条形统计图（二）｜沪教版 · 看得见的数学",
+      "description": "认识横向和纵向条形统计图，能根据统计图中的数据回答问题、比较多少。",
+      "componentModule": "src/pages/shanghai/sh3-bar.tsx"
+    },
+    {
+      "id": "shanghai/sh3-frac",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh3-frac.html",
+      "outputPath": "shanghai/sh3-frac.html",
+      "title": "分数的初步认识（一）｜沪教版 · 看得见的数学",
+      "description": "认识整体与部分，认识几分之一和几分之几，会比较同分子或同分母分数的大小。",
+      "componentModule": "src/pages/shanghai/sh3-frac.tsx"
+    },
+    {
+      "id": "shanghai/sh3-calculator",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh3-calculator.html",
+      "outputPath": "shanghai/sh3-calculator.html",
+      "title": "计算器与计算工具｜沪教版 · 看得见的数学",
+      "description": "了解从算筹到计算器的计算工具发展，认识计算器的按键，会用计算器进行较大数的计算。",
+      "componentModule": "src/pages/shanghai/sh3-calculator.tsx"
+    },
+    {
+      "id": "shanghai/sh3-perimeter-area",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh3-perimeter-area.html",
+      "outputPath": "shanghai/sh3-perimeter-area.html",
+      "title": "周长与面积（谁围出的面积最大）｜沪教版 · 看得见的数学",
+      "description": "比较长方形、正方形的周长和面积，探究周长一定时怎样围面积最大。",
+      "componentModule": "src/pages/shanghai/sh3-perimeter-area.tsx"
+    },
+    {
+      "id": "shanghai/sh3-pattern",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh3-pattern.html",
+      "outputPath": "shanghai/sh3-pattern.html",
+      "title": "数学广场 · 搭配、数苹果与放苹果｜沪教版 · 看得见的数学",
+      "description": "在搭配和计数问题中有序思考，做到不重复、不遗漏，发现简单排列组合的规律。",
+      "componentModule": "src/pages/shanghai/sh3-pattern.tsx"
+    },
+    {
+      "id": "shanghai/sh4-relation",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh4-relation.html",
+      "outputPath": "shanghai/sh4-relation.html",
+      "title": "运算关系与运算律｜沪教版 · 看得见的数学",
+      "description": "认识加、减、乘、除各部分之间的关系，探索加法交换律、结合律和乘法交换律、结合律、分配律。",
+      "componentModule": "src/pages/shanghai/sh4-relation.tsx"
+    },
+    {
+      "id": "shanghai/sh4-direction",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh4-direction.html",
+      "outputPath": "shanghai/sh4-direction.html",
+      "title": "四面八方的学问｜沪教版 · 看得见的数学",
+      "description": "辨认八个方向，学会观测风向、用方向描述物体的位置，发展空间观念。",
+      "componentModule": "src/pages/shanghai/sh4-direction.tsx"
+    },
+    {
+      "id": "shanghai/sh4-four-ops",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh4-four-ops.html",
+      "outputPath": "shanghai/sh4-four-ops.html",
+      "title": "整数的四则运算与应用题｜沪教版 · 看得见的数学",
+      "description": "系统整理整数四则运算的顺序，解决两步、三步实际问题，会用列表或画图分析数量关系。",
+      "componentModule": "src/pages/shanghai/sh4-four-ops.tsx"
+    },
+    {
+      "id": "shanghai/sh4-big-number",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh4-big-number.html",
+      "outputPath": "shanghai/sh4-big-number.html",
+      "title": "大数的认识与改写｜沪教版 · 看得见的数学",
+      "description": "认识万级、亿级的数位和计数单位，会读写、改写和求近似数。",
+      "componentModule": "src/pages/shanghai/sh4-big-number.tsx"
+    },
+    {
+      "id": "shanghai/sh4-measure",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh4-measure.html",
+      "outputPath": "shanghai/sh4-measure.html",
+      "title": "度量衡的故事｜沪教版 · 看得见的数学",
+      "description": "了解度、量、衡的历史，认识成语中的长度、容量和质量单位，制作主题墙报。",
+      "componentModule": "src/pages/shanghai/sh4-measure.tsx"
+    },
+    {
+      "id": "shanghai/sh4-frac",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh4-frac.html",
+      "outputPath": "shanghai/sh4-frac.html",
+      "title": "分数的初步认识（分一分、比较与同分母加减）｜沪教版 · 看得见的数学",
+      "description": "把物体平均分并用分数表示，比较分数的大小，计算同分母分数的加减法。",
+      "componentModule": "src/pages/shanghai/sh4-frac.tsx"
+    },
+    {
+      "id": "shanghai/sh4-line-angle",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh4-line-angle.html",
+      "outputPath": "shanghai/sh4-line-angle.html",
+      "title": "线段、直线、射线与角｜沪教版 · 看得见的数学",
+      "description": "认识线段、直线、射线和圆，认识角、量角与画角，初步认识尺规作图。",
+      "componentModule": "src/pages/shanghai/sh4-line-angle.tsx"
+    },
+    {
+      "id": "shanghai/sh4-pattern",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh4-pattern.html",
+      "outputPath": "shanghai/sh4-pattern.html",
+      "title": "数学广场 · 抽屉原理与列表枚举｜沪教版 · 看得见的数学",
+      "description": "通过“抽屉原理”和列表枚举，学习有根据的推理，感受数学思考的严谨。",
+      "componentModule": "src/pages/shanghai/sh4-pattern.tsx"
+    },
+    {
+      "id": "shanghai/sh4-ops-props",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh4-ops-props.html",
+      "outputPath": "shanghai/sh4-ops-props.html",
+      "title": "运算性质与应用题｜沪教版 · 看得见的数学",
+      "description": "探索减法、除法的运算性质，用运算律和运算性质进行简便计算，解决实际问题。",
+      "componentModule": "src/pages/shanghai/sh4-ops-props.tsx"
+    },
+    {
+      "id": "shanghai/sh4-calculator",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh4-calculator.html",
+      "outputPath": "shanghai/sh4-calculator.html",
+      "title": "利用计算器研究问题｜沪教版 · 看得见的数学",
+      "description": "会用计算器计算较大数，借助计算器探索算式中的规律，学习用计算工具验证猜想。",
+      "componentModule": "src/pages/shanghai/sh4-calculator.tsx"
+    },
+    {
+      "id": "shanghai/sh4-dec",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh4-dec.html",
+      "outputPath": "shanghai/sh4-dec.html",
+      "title": "小数的认识与加减法｜沪教版 · 看得见的数学",
+      "description": "认识小数的数位和计数单位，会比较小数大小，掌握小数点移动的规律和小数加减法。",
+      "componentModule": "src/pages/shanghai/sh4-dec.tsx"
+    },
+    {
+      "id": "shanghai/sh4-sports",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh4-sports.html",
+      "outputPath": "shanghai/sh4-sports.html",
+      "title": "校园足球赛（单循环与淘汰赛）｜沪教版 · 看得见的数学",
+      "description": "在足球赛情境中计算单循环赛和淘汰赛的比赛场次，学会制作比赛日程表。",
+      "componentModule": "src/pages/shanghai/sh4-sports.tsx"
+    },
+    {
+      "id": "shanghai/sh4-line-chart",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh4-line-chart.html",
+      "outputPath": "shanghai/sh4-line-chart.html",
+      "title": "折线统计图｜沪教版 · 看得见的数学",
+      "description": "认识折线统计图，能根据数据变化判断数量增减趋势，并会制作折线统计图。",
+      "componentModule": "src/pages/shanghai/sh4-line-chart.tsx"
+    },
+    {
+      "id": "shanghai/sh4-parallel",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh4-parallel.html",
+      "outputPath": "shanghai/sh4-parallel.html",
+      "title": "平行、垂直与平移旋转｜沪教版 · 看得见的数学",
+      "description": "认识两条直线的相交、垂直与平行，认识图形的平移与旋转，会判断图形的运动方式。",
+      "componentModule": "src/pages/shanghai/sh4-parallel.tsx"
+    },
+    {
+      "id": "shanghai/sh4-quad",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh4-quad.html",
+      "outputPath": "shanghai/sh4-quad.html",
+      "title": "梯形与平行四边形的认识｜沪教版 · 看得见的数学",
+      "description": "认识平行四边形和梯形，知道它们的底和高，理解两组对边分别平行等特征。",
+      "componentModule": "src/pages/shanghai/sh4-quad.tsx"
+    },
+    {
+      "id": "shanghai/sh4-origami",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh4-origami.html",
+      "outputPath": "shanghai/sh4-origami.html",
+      "title": "折纸中的几何｜沪教版 · 看得见的数学",
+      "description": "通过折纸折出特殊的四边形和等腰三角形，在折痕中发现对称与图形特征。",
+      "componentModule": "src/pages/shanghai/sh4-origami.tsx"
+    },
+    {
+      "id": "shanghai/sh4-pattern-observe",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh4-pattern-observe.html",
+      "outputPath": "shanghai/sh4-pattern-observe.html",
+      "title": "数学广场 · 观察物体、编码与植树问题｜沪教版 · 看得见的数学",
+      "description": "从不同角度观察物体并画出看到的形状，认识数字编码，解决在一条线段上植树的问题。",
+      "componentModule": "src/pages/shanghai/sh4-pattern-observe.tsx"
+    },
+    {
+      "id": "shanghai/sh5-dec-muldiv",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh5-dec-muldiv.html",
+      "outputPath": "shanghai/sh5-dec-muldiv.html",
+      "title": "小数的乘法与除法｜沪教版 · 看得见的数学",
+      "description": "掌握小数乘整数、小数乘小数和除数是整数或小数的除法，会求商的近似数。",
+      "componentModule": "src/pages/shanghai/sh5-dec-muldiv.tsx"
+    },
+    {
+      "id": "shanghai/sh5-dec-app",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh5-dec-app.html",
+      "outputPath": "shanghai/sh5-dec-app.html",
+      "title": "小数的应用（近似数与费用）｜沪教版 · 看得见的数学",
+      "description": "用四舍五入法求小数的近似数，用小数乘除法计算人民币汇率、水电天然气等费用。",
+      "componentModule": "src/pages/shanghai/sh5-dec-app.tsx"
+    },
+    {
+      "id": "shanghai/sh5-average",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh5-average.html",
+      "outputPath": "shanghai/sh5-average.html",
+      "title": "平均数｜沪教版 · 看得见的数学",
+      "description": "理解平均数的意义，掌握求平均数的方法，能用平均数分析数据、比较两组数据。",
+      "componentModule": "src/pages/shanghai/sh5-average.tsx"
+    },
+    {
+      "id": "shanghai/sh5-travel",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh5-travel.html",
+      "outputPath": "shanghai/sh5-travel.html",
+      "title": "制订旅行方案｜沪教版 · 看得见的数学",
+      "description": "综合运用小数乘除和统计知识，安排往返交通、预订住宿、预算费用，制订合理的旅行方案。",
+      "componentModule": "src/pages/shanghai/sh5-travel.tsx"
+    },
+    {
+      "id": "shanghai/sh5-area",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh5-area.html",
+      "outputPath": "shanghai/sh5-area.html",
+      "title": "多边形与组合图形的面积｜沪教版 · 看得见的数学",
+      "description": "推导并掌握平行四边形、三角形、梯形的面积公式，计算组合图形的面积，认识公顷和平方千米。",
+      "componentModule": "src/pages/shanghai/sh5-area.tsx"
+    },
+    {
+      "id": "shanghai/sh5-sport",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh5-sport.html",
+      "outputPath": "shanghai/sh5-sport.html",
+      "title": "课间体育活动（调查与统计）｜沪教版 · 看得见的数学",
+      "description": "经历数据的收集、整理、描述和分析过程，学会设计简单调查、绘制统计图并作出判断。",
+      "componentModule": "src/pages/shanghai/sh5-sport.tsx"
+    },
+    {
+      "id": "shanghai/sh5-factor",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh5-factor.html",
+      "outputPath": "shanghai/sh5-factor.html",
+      "title": "因数与倍数｜沪教版 · 看得见的数学",
+      "description": "认识自然数、因数与倍数，掌握 2、5、3 的倍数特征，认识素数与合数、分解素因数、公因数与公倍数。",
+      "componentModule": "src/pages/shanghai/sh5-factor.tsx"
+    },
+    {
+      "id": "shanghai/sh5-pattern",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh5-pattern.html",
+      "outputPath": "shanghai/sh5-pattern.html",
+      "title": "数学广场 · 位置的表示与合理安排时间｜沪教版 · 看得见的数学",
+      "description": "用数对表示位置，学会合理安排做事的先后顺序，用“同时做”节省时间。",
+      "componentModule": "src/pages/shanghai/sh5-pattern.tsx"
+    },
+    {
+      "id": "shanghai/sh5-frac-basic",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh5-frac-basic.html",
+      "outputPath": "shanghai/sh5-frac-basic.html",
+      "title": "分数的意义与性质｜沪教版 · 看得见的数学",
+      "description": "理解分数的意义，认识真分数、假分数，掌握分数的基本性质，会约分和分数与小数的互化。",
+      "componentModule": "src/pages/shanghai/sh5-frac-basic.tsx"
+    },
+    {
+      "id": "shanghai/sh5-frac-addsub",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh5-frac-addsub.html",
+      "outputPath": "shanghai/sh5-frac-addsub.html",
+      "title": "分数的加法与减法｜沪教版 · 看得见的数学",
+      "description": "掌握同分母分数加减法，学会通分，计算异分母分数加减法并解决简单实际问题。",
+      "componentModule": "src/pages/shanghai/sh5-frac-addsub.tsx"
+    },
+    {
+      "id": "shanghai/sh5-frac-muldiv",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh5-frac-muldiv.html",
+      "outputPath": "shanghai/sh5-frac-muldiv.html",
+      "title": "分数的乘法与除法｜沪教版 · 看得见的数学",
+      "description": "理解分数乘法的意义，掌握分数乘整数、分数乘分数的计算方法与分数除法计算法则。",
+      "componentModule": "src/pages/shanghai/sh5-frac-muldiv.tsx"
+    },
+    {
+      "id": "shanghai/sh5-cuboid-area",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh5-cuboid-area.html",
+      "outputPath": "shanghai/sh5-cuboid-area.html",
+      "title": "长方体与正方体的表面积｜沪教版 · 看得见的数学",
+      "description": "认识长方体和正方体的特征，计算它们的表面积，探索表面积的变化规律。",
+      "componentModule": "src/pages/shanghai/sh5-cuboid-area.tsx"
+    },
+    {
+      "id": "shanghai/sh5-cuboid-volume",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh5-cuboid-volume.html",
+      "outputPath": "shanghai/sh5-cuboid-volume.html",
+      "title": "长方体与正方体的体积与容积｜沪教版 · 看得见的数学",
+      "description": "理解体积和容积的意义，掌握长方体和正方体体积公式，认识体积单位与容积单位。",
+      "componentModule": "src/pages/shanghai/sh5-cuboid-volume.tsx"
+    },
+    {
+      "id": "shanghai/sh5-water",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh5-water.html",
+      "outputPath": "shanghai/sh5-water.html",
+      "title": "水是生命之源（用水调查与节水）｜沪教版 · 看得见的数学",
+      "description": "了解淡水资源，调查家庭用水情况，用统计与计算的方法提出节水建议并付诸行动。",
+      "componentModule": "src/pages/shanghai/sh5-water.tsx"
+    },
+    {
       "id": "catalog/beijing",
       "kind": "catalog",
       "sourcePath": "beijing/catalog.html",
@@ -3396,7 +3927,7 @@
       "sourcePath": "shanghai/catalog.html",
       "outputPath": "shanghai/catalog.html",
       "title": "沪教版课程目录｜看得见的数学",
-      "description": "沪教版（五四制）小学数学一年级上下册（试点）互动课程目录：按单元选择知识点，支持搜索与版本切换。",
+      "description": "沪教版（五四制）小学数学 1–5 年级 10 册（72 个知识点）互动课程目录：按年级、册次、单元选择知识点，支持搜索与版本切换。",
       "componentModule": "src/pages/catalog/shanghai.tsx"
     },
     {
@@ -3405,7 +3936,7 @@
       "sourcePath": "shanghai/exam.html",
       "outputPath": "shanghai/exam.html",
       "title": "沪教版期中期末试卷｜看得见的数学",
-      "description": "沪教版（五四制）小学数学一年级上下册期中、期末在线检测卷：按教材单元范围出题，在线作答自动阅卷并给出逐题解析。",
+      "description": "沪教版（五四制）小学数学 1–5 年级 10 册期中、期末在线检测卷（20 套，每套 32 题 100 分）：按教材单元范围出题，在线作答自动阅卷并给出逐题解析。",
       "componentModule": "src/pages/exam/shanghai.tsx"
     }
   ]

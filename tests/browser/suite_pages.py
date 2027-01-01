@@ -1,4 +1,4 @@
-"""用例集 1：全部页面（含北京版/沪教版一年级试点）全量冒烟 + 站内链接/资源引用检查（并行）。"""
+"""用例集 1：全部页面（含北京版一年级试点 / 沪教版 1–5 年级）全量冒烟 + 站内链接/资源引用检查（并行）。"""
 from __future__ import annotations
 
 import json
@@ -345,7 +345,7 @@ def run(ctx: Any) -> None:
     reporter.check(stats["game"] == 11, "游戏页 11 个全部覆盖", str(stats))
     reporter.check(stats["catalog"] == 4, "独立课程目录页 4 个全部覆盖", str(stats))
     reporter.check(stats["exam"] == 4, "期中期末试卷页 4 个全部覆盖", str(stats))
-    reporter.check(stats["pilot"] == 29, "北京版 / 沪教版一年级试点课程页 29 个全部覆盖", str(stats))
+    reporter.check(stats["pilot"] == 88, "北京版 / 沪教版试点课程页 88 个全部覆盖（北京版 16 + 沪教版 72）", str(stats))
     reporter.check(
         sum(len(r["links"]) for r in results) == 0,
         "全部站内链接与静态资源引用均可解析（无死链）",

@@ -15,7 +15,7 @@ const beijingCatalog = JSON.parse(fs.readFileSync(path.join(root, "src/data/cata
 const shanghaiCatalog = JSON.parse(fs.readFileSync(path.join(root, "src/data/catalog-shanghai.json"), "utf8"));
 const catalogSource = fs.readFileSync(path.join(root, "src/data/catalog.ts"), "utf8");
 
-test("北京版 / 沪教版（一年级试点）版本元数据、首页路由与目录页齐全", () => {
+test("北京版 / 沪教版版本元数据、首页路由与目录页齐全（北京版一年级试点、沪教版 1–5 年级）", () => {
   for (const [id, label, hash, featured] of [
     ["beijing", "北京版", "#/beijing", "bj-prep-count"],
     ["shanghai", "沪教版", "#/shanghai", "sh-prep"]
@@ -29,15 +29,17 @@ test("北京版 / 沪教版（一年级试点）版本元数据、首页路由�
   assert.ok(appHeader.includes("北京出版社") && appHeader.includes("上海教育出版社"));
   assert.ok(appHeader.includes('route === "/beijing"') && appHeader.includes('route === "/shanghai"'));
 
-  // 北京版一年级上下册 16 页；沪教版五四制一年级上下册 13 页（仅一至五年级，不凑六年级）
+  // 北京版一年级上下册 16 页；沪教版五四制 1–5 年级 10 册 72 页（仅一至五年级，不凑六年级）
   assert.equal(beijingCatalog.length, 16);
-  assert.equal(shanghaiCatalog.length, 13);
+  assert.equal(shanghaiCatalog.length, 72);
+  const SHANGHAI_GRADES = ["一年级", "二年级", "三年级", "四年级", "五年级"];
   for (const [edition, items, expectedVolumes] of [
     ["beijing", beijingCatalog, ["一年级上册", "一年级下册"]],
-    ["shanghai", shanghaiCatalog, ["一年级上册", "一年级下册"]]
+    ["shanghai", shanghaiCatalog, SHANGHAI_GRADES.flatMap(grade => [`${grade}上册`, `${grade}下册`])]
   ]) {
     assert.deepEqual([...new Set(items.map(item => `${item.grade}${item.volume}`))], expectedVolumes);
-    assert.ok(items.every(item => item.grade === "一年级"));
+    assert.ok(items.every(item => (edition === "beijing" ? item.grade === "一年级" : SHANGHAI_GRADES.includes(item.grade))));
+    assert.ok(items.every(item => !item.grade.includes("六年级")), `${edition} 不应出现六年级`);
     assert.ok(items.every(item => item.href === `${edition}/${item.id}.html`));
     assert.ok(items.every(item => item.title && item.unit && item.desc && item.action && item.done));
 
@@ -53,14 +55,19 @@ test("北京版 / 沪教版（一年级试点）版本元数据、首页路由�
     assert.equal(examPage.componentModule, `src/pages/exam/${edition}.tsx`);
   }
   assert.equal(listExamVolumes("beijing").length, 2);
-  assert.equal(listExamVolumes("shanghai").length, 2);
+  assert.equal(listExamVolumes("shanghai").length, 10);
   assert.ok(getExamPaper("beijing", "一年级上册", "mid"));
   assert.ok(getExamPaper("shanghai", "一年级下册", "final"));
+  assert.ok(getExamPaper("shanghai", "五年级下册", "final"));
+  assert.ok(getExamPaper("shanghai", "三年级上册", "mid"));
+  assert.equal(getExamPaper("shanghai", "六年级上册", "mid"), null);
 });
 
-test("29 个试点课程页数据完整：课头、实验小节、三关与练习配方一一对应", () => {
-  assert.equal(PILOT_LESSONS.length, 29);
-  assert.equal(new Set(PILOT_LESSONS.map(lesson => lesson.key)).size, 29, "试点课程 key 必须唯一");
+test("88 个试点课程页（北京版 16 + 沪教版 72）数据完整：课头、实验小节、三关与练习配方一一对应", () => {
+  assert.equal(PILOT_LESSONS.length, 88);
+  assert.equal(PILOT_LESSONS.filter(lesson => lesson.edition === "beijing").length, 16);
+  assert.equal(PILOT_LESSONS.filter(lesson => lesson.edition === "shanghai").length, 72);
+  assert.equal(new Set(PILOT_LESSONS.map(lesson => lesson.key)).size, 88, "试点课程 key 必须唯一");
   const pagesById = new Map(manifest.pages.map(page => [page.id, page]));
   for (const lesson of PILOT_LESSONS) {
     assert.equal(lesson.key, `${lesson.edition}/${lesson.id}`);

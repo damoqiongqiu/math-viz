@@ -42,13 +42,15 @@ function correctAnswers(paper) {
   return answers;
 }
 
-test("28 册试卷范围覆盖四版教材（人教/苏教 1–6 年级 + 北京版/沪教版一年级试点），期中取前 midUnits 单元、期末取全册", () => {
-  assert.equal(EXAM_VOLUMES.length, 28);
+test("36 册试卷范围覆盖四版教材（人教/苏教 1–6 年级 + 北京版一年级试点 + 沪教版 1–5 年级），期中取前 midUnits 单元、期末取全册", () => {
+  assert.equal(EXAM_VOLUMES.length, 36);
   for (const edition of EDITIONS) {
     const volumes = listExamVolumes(edition);
     const expectedVolumes = FULL_EDITIONS.includes(edition)
       ? GRADES.flatMap(grade => VOLUMES.map(volume => `${grade}${volume}`))
-      : ["一年级上册", "一年级下册"];
+      : edition === "shanghai"
+        ? GRADES.slice(0, 5).flatMap(grade => VOLUMES.map(volume => `${grade}${volume}`))
+        : ["一年级上册", "一年级下册"];
     assert.equal(volumes.length, expectedVolumes.length, `${edition} 册数不符`);
     assert.deepEqual(
       volumes.map(v => `${v.grade}${v.volume}`),
@@ -74,11 +76,11 @@ test("28 册试卷范围覆盖四版教材（人教/苏教 1–6 年级 + 北京
     }
   }
   const ids = listExamIds();
-  assert.equal(ids.length, 56);
-  assert.equal(new Set(ids).size, 56, "56 套试卷 id 必须唯一");
+  assert.equal(ids.length, 72);
+  assert.equal(new Set(ids).size, 72, "72 套试卷 id 必须唯一");
 });
 
-test("56 套试卷结构统一：六大题 32 小题 100 分、题号连续、题干唯一、答案与解析齐全", () => {
+test("72 套试卷结构统一：六大题 32 小题 100 分、题号连续、题干唯一、答案与解析齐全", () => {
   let totalQuestions = 0;
   for (const id of listExamIds()) {
     const paper = getExamPaperById(id);
@@ -141,7 +143,7 @@ test("56 套试卷结构统一：六大题 32 小题 100 分、题号连续、�
     assert.equal(expectedNumber, 33, `${id} 题目总数应为 32`);
     assert.equal(points, 100, `${id} 各题分值之和应为 100`);
   }
-  assert.equal(totalQuestions, 56 * 32);
+  assert.equal(totalQuestions, 72 * 32);
 });
 
 test("getExamPaper 按册次与期中/期末取卷一致，重复生成结果确定", () => {
@@ -162,7 +164,7 @@ test("getExamPaper 按册次与期中/期末取卷一致，重复生成结果确
 });
 
 test("自动阅卷：全对 100 分、全空 0 分、错一题按该题分值扣分", () => {
-  for (const id of ["renjiao-g1-shang-mid", "renjiao-g3-shang-mid", "sujiao-g4-xia-final", "sujiao-g5-shang-mid", "renjiao-g6-xia-final", "beijing-g1-shang-mid", "beijing-g1-xia-final", "shanghai-g1-shang-final", "shanghai-g1-xia-mid"]) {
+  for (const id of ["renjiao-g1-shang-mid", "renjiao-g3-shang-mid", "sujiao-g4-xia-final", "sujiao-g5-shang-mid", "renjiao-g6-xia-final", "beijing-g1-shang-mid", "beijing-g1-xia-final", "shanghai-g1-shang-final", "shanghai-g1-xia-mid", "shanghai-g2-shang-mid", "shanghai-g3-xia-final", "shanghai-g4-shang-mid", "shanghai-g5-xia-final"]) {
     const paper = getExamPaperById(id);
     assert.ok(paper, `${id} 生成失败`);
     const all = correctAnswers(paper);

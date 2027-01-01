@@ -30,7 +30,7 @@ export interface PilotLesson {
   readonly id: string;
   readonly edition: PilotEdition;
   readonly title: string;
-  readonly grade: "一年级";
+  readonly grade: "一年级" | "二年级" | "三年级" | "四年级" | "五年级" | "六年级";
   readonly volume: "上册" | "下册";
   readonly unit: string;
   readonly action: string;
@@ -47,7 +47,7 @@ export interface PilotLesson {
 const B = "beijing";
 const S = "shanghai";
 
-export const PILOT_LESSONS: readonly PilotLesson[] = [
+const PILOT_LESSONS_BASE: readonly PilotLesson[] = [
   // ================= 北京版 一年级上册 =================
   {
     key: `${B}/bj-prep-count`, id: "bj-prep-count", edition: "beijing",
@@ -402,6 +402,11 @@ export const PILOT_LESSONS: readonly PilotLesson[] = [
     challenge: { g: "patterns", p: { mode: "number" }, level: 1 }
   }
 ];
+
+import { SHANGHAI_LESSONS } from "./pilot-lessons-shanghai.ts";
+
+/** 北京版一年级试点 16 页 + 沪教版一至五年级 10 册（共 72 页） */
+export const PILOT_LESSONS: readonly PilotLesson[] = [...PILOT_LESSONS_BASE, ...SHANGHAI_LESSONS];
 
 const byKey = new Map(PILOT_LESSONS.map(lesson => [lesson.key, lesson]));
 
