@@ -133,7 +133,7 @@ dist/                     生产构建结果，不提交到 Git
   - 三关区「一屏一卡」：全部 222 个课程页尾章的三关（3 张 `.challenge-card`）由 `page-snap.ts` 的 `splitQuizSection()` 拆成 3 个 `.quiz-screen` 整屏（首屏原章节标题、后两屏 `aria-hidden` 克隆标题，三屏 `.section-number` 改为 `3-1/3-2/3-3` 式编号；末屏带 `.score-bar`；`.challenge-grid-single.quiz-step-N` 保留 ① ② ③ 关卡色与序号；题卡/标题/得分条与 01/02 章节同宽，`.mini-*` 模型小图限宽 320px），整屏吸附列表用 3 个 `.quiz-screen` 替换原三关 section；知识卡片区（`.knowledge-card`）不拆；窄屏每屏 `min-height:100svh` 自然滚动；
   - `≥1400px` 桌面：实验台保持“左控制 + 右舞台”双列；`≤1080px` 折叠为单列；
   - `≤1080px`（iPad 竖屏与 1024 横屏）：人教版 `.lab-grid` 实验台改为单列，模型舞台获得完整可用宽度；
-  - `≤900px`：人教版课头、三关卡片折为单列，顶部导航收进抽屉；`page-snap.ts` 的 `fitScreen` 在该宽度进入窄屏模式，整屏缩放与 `.stage-canvas`/`.lab-grid` 内层 zoom 全部关闭（课程/实验台/首页/拔高/游戏均按自然高度做 `page-snap-soft` 软吸附），避免把手机页面缩成看不清的一小块；
+  - `≤900px` 或视口高度 `≤520px`（手机横屏）：人教版课头、三关卡片折为单列，顶部导航收进抽屉；`page-snap.ts` 的 `fitScreen` 在该条件进入窄屏模式，整屏缩放与 `.stage-canvas`/`.lab-grid` 内层 zoom 全部关闭（课程/实验台/首页/拔高与拔高/游戏大厅均按自然高度做 `page-snap-soft` 软吸附），避免把手机页面缩成看不清的一小块；
   - 独立目录页顶栏右侧 `.cd-edition-switch` 为版本下拉：高对比黄色触发按钮 `.cd-edition-button`（显示当前版本，浅/深主题同一套固定色，不依赖 `--cd-blue`）+ 展开菜单 `.cd-edition-menu`（9 个版本、当前项高亮，点击外部 / Esc 收起）；
   - 独立目录页 `renjiao/catalog.html` / `sujiao/catalog.html` 的 `.cd-cards` 在 `>760px` 为两列网格 `repeat(2, minmax(0, 1fr))`（1440 宽屏单卡约 584px，页面自然纵向滚动），`≤760px` 折为单列；
   - `≤780px`：手机布局（标题、页脚、分数/数位等模型进一步压缩）；`≤520px` 游戏页 kicker/星级字号细化；
@@ -192,7 +192,7 @@ dist/                     生产构建结果，不提交到 Git
 ## 浏览器端到端回归（tests/browser）
 
 - `tests/browser/run_regression.py` 为入口（Python + Playwright，不入 npm 依赖）；先 `npm run build`，脚本自动用随机端口的 `ThreadingHTTPServer` 服务 `dist/`。
-- 用例集：`suite_pages.py`（1009 URL 冒烟 + 站内链接/资源解析）、`suite_home_lab.py`、`suite_lessons.py`、`suite_games.py`、`suite_theme.py`、`suite_audits.py`（1006 页深色 WCAG 对比度 + 836 页浅色主题对比度、6 视口×1006 页布局矩阵、TV 遥控器）、`suite_exams.py`（人教/苏教期中/期末在线试卷入口、选择、作答阅卷、重做与最好成绩、主题与响应式）、`suite_mindmap.py`（9 版思维导图入口、书册切换、单元折叠与键盘、目录大纲视图、移动端与主题，498 条）、`suite_pilot.py`（北师大版 1–6 年级 / 北京版 1–6 年级 / 沪教版 1–5 年级首页与目录、互动实验含二至六年级 13 类高级舞台抽样、三关、综合练习、北师大版 131 套（24 套期中期末 + 107 套单元测试卷）/ 北京版 120 套 / 沪教版 89 套试卷、移动端）。
+- 用例集：`suite_pages.py`（1009 URL 冒烟 + 站内链接/资源解析）、`suite_home_lab.py`、`suite_lessons.py`、`suite_games.py`、`suite_theme.py`、`suite_audits.py`（1009 页深色 WCAG 对比度 + 浅色主题对比度、11 视口×1009 页布局矩阵（320 到 1920、含手机横屏）、TV 遥控器与目录页版本下拉）、`suite_exams.py`（人教/苏教期中/期末在线试卷入口、选择、作答阅卷、重做与最好成绩、主题与响应式）、`suite_mindmap.py`（9 版思维导图入口、书册切换、单元折叠与键盘、目录大纲视图、移动端与主题，498 条）、`suite_pilot.py`（北师大版 1–6 年级 / 北京版 1–6 年级 / 沪教版 1–5 年级首页与目录、互动实验含二至六年级 13 类高级舞台抽样、三关、综合练习、北师大版 131 套（24 套期中期末 + 107 套单元测试卷）/ 北京版 120 套 / 沪教版 89 套试卷、移动端）。
 - 重型扫描用 `ProcessPoolExecutor` 分片并行（每进程独立 Chromium）；多线程静态服务避免并发复位连接。修改共享样式、主题或交互后应重跑对应用例集。
 
 ## 页面 React 化架构（731 / 1006 页完成）

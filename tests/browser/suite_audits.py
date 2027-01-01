@@ -1,4 +1,4 @@
-"""用例集 6：深色对比度审计（311 页）+ 响应式布局矩阵（6 视口 × 315 页）+ 电视遥控器交互。"""
+"""用例集 6：深色/浅色对比度审计 + 响应式布局矩阵（11 视口 × 全部页面）+ 电视遥控器交互。"""
 from __future__ import annotations
 
 import json
@@ -375,6 +375,26 @@ def _tv_remote_cases(ctx: Any) -> None:
     reporter.check(not H.errors_of(errors), "TV 遥控器流程无控制台错误", H.errors_of(errors))
     context.close()
 
+    # D. 目录页版本下拉：1920×1080 电视视口 + 遥控器操作
+    tv_context = H.new_context(browser, 1920, 1080)
+    tv_page = tv_context.new_page()
+    tv_errors = H.attach_error_collectors(tv_page)
+    tv_page.goto(base + "jijiao/catalog.html?tv=1", wait_until="networkidle")
+    tv_page.wait_for_timeout(500)
+    reporter.check_equal(tv_page.evaluate("document.documentElement.dataset.tvMode"), "1", "目录页 ?tv=1 启用 TV 模式")
+    reporter.check_equal(tv_page.evaluate("document.documentElement.scrollWidth - window.innerWidth"), 0, "1920×1080 目录页无横向溢出")
+    reporter.check_equal(tv_page.locator(".cd-edition-button .cd-edition-current").inner_text().strip(), "冀教版", "电视视口目录页按钮显示当前版本")
+    tv_page.locator(".cd-edition-button").focus()
+    tv_page.keyboard.press("Enter")
+    tv_page.wait_for_timeout(300)
+    reporter.check_equal(tv_page.locator(".cd-edition-menu a").count(), 9, "遥控器 OK 展开目录页版本下拉 9 项")
+    reporter.check_equal(tv_page.evaluate("document.activeElement?.className || ''"), "is-current", "展开后焦点落在当前版本")
+    tv_page.keyboard.press("Escape")
+    tv_page.wait_for_timeout(250)
+    reporter.check_equal(tv_page.locator(".cd-edition-menu").count(), 0, "遥控器返回键关闭版本下拉")
+    reporter.check(not H.errors_of(tv_errors), "电视视口目录页版本下拉无控制台错误", H.errors_of(tv_errors))
+    tv_context.close()
+
 
 def run(ctx: Any) -> None:
     reporter: H.Reporter = ctx.reporter
@@ -403,20 +423,25 @@ def run(ctx: Any) -> None:
     )
 
     # 2) 响应式矩阵
-    reporter.section(f"响应式布局矩阵（6 视口 × {len(items)} 页：溢出 / 越界 / 裁切 / 缩放策略）")
+    reporter.section(f"响应式布局矩阵（11 视口 × {len(items)} 页：溢出 / 越界 / 裁切 / 缩放策略）")
     viewports = [
+        (320, 568, True, True),
         (360, 800, True, True),
         (390, 844, True, True),
         (430, 932, True, True),
+        (844, 390, True, True),
+        (915, 412, True, True),
+        (768, 1024, False, True),
         (820, 1180, False, True),
         (1024, 768, False, True),
         (1440, 900, False, False),
+        (1920, 1080, False, False),
     ]
     layout_tasks = []
     for width, height, mobile, touch in viewports:
         for i in range(2):
             layout_tasks.append((ctx.port, width, height, mobile, touch, items[i::2]))
-    all_layout = H.run_pool(_layout_worker, layout_tasks, max_workers=4)
+    all_layout = H.run_pool(_layout_worker, layout_tasks, max_workers=6)
     for vp_index, (width, height, mobile, touch) in enumerate(viewports):
         vp_results = all_layout[vp_index * 2: vp_index * 2 + 2]
         vp_failures = [f for r in vp_results for f in r["failures"]]

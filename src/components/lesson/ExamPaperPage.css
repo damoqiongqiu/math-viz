@@ -967,19 +967,35 @@ body {
   }
 
   .exam-home {
+    flex: 0 0 auto;
     min-height: 34px;
     padding: 4px 9px;
     gap: 4px;
     font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .exam-topnav {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: flex-end;
   }
 
   .exam-edition-switch {
     gap: 2px;
     padding: 3px;
+    max-width: 100%;
+    overflow-x: auto;
     border-width: 1.5px;
+    scrollbar-width: none;
+  }
+
+  .exam-edition-switch::-webkit-scrollbar {
+    display: none;
   }
 
   .exam-edition-switch a {
+    flex: 0 0 auto;
     padding: 4px 7px;
     font-size: 0.74rem;
   }
