@@ -1209,6 +1209,22 @@ function RatioLab({ lab }: { lab: any }) {
   const a = lab.a ?? 2;
   const b = lab.b ?? 3;
   const [total, setTotal] = useState<number>(lab.total ?? 100);
+  const [c, setC] = useState<number>(lab.c ?? 6);
+  if (lab.mode === "proportion") {
+    const d = (b * c) / a;
+    return (
+      <div className="pilot-lab-body" data-lab="ratio" data-mode="proportion">
+        <p className="pilot-lab-prompt">解比例根据比例的基本性质：两个外项的积等于两个内项的积。</p>
+        <p className="pilot-equation" data-result={fmtNum(d, 2)}>
+          {a}∶{b}＝{c}∶x，所以 {a}x＝{b}×{c}，x＝<strong>{fmtNum(d, 2)}</strong>
+        </p>
+        <p className="pilot-tip">先把比例写成等积式，再根据等式的性质求出未知项；求出后可以代回原比例检验两个比的比值是否相等。</p>
+        <div className="pilot-controls-row">
+          <AdvStepper label="已知外项" value={c} onChange={setC} min={1} max={24} />
+        </div>
+      </div>
+    );
+  }
   const parts = a + b;
   const partA = (total * a) / parts;
   const partB = (total * b) / parts;

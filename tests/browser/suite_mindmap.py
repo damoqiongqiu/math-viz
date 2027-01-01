@@ -1,4 +1,4 @@
-"""用例集 9：知识点思维导图（人教/苏教/北京/沪教/北师大 5 版 58 册）—— 首页与目录页入口、书册切换、单元折叠与键盘操作、导图/目录大纲切换、打印按钮、移动端与主题。"""
+"""用例集 9：知识点思维导图（人教/苏教/北京/沪教/北师大/青岛 6 版 70 册）—— 首页与目录页入口、书册切换、单元折叠与键盘操作、导图/目录大纲切换、打印按钮、移动端与主题。"""
 from __future__ import annotations
 
 import json
@@ -14,8 +14,9 @@ EDITION_CATALOGS = {
     "beijing": "catalog-beijing.json",
     "shanghai": "catalog-shanghai.json",
     "beishida": "catalog-beishida.json",
+    "qingdao": "catalog-qingdao.json",
 }
-EDITION_LABELS = {"renjiao": "人教版", "sujiao": "苏教版", "beijing": "北京版", "shanghai": "沪教版", "beishida": "北师大版"}
+EDITION_LABELS = {"renjiao": "人教版", "sujiao": "苏教版", "beijing": "北京版", "shanghai": "沪教版", "beishida": "北师大版", "qingdao": "青岛版"}
 
 
 def _load_catalog(edition: str) -> list[dict[str, Any]]:
@@ -55,7 +56,7 @@ def run(ctx: Any) -> None:
     context = H.new_context(browser, 1440, 900)
     page = context.new_page()
     errors = H.attach_error_collectors(page)
-    for edition, route in (("renjiao", ""), ("sujiao", "sujiao"), ("beijing", "beijing"), ("shanghai", "shanghai"), ("beishida", "beishida")):
+    for edition, route in (("renjiao", ""), ("sujiao", "sujiao"), ("beijing", "beijing"), ("shanghai", "shanghai"), ("beishida", "beishida"), ("qingdao", "qingdao")):
         page.goto(base + (f"index.html#/{route}" if route else "index.html"), wait_until="networkidle")
         page.wait_for_timeout(450)
         link = page.locator(".desk-map-link")
@@ -100,6 +101,7 @@ def run(ctx: Any) -> None:
         ("beijing", "一年级上册", "g1-shang", "二年级上册", "g2-shang"),
         ("shanghai", "一年级上册", "g1-shang", "五年级下册", "g5-xia"),
         ("beishida", "一年级上册", "g1-shang", "二年级上册", "g2-shang"),
+        ("qingdao", "一年级上册", "g1-shang", "二年级上册", "g2-shang"),
     ]
     for edition, first_grade, first_key, sample_grade, sample_key in samples:
         label = EDITION_LABELS[edition]
