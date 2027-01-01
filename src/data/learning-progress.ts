@@ -4,6 +4,7 @@
  */
 import type { Grade } from "./catalog.ts";
 import { EDITIONS, EDITION_IDS_PATTERN, getEditionMeta } from "./edition-meta.ts";
+import { recordLessonActivity, rememberLastEdition } from "../storage/client-store.ts";
 import type { Edition } from "./edition-meta.ts";
 
 export type LessonKind = Edition | "boost" | "games";
@@ -83,6 +84,15 @@ export function rememberLesson(
   } catch {
     // 本地存储不可用时不影响学习页渲染。
   }
+  rememberLastEdition(entry.kind);
+  void recordLessonActivity({
+    id: entry.id,
+    title: displayLessonTitle(entry.title),
+    href: entry.href,
+    edition: entry.kind,
+    kind: entry.kind,
+    ...(entry.grade ? { grade: entry.grade } : {})
+  });
   return next;
 }
 

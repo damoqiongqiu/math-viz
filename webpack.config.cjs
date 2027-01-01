@@ -172,7 +172,8 @@ module.exports = (_env, argv) => {
         patterns: [
           { from: path.resolve(root, "src/static/site"), to: "." },
           { from: path.resolve(root, "src/.nojekyll"), to: ".nojekyll", toType: "file" },
-          { from: path.resolve(root, "src/catalog-entry.html"), to: "catalog.html" }
+          { from: path.resolve(root, "src/catalog-entry.html"), to: "catalog.html" },
+          { from: path.resolve(root, "src/generated/search-index.json"), to: "search-index.json" }
         ]
       }),
       ...(isProduction

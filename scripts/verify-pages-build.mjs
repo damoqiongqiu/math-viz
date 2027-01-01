@@ -10,7 +10,7 @@ const manifest = JSON.parse(
 );
 const failures = [];
 
-const requiredFiles = ["index.html", "catalog.html", ".nojekyll", "favicon.svg"];
+const requiredFiles = ["index.html", "catalog.html", ".nojekyll", "favicon.svg", "search-index.json"];
 const requiredDirectories = ["assets", "renjiao", "sujiao", "beijing", "shanghai", "beishida", "qingdao", "qingdao54", "xinan", "jijiao", "boost", "games"];
 const expectedHtmlCounts = new Map([
   ["renjiao", 97],

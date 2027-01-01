@@ -1,10 +1,14 @@
 /**
- * 主题（深色 / 浅色）持久化与 DOM 标记：默认采用深色；选择写入 localStorage 的 `math-viz:theme`，
+ * 主题（深色 / 浅色）持久化与 DOM 标记：默认采用深色；选择写入 localStorage 的 `math-viz:theme`
+ * 并同步写入 cookie `math-viz-theme`（localStorage 被清理/禁用时作为首屏回退），
  * 并把结果同步到 `<html data-theme>`、`color-scheme` 与 `<meta name="theme-color">`。
  */
+import { readCookie, writeCookie } from "./storage/client-store.ts";
+
 export type ThemeMode = "dark" | "light";
 
 export const THEME_STORAGE_KEY = "math-viz:theme";
+export const THEME_COOKIE_KEY = "math-viz-theme";
 export const DEFAULT_THEME: ThemeMode = "dark";
 export const THEME_COLORS: Readonly<Record<ThemeMode, string>> = {
   dark: "#121821",
@@ -30,11 +34,15 @@ export function normalizeTheme(value: unknown): ThemeMode {
 }
 
 export function readStoredTheme(storage: ThemeStorage | null = browserStorage()): ThemeMode {
+  let raw: string | null = null;
   try {
-    return normalizeTheme(storage?.getItem(THEME_STORAGE_KEY));
+    raw = storage?.getItem(THEME_STORAGE_KEY) ?? null;
   } catch {
-    return DEFAULT_THEME;
+    raw = null;
   }
+  if (raw === "light" || raw === "dark") return raw;
+  const cookie = readCookie(THEME_COOKIE_KEY);
+  return cookie === "light" || cookie === "dark" ? cookie : DEFAULT_THEME;
 }
 
 export function writeStoredTheme(
@@ -46,6 +54,7 @@ export function writeStoredTheme(
   } catch {
     // 本地存储不可用时不影响主题切换。
   }
+  writeCookie(THEME_COOKIE_KEY, mode, 365);
 }
 
 export function applyTheme(
