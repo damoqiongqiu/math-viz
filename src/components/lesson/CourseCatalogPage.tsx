@@ -4,8 +4,8 @@
  * 年级标题栏提供「X年级思维导图 →」，每册标题行依次提供「本册思维导图」与本册试卷入口（期中/期末/单元测试）；
  * 课程详情页不再挂载侧栏，顶部【返回目录】与底部导航均跳转到本页。
  */
-import { useEffect, useLayoutEffect, useMemo, useState } from "react";
-import { ArrowLeftOutlined, SearchOutlined } from "@ant-design/icons";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { ArrowLeftOutlined, CheckOutlined, DownOutlined, SearchOutlined } from "@ant-design/icons";
 import { EDITIONS, GRADES, editionHomeHref, getCatalog, getEditionMeta } from "../../data/catalog";
 import type { CatalogItem, Edition, Grade } from "../../data/catalog";
 import { displayLessonTitle, readLastLesson } from "../../data/learning-progress";
@@ -64,6 +64,30 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
   const [query, setQuery] = useState(initialQuery);
   const [selectedGrade, setSelectedGrade] = useState<"全部" | Grade>("全部");
   const [lastLesson] = useState(() => readLastLesson());
+  const [editionMenuOpen, setEditionMenuOpen] = useState(false);
+  const editionSwitchRef = useRef<HTMLDivElement>(null);
+  const editionMenuRef = useRef<HTMLDivElement>(null);
+
+  // 版本下拉：点击外部或按 Esc 收起；展开后聚焦当前项，方便键盘直接切换
+  useEffect(() => {
+    if (!editionMenuOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!editionSwitchRef.current?.contains(event.target as Node)) setEditionMenuOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setEditionMenuOpen(false);
+        editionSwitchRef.current?.querySelector<HTMLButtonElement>(".cd-edition-button")?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    editionMenuRef.current?.querySelector<HTMLAnchorElement>(".is-current")?.focus();
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [editionMenuOpen]);
 
   // 从课程页【返回目录】回到本页时，恢复到上次离开时的滚动位置；带 ?q= 从首页搜索进入时不恢复，直接从顶部看结果。
   useLayoutEffect(() => {
@@ -166,18 +190,45 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
           <ArrowLeftOutlined aria-hidden="true" />
           返回首页
         </a>
-        <nav className="cd-edition-switch" aria-label="切换教材版本">
-          {EDITIONS.map(item => (
-            <a
-              key={item.id}
-              href={`../${item.id}/catalog.html`}
-              className={item.id === edition ? "is-current" : ""}
-              aria-current={item.id === edition ? "page" : undefined}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
+        <div className="cd-edition-switch" ref={editionSwitchRef}>
+          <button
+            type="button"
+            className={`cd-edition-button${editionMenuOpen ? " is-open" : ""}`}
+            aria-haspopup="true"
+            aria-expanded={editionMenuOpen}
+            aria-controls="cd-edition-menu"
+            onClick={() => setEditionMenuOpen(open => !open)}
+            onKeyDown={event => {
+              if (event.key === "ArrowDown" && !editionMenuOpen) {
+                event.preventDefault();
+                setEditionMenuOpen(true);
+              }
+            }}
+          >
+            <span className="cd-edition-label">教材版本</span>
+            <strong className="cd-edition-current">{meta.label}</strong>
+            <DownOutlined className="cd-edition-caret" aria-hidden="true" />
+          </button>
+          {editionMenuOpen ? (
+            <div className="cd-edition-menu" id="cd-edition-menu" role="menu" aria-label="选择教材版本" ref={editionMenuRef}>
+              {EDITIONS.map(item => (
+                <a
+                  key={item.id}
+                  role="menuitem"
+                  href={`../${item.id}/catalog.html`}
+                  className={item.id === edition ? "is-current" : ""}
+                  aria-current={item.id === edition ? "page" : undefined}
+                >
+                  <span className="cd-edition-check" aria-hidden="true">
+                    {item.id === edition ? <CheckOutlined /> : null}
+                  </span>
+                  <span className="cd-edition-name">{item.label}</span>
+                  {item.id === edition ? <em>当前</em> : null}
+                </a>
+              ))}
+            </div>
+          ) : null}
+        </div>
       </header>
 
       <main className="cd-main">

@@ -134,7 +134,7 @@ dist/                     生产构建结果，不提交到 Git
   - `≥1400px` 桌面：实验台保持“左控制 + 右舞台”双列；`≤1080px` 折叠为单列；
   - `≤1080px`（iPad 竖屏与 1024 横屏）：人教版 `.lab-grid` 实验台改为单列，模型舞台获得完整可用宽度；
   - `≤900px`：人教版课头、三关卡片折为单列，顶部导航收进抽屉；`page-snap.ts` 的 `fitScreen` 在该宽度进入窄屏模式，整屏缩放与 `.stage-canvas`/`.lab-grid` 内层 zoom 全部关闭（课程/实验台/首页/拔高/游戏均按自然高度做 `page-snap-soft` 软吸附），避免把手机页面缩成看不清的一小块；
-  - 独立目录页顶栏右侧 `.cd-edition-switch` 为高对比黄色胶囊（未选项深棕字、当前项深色胶囊 + 黄字，浅/深主题同一套固定色，不依赖 `--cd-blue`）；
+  - 独立目录页顶栏右侧 `.cd-edition-switch` 为版本下拉：高对比黄色触发按钮 `.cd-edition-button`（显示当前版本，浅/深主题同一套固定色，不依赖 `--cd-blue`）+ 展开菜单 `.cd-edition-menu`（9 个版本、当前项高亮，点击外部 / Esc 收起）；
   - 独立目录页 `renjiao/catalog.html` / `sujiao/catalog.html` 的 `.cd-cards` 在 `>760px` 为两列网格 `repeat(2, minmax(0, 1fr))`（1440 宽屏单卡约 584px，页面自然纵向滚动），`≤760px` 折为单列；
   - `≤780px`：手机布局（标题、页脚、分数/数位等模型进一步压缩）；`≤520px` 游戏页 kicker/星级字号细化；
   - `pointer: coarse`：课程页与拔高页主要按钮、返回链接、`range` 统一 44px 触控热区，非 range 输入框字号 16px；

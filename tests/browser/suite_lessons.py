@@ -203,7 +203,7 @@ def run(ctx: Any) -> None:
     reporter.check_equal(page.locator(".cd-card").count(), 94, "人教版目录页列出 94 个知识点")
     reporter.check_equal(page.locator(".cd-grade").count(), 6, "人教版目录页按 6 个年级分组")
     reporter.check_equal(page.locator(".cd-home").get_attribute("href"), "../index.html", "目录页『返回首页』链接")
-    reporter.check_equal(page.locator(".cd-edition-switch a.is-current").inner_text().strip(), "人教版", "版本切换控件高亮当前人教版")
+    reporter.check_equal(page.locator(".cd-edition-button .cd-edition-current").inner_text().strip(), "人教版", "版本下拉按钮显示当前人教版")
     SWITCH_STYLE_JS = r"""() => {
       const parse = s => s.match(/rgba?\(([^)]+)\)/)[1].split(/[,\s/]+/).map(Number);
       const lum = c => {
@@ -211,31 +211,63 @@ def run(ctx: Any) -> None:
         return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
       };
       const ratio = (a, b) => { const l1 = lum(a), l2 = lum(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); };
-      const nav = document.querySelector('.cd-edition-switch');
-      const navBg = parse(getComputedStyle(nav).backgroundColor);
-      const out = { bg: getComputedStyle(nav).backgroundColor, ratios: {} };
-      for (const a of nav.querySelectorAll('a')) {
-        const cs = getComputedStyle(a);
-        const own = parse(cs.backgroundColor);
-        const bg = own.length === 3 || own[3] > 0.05 ? own : navBg;
-        out.ratios[a.textContent.trim()] = Math.round(ratio(parse(cs.color), bg) * 100) / 100;
+      const btn = document.querySelector('.cd-edition-button');
+      const cs = getComputedStyle(btn);
+      const btnBg = parse(cs.backgroundColor);
+      const out = { bg: cs.backgroundColor, ratios: {} };
+      for (const sel of ['.cd-edition-label', '.cd-edition-current', '.cd-edition-caret']) {
+        out.ratios[sel] = Math.round(ratio(parse(getComputedStyle(btn.querySelector(sel)).color), btnBg) * 100) / 100;
+      }
+      const menu = document.querySelector('.cd-edition-menu');
+      if (menu) {
+        const menuBg = parse(getComputedStyle(menu).backgroundColor);
+        for (const a of menu.querySelectorAll('a')) {
+          const acs = getComputedStyle(a);
+          const own = parse(acs.backgroundColor);
+          const bg = own.length === 3 || own[3] > 0.05 ? own : menuBg;
+          out.ratios['menu:' + a.textContent.trim()] = Math.round(ratio(parse(acs.color), bg) * 100) / 100;
+        }
       }
       return out;
     }"""
     dark_switch = page.evaluate(SWITCH_STYLE_JS)
     reporter.check(
         "rgba(0, 0, 0, 0)" not in dark_switch["bg"] and all(v >= 4.5 for v in dark_switch["ratios"].values()),
-        "深色下版本切换为实底醒目配色且两项文字对比度 ≥4.5",
+        "深色下版本下拉按钮为实底醒目配色且文字对比度 ≥4.5",
         dark_switch,
     )
+    page.locator(".cd-edition-button").click()
+    page.wait_for_timeout(250)
+    reporter.check_equal(page.locator(".cd-edition-menu a").count(), 9, "深色下版本下拉展开 9 个版本")
+    reporter.check_equal(page.locator(".cd-edition-menu a.is-current .cd-edition-name").inner_text().strip(), "人教版", "深色下版本下拉高亮当前人教版")
+    dark_menu_switch = page.evaluate(SWITCH_STYLE_JS)
+    reporter.check(
+        all(v >= 4.5 for k, v in dark_menu_switch["ratios"].items() if k.startswith("menu:")),
+        "深色下版本下拉菜单各项文字对比度 ≥4.5",
+        dark_menu_switch,
+    )
+    page.locator(".cd-topbar").click(position={"x": 320, "y": 6})
+    page.wait_for_timeout(200)
+    reporter.check_equal(page.locator(".cd-edition-menu").count(), 0, "点击版本下拉外部自动收起")
     page.evaluate("() => { document.documentElement.dataset.theme = 'light'; }")
     page.wait_for_timeout(200)
     light_switch = page.evaluate(SWITCH_STYLE_JS)
     reporter.check(
         all(v >= 4.5 for v in light_switch["ratios"].values()),
-        "浅色下版本切换两项文字对比度 ≥4.5",
+        "浅色下版本下拉按钮文字对比度 ≥4.5",
         light_switch,
     )
+    page.locator(".cd-edition-button").click()
+    page.wait_for_timeout(250)
+    light_menu_switch = page.evaluate(SWITCH_STYLE_JS)
+    reporter.check(
+        all(v >= 4.5 for k, v in light_menu_switch["ratios"].items() if k.startswith("menu:")),
+        "浅色下版本下拉菜单各项文字对比度 ≥4.5",
+        light_menu_switch,
+    )
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(200)
+    reporter.check_equal(page.locator(".cd-edition-menu").count(), 0, "版本下拉按 Esc 收起")
     page.evaluate("() => { document.documentElement.dataset.theme = 'dark'; }")
     page.wait_for_timeout(200)
     grid_cols = page.evaluate("getComputedStyle(document.querySelector('.cd-cards')).gridTemplateColumns.split(' ').filter(Boolean).length")
@@ -303,8 +335,10 @@ def run(ctx: Any) -> None:
     page.locator(".back-link").click()
     page.wait_for_timeout(550)
     reporter.check(page.url.endswith("/sujiao/catalog.html"), "苏教版详情页返回独立目录页", page.url)
-    page.locator(".cd-edition-switch a", has_text="人教版").click()
-    page.wait_for_timeout(550)
+    page.locator(".cd-edition-button").click()
+    page.wait_for_timeout(250)
+    page.locator(".cd-edition-menu a", has_text="人教版").click()
+    page.wait_for_timeout(650)
     reporter.check(page.url.endswith("/renjiao/catalog.html"), "目录页版本切换控件可切到人教版目录", page.url)
     reporter.check(not H.errors_of(errors), "苏教版目录页无控制台错误", H.errors_of(errors))
     context.close()
@@ -316,7 +350,7 @@ def run(ctx: Any) -> None:
     page.goto(base + "catalog.html", wait_until="networkidle")
     page.wait_for_timeout(800)
     reporter.check(page.url.endswith("/sujiao/catalog.html"), "根目录 catalog.html 默认跳转到苏教版目录页", page.url)
-    reporter.check_equal(page.locator(".cd-edition-switch a.is-current").inner_text().strip(), "苏教版", "根入口默认选中【苏教版】")
+    reporter.check_equal(page.locator(".cd-edition-button .cd-edition-current").inner_text().strip(), "苏教版", "根入口默认选中【苏教版】")
     reporter.check_equal(page.locator(".cd-card").count(), 128, "根入口默认展示苏教版 128 个知识点")
     page.goto(base + "catalog.html?q=" + urllib.parse.quote("百分数"), wait_until="networkidle")
     page.wait_for_timeout(800)
