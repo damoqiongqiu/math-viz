@@ -188,14 +188,95 @@ module.exports = (_env, argv) => {
       ...(isProduction
         ? [
             new MiniCssExtractPlugin({
-              filename: "assets/app.[contenthash:8].css"
+              filename: "assets/app.[contenthash:8].css",
+              chunkFilename: "assets/css/[name].[contenthash:8].css"
             })
           ]
         : [])
     ],
     optimization: {
       minimize: isProduction,
-      splitChunks: false,
+      // 生产构建：按页异步块共享 React / AntD / 图表引擎 / 课程与练习数据 / 公共样式，避免每个页面 chunk 重复打包同一批模块。
+      splitChunks: isProduction
+        ? {
+            chunks: "async",
+            minSize: 20_000,
+            minChunks: 1,
+            maxAsyncRequests: 60,
+            maxInitialRequests: 20,
+            cacheGroups: {
+              react: {
+                test: /[\\/]node_modules[\\/](?:react|react-dom|scheduler)[\\/]/,
+                chunks: "async",
+                priority: 60,
+                enforce: true
+              },
+              antd: {
+                test: /[\\/]node_modules[\\/](?:antd|@ant-design|@rc-component|rc-[^\\/]+|dayjs)[\\/]/,
+                chunks: "async",
+                priority: 50,
+                enforce: true
+              },
+              visual: {
+                test: /[\\/]node_modules[\\/](?:echarts|zrender|ice3)[\\/]/,
+                chunks: "async",
+                priority: 50,
+                enforce: true
+              },
+              pilotData: {
+                test: /[\\/]src[\\/]data[\\/]pilot-lessons[^\\/]*\.ts$/,
+                chunks: "async",
+                minChunks: 2,
+                priority: 45,
+                reuseExistingChunk: true
+              },
+              practice: {
+                test: /[\\/]src[\\/]data[\\/]practice[\\/]/,
+                chunks: "async",
+                minChunks: 2,
+                priority: 40,
+                reuseExistingChunk: true
+              },
+              lesson: {
+                test: /[\\/]src[\\/]components[\\/]lesson[\\/]/,
+                chunks: "async",
+                minChunks: 2,
+                priority: 35,
+                reuseExistingChunk: true
+              },
+              content: {
+                test: /[\\/]src[\\/](?:content|components[\\/]content)[\\/]/,
+                chunks: "async",
+                minChunks: 2,
+                priority: 35,
+                reuseExistingChunk: true
+              },
+              features: {
+                test: /[\\/]src[\\/]features[\\/]/,
+                chunks: "async",
+                minChunks: 2,
+                priority: 30,
+                reuseExistingChunk: true
+              },
+              app: {
+                test: /[\\/]src[\\/]/,
+                chunks: "async",
+                minChunks: 2,
+                priority: 20,
+                reuseExistingChunk: true
+              },
+              styles: {
+                test: /\.css$/,
+                type: "css/mini-extract",
+                chunks: "async",
+                minChunks: 2,
+                priority: 50,
+                enforce: true
+              },
+              default: false
+            }
+          }
+        : false,
       runtimeChunk: false
     },
     devtool: isProduction ? false : "eval-cheap-module-source-map",

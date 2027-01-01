@@ -645,7 +645,7 @@ npm run build && npm run verify:pages
 ### 7.6 静态产物校验（`verify:pages`）
 
 - 检查 `dist/` 必须含 `index.html`、`catalog.html`、`.nojekyll`、`favicon.svg` 与 4 个目录 `assets/`、`renjiao/`、`boost/`、`games/`；
-- 检查 `renjiao` 97 个（94 课 + catalog + exam + mindmap）、`sujiao` 131 个（128 课 + catalog + exam + mindmap）、`beijing` 113 个（110 课 + catalog + exam + mindmap）、`shanghai` 75 个（72 课 + catalog + exam + mindmap）、`beishida` 113 个（110 课 + catalog + exam + mindmap）、`boost` 77 个、`games` 11 个 HTML，以及 1006 个 `assets/chunks/*.js` 页面块；
+- 检查 `renjiao` 97 个（94 课 + catalog + exam + mindmap）、`sujiao` 131 个（128 课 + catalog + exam + mindmap）、`beijing` 113 个（110 课 + catalog + exam + mindmap）、`shanghai` 75 个（72 课 + catalog + exam + mindmap）、`beishida` 113 个（110 课 + catalog + exam + mindmap）、`boost` 77 个、`games` 11 个 HTML，以及 1006 个 `assets/chunks/page-*.js` 页面块（共享依赖拆为同目录其他 chunk）；
 - 检查所有页面 URL 匹配 `^(renjiao|sujiao|boost|games)/[a-z0-9-]+\.html$`，递归检查 `dist/` 无任何非 ASCII 路径；
 - 检查每页资源相对引用在 GitHub Pages 子路径 `/math-viz/` 下可解析；
 - 检查项目根目录没有残留旧源目录 / 入口。
@@ -690,7 +690,7 @@ dist/
 ├─ catalog.html        总目录入口（默认跳转 sujiao/catalog.html）
 ├─ .nojekyll
 ├─ favicon.svg
-├─ assets/             app/page-runtime 脚本与样式、chunks/page-*.js（1006 个）、公共 CSS/JS
+├─ assets/             app/page-runtime 脚本与样式、chunks/page-*.js（1006 个）、共享依赖 chunk、css/ 异步样式
 ├─ renjiao/           97 个人教版页面（94 课程 + catalog.html + exam.html + mindmap.html）
 ├─ sujiao/             131 个苏教版页面（128 课程 + catalog.html + exam.html + mindmap.html）
 ├─ beijing/           113 个北京版页面（110 个课程 + catalog.html + exam.html + mindmap.html）

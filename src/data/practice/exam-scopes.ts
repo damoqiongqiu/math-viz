@@ -125,3 +125,14 @@ export const EXAM_VOLUMES: readonly ExamVolume[] = EXAM_VOLUME_SEEDS.map(seed =>
   ...seed,
   editionLabel: getEditionMeta(seed.edition).label
 }));
+
+/** 某版本的全部册次；首页只统计试卷数量，直接读本文件即可，无需引入试卷生成器。 */
+export function listExamVolumesByEdition(edition: ExamEdition): readonly ExamVolume[] {
+  return EXAM_VOLUMES.filter(v => v.edition === edition);
+}
+
+/** 某版本单元测试卷总数（人教/苏教为 0）。 */
+export function countUnitExamPapersByEdition(edition: ExamEdition): number {
+  if (!UNIT_TEST_EDITIONS.includes(edition)) return 0;
+  return listExamVolumesByEdition(edition).reduce((sum, v) => sum + v.units.length, 0);
+}

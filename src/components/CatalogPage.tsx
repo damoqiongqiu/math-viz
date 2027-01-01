@@ -15,8 +15,7 @@ import {
   rememberLesson
 } from "../data/learning-progress";
 import type { LastLesson } from "../data/learning-progress";
-import { UNIT_TEST_EDITIONS } from "../data/practice/exam-scopes";
-import { countUnitExamPapers, listExamVolumes } from "../data/practice/exams";
+import { countUnitExamPapersByEdition, listExamVolumesByEdition, UNIT_TEST_EDITIONS } from "../data/practice/exam-scopes";
 import type { SearchResult } from "../data/search-engine";
 import {
   addSearchQuery,
@@ -54,7 +53,7 @@ export function CatalogPage({ edition }: CatalogPageProps) {
   const items = getCatalog(edition);
   const editionMeta = getEditionMeta(edition);
   const hasUnitPapers = UNIT_TEST_EDITIONS.includes(edition);
-  const examPaperTotal = listExamVolumes(edition).length * 2 + countUnitExamPapers(edition);
+  const examPaperTotal = listExamVolumesByEdition(edition).length * 2 + countUnitExamPapersByEdition(edition);
   const bookTotal = new Set(items.map(item => `${item.grade}${item.volume}`)).size;
   const fractionLesson = items.find(item => item.id === editionMeta.featuredId) ?? items[0]!;
   const [lastLesson, setLastLesson] = useState<LastLesson | null>(() => initialLastLesson(items));

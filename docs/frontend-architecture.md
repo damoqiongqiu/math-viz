@@ -118,6 +118,7 @@ dist/                     生产构建结果，不提交到 Git
 - 路由使用 URL hash：`#/` 人教版首页、`#/sujiao` 苏教版首页、`#/lab` 可视化实验台，不需要服务端 history fallback。
 - `output.publicPath` 为空字符串；运行时再按页面所在目录计算站点根，所有入口、页面块和资源都使用相对地址，因此同一份产物可在域名根目录或 `/math-viz/` 子路径运行。
 - `PageManifestPlugin` 为 1006 个页面生成外层 HTML（并注入 `page-runtime` 入口 CSS），webpack 同时生成 1006 个按页懒加载的 `assets/chunks/page-*.js` 代码块。
+- 生产构建启用 `optimization.splitChunks`（`chunks: "async"`，只拆异步页面块，不改入口）：React/AntD/图表引擎、`src/data/practice`、`src/data/pilot-lessons*`、`src/components/lesson` 等跨页共享模块按复用关系自动拆成 `assets/chunks/<id>.<hash>.js`，共享样式拆成 `assets/css/<id>.<hash>.css`，页面专有代码留在 `page-*.js`。首页 `LabPage` 通过 `React.lazy` 按 `#/lab` 路由懒加载，ECharts/ICE3 不再进入首页首屏；首页统计试卷数量直接读 `exam-scopes.ts` 轻量查询，不引入试卷生成器。当前全站 `dist/` 约 25 MB（原每页重复打包约 1.1 GB），首页入口约 1.0 MB（gzip 314 KB）。
 - `CopyWebpackPlugin` 仅从 `src/static/site/` 复制 CSS、图片与共享脚本，并把 `src/catalog-entry.html` 复制为 `catalog.html`；`src/.nojekyll` 被显式复制为 `.nojekyll`。
 - 构建结果顶层直接包含 `index.html`、`catalog.html`、`.nojekyll`、`favicon.svg`、`assets/`、`renjiao/`、`sujiao/`、`beijing/`、`shanghai/`、`beishida/`、`qingdao/`、`boost/` 和 `games/`，不把仓库根目录或工程文档一起发布。
 - `.github/workflows/pages.yml` 在推送到 `main` 时执行 `npm ci` 与 `npm run check`，然后只上传 `dist/` 到 GitHub Pages。

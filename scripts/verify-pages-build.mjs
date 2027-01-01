@@ -163,9 +163,24 @@ for (const page of manifest.pages) {
 }
 
 try {
-  const chunkFiles = (await readdir(path.join(dist, "assets/chunks"))).filter(file => file.endsWith(".js"));
+  const assetChunkDir = path.join(dist, "assets/chunks");
+  const chunkEntries = await readdir(assetChunkDir);
+  // 共享依赖拆到独立的 vendor / shared chunk，按页源码块仍统一以 page- 前缀命名
+  const chunkFiles = chunkEntries.filter(file => file.endsWith(".js") && file.startsWith("page-"));
+  const sharedChunks = chunkEntries.filter(file => file.endsWith(".js") && !file.startsWith("page-"));
   if (chunkFiles.length !== manifest.pages.length) {
     failures.push(`按页源码块应有 ${manifest.pages.length} 个，实际 ${chunkFiles.length} 个`);
+  }
+  if (sharedChunks.length === 0) {
+    failures.push("缺少共享依赖 chunk：生产构建应启用 splitChunks 拆分跨页公共模块");
+  }
+  const oversizedPageChunks = [];
+  for (const file of chunkFiles) {
+    const info = await stat(path.join(assetChunkDir, file));
+    if (info.size > 300 * 1024) oversizedPageChunks.push(`${file}（${Math.round(info.size / 1024)}KB）`);
+  }
+  if (oversizedPageChunks.length) {
+    failures.push(`按页源码块异常偏大，共享依赖可能未拆分：${oversizedPageChunks.slice(0, 3).join("、")}`);
   }
 } catch {
   failures.push("dist/assets/chunks/ 不存在");

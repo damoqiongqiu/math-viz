@@ -62,8 +62,14 @@ def static_server(directory: str = DIST, port: int = 0):
         def log_message(self, *args: Any) -> None:  # noqa: D401
             pass
 
+    class ConcurrentHTTPServer(http.server.ThreadingHTTPServer):
+        # 页面拆分共享 chunk 后单页并行请求数增加，默认 listen backlog=5 在 4 并发冒烟 worker 下会偶发连接复位
+        daemon_threads = True
+        allow_reuse_address = True
+        request_queue_size = 256
+
     handler = functools.partial(QuietHandler, directory=directory)
-    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
+    httpd = ConcurrentHTTPServer(("127.0.0.1", port), handler)
     thread = threading.Thread(target=httpd.serve_forever, daemon=True)
     thread.start()
     try:
