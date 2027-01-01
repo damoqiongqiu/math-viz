@@ -47,7 +47,7 @@ src/
       games/              11 个结构化内容树模块
       sujiao/             114 个苏教版独立内容树模块（<slug>.ts，另有 13 页苏教版手写原生页面）
     behaviors/            345 个页面行为模块：renjiao 110 / boost 77 / games 10 / sujiao 148（原内联脚本原样包进 run()，按页拆分）
-  data/                   课程目录数据：catalog.json（人教版 93）、catalog-sujiao.json（苏教版 127）、catalog-beijing.json（北京版 1–6 年级 110）、catalog-shanghai.json（沪教版 1–5 年级 72）、catalog-beishida.json（北师大版 1–6 年级 110）、catalog.ts、pilot-lessons.ts / pilot-lessons-beijing.ts / pilot-lessons-shanghai.ts / pilot-lessons-beishida.ts（669 页试点课程数据）、mindmap.ts（九版 104 册 / 891 知识点思维导图数据与布局引擎）、learning-progress.ts
+  data/                   课程目录数据：catalog.json（人教版 93）、catalog-sujiao.json（苏教版 127）、catalog-beijing.json（北京版 1–6 年级 110）、catalog-shanghai.json（沪教版 1–5 年级 72）、catalog-beishida.json（北师大版 1–6 年级 110）、edition-meta.ts（九版元数据唯一来源）、catalog.ts（目录与首页路由）、pilot-lessons-factory.ts（试点课程 S/L 共享工厂）、pilot-lessons.ts / pilot-lessons-*.ts（669 页试点课程数据）、mindmap.ts（九版 104 册 / 891 知识点思维导图数据与布局引擎）、learning-progress.ts
   generated/              构建使用的 1006 页清单（page-manifest.json）
   hooks/                  hash 路由等浏览器封装
   pages/

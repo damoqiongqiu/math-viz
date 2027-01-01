@@ -2,9 +2,11 @@
  * 学习进度持久化：把用户最近一次进入的课程（人教版 / 苏教版 / 拔高区 / 游戏区）记录到 localStorage，
  * 供首页“继续上次学习”卡片直接跳回；兼容旧版只保存 id 的键。
  */
-import type { Grade } from "./catalog";
+import type { Grade } from "./catalog.ts";
+import { EDITIONS, EDITION_IDS_PATTERN, getEditionMeta } from "./edition-meta.ts";
+import type { Edition } from "./edition-meta.ts";
 
-export type LessonKind = "renjiao" | "sujiao" | "beijing" | "shanghai" | "beishida" | "qingdao" | "qingdao54" | "xinan" | "jijiao" | "boost" | "games";
+export type LessonKind = Edition | "boost" | "games";
 
 export interface LastLesson {
   readonly id: string;
@@ -35,7 +37,9 @@ export const LAST_LESSON_KEY = "math-viz:last-lesson";
 export const LEGACY_LAST_LESSON_KEY = "math-viz:last-react-lesson";
 
 const VALID_GRADES: readonly Grade[] = ["一年级", "二年级", "三年级", "四年级", "五年级", "六年级"];
-const HREF_PATTERN = /^(renjiao|sujiao|beijing|shanghai|beishida|qingdao|qingdao54|xinan|jijiao|boost|games)\/[a-z0-9-]+\.html$/;
+const HREF_PATTERN = new RegExp(`^(${EDITION_IDS_PATTERN}|boost|games)/[a-z0-9-]+\\.html$`);
+const EDITION_HREF_PATTERN = new RegExp(`^(${EDITION_IDS_PATTERN})/`);
+const VALID_KINDS: ReadonlySet<string> = new Set<string>([...EDITIONS.map(item => item.id), "boost", "games"]);
 
 function browserStorage(): LearningStorage | null {
   try {
@@ -55,8 +59,8 @@ export function displayLessonTitle(rawTitle: string): string {
 }
 
 export function lessonFromCatalogItem(item: LessonCatalogItem): Omit<LastLesson, "visitedAt"> {
-  const edition = item.href.match(/^(renjiao|sujiao|beijing|shanghai|beishida|qingdao|qingdao54|xinan|jijiao)\//)?.[1] ?? "renjiao";
-  const label = edition === "sujiao" ? "苏教版" : edition === "beijing" ? "北京版" : edition === "shanghai" ? "沪教版" : edition === "beishida" ? "北师大版" : edition === "qingdao" ? "青岛版" : edition === "qingdao54" ? "青岛版（五四制）" : edition === "xinan" ? "西南大学版" : edition === "jijiao" ? "冀教版" : "";
+  const edition = (item.href.match(EDITION_HREF_PATTERN)?.[1] ?? "renjiao") as LessonKind;
+  const label = edition === "renjiao" ? "" : getEditionMeta(edition as Edition).label;
   const subtitle = edition === "renjiao" ? `${item.grade} · ${item.unit}` : `${label} · ${item.grade}${item.volume ?? ""} · ${item.unit}`;
   return {
     id: item.id,
@@ -92,7 +96,7 @@ export function parseLastLesson(raw: string | null): LastLesson | null {
       return null;
     }
     if (typeof href !== "string" || !HREF_PATTERN.test(href)) return null;
-    if (kind !== "renjiao" && kind !== "sujiao" && kind !== "beijing" && kind !== "shanghai" && kind !== "beishida" && kind !== "qingdao" && kind !== "qingdao54" && kind !== "xinan" && kind !== "jijiao" && kind !== "boost" && kind !== "games") return null;
+    if (typeof kind !== "string" || !VALID_KINDS.has(kind)) return null;
     if (!href.startsWith(`${kind}/`)) return null;
     const validGrade = VALID_GRADES.find(item => item === grade);
     return {

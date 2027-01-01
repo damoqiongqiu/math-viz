@@ -159,24 +159,7 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
   const examPaperCount = examVolumes.length * 2;
   const hasUnitPapers = UNIT_TEST_EDITIONS.includes(edition);
   const unitPaperCount = countUnitExamPapers(edition);
-  const leadText =
-    edition === "sujiao"
-      ? "按 2024 年审定教材整理：从年级、册次到单元，选一课就可以直接进入互动课堂。"
-      : edition === "beijing"
-        ? "按北京版 2024 新教材整理（1–6 年级 12 册）：从年级、册次到单元，选一课直接进入互动课堂。"
-        : edition === "shanghai"
-          ? "按沪教版（五四制）2024 新教材整理（一至五年级 10 册）：从年级、册次到单元，选一课直接进入互动课堂。"
-          : edition === "beishida"
-            ? "按北师大版 2024 新教材整理（1–6 年级 12 册）：从年级、册次到单元，选一课直接进入互动课堂。"
-            : edition === "qingdao"
-              ? "按青岛版（六三制）2024 新教材整理（1–6 年级 12 册）：从年级、册次到单元，选一课直接进入互动课堂。"
-              : edition === "qingdao54"
-                ? "按青岛版（五四学制）2024 新教材整理（1–5 年级 10 册）：从年级、册次到单元，选一课直接进入互动课堂。"
-                : edition === "xinan"
-                  ? "按西南大学版 2024 新教材整理（1–6 年级 12 册）：从年级、册次到单元，选一课直接进入互动课堂。"
-                  : edition === "jijiao"
-                    ? "按冀教版 2024 新教材整理（1–6 年级 12 册）：从年级、册次到单元，选一课直接进入互动课堂。"
-                    : "按教材册次与单元整理：从年级、册次到单元，选一课就可以直接进入互动课堂。";
+  const leadText = meta.lead;
 
   const clearFilters = () => {
     setQuery("");

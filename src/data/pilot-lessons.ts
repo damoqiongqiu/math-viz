@@ -3,7 +3,9 @@
  * 北京版 / 沪教版（五四制）一年级课程数据（两版各一年级上、下册，共 29 页）：北京版二至六年级 94 页见
  * pilot-lessons-beijing.ts，沪教版二至五年级 59 页见 pilot-lessons-shanghai.ts；每页包含互动实验、三关挑战与单元综合练习。
  */
-export type PilotEdition = "beijing" | "shanghai" | "beishida" | "qingdao" | "qingdao54" | "xinan" | "jijiao";
+import type { Edition } from "./edition-meta.ts";
+
+export type PilotEdition = Exclude<Edition, "renjiao" | "sujiao">;
 
 export type PilotLab =
   | { kind: "count"; mode: "count"; target: number; label: string }

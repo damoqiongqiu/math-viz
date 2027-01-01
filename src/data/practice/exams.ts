@@ -10,7 +10,7 @@ import type { PracticeRng } from "./rng.ts";
 import { createRng, fmtDecimal } from "./rng.ts";
 import { GENERATORS } from "./generators.ts";
 import { PRACTICE_SPECS } from "./specs.ts";
-import { EXAM_VOLUMES, UNIT_TEST_EDITIONS } from "./exam-scopes.ts";
+import { EXAM_ID_PATTERN, EXAM_VOLUMES, UNIT_TEST_EDITIONS } from "./exam-scopes.ts";
 import type { ExamEdition, ExamVolume } from "./exam-scopes.ts";
 
 export type ExamTerm = "mid" | "final" | "unit";
@@ -751,7 +751,7 @@ const cache = new Map<string, ExamPaper | null>();
 
 export function getExamPaperById(id: string): ExamPaper | null {
   if (cache.has(id)) return cache.get(id) ?? null;
-  const parts = id.match(/^(renjiao|sujiao|beijing|shanghai|beishida|qingdao|qingdao54|xinan|jijiao)-g([1-6])-(shang|xia)-(mid|final|u([1-9]\d*))$/);
+  const parts = id.match(EXAM_ID_PATTERN);
   if (!parts) return null;
   const edition = parts[1] as ExamEdition;
   const gradeNum = Number(parts[2]);
