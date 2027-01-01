@@ -1,6 +1,7 @@
 /**
  * 独立课程目录页：人教版 / 苏教版各一个（renjiao/catalog.html、sujiao/catalog.html）。
  * 承担原课程侧栏的完整选课能力：按年级、册次、单元浏览全部知识点，支持关键词检索、继续上次学习与版本切换；
+ * 年级标题栏提供「X年级思维导图 →」，每册标题行依次提供「本册思维导图」与本册试卷入口（期中/期末/单元测试）；
  * 课程详情页不再挂载侧栏，顶部【返回目录】与底部导航均跳转到本页。
  */
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
@@ -215,65 +216,6 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
           </div>
         </section>
 
-        <section className="cd-exams" aria-labelledby="catalog-exams-title">
-          <header className="cd-exams-head">
-            <div>
-              <p className="cd-exams-kicker">在线检测 · 2025—2026 学年</p>
-              <h2 id="catalog-exams-title">{hasUnitPapers ? `${meta.label}单元测试 · 期中期末检测卷` : `${meta.label}期中 / 期末检测卷`}</h2>
-              <p className="cd-exams-lead">
-                {hasUnitPapers
-                  ? "按教材单元和册次出题：每个单元 1 套单元测试卷（20 题、满分 100 分），每册另有期中（前半册）、期末（全册）检测卷（32 题、满分 100 分）；在线作答后自动阅卷并附逐题解析。"
-                  : "按册次选择期中（前半册）或期末（全册）试卷：每套 32 题、满分 100 分，依据本版教材单元范围出题，在线作答后自动阅卷并附逐题解析。"}
-              </p>
-            </div>
-            <a className="cd-exams-more" href="exam.html">
-              打开试卷中心 →
-            </a>
-          </header>
-          <div className="cd-exams-grid">
-            {examVolumes.map(volume => (
-              <div className="cd-exam-vol" key={volume.book}>
-                <strong className="cd-exam-book">{volume.book}</strong>
-                <div className="cd-exam-links">
-                  {(["mid", "final"] as const).map((term: ExamTerm) => {
-                    const paperId = getExamPaperId(edition, volume.book, term);
-                    if (!paperId) return null;
-                    const unitCount = term === "mid" ? volume.midUnits : volume.units.length;
-                    return (
-                      <a key={term} className={`cd-exam-link cd-exam-${term}`} href={`exam.html?paper=${paperId}`}>
-                        <span>{term === "mid" ? "期中检测卷" : "期末检测卷"}</span>
-                        <small>{term === "mid" ? `第 1–${unitCount} 单元` : `全册 ${unitCount} 单元`}</small>
-                      </a>
-                    );
-                  })}
-                </div>
-                {hasUnitPapers ? (
-                  <div className="cd-unit-links">
-                    <span className="cd-unit-label">单元测试</span>
-                    <div className="cd-unit-chips">
-                      {volume.units.map((unitItem, unitIndex) => {
-                        const unitPaperId = getUnitExamPaperId(edition, volume.book, unitIndex + 1);
-                        if (!unitPaperId) return null;
-                        return (
-                          <a
-                            key={unitPaperId}
-                            className="cd-unit-link"
-                            href={`exam.html?paper=${unitPaperId}`}
-                            title={`第 ${unitIndex + 1} 单元 ${unitItem.name}`}
-                            data-unit={unitIndex + 1}
-                          >
-                            第{unitIndex + 1}单元
-                          </a>
-                        );
-                      })}
-                    </div>
-                  </div>
-                ) : null}
-              </div>
-            ))}
-          </div>
-        </section>
-
         <section className="cd-toolbar" aria-label="搜索与筛选">
           <label className="cd-search">
             <SearchOutlined aria-hidden="true" />
@@ -340,13 +282,70 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
                   {VOLUMES.map(volume => {
                     const volumeItems = gradeItems.filter(item => item.volume === volume);
                     if (!volumeItems.length) return null;
+                    const volumeExam = examVolumes.find(entry => entry.grade === grade && entry.volume === volume);
                     return (
                       <div className="cd-volume" key={volume}>
-                        <h3>
-                          {grade}
-                          {volume}
-                          <small>{volumeItems.length} 课</small>
-                        </h3>
+                        <header className="cd-volume-head">
+                          <h3>
+                            {grade}
+                            {volume}
+                            <small>{volumeItems.length} 课</small>
+                          </h3>
+                          <div className="cd-volume-tools">
+                            <a
+                              className="cd-volume-map"
+                              href={`mindmap.html?book=${mindMapBookKey(GRADES.indexOf(grade), volume)}`}
+                              aria-label={`查看${grade}${volume}知识点思维导图`}
+                            >
+                              本册思维导图
+                            </a>
+                            {volumeExam ? (
+                              <div className="cd-exam-vol">
+                                <div className="cd-exam-links">
+                                  {(["mid", "final"] as const).map((term: ExamTerm) => {
+                                    const paperId = getExamPaperId(edition, volumeExam.book, term);
+                                    if (!paperId) return null;
+                                    const unitCount = term === "mid" ? volumeExam.midUnits : volumeExam.units.length;
+                                    const rangeLabel = term === "mid" ? `第 1–${unitCount} 单元` : `全册 ${unitCount} 单元`;
+                                    const termLabel = term === "mid" ? "期中检测卷" : "期末检测卷";
+                                    return (
+                                      <a
+                                        key={term}
+                                        className={`cd-exam-link cd-exam-${term}`}
+                                        href={`exam.html?paper=${paperId}`}
+                                        title={`${volumeExam.book}${termLabel} · ${rangeLabel}`}
+                                      >
+                                        <span>{termLabel}</span>
+                                      </a>
+                                    );
+                                  })}
+                                </div>
+                                {hasUnitPapers ? (
+                                  <div className="cd-unit-links">
+                                    <span className="cd-unit-label">单元测试</span>
+                                    <div className="cd-unit-chips">
+                                      {volumeExam.units.map((unitItem, unitIndex) => {
+                                        const unitPaperId = getUnitExamPaperId(edition, volumeExam.book, unitIndex + 1);
+                                        if (!unitPaperId) return null;
+                                        return (
+                                          <a
+                                            key={unitPaperId}
+                                            className="cd-unit-link"
+                                            href={`exam.html?paper=${unitPaperId}`}
+                                            title={`第 ${unitIndex + 1} 单元 ${unitItem.name}`}
+                                            data-unit={unitIndex + 1}
+                                          >
+                                            第{unitIndex + 1}单元
+                                          </a>
+                                        );
+                                      })}
+                                    </div>
+                                  </div>
+                                ) : null}
+                              </div>
+                            ) : null}
+                          </div>
+                        </header>
                         <div className="cd-cards">
                           {volumeItems.map(item => {
                             const isLast = lastMine?.href === item.href;

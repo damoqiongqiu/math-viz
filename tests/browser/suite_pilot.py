@@ -142,7 +142,8 @@ def run(ctx: Any) -> None:
         unit_links = 96 if edition == "beijing" else 69
         reporter.check_equal(page.locator(".cd-unit-link").count(), unit_links, f"{label}目录页列出 {unit_links} 个单元测试卷入口")
         reporter.check_equal(page.locator(".cd-unit-links").count(), volume_count, f"{label}目录页每册都有单元测试分区")
-        reporter.check("单元测试" in page.locator("#catalog-exams-title").inner_text() and "单元测试" in page.locator(".cd-exam-shortcut").inner_text(), f"{label}目录页标题与快捷入口包含单元测试", page.locator("#catalog-exams-title").inner_text())
+        unit_label = page.locator(".cd-unit-label").first.inner_text().strip()
+        reporter.check(unit_label == "单元测试" and page.locator(".cd-unit-label").count() == volume_count and "单元测试" in page.locator(".cd-exam-shortcut").inner_text(), f"{label}目录页每册单元测试分区标签与快捷入口包含单元测试", unit_label)
         reporter.check_equal(page.locator(".cd-unit-link").first.get_attribute("href"), f"exam.html?paper={edition}-g1-shang-u1", f"{label}目录页首个单元测试链接指向第 1 册第 1 单元")
         reporter.check(f"{exam_count} 套" in page.locator(".cd-exam-shortcut").inner_text(), f"{label}目录页快捷入口显示 {exam_count} 套期中期末试卷", page.locator(".cd-exam-shortcut").inner_text())
         first_href_attr = page.locator(".cd-card").first.get_attribute("href")
