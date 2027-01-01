@@ -29,7 +29,7 @@ export default function App() {
         </div>
         <span>
           {isLab
-            ? `小学数学 · 多版本教材（人教版、苏教版、北京版、沪教版、北师大版、青岛版、青岛版（五四制））· ${EDITIONS.reduce((sum, item) => sum + getCatalog(item.id).length, 0)} 个课内知识点 · 76 个拔高专题`
+            ? `小学数学 · 多版本教材（人教版、苏教版、北京版、沪教版、北师大版、青岛版、青岛版（五四制）、西南大学版）· ${EDITIONS.reduce((sum, item) => sum + getCatalog(item.id).length, 0)} 个课内知识点 · 76 个拔高专题`
             : `小学数学 · ${editionMeta.label} · ${editionMeta.stageLabel} · ${getCatalog(edition).length} 个课内知识点 · 76 个拔高专题`}
         </span>
       </footer>

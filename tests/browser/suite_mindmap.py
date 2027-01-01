@@ -16,8 +16,9 @@ EDITION_CATALOGS = {
     "beishida": "catalog-beishida.json",
     "qingdao": "catalog-qingdao.json",
     "qingdao54": "catalog-qingdao54.json",
+    "xinan": "catalog-xinan.json",
 }
-EDITION_LABELS = {"renjiao": "人教版", "sujiao": "苏教版", "beijing": "北京版", "shanghai": "沪教版", "beishida": "北师大版", "qingdao": "青岛版", "qingdao54": "青岛版（五四制）"}
+EDITION_LABELS = {"renjiao": "人教版", "sujiao": "苏教版", "beijing": "北京版", "shanghai": "沪教版", "beishida": "北师大版", "qingdao": "青岛版", "qingdao54": "青岛版（五四制）", "xinan": "西南大学版"}
 
 
 def _load_catalog(edition: str) -> list[dict[str, Any]]:
@@ -57,7 +58,7 @@ def run(ctx: Any) -> None:
     context = H.new_context(browser, 1440, 900)
     page = context.new_page()
     errors = H.attach_error_collectors(page)
-    for edition, route in (("renjiao", ""), ("sujiao", "sujiao"), ("beijing", "beijing"), ("shanghai", "shanghai"), ("beishida", "beishida"), ("qingdao", "qingdao"), ("qingdao54", "qingdao54")):
+    for edition, route in (("renjiao", ""), ("sujiao", "sujiao"), ("beijing", "beijing"), ("shanghai", "shanghai"), ("beishida", "beishida"), ("qingdao", "qingdao"), ("qingdao54", "qingdao54"), ("xinan", "xinan")):
         page.goto(base + (f"index.html#/{route}" if route else "index.html"), wait_until="networkidle")
         page.wait_for_timeout(450)
         link = page.locator(".desk-map-link")
@@ -104,6 +105,7 @@ def run(ctx: Any) -> None:
         ("beishida", "一年级上册", "g1-shang", "二年级上册", "g2-shang"),
         ("qingdao", "一年级上册", "g1-shang", "二年级上册", "g2-shang"),
         ("qingdao54", "一年级上册", "g1-shang", "五年级下册", "g5-xia"),
+        ("xinan", "一年级上册", "g1-shang", "二年级下册", "g2-xia"),
     ]
     for edition, first_grade, first_key, sample_grade, sample_key in samples:
         label = EDITION_LABELS[edition]
