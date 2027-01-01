@@ -10,7 +10,7 @@
     "watch": "webpack --watch --config webpack.config.cjs --mode production",
     "prebuild": "node scripts/build-course-dark-css.mjs",
     "build:dark": "node scripts/build-course-dark-css.mjs",
-    "build": "webpack --config webpack.config.cjs --mode production",
+    "build": "NODE_OPTIONS=--max-old-space-size=6144 webpack --config webpack.config.cjs --mode production",
     "version:bump": "node scripts/bump-version.mjs",
     "check:deps": "node scripts/check-dependencies.mjs",
     "typecheck": "tsc --noEmit",
