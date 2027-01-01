@@ -291,12 +291,14 @@ function initPageSnap(modeKey: string): () => void {
     if (actual <= allotted + 2) return;
     const local: HTMLElement[] = [];
 
-    // 单栏窄屏（≤900px：主流大屏手机与平板竖屏）：课程页 / 实验台 / 首页不缩小整屏、也不压缩模型画布，
-    // 改为自然高度 + 接近吸附（page-snap-soft），保持正文字号与触控尺寸；桌面与横屏平板仍按整屏缩放。
-    const narrowSingleColumn = window.innerWidth <= 900;
+    // 单栏窄屏（≤900px 主流大屏手机与平板竖屏，或高度 ≤520px 的手机横屏）：课程页 / 实验台 / 首页 /
+    // 拔高大厅 / 游戏大厅不缩小整屏、也不压缩模型画布，改为自然高度 + 接近吸附（page-snap-soft），
+    // 保持正文字号与触控尺寸；桌面与横屏平板仍按整屏缩放。
+    const narrowSingleColumn = window.innerWidth <= 900 || window.innerHeight <= 520;
     const narrowMode =
       narrowSingleColumn &&
-      (config.mode === "lesson" || config.mode === "boost" || config.mode === "lab" || config.mode === "home");
+      (config.mode === "lesson" || config.mode === "boost" || config.mode === "lab" || config.mode === "home" ||
+        config.mode === "boost-hub" || config.mode === "games-hub");
     const boostNarrow = config.mode === "boost" && window.innerWidth < 960;
     const allowInnerZoom = !narrowMode;
 
