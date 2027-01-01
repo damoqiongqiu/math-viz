@@ -4,7 +4,7 @@
  */
 import type { Grade } from "./catalog";
 
-export type LessonKind = "renjiao" | "sujiao" | "boost" | "games";
+export type LessonKind = "renjiao" | "sujiao" | "beijing" | "shanghai" | "boost" | "games";
 
 export interface LastLesson {
   readonly id: string;
@@ -35,7 +35,7 @@ export const LAST_LESSON_KEY = "math-viz:last-lesson";
 export const LEGACY_LAST_LESSON_KEY = "math-viz:last-react-lesson";
 
 const VALID_GRADES: readonly Grade[] = ["一年级", "二年级", "三年级", "四年级", "五年级", "六年级"];
-const HREF_PATTERN = /^(renjiao|sujiao|boost|games)\/[a-z0-9-]+\.html$/;
+const HREF_PATTERN = /^(renjiao|sujiao|beijing|shanghai|boost|games)\/[a-z0-9-]+\.html$/;
 
 function browserStorage(): LearningStorage | null {
   try {
@@ -55,13 +55,15 @@ export function displayLessonTitle(rawTitle: string): string {
 }
 
 export function lessonFromCatalogItem(item: LessonCatalogItem): Omit<LastLesson, "visitedAt"> {
-  const isSujiao = item.href.startsWith("sujiao/");
+  const edition = item.href.match(/^(renjiao|sujiao|beijing|shanghai)\//)?.[1] ?? "renjiao";
+  const label = edition === "sujiao" ? "苏教版" : edition === "beijing" ? "北京版" : edition === "shanghai" ? "沪教版" : "";
+  const subtitle = edition === "renjiao" ? `${item.grade} · ${item.unit}` : `${label} · ${item.grade}${item.volume ?? ""} · ${item.unit}`;
   return {
     id: item.id,
-    kind: isSujiao ? "sujiao" : "renjiao",
+    kind: edition as LessonKind,
     title: item.title,
     href: item.href,
-    subtitle: isSujiao ? `苏教版 · ${item.grade}${item.volume ?? ""} · ${item.unit}` : `${item.grade} · ${item.unit}`,
+    subtitle,
     grade: item.grade
   };
 }
@@ -90,7 +92,7 @@ export function parseLastLesson(raw: string | null): LastLesson | null {
       return null;
     }
     if (typeof href !== "string" || !HREF_PATTERN.test(href)) return null;
-    if (kind !== "renjiao" && kind !== "sujiao" && kind !== "boost" && kind !== "games") return null;
+    if (kind !== "renjiao" && kind !== "sujiao" && kind !== "beijing" && kind !== "shanghai" && kind !== "boost" && kind !== "games") return null;
     if (!href.startsWith(`${kind}/`)) return null;
     const validGrade = VALID_GRADES.find(item => item === grade);
     return {

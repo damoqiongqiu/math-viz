@@ -699,3 +699,28 @@ html[data-theme="dark"] .cd-exams-more {
     width: calc(100% - 28px);
   }
 }
+
+@media (max-width: 620px) {
+  .cd-topbar {
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .cd-home {
+    min-height: 34px;
+    padding: 4px 9px;
+    gap: 4px;
+    font-size: 0.78rem;
+  }
+
+  .cd-edition-switch {
+    gap: 2px;
+    padding: 3px;
+    border-width: 1.5px;
+  }
+
+  .cd-edition-switch a {
+    padding: 4px 7px;
+    font-size: 0.74rem;
+  }
+}

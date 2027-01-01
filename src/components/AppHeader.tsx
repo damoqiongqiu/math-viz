@@ -37,7 +37,9 @@ const resourceDestinations = [
 
 const EDITION_NOTES: Readonly<Record<string, string>> = {
   renjiao: "人民教育出版社 · 12 册",
-  sujiao: "江苏凤凰教育出版社 · 12 册"
+  sujiao: "江苏凤凰教育出版社 · 12 册",
+  beijing: "北京出版社 · 一年级试点（2 册）",
+  shanghai: "上海教育出版社 · 五四制 · 一年级试点（2 册）"
 };
 
 export function AppHeader({ route }: AppHeaderProps) {
@@ -49,7 +51,7 @@ export function AppHeader({ route }: AppHeaderProps) {
   const dark = mode === "dark";
   const edition = editionFromRoute(route);
   const editionMeta = getEditionMeta(edition);
-  const mathActive = route === "/" || route === "/sujiao";
+  const mathActive = route === "/" || route === "/sujiao" || route === "/beijing" || route === "/shanghai";
   const themeLabel = dark ? "当前为深色模式，点击切换为浅色模式" : "当前为浅色模式，点击切换为深色模式";
 
   // 路由变化（切换教材版本 / 进入其它页面）后收起版本菜单

@@ -11,10 +11,12 @@ const manifest = JSON.parse(
 const failures = [];
 
 const requiredFiles = ["index.html", "catalog.html", ".nojekyll", "favicon.svg"];
-const requiredDirectories = ["assets", "renjiao", "sujiao", "boost", "games"];
+const requiredDirectories = ["assets", "renjiao", "sujiao", "beijing", "shanghai", "boost", "games"];
 const expectedHtmlCounts = new Map([
   ["renjiao", 96],
   ["sujiao", 130],
+  ["beijing", 18],
+  ["shanghai", 15],
   ["boost", 77],
   ["games", 11]
 ]);
@@ -150,7 +152,7 @@ try {
   failures.push("无法遍历 dist/ 检查英文路径");
 }
 for (const page of manifest.pages) {
-  if (!/^(renjiao|sujiao|boost|games)\/[a-z0-9-]+\.html$/.test(page.outputPath)) {
+  if (!/^(renjiao|sujiao|beijing|shanghai|boost|games)\/[a-z0-9-]+\.html$/.test(page.outputPath)) {
     failures.push(`页面 URL 不是规范英文 slug：${page.outputPath}`);
   }
 }
@@ -202,6 +204,6 @@ if (failures.length) {
 
 console.log(
   `GitHub Pages artifact verified: ${requiredDirectories.length} directories, ` +
-    `96 Renjiao + 130 Sujiao + 77 boost + 11 games source-built React pages, ${rootReferenceCount} relative root assets, ` +
+    `96 Renjiao + 130 Sujiao + 18 Beijing + 15 Shanghai + 77 boost + 11 games source-built React pages, ${rootReferenceCount} relative root assets, ` +
     `${manifest.pages.length} page chunks, .nojekyll present`
 );

@@ -5,7 +5,7 @@
  */
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { ArrowLeftOutlined, ClockCircleOutlined, FileTextOutlined } from "@ant-design/icons";
-import { getEditionMeta } from "../../data/catalog";
+import { EDITIONS, editionHomeHref, getEditionMeta } from "../../data/catalog";
 import type { Edition } from "../../data/catalog";
 import { EXAM_VOLUMES } from "../../data/practice/exam-scopes";
 import type { ExamVolume } from "../../data/practice/exam-scopes";
@@ -58,7 +58,7 @@ function writeBestMap(map: BestMap): void {
 function initialPaperId(): string | null {
   if (typeof window === "undefined") return null;
   const raw = new URLSearchParams(window.location.search).get("paper");
-  return raw && /^(renjiao|sujiao)-g[1-6]-(shang|xia)-(mid|final)$/.test(raw) ? raw : null;
+  return raw && /^(renjiao|sujiao|beijing|shanghai)-g[1-6]-(shang|xia)-(mid|final)$/.test(raw) ? raw : null;
 }
 
 function formatClock(totalSeconds: number): string {
@@ -240,18 +240,18 @@ function PickerView({
   return (
     <div className="exam-picker">
       <header className="exam-picker-head">
-        <p className="exam-kicker">在线检测 · {meta.label} · 1–6 年级</p>
+        <p className="exam-kicker">在线检测 · {meta.label} · {meta.stageLabel}</p>
         <h1 id="exam-page-title">{meta.label}期中 · 期末检测卷</h1>
         <p className="exam-lead">
           按本册教材单元范围出题，每套 100 分：填空、判断、选择、计算、操作与探究、解决问题六大题，共 32 小题。在线作答后交卷自动阅卷，逐题给出正确答案与解析，帮助你了解自己的掌握情况。
         </p>
         <ul className="exam-stats" aria-label="试卷概况">
           <li>
-            <b>12</b>
+            <b>{volumes.length}</b>
             <span>册教材</span>
           </li>
           <li>
-            <b>24</b>
+            <b>{volumes.length * 2}</b>
             <span>套试卷</span>
           </li>
           <li>
@@ -531,8 +531,7 @@ function PaperView({
 
 export function ExamPaperPage({ edition }: { readonly edition: Edition }) {
   const meta = getEditionMeta(edition);
-  const isSujiao = edition === "sujiao";
-  const homeHref = isSujiao ? "../index.html#/sujiao" : "../index.html";
+  const homeHref = editionHomeHref(edition);
   const catalogHref = "catalog.html";
   const [paperId, setPaperId] = useState<string | null>(initialPaperId);
   const [best, setBest] = useState<BestMap>(() => readBestMap());
@@ -604,20 +603,16 @@ export function ExamPaperPage({ edition }: { readonly edition: Edition }) {
             课程目录
           </a>
           <span className="exam-edition-switch" role="group" aria-label="切换教材版本">
-            <a
-              href="../renjiao/exam.html"
-              className={edition === "renjiao" ? "is-current" : ""}
-              aria-current={edition === "renjiao" ? "page" : undefined}
-            >
-              人教版
-            </a>
-            <a
-              href="../sujiao/exam.html"
-              className={edition === "sujiao" ? "is-current" : ""}
-              aria-current={edition === "sujiao" ? "page" : undefined}
-            >
-              苏教版
-            </a>
+            {EDITIONS.map(item => (
+              <a
+                key={item.id}
+                href={`../${item.id}/exam.html`}
+                className={edition === item.id ? "is-current" : ""}
+                aria-current={edition === item.id ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            ))}
           </span>
         </nav>
       </header>
