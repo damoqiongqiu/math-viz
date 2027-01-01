@@ -50,7 +50,7 @@ def run(ctx: Any) -> None:
     base = ctx.base
 
     # ---------------- 首页入口 ----------------
-    reporter.section("思维导图入口：首页学习入口卡片 + 目录页快捷入口与每册“本册思维导图”链接")
+    reporter.section("思维导图入口：首页学习入口卡片 + 目录页每个年级标题栏的“本年级思维导图”入口")
     context = H.new_context(browser, 1440, 900)
     page = context.new_page()
     errors = H.attach_error_collectors(page)
@@ -64,18 +64,24 @@ def run(ctx: Any) -> None:
         reporter.check("知识点思维导图" in link_text and str(_book_total(edition)) in link_text, f"{EDITION_LABELS[edition]}首页思维导图卡片显示册数 {_book_total(edition)}", link_text[:60])
 
     for edition, label in EDITION_LABELS.items():
-        books = _book_total(edition)
+        grades = list(dict.fromkeys(item["grade"] for item in _load_catalog(edition)))
         page.goto(base + f"{edition}/catalog.html", wait_until="networkidle")
         page.wait_for_timeout(450)
-        reporter.check_equal(page.locator(".cd-map-shortcut").get_attribute("href"), "mindmap.html", f"{label}目录页提供知识点思维导图快捷入口")
-        reporter.check(f"{books} 册" in page.locator(".cd-map-shortcut").inner_text(), f"{label}目录页思维导图快捷入口显示 {books} 册", page.locator(".cd-map-shortcut").inner_text())
-        reporter.check_equal(page.locator(".cd-volume-map").count(), books, f"{label}目录页每册都有“本册思维导图”链接（{books} 个）")
-        reporter.check_equal(page.locator(".cd-volume-map").first.get_attribute("href"), "mindmap.html?book=g1-shang", f"{label}目录页首册思维导图链接指向一年级上册")
-        reporter.check_equal(page.locator(".cd-volume-map").first.inner_text().strip(), "本册思维导图", f"{label}目录页每册思维导图链接文案")
-        page.locator(".cd-volume-map").first.click()
+        reporter.check_equal(page.locator(".cd-map-shortcut").count(), 0, f"{label}目录页不再放独立的思维导图快捷入口")
+        reporter.check_equal(page.locator(".cd-volume-map").count(), 0, f"{label}目录页不再放每册独立的“本册思维导图”链接")
+        grade_links = page.locator(".cd-grade-map")
+        reporter.check_equal(grade_links.count(), len(grades), f"{label}目录页每个年级标题栏都有思维导图入口（{len(grades)} 个）")
+        for index, grade in enumerate(grades):
+            link = grade_links.nth(index)
+            reporter.check_equal(link.get_attribute("href"), f"mindmap.html?book=g{index + 1}-shang", f"{label}目录页{grade}思维导图入口指向该年级上册")
+            reporter.check_equal(link.inner_text().strip(), f"{grade}思维导图 →", f"{label}目录页{grade}思维导图入口文案")
+            head = link.locator("xpath=ancestor::header[contains(@class,'cd-grade-head')]")
+            reporter.check(head.locator("h2").inner_text().strip() == grade, f"{label}目录页{grade}思维导图入口位于{grade}年级标题栏")
+        page.locator(".cd-grade-map").first.click()
         page.wait_for_timeout(500)
-        reporter.check(page.url.endswith(f"/{edition}/mindmap.html?book=g1-shang"), f"{label}目录页点击“本册思维导图”进入思维导图页", page.url)
+        reporter.check(page.url.endswith(f"/{edition}/mindmap.html?book=g1-shang"), f"{label}目录页点击一年级思维导图进入该年级思维导图页", page.url)
         reporter.check_equal(page.locator("h1").inner_text().strip(), f"{label}知识点思维导图", f"{label}思维导图页标题")
+        reporter.check_equal(page.locator(".mm-book-row").first.locator(".mm-book-link").count(), 2, f"{label}从年级入口进入后可切换该年级上/下册")
     reporter.check(not H.errors_of(errors), "首页与目录页思维导图入口流程无控制台错误", H.errors_of(errors))
     context.close()
 
