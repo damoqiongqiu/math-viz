@@ -10,9 +10,11 @@ import { editionHomeHref, getEditionMeta } from "../../data/catalog";
 import type { Edition } from "../../data/catalog";
 import { EXAM_ID_PATTERN, EXAM_VOLUMES, UNIT_TEST_EDITIONS } from "../../data/practice/exam-scopes";
 import type { ExamVolume } from "../../data/practice/exam-scopes";
-import { countUnitExamPapers, examDuration, getExamPaperById, getExamPaperId, getUnitExamPaperId } from "../../data/practice/exams";
+import { countUnitExamPapers, examDuration, getExamPaperById, getExamPaperId, getRegionalExamPaper, getUnitExamPaperId } from "../../data/practice/exams";
 import type { ExamPaper, ExamQuestion, ExamTerm } from "../../data/practice/exams";
 import { gradeExam } from "../../data/practice/exam-grade";
+import { getRegionalPaper, listRegionalPapers } from "../../data/practice/regional-papers";
+import { RegionalPaperBank } from "./RegionalPaperBank";
 import type { ExamGrade } from "../../data/practice/exam-grade";
 import "./ExamPaperPage.css";
 
@@ -59,7 +61,7 @@ function writeBestMap(map: BestMap): void {
 function initialPaperId(): string | null {
   if (typeof window === "undefined") return null;
   const raw = new URLSearchParams(window.location.search).get("paper");
-  return raw && EXAM_ID_PATTERN.test(raw) ? raw : null;
+  return raw && (EXAM_ID_PATTERN.test(raw) || /^reg-[a-z0-9-]+$/.test(raw)) ? raw : null;
 }
 
 function formatClock(totalSeconds: number): string {
@@ -238,6 +240,7 @@ function PickerView({
   const groups = useMemo(() => gradeGroup(volumes), [volumes]);
   const hasUnits = UNIT_TEST_EDITIONS.includes(edition);
   const unitPaperCount = countUnitExamPapers(edition);
+  const regionalCount = listRegionalPapers(edition).length;
   return (
     <div className="exam-picker">
       <header className="exam-picker-head">
@@ -247,6 +250,7 @@ function PickerView({
           {hasUnits
             ? "按教材单元和册次出题：每个单元 1 套单元测试卷（填空、判断、选择、解答与探究四大题，共 20 小题，每题 5 分，满分 100 分），每册另有期中（前半册）与期末（全册）检测卷（六大题 32 小题，满分 100 分）。在线作答后交卷自动阅卷，逐题给出正确答案与解析，帮助你了解自己的掌握情况。"
             : "按本册教材单元范围出题，每套 100 分：填空、判断、选择、计算、操作与探究、解决问题六大题，共 32 小题。在线作答后交卷自动阅卷，逐题给出正确答案与解析，帮助你了解自己的掌握情况。"}
+          {" "}页面底部另设各地真题库，收录 2025—2026、2026—2027 学年地区期中 / 期末真题，可一键按本册范围进入仿真训练。
         </p>
         <ul className="exam-stats" aria-label="试卷概况">
           <li>
@@ -276,6 +280,12 @@ function PickerView({
               </li>
             </>
           )}
+          {regionalCount > 0 ? (
+            <li>
+              <b>{regionalCount}</b>
+              <span>套地区真题</span>
+            </li>
+          ) : null}
           <li>
             <b>100</b>
             <span>满分</span>
@@ -376,6 +386,7 @@ function PickerView({
           </section>
         ))}
       </div>
+      <RegionalPaperBank edition={edition} best={best} onOpen={onOpen} />
     </div>
   );
 }
@@ -474,6 +485,17 @@ function PaperView({
         <b>考试范围</b>
         {paper.scopeSummary}
       </p>
+      {paper.origin ? (
+        <p className="exam-origin">
+          <b>真题出处</b>
+          <span>
+            {paper.origin.region} · {paper.origin.year}学年 · {paper.origin.title}（{paper.origin.source}）
+          </span>
+          {paper.origin.sourcePath ? (
+            <a href={`https:${"//"}${paper.origin.sourcePath}`} target="_blank" rel="noopener noreferrer">查看原卷出处 ↗</a>
+          ) : null}
+        </p>
+      ) : null}
 
       <div className="exam-toolbar" role="region" aria-label="答题工具条">
         <div className="exam-toolbar-status">
@@ -615,6 +637,11 @@ export function ExamPaperPage({ edition }: { readonly edition: Edition }) {
 
   const paper = useMemo(() => {
     if (!paperId) return null;
+    if (paperId.startsWith("reg-")) {
+      const entry = getRegionalPaper(paperId);
+      if (!entry || entry.edition !== edition) return null;
+      return getRegionalExamPaper(paperId);
+    }
     if (!paperId.startsWith(`${edition}-`)) return null;
     return getExamPaperById(paperId);
   }, [paperId, edition]);
@@ -640,7 +667,8 @@ export function ExamPaperPage({ edition }: { readonly edition: Edition }) {
 
   const openPaper = useCallback(
     (id: string) => {
-      const target = id.startsWith(`${edition}-`) ? id : null;
+      const allowed = id.startsWith("reg-") ? getRegionalPaper(id)?.edition === edition : id.startsWith(`${edition}-`);
+      const target = allowed ? id : null;
       window.history.pushState({ paper: target }, "", target ? `exam.html?paper=${target}` : "exam.html");
       setPaperId(target);
       setBest(readBestMap());

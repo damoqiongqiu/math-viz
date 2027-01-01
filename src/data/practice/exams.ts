@@ -11,6 +11,8 @@ import { createRng, fmtDecimal } from "./rng.ts";
 import { GENERATORS } from "./generators.ts";
 import { PRACTICE_SPECS } from "./specs.ts";
 import { EXAM_ID_PATTERN, EXAM_VOLUMES, UNIT_TEST_EDITIONS } from "./exam-scopes.ts";
+import { getRegionalPaper, regionalAreaLabel } from "./regional-papers.ts";
+import type { RegionalPaper } from "./regional-papers.ts";
 import type { ExamEdition, ExamVolume } from "./exam-scopes.ts";
 
 export type ExamTerm = "mid" | "final" | "unit";
@@ -53,6 +55,14 @@ export interface ExamPaper {
   readonly scopeUnits: readonly string[];
   readonly scopeSummary: string;
   readonly sections: readonly ExamSection[];
+  /** 地区真题库仿真卷保留的原卷出处信息（普通日期/单元卷无此字段）。 */
+  readonly origin?: {
+    readonly title: string;
+    readonly source: string;
+    readonly sourcePath?: string;
+    readonly region: string;
+    readonly year: string;
+  };
 }
 
 interface Candidate {
@@ -62,11 +72,22 @@ interface Candidate {
   readonly level: number;
 }
 
+interface ExamVariant {
+  readonly id: string;
+  readonly title: string;
+  readonly subtitle: string;
+  readonly yearLabel: string;
+  readonly year: string;
+  readonly termLabel: string;
+  readonly origin: NonNullable<ExamPaper["origin"]>;
+}
+
 interface ExamSpec {
   readonly edition: ExamEdition;
   readonly term: ExamTerm;
   readonly v: ExamVolume;
   readonly unitIndex?: number;
+  readonly variant?: ExamVariant;
 }
 
 const GRADE_NUMBER: Record<string, number> = { 一年级: 1, 二年级: 2, 三年级: 3, 四年级: 4, 五年级: 5, 六年级: 6 };
@@ -448,8 +469,9 @@ function buildExam(spec: ExamSpec): ExamPaper {
   const unitIndex = term === "unit" ? spec.unitIndex ?? 1 : undefined;
   const unit = unitIndex ? v.units[unitIndex - 1] : undefined;
   if (term === "unit" && !unit) throw new Error(`缺少单元范围：${v.edition} ${v.book} 第 ${unitIndex} 单元`);
-  const id = term === "unit" ? `${v.edition}-g${gradeNum}-${bookKey}-u${unitIndex}` : `${v.edition}-g${gradeNum}-${bookKey}-${term}`;
-  const rng = createRng(`exam:${id}:2025-2026`);
+  const baseId = term === "unit" ? `${v.edition}-g${gradeNum}-${bookKey}-u${unitIndex}` : `${v.edition}-g${gradeNum}-${bookKey}-${term}`;
+  const id = spec.variant?.id ?? baseId;
+  const rng = createRng(`exam:${id}:${spec.variant ? spec.variant.year : "2025-2026"}`);
   const { candidates, scopeKeys, scopeUnits } = buildCandidatePool(spec, rng);
   const phase = volumePhase(term);
   const calcSupp = buildCalcSupplement(gradeNum, v.volume, phase);
@@ -563,9 +585,10 @@ function buildExam(spec: ExamSpec): ExamPaper {
     sectionMeta("operation", opOut, 4, 26),
     sectionMeta("application", appOut, 6, 28)
   ];
-  const duration = gradeNum <= 2 ? 60 : gradeNum <= 4 ? 80 : 90;
-  const termLabel = term === "unit" ? `第${unitIndex}单元测试卷` : TERM_LABEL[term];
-  const title = `${v.editionLabel} ${v.grade}${v.volume} 数学${termLabel}`;
+  const variant = spec.variant;
+  const duration = variant?.duration ?? (gradeNum <= 2 ? 60 : gradeNum <= 4 ? 80 : 90);
+  const termLabel = variant?.termLabel ?? (term === "unit" ? `第${unitIndex}单元测试卷` : TERM_LABEL[term]);
+  const title = variant?.title ?? `${v.editionLabel} ${v.grade}${v.volume} 数学${termLabel}`;
   const scopeCount = term === "mid" ? v.midUnits : v.units.length;
   const scopeSummary = term === "unit" ? `第 ${unitIndex} 单元：${scopeUnits.join("、")}` : `第 1–${scopeCount} 单元：${scopeUnits.join("、")}`;
   return {
@@ -579,16 +602,64 @@ function buildExam(spec: ExamSpec): ExamPaper {
     termLabel,
     ...(term === "unit" ? { unitIndex, unitName: unit!.name } : {}),
     title,
-    subtitle: term === "unit"
+    subtitle: variant?.subtitle ?? (term === "unit"
       ? `${YEAR_LABEL} · 依据现行${v.editionLabel}教材与近两年单元检测卷题型编写`
-      : `${YEAR_LABEL} · 依据现行${v.editionLabel}教材与近两年期中期末试卷题型编写`,
-    yearLabel: YEAR_LABEL,
+      : `${YEAR_LABEL} · 依据现行${v.editionLabel}教材与近两年期中期末试卷题型编写`),
+    yearLabel: variant?.yearLabel ?? YEAR_LABEL,
     duration,
     totalPoints: 100,
     scopeUnits,
     scopeSummary,
-    sections
+    sections,
+    ...(variant ? { origin: variant.origin } : {})
   };
+}
+
+const regionalCache = new Map<string, ExamPaper | null>();
+
+/** 由地区真题元数据生成同教材范围的仿真训练卷（独立随机种子，题目与原卷同范围但不复制原卷文字）。 */
+export function getRegionalExamPaper(id: string): ExamPaper | null {
+  if (regionalCache.has(id)) return regionalCache.get(id) ?? null;
+  const entry: RegionalPaper | undefined = getRegionalPaper(id);
+  if (!entry) {
+    regionalCache.set(id, null);
+    return null;
+  }
+  const v = EXAM_VOLUMES.find(item => item.edition === entry.edition && item.grade === entry.grade && item.volume === entry.volume);
+  if (!v) {
+    regionalCache.set(id, null);
+    return null;
+  }
+  const area = regionalAreaLabel(entry);
+  const termCn = entry.term === "mid" ? "期中" : "期末";
+  let paper: ExamPaper | null = null;
+  try {
+    paper = buildExam({
+      edition: entry.edition,
+      term: entry.term,
+      v,
+      variant: {
+        id: entry.id,
+        title: `${area} ${entry.year}学年 ${entry.grade}${entry.volume} 数学${termCn}仿真训练卷`,
+        subtitle: `${entry.year}学年 · 按${v.editionLabel}2024新教材同册同范围生成（仿真训练，非原卷文字）`,
+        yearLabel: `${entry.year}学年`,
+        year: entry.year,
+        termLabel: `${termCn}仿真训练卷`,
+        origin: {
+          title: entry.title,
+          source: entry.source,
+          ...(entry.sourcePath ? { sourcePath: entry.sourcePath } : {}),
+          region: area,
+          year: entry.year
+        }
+      }
+    });
+  } catch (error) {
+    console.error(error);
+    paper = null;
+  }
+  regionalCache.set(id, paper);
+  return paper;
 }
 
 const UNIT_DURATION_BY_GRADE: Record<string, number> = { 一年级: 40, 二年级: 40, 三年级: 45, 四年级: 45, 五年级: 50, 六年级: 50 };

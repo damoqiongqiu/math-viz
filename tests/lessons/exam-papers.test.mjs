@@ -7,11 +7,13 @@ import {
   getExamPaper,
   getExamPaperById,
   getExamPaperId,
+  getRegionalExamPaper,
   getUnitExamPaper,
   getUnitExamPaperId,
   listExamIds,
   listExamVolumes
 } from "../../src/data/practice/exams.ts";
+import { REGIONAL_PAPERS, listRegionalPapers, regionalAreaLabel } from "../../src/data/practice/regional-papers.ts";
 import { gradeExam } from "../../src/data/practice/exam-grade.ts";
 import { PRACTICE_SPECS } from "../../src/data/practice/specs.ts";
 
@@ -290,4 +292,52 @@ test("自动阅卷：全对 100 分、全空 0 分、错一题按该题分值扣
       assert.equal(judgeWrong.results[judgeQ.id], false);
     }
   }
+});
+
+
+test("各地区真题库：100 套 2025—2026 / 2026—2027 学年九版地区期中期末卷元数据、新教材筛选与仿真训练卷完整", () => {
+  assert.equal(REGIONAL_PAPERS.length, 100);
+  assert.equal(new Set(REGIONAL_PAPERS.map(item => item.id)).size, 100, "地区试卷 id 必须唯一");
+  for (const edition of EDITIONS) {
+    assert.ok(listRegionalPapers(edition).length > 0, `${edition} 应至少收录 1 套地区真题`);
+  }
+  assert.ok(listRegionalPapers("sujiao").length >= 40, "苏教版应覆盖江苏多地市多册次");
+  assert.ok(new Set(listRegionalPapers("sujiao").map(item => item.city)).size >= 10, "苏教版应覆盖至少 10 个江苏地市");
+  let totalQuestions = 0;
+  for (const entry of REGIONAL_PAPERS) {
+    assert.match(entry.id, /^reg-[a-z0-9-]+$/, `${entry.id} 地区卷 id 格式不正确`);
+    assert.ok(EDITIONS.includes(entry.edition), `${entry.id} 版本非法`);
+    assert.ok(["2025-2026", "2026-2027"].includes(entry.year), `${entry.id} 年份不在近两学年`);
+    assert.ok(GRADES.includes(entry.grade), `${entry.id} 年级非法`);
+    assert.ok(VOLUMES.includes(entry.volume), `${entry.id} 册次非法`);
+    assert.ok(["mid", "final"].includes(entry.term), `${entry.id} 类型非法`);
+    assert.ok(entry.title.length > 8 && entry.title.includes(entry.grade), `${entry.id} 标题缺少年级`);
+    assert.ok(entry.province && entry.city && entry.region && entry.source, `${entry.id} 地区或来源缺失`);
+    assert.ok(entry.title.length >= 12, `${entry.id} 标题过短`);
+    if (entry.sourcePath) assert.match(entry.sourcePath, /^[a-z0-9.-]+\/.+/, `${entry.id} 来源路径格式不正确`);
+    if (entry.edition === "sujiao") {
+      if (entry.year === "2025-2026") assert.ok(["一年级", "二年级", "三年级"].includes(entry.grade), `${entry.id} 2025-2026 苏教新教材仅一至三年级`);
+      else assert.notEqual(entry.grade, "六年级", `${entry.id} 2026-2027 苏教六年级仍为旧教材`);
+    }
+    const paper = getRegionalExamPaper(entry.id);
+    assert.ok(paper, `${entry.id} 仿真训练卷生成失败`);
+    assert.equal(paper.id, entry.id);
+    assert.equal(paper.edition, entry.edition);
+    assert.equal(paper.grade, entry.grade);
+    assert.equal(paper.volume, entry.volume);
+    assert.equal(paper.term, entry.term);
+    assert.equal(paper.termLabel, entry.term === "mid" ? "期中仿真训练卷" : "期末仿真训练卷");
+    assert.equal(paper.totalPoints, 100);
+    assert.equal(paper.yearLabel, `${entry.year}学年`);
+    assert.ok(paper.title.includes("仿真训练卷") && paper.title.includes(regionalAreaLabel(entry)), `${entry.id} 仿真卷标题不正确`);
+    assert.ok(paper.subtitle.includes("2024新教材"), `${entry.id} 仿真卷副标题应标注 2024 新教材`);
+    assert.ok(paper.origin && paper.origin.title === entry.title && paper.origin.source === entry.source, `${entry.id} 缺少原卷出处`);
+    assert.ok(Array.isArray(paper.sections) && paper.sections.length === 6, `${entry.id} 仿真卷应为六大题`);
+    const questionCount = paper.sections.reduce((sum, section) => sum + section.questions.length, 0);
+    assert.equal(questionCount, 32, `${entry.id} 仿真卷应为 32 小题`);
+    totalQuestions += questionCount;
+  }
+  assert.equal(totalQuestions, 100 * 32);
+  // 未收录/不存在的地区卷 id 返回 null
+  assert.equal(getRegionalExamPaper("reg-not-exist"), null);
 });
