@@ -11,7 +11,7 @@ const manifest = JSON.parse(
 const failures = [];
 
 const requiredFiles = ["index.html", "catalog.html", ".nojekyll", "favicon.svg", "search-index.json"];
-const requiredDirectories = ["assets", "renjiao", "sujiao", "beijing", "shanghai", "beishida", "qingdao", "qingdao54", "xinan", "jijiao", "boost", "games"];
+const requiredDirectories = ["assets", "renjiao", "sujiao", "beijing", "shanghai", "beishida", "qingdao", "qingdao54", "xinan", "jijiao", "boost", "games", "papers"];
 const expectedHtmlCounts = new Map([
   ["renjiao", 97],
   ["sujiao", 131],
@@ -23,7 +23,8 @@ const expectedHtmlCounts = new Map([
   ["xinan", 93],
   ["jijiao", 85],
   ["boost", 77],
-  ["games", 11]
+  ["games", 11],
+  ["papers", 1]
 ]);
 const asciiPathPattern = /^[\x20-\x7E]+$/;
 
@@ -157,7 +158,7 @@ try {
   failures.push("无法遍历 dist/ 检查英文路径");
 }
 for (const page of manifest.pages) {
-  if (!/^(renjiao|sujiao|beijing|shanghai|beishida|qingdao|qingdao54|xinan|jijiao|boost|games)\/[a-z0-9-]+\.html$/.test(page.outputPath)) {
+  if (!/^(renjiao|sujiao|beijing|shanghai|beishida|qingdao|qingdao54|xinan|jijiao|boost|games|papers)\/[a-z0-9-]+\.html$/.test(page.outputPath)) {
     failures.push(`页面 URL 不是规范英文 slug：${page.outputPath}`);
   }
 }

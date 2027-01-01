@@ -173,6 +173,11 @@ export function CatalogPage({ edition }: CatalogPageProps) {
                   ? `按回车或点【开始学习】，到目录页查看 ${matchedCount} 个相关知识点`
                   : `${items.length} 个课内知识点已就绪`}
               </span>
+              <a className="hero-bank-link" href="papers/regional.html">
+                <FileTextOutlined aria-hidden="true" />
+                各地真题库
+                <b>100 套</b>
+              </a>
             </div>
             {query.trim() ? (
               <div className="hero-global" aria-live="polite" data-search-mode={globalResult?.mode ?? ""}>
