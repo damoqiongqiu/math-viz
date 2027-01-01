@@ -1,6 +1,6 @@
 // @ts-nocheck
 /**
- * 每个课程详情页（人教版 94 + 苏教版 128 + 北京版 16 + 沪教版 72 = 310 个单元）的综合练习配方。
+ * 每个课程详情页（人教版 94 + 苏教版 128 + 北京版 110 + 沪教版 72 = 404 个单元）的综合练习配方。
  * 每页 3 屏 × 6 题：基础巩固 / 变式提升 / 综合应用；每屏题目由 1–3 个生成器按当前单元内容共同出题。
  */
 export interface PracticePart {
@@ -333,5 +333,111 @@ export const PRACTICE_SPECS: Readonly<Record<string, readonly PracticePart[]>> =
   "shanghai/sh5-frac-muldiv": [P("fractions", { mode: "mul", maxDen: 10 }), P("fractions", { mode: "div", maxDen: 10 })],
   "shanghai/sh5-cuboid-area": [P("solidMath", { mode: "cuboid" }), P("solidMath", { mode: "paint" })],
   "shanghai/sh5-cuboid-volume": [P("solidMath", { mode: "cuboid" }), P("solidMath", { mode: "package" })],
-  "shanghai/sh5-water": [P("dataInterpret", { mode: "basic", context: "water" }), P("wordProblems", { mode: "twoStep" })]
+  "shanghai/sh5-water": [P("dataInterpret", { mode: "basic", context: "water" }), P("wordProblems", { mode: "twoStep" })],
+
+  // ================= 北京版 二至六年级 94 页 =================
+  // ---- 二年级上册 ----
+  "beijing/bj2-cm-m": [P("unitConvert", { family: "length", simple: true, body: false }), P("numSense", { max: 100 })],
+  "beijing/bj2-mult-1": [P("multTable", { tables: [2, 5], mode: "mult", bMax: 5 }), P("timesMeaning", { max: 5 })],
+  "beijing/bj2-classify": [P("dataInterpret", { mode: "basic" }), P("dataInterpret", { mode: "survey" })],
+  "beijing/bj2-mult-2": [P("multTable", { tables: [6, 9], mode: "mult", bMax: 9 }), P("multTable", { tables: [2, 9], mode: "mult" })],
+  "beijing/bj2-div": [P("multTable", { tables: [2, 9], mode: "div" }), P("multTable", { tables: [2, 9], mode: "mixed" })],
+  "beijing/bj2-mixed": [P("mixedOps", { max: 100, factorMax: 9, story: true }), P("wordProblems", { mode: "multdiv" })],
+  "beijing/bj2-double": [P("timesMeaning", { max: 9 }), P("multTable", { tables: [2, 9], mode: "mult" })],
+  "beijing/bj2-garden": [P("patterns", { mode: "cycle" }), P("patterns", { mode: "number" })],
+  // ---- 二年级下册 ----
+  "beijing/bj2-remainder": [P("bigMultDiv", { op: "div", divisor: [2, 9], quotient: [2, 9], remainder: true, maxDividend: 90 }), P("multTable", { tables: [2, 9], mode: "div" })],
+  "beijing/bj2-quantity-2": [P("wordProblems", { mode: "twoStep" }), P("wordProblems", { mode: "multdiv" })],
+  "beijing/bj2-mixed-2": [P("mixedOps", { max: 100, factorMax: 9, story: true }), P("wordProblems", { mode: "twoStep" })],
+  "beijing/bj2-num-10000": [P("numSense", { max: 9999, digits: 4 }), P("numSense", { max: 999, digits: 3 })],
+  "beijing/bj2-addsub-10000": [P("addSub", { within: 1000, aMin: 100, aMax: 900, bMin: 100, bMax: 900, op: "both", carry: true, borrow: true, story: true }), P("numSense", { max: 999, digits: 3 })],
+  "beijing/bj2-problem": [P("wordProblems", { mode: "twoStep" }), P("moneyMath", {})],
+  "beijing/bj2-time": [P("timeDate", { mode: "hm" }), P("timeDate", { mode: "clock" })],
+  "beijing/bj2-reasoning": [P("reasoning", {}), P("patterns", { mode: "number" })],
+  // ---- 三年级上册 ----
+  "beijing/bj3-mult-one": [P("bigMultDiv", { op: "mult", a: [12, 399], b: [2, 9] }), P("multTable", { tables: [2, 9], mode: "mixed" })],
+  "beijing/bj3-observe": [P("observeMath", { twoRows: false }), P("shapes", { mode: "3d" })],
+  "beijing/bj3-km": [P("unitConvert", { family: "length", body: false }), P("numSense", { max: 1000, digits: 3 })],
+  "beijing/bj3-div-one": [P("bigMultDiv", { op: "div", divisor: [2, 9], quotient: [10, 150], maxDividend: 999, remainder: true }), P("multTable", { tables: [2, 9], mode: "div" })],
+  "beijing/bj3-motion": [P("motionMath", { mode: "mixed" }), P("patterns", { mode: "cycle" })],
+  "beijing/bj3-time-manager": [P("timeDate", { mode: "hms" }), P("timeDate", { mode: "24h" })],
+  "beijing/bj3-quantity-1": [P("wordProblems", { mode: "multdiv", max: 100 }), P("moneyMath", {})],
+  "beijing/bj3-angle": [P("angles", { modes: ["classify", "concept"] }), P("shapes", { mode: "2d" })],
+  "beijing/bj3-data": [P("dataInterpret", { mode: "chart" }), P("dataInterpret", { mode: "basic" })],
+  "beijing/bj3-combos-pattern": [P("combinations", { mode: "pairs" }), P("patterns", { mode: "number" })],
+  // ---- 三年级下册 ----
+  "beijing/bj3-mult-two": [P("bigMultDiv", { op: "mult", a: [11, 39], b: [11, 29] }), P("mixedOps", { max: 100, factorMax: 9, story: true })],
+  "beijing/bj3-lines": [P("shapes", { mode: "2d" }), P("angles", { modes: ["classify", "concept"] })],
+  "beijing/bj3-perimeter": [P("areaPerimeter", { shapes: ["rect", "square"], ask: ["perimeter", "area"] }), P("areaPerimeter", { shapes: ["rect", "square"], ask: ["perimeter", "area", "side"] })],
+  "beijing/bj3-caochong": [P("unitConvert", { family: "mass" }), P("unitConvert", { family: "length", body: false })],
+  "beijing/bj3-frac": [P("fractions", { mode: "concept", maxDen: 10 }), P("fractions", { mode: "compare", maxDen: 10 })],
+  "beijing/bj3-quantity-app": [P("wordProblems", { mode: "twoStep" }), P("moneyMath", {})],
+  "beijing/bj3-rect": [P("areaPerimeter", { shapes: ["rect", "square"], ask: ["area", "perimeter", "side"] }), P("areaPerimeter", { shapes: ["rect", "square"], ask: ["area"] })],
+  "beijing/bj3-calendar": [P("timeDate", { mode: "calendar" }), P("timeDate", { mode: "24h" })],
+  "beijing/bj3-coding-substitute": [P("patterns", { mode: "number" }), P("patterns", { mode: "cycle" })],
+  // ---- 四年级上册 ----
+  "beijing/bj4-big-number": [P("numSense", { big: true, max: 99999999 }), P("numSense", { big: true, max: 999999 })],
+  "beijing/bj4-laws": [P("operationLaws", {}), P("mixedOps", { max: 200, factorMax: 9, story: false })],
+  "beijing/bj4-angle-measure": [P("angles", { modes: ["classify", "calc", "concept"] }), P("shapes", { mode: "2d" })],
+  "beijing/bj4-div-two": [P("bigMultDiv", { op: "div", divisor: [11, 29], quotient: [10, 40], maxDividend: 999, remainder: true }), P("bigMultDiv", { op: "div", divisor: [11, 29], quotient: [10, 30], maxDividend: 999 })],
+  "beijing/bj4-quantity-2": [P("wordProblems", { mode: "twoStep" }), P("bigMultDiv", { op: "mult", a: [11, 99], b: [13, 29] })],
+  "beijing/bj4-pattern-calc": [P("patterns", { mode: "number" }), P("patterns", { mode: "cycle" })],
+  "beijing/bj4-bar": [P("dataInterpret", { mode: "chart" }), P("dataInterpret", { mode: "basic" })],
+  "beijing/bj4-schedule-puzzle": [P("optimize", {}), P("reasoning", {})],
+  "beijing/bj4-direction": [P("positionMath", { mode: "direction" }), P("positionMath", { mode: "coords" })],
+  // ---- 四年级下册 ----
+  "beijing/bj4-dec-meaning": [P("decimals", { mode: "concept", maxPlaces: 2 }), P("decimals", { mode: "compare", maxPlaces: 2 })],
+  "beijing/bj4-dec-compare": [P("decimals", { mode: "compare", maxPlaces: 2 }), P("decimals", { mode: "concept", maxPlaces: 2 })],
+  "beijing/bj4-dec-addsub": [P("decimals", { mode: "addsub", maxPlaces: 2 }), P("decimals", { mode: "compare", maxPlaces: 2 })],
+  "beijing/bj4-weigh": [P("unitConvert", { family: "length", body: false }), P("unitConvert", { family: "mass" })],
+  "beijing/bj4-parallel": [P("angles", { modes: ["classify", "calc"] }), P("shapes", { mode: "2d" })],
+  "beijing/bj4-triangle": [P("triangleQuad", { mode: "triangle" }), P("shapes", { mode: "2d" })],
+  "beijing/bj4-quad": [P("triangleQuad", { mode: "quad" }), P("shapes", { mode: "2d" })],
+  "beijing/bj4-average": [P("dataInterpret", { mode: "average" }), P("dataInterpret", { mode: "basic" })],
+  "beijing/bj4-overlap-square": [P("setVenn", {}), P("patterns", { mode: "number" })],
+  "beijing/bj4-trip": [P("optimize", { travel: true }), P("wordProblems", { mode: "twoStep" })],
+  // ---- 五年级上册 ----
+  "beijing/bj5-dec-mul": [P("decimals", { mode: "muldiv", op: "mult", maxPlaces: 2 }), P("moneyMath", {})],
+  "beijing/bj5-dec-div": [P("decimals", { mode: "muldiv", op: "div", maxPlaces: 2 }), P("decimals", { mode: "concept" })],
+  "beijing/bj5-water": [P("wordProblems", { mode: "twoStep" }), P("decimals", { mode: "muldiv", op: "div", maxPlaces: 2 })],
+  "beijing/bj5-area": [P("areaPerimeter", { shapes: ["triangle", "parallelogram", "trapezoid"], ask: ["area"] }), P("areaPerimeter", { shapes: ["rect", "square"], ask: ["area"] })],
+  "beijing/bj5-composite": [P("areaPerimeter", { shapes: ["rect", "square", "triangle", "trapezoid"], ask: ["area"] }), P("areaPerimeter", { shapes: ["triangle", "parallelogram", "trapezoid"], ask: ["area"] })],
+  "beijing/bj5-hectare": [P("areaPerimeter", { shapes: ["rect", "square"], ask: ["area", "perimeter"] }), P("unitConvert", { family: "area" })],
+  "beijing/bj5-stats": [P("dataInterpret", { mode: "average" }), P("dataInterpret", { mode: "chart" })],
+  "beijing/bj5-algebra": [P("algebra", { solve: false }), P("wordProblems", { mode: "multdiv" })],
+  "beijing/bj5-tessellation": [P("chickenRabbit", {}), P("shapes", { mode: "2d" })],
+  // ---- 五年级下册 ----
+  "beijing/bj5-cuboid": [P("solidMath", { mode: "cuboid" }), P("solidMath", { mode: "paint" })],
+  "beijing/bj5-volume": [P("solidMath", { mode: "cuboid" }), P("solidMath", { mode: "package" })],
+  "beijing/bj5-displaced": [P("solidMath", { mode: "cuboid" }), P("wordProblems", { mode: "twoStep" })],
+  "beijing/bj5-package": [P("solidMath", { mode: "package" }), P("solidMath", { mode: "paint" })],
+  "beijing/bj5-observe-2": [P("observeMath", {}), P("shapes", { mode: "3d" })],
+  "beijing/bj5-possibility": [P("dataInterpret", { mode: "line" }), P("probabilityMath", {})],
+  "beijing/bj5-negative": [P("negativeMath", {}), P("patterns", { mode: "number" })],
+  "beijing/bj5-factors": [P("factorMultiple", {}), P("patterns", { mode: "number" })],
+  "beijing/bj5-fraction": [P("fractions", { mode: "concept", maxDen: 12 }), P("fractions", { mode: "equiv", maxDen: 12 }), P("fractions", { mode: "addsub", maxDen: 12 })],
+  "beijing/bj5-frac-decimal": [P("fractions", { mode: "equiv", maxDen: 12 }), P("decimals", { mode: "concept" })],
+  "beijing/bj5-motion-2": [P("motionMath", { mode: "mixed" }), P("patterns", { mode: "cycle" })],
+  "beijing/bj5-surface-papercut": [P("solidMath", { mode: "net" }), P("solidMath", { mode: "cuboid" })],
+  // ---- 六年级上册 ----
+  "beijing/bj6-frac-mul": [P("fractions", { mode: "mul", maxDen: 10 }), P("fractions", { mode: "concept", maxDen: 10 })],
+  "beijing/bj6-frac-div": [P("fractions", { mode: "div", maxDen: 10 }), P("fractions", { mode: "mul", maxDen: 10 })],
+  "beijing/bj6-percent": [P("percentages", { mode: "mixed" }), P("percentages", { mode: "convert" })],
+  "beijing/bj6-relation-3": [P("wordProblems", { mode: "piecewise" }), P("percentages", { mode: "interest" })],
+  "beijing/bj6-circle": [P("circleMath", { modes: ["radius", "circumference", "area"] }), P("circleMath", { modes: ["circumference", "area"] })],
+  "beijing/bj6-position": [P("positionMath", { mode: "direction" }), P("positionMath", { mode: "coords" })],
+  "beijing/bj6-pie": [P("dataInterpret", { mode: "pie" }), P("dataInterpret", { mode: "basic" })],
+  "beijing/bj6-jump": [P("dataInterpret", { mode: "average" }), P("dataInterpret", { mode: "survey" })],
+  "beijing/bj6-garden": [P("patterns", { mode: "number" }), P("patterns", { mode: "cycle" })],
+  // ---- 六年级下册 ----
+  "beijing/bj6-cylinder": [P("solidMath", { mode: "cylinder" }), P("solidMath", { mode: "paint" })],
+  "beijing/bj6-cylinder-volume": [P("solidMath", { mode: "cylinder" }), P("solidMath", { mode: "cuboid" })],
+  "beijing/bj6-cone": [P("solidMath", { mode: "cone" }), P("solidMath", { mode: "cylinder" })],
+  "beijing/bj6-ratio": [P("ratioProportion", { mode: "ratio" }), P("ratioProportion", { mode: "proportion" })],
+  "beijing/bj6-scale": [P("ratioProportion", { mode: "scale" }), P("ratioProportion", { mode: "directInverse" })],
+  "beijing/bj6-sport": [P("dataInterpret", { mode: "average" }), P("ratioProportion", { mode: "proportion" })],
+  "beijing/bj6-golden": [P("patterns", { mode: "number" }), P("ratioProportion", { mode: "ratio" })],
+  "beijing/bj6-review-num": [P("mixedOps", { max: 1000, factorMax: 12, story: true }), P("fractions", { mode: "addsub", maxDen: 12 })],
+  "beijing/bj6-review-shape": [P("circleMath", { modes: ["radius", "circumference", "area"] }), P("areaPerimeter", { shapes: ["rect", "square", "triangle", "parallelogram", "trapezoid"], ask: ["area"] })],
+  "beijing/bj6-review-stats": [P("dataInterpret", { mode: "average" }), P("probabilityMath", {})]
 };

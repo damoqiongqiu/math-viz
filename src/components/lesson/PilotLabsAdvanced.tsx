@@ -400,6 +400,22 @@ function DecimalLab({ lab }: { lab: any }) {
       </div>
     );
   }
+  if (mode === "compare") {
+    const relation = a > b ? "＞" : a < b ? "＜" : "＝";
+    return (
+      <div className="pilot-lab-body" data-lab="decimals" data-mode="compare">
+        <p className="pilot-lab-prompt">比较两个小数的大小：先比整数部分，整数部分相同再依次比较十分位和百分位。</p>
+        <p className="pilot-equation" data-result={`${fmtNum(a)}${relation}${fmtNum(b)}`}>
+          {fmtNum(a)} <strong>{relation}</strong> {fmtNum(b)}
+        </p>
+        <p className="pilot-tip">整数部分大的小数就大；整数部分相同，十分位大的就大，十分位也相同再比百分位。</p>
+        <div className="pilot-controls-row">
+          <AdvStepper label="第一个数（百分位）" value={Math.round(a * 100)} onChange={v => setA(v / 100)} min={1} max={999} />
+          <AdvStepper label="第二个数（百分位）" value={Math.round(b * 100)} onChange={v => setB(v / 100)} min={1} max={999} />
+        </div>
+      </div>
+    );
+  }
   if (mode === "approx") {
     const rounded = roundMode === "int" ? Math.round(a) : roundMode === "one" ? Number(a.toFixed(1)) : Number(a.toFixed(2));
     return (

@@ -15,7 +15,7 @@ const requiredDirectories = ["assets", "renjiao", "sujiao", "beijing", "shanghai
 const expectedHtmlCounts = new Map([
   ["renjiao", 96],
   ["sujiao", 130],
-  ["beijing", 18],
+  ["beijing", 112],
   ["shanghai", 74],
   ["boost", 77],
   ["games", 11]
@@ -204,6 +204,6 @@ if (failures.length) {
 
 console.log(
   `GitHub Pages artifact verified: ${requiredDirectories.length} directories, ` +
-    `96 Renjiao + 130 Sujiao + 18 Beijing + 74 Shanghai + 77 boost + 11 games source-built React pages, ${rootReferenceCount} relative root assets, ` +
+    `96 Renjiao + 130 Sujiao + 112 Beijing + 74 Shanghai + 77 boost + 11 games source-built React pages, ${rootReferenceCount} relative root assets, ` +
     `${manifest.pages.length} page chunks, .nojekyll present`
 );

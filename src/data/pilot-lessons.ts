@@ -1,7 +1,7 @@
 // @ts-nocheck
 /**
- * 北京版 / 沪教版（五四制）一年级试点课程数据：22 册官方目录中的 4 册（两版各一年级上、下册），
- * 共 28 个知识点页面，每个页面包含 1–2 个可直接操作的互动实验、三关挑战与单元综合练习。
+ * 北京版 / 沪教版（五四制）一年级课程数据（两版各一年级上、下册，共 29 页）：北京版二至六年级 94 页见
+ * pilot-lessons-beijing.ts，沪教版二至五年级 59 页见 pilot-lessons-shanghai.ts；每页包含互动实验、三关挑战与单元综合练习。
  */
 export type PilotEdition = "beijing" | "shanghai";
 
@@ -403,10 +403,11 @@ const PILOT_LESSONS_BASE: readonly PilotLesson[] = [
   }
 ];
 
+import { BEIJING_LESSONS } from "./pilot-lessons-beijing.ts";
 import { SHANGHAI_LESSONS } from "./pilot-lessons-shanghai.ts";
 
-/** 北京版一年级试点 16 页 + 沪教版一至五年级 10 册（共 72 页） */
-export const PILOT_LESSONS: readonly PilotLesson[] = [...PILOT_LESSONS_BASE, ...SHANGHAI_LESSONS];
+/** 北京版 1–6 年级 12 册（110 页 = 一年级 16 + 二至六年级 94）+ 沪教版一至五年级 10 册（72 页） */
+export const PILOT_LESSONS: readonly PilotLesson[] = [...PILOT_LESSONS_BASE, ...BEIJING_LESSONS, ...SHANGHAI_LESSONS];
 
 const byKey = new Map(PILOT_LESSONS.map(lesson => [lesson.key, lesson]));
 

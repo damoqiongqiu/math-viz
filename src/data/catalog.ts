@@ -55,7 +55,7 @@ export const GRADE_THEMES: Record<Grade, GradeTheme> = {
 export const EDITIONS: readonly EditionMeta[] = [
   { id: "renjiao", label: "人教版", hash: "#/", featuredId: "frac-intro", stageLabel: "1–6 年级" },
   { id: "sujiao", label: "苏教版", hash: "#/sujiao", featuredId: "sj-frac-intro", stageLabel: "1–6 年级" },
-  { id: "beijing", label: "北京版", hash: "#/beijing", featuredId: "bj-prep-count", stageLabel: "一年级（试点）" },
+  { id: "beijing", label: "北京版", hash: "#/beijing", featuredId: "bj-prep-count", stageLabel: "1–6 年级" },
   { id: "shanghai", label: "沪教版", hash: "#/shanghai", featuredId: "sh-prep", stageLabel: "1–5 年级（五四制）" }
 ];
 
@@ -65,7 +65,7 @@ export const catalog = rawCatalog as CatalogItem[];
 /** 苏教版（2024 年审定，依据 2022 版课标修订）1–6 年级 12 册知识点。 */
 export const sujiaoCatalog = rawSujiaoCatalog as CatalogItem[];
 
-/** 北京版（2024 新教材）一年级上下册试点知识点。 */
+/** 北京版（2024 新教材）1–6 年级 12 册知识点。 */
 export const beijingCatalog = rawBeijingCatalog as CatalogItem[];
 
 /** 沪教版（五四制，2024 新教材）1–5 年级 10 册知识点（上海小学为 1–5 年级，不设六年级）。 */
