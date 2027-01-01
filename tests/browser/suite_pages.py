@@ -221,7 +221,7 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
                     uid,
                     f"三关题卡宽度应与实验台一致：card={info['quizCardW']} lab={info['quizLabW']}",
                 )
-                check(info["practiceScreens"] == 3, uid, f"综合练习应为 3 屏，实际 {info['practiceScreens']} 屏")
+                check(info["practiceScreens"] == 6, uid, f"综合练习应为 6 屏，实际 {info['practiceScreens']} 屏")
                 check(not info["practiceViolations"], uid, f"综合练习结构异常：{info['practiceViolations'][:4]}")
             elif kind == "boost":
                 stats["boost"] += 1
@@ -255,7 +255,7 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
                 check(info["pager"] == 1, uid, f"试点课程页底部导航数量应为 1，实际 {info['pager']}")
                 check(info["pilotLabs"] >= 1, uid, f"试点课程页互动实验数量 {info['pilotLabs']}")
                 check(info["pilotChallenges"] == 3, uid, f"三关挑战卡片应为 3，实际 {info['pilotChallenges']}")
-                check(info["practiceScreens"] == 3, uid, f"综合练习应为 3 屏，实际 {info['practiceScreens']} 屏")
+                check(info["practiceScreens"] == 6, uid, f"综合练习应为 6 屏，实际 {info['practiceScreens']} 屏")
                 check(not info["practiceViolations"], uid, f"综合练习结构异常：{info['practiceViolations'][:4]}")
             elif kind == "mindmap":
                 stats["mindmap"] += 1

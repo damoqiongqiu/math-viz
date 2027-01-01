@@ -32,7 +32,7 @@ function questionText(question) {
   ].join(" ");
 }
 
-test("891 个课程详情页全部有综合练习：3 屏 × 6 题、题干不重复、答案与解析齐全", () => {
+test("891 个课程详情页全部有综合练习：6 屏 × 6 题（基础 3 屏 / 变式 2 屏 / 综合 1 屏）、题干不重复、答案与解析齐全", () => {
   const keys = listPracticeKeys();
   assert.equal(expectedKeys.length, 891);
   assert.deepEqual([...keys].sort(), [...expectedKeys].sort(), "练习配方必须恰好覆盖人教 94 + 苏教 128 + 北京版 110 + 沪教版 72 + 北师大版 110 + 青岛版 111 + 青岛版五四制 94 + 西南大学版 90 + 冀教版 82 全部单元");
@@ -41,7 +41,8 @@ test("891 个课程详情页全部有综合练习：3 屏 × 6 题、题干不�
     assert.ok(PRACTICE_SPECS[key]?.length > 0, `${key} 缺少练习配方`);
     const practice = getUnitPractice(key);
     assert.ok(practice, `${key} 生成综合练习失败`);
-    assert.equal(practice.screens.length, 3, `${key} 应有 3 屏`);
+    assert.equal(practice.screens.length, 6, `${key} 应有 6 屏`);
+    assert.deepEqual(practice.screens.map(screen => screen.title.replace(/（[一二三四五六七八九十]+）$/, "")), ["综合练习 · 基础巩固", "综合练习 · 基础巩固", "综合练习 · 基础巩固", "综合练习 · 变式提升", "综合练习 · 变式提升", "综合练习 · 综合应用"], `${key} 屏次结构应为 基础×3 / 变式×2 / 综合×1`);
     const prompts = new Set();
     let count = 0;
     practice.screens.forEach((screen, index) => {
@@ -67,10 +68,10 @@ test("891 个课程详情页全部有综合练习：3 屏 × 6 题、题干不�
         prompts.add(promptKey);
       }
     });
-    assert.equal(count, 18, `${key} 应共 18 题`);
+    assert.equal(count, 36, `${key} 应共 36 题`);
     totalQuestions += count;
   }
-  assert.equal(totalQuestions, 891 * 18);
+  assert.equal(totalQuestions, 891 * 36);
 });
 
 test("综合练习答案判定：数值、分数、小数、负数与选择题", () => {

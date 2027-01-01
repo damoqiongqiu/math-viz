@@ -212,13 +212,16 @@ export const decimals: Gen = (rng, params, count, level) => {
       const aInt = rng.int(2, 9 * scale);
       const bInt = rng.int(1, aInt - 1);
       const plus = rng.chance(0.55);
+      // 题面固定显示到分位/十分位，避免 2.0 被格式化成 2 后看不出是小数计算
+      const leftText = (aInt / scale).toFixed(places);
+      const rightText = (bInt / scale).toFixed(places);
       if (!plus) {
         const res = (aInt - bInt) / scale;
-        return fill(`算一算：${fmtDecimal(aInt / scale, places)} － ${fmtDecimal(bInt / scale, places)} ＝（ ）`, fmtDecimal(res, places), `小数点对齐，相同数位相减，得 ${fmtDecimal(res, places)}。`, { inputMode: "decimal" });
+        return fill(`算一算：${leftText} － ${rightText} ＝（ ）`, fmtDecimal(res, places), `小数点对齐，相同数位相减，得 ${fmtDecimal(res, places)}。`, { inputMode: "decimal" });
       }
       const res = (aInt + bInt) / scale;
       if (res > 100) return null;
-      return fill(`算一算：${fmtDecimal(aInt / scale, places)} ＋ ${fmtDecimal(bInt / scale, places)} ＝（ ）`, fmtDecimal(res, places), `小数点对齐，相同数位相加，得 ${fmtDecimal(res, places)}。`, { inputMode: "decimal" });
+      return fill(`算一算：${leftText} ＋ ${rightText} ＝（ ）`, fmtDecimal(res, places), `小数点对齐，相同数位相加，得 ${fmtDecimal(res, places)}。`, { inputMode: "decimal" });
     }
     // muldiv
     const op = p.op ?? "both";

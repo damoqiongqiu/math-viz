@@ -213,8 +213,8 @@ def run(ctx: Any) -> None:
     reporter.check_equal(page.locator("h1").inner_text().strip(), "数一数 · 比多少", "北京版试点课标题")
     reporter.check_equal(page.locator(".pilot-lab").count(), 2, "试点课渲染 2 个互动实验")
     reporter.check_equal(page.locator(".challenge-card").count(), 3, "试点课渲染 3 张三关挑战卡")
-    reporter.check_equal(page.locator(".practice-section").count(), 3, "试点课尾部 3 屏综合练习")
-    reporter.check_equal(page.locator(".practice-section .practice-card").count(), 18, "综合练习每屏 6 题共 18 题")
+    reporter.check_equal(page.locator(".practice-section").count(), 6, "试点课尾部 6 屏综合练习")
+    reporter.check_equal(page.locator(".practice-section .practice-card").count(), 36, "综合练习每屏 6 题共 36 题")
     reporter.check_equal(page.locator(".practice-section .practice-card").first.get_attribute("data-state"), "idle", "综合练习初始未作答")
     reporter.check_equal(page.locator(".lesson-pager-link.next").get_attribute("href"), "bj-num-1to5.html", "试点课底部下一课指向 bj-num-1to5.html")
 

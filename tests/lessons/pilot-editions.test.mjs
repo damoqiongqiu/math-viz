@@ -133,7 +133,7 @@ test("669 个试点课程页（冀教版 82 + 西南大学版 90 + 青岛版 111
     }
     assert.ok(PRACTICE_SPECS[lesson.key]?.length > 0, `${lesson.key} 缺少综合练习配方`);
     const practice = getUnitPractice(lesson.key);
-    assert.ok(practice && practice.screens.length === 3, `${lesson.key} 综合练习生成失败`);
+    assert.ok(practice && practice.screens.length === 6, `${lesson.key} 综合练习生成失败`);
     for (const screen of practice.screens) assert.equal(screen.questions.length, 6, `${lesson.key} 每屏应为 6 题`);
   }
 });
