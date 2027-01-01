@@ -16,7 +16,7 @@ import { gradeExam } from "../../src/data/practice/exam-grade.ts";
 import { PRACTICE_SPECS } from "../../src/data/practice/specs.ts";
 
 const FULL_EDITIONS = ["renjiao", "sujiao"];
-const PILOT_EDITIONS = ["beijing", "shanghai", "beishida", "qingdao", "qingdao54"];
+const PILOT_EDITIONS = ["beijing", "shanghai", "beishida", "qingdao", "qingdao54", "xinan"];
 const EDITIONS = [...FULL_EDITIONS, ...PILOT_EDITIONS];
 const GRADES = ["一年级", "二年级", "三年级", "四年级", "五年级", "六年级"];
 const VOLUMES = ["上册", "下册"];
@@ -47,8 +47,8 @@ function correctAnswers(paper) {
   return answers;
 }
 
-test("80 册试卷范围覆盖七版教材（人教/苏教/北师大版/青岛版/北京版 1–6 年级 + 沪教版/青岛版五四制 1–5 年级）；北师大版/青岛版/北京版/沪教版/青岛五四制另按教材单元提供单元测试卷", () => {
-  assert.equal(EXAM_VOLUMES.length, 80);
+test("92 册试卷范围覆盖八版教材（人教/苏教/北师大版/青岛版/西南大学版/北京版 1–6 年级 + 沪教版/青岛版五四制 1–5 年级）；除人教/苏教外均按教材单元提供单元测试卷", () => {
+  assert.equal(EXAM_VOLUMES.length, 92);
   for (const edition of EDITIONS) {
     const volumes = listExamVolumes(edition);
     const expectedVolumes = FULL_EDITIONS.includes(edition) || !["shanghai", "qingdao54"].includes(edition)
@@ -90,7 +90,8 @@ test("80 册试卷范围覆盖七版教材（人教/苏教/北师大版/青岛�
       }
     }
   }
-  // 单元测试卷覆盖青岛版（108）+ 北师大版（107）+ 北京版（96）+ 沪教版（69）+ 青岛五四制（90）共 470 套；加期中/期末 160 套共 630 套
+  // 单元测试卷覆盖青岛版（108）+ 北师大版（107）+ 北京版（96）+ 沪教版（69）+ 青岛五四制（90）+ 西南大学版（88）共 558 套；加期中/期末 184 套共 742 套
+  assert.equal(countUnitExamPapers("xinan"), 88);
   assert.equal(countUnitExamPapers("qingdao54"), 90);
   assert.equal(countUnitExamPapers("qingdao"), 108);
   assert.equal(countUnitExamPapers("beishida"), 107);
@@ -99,11 +100,11 @@ test("80 册试卷范围覆盖七版教材（人教/苏教/北师大版/青岛�
   assert.equal(countUnitExamPapers("renjiao"), 0);
   assert.equal(countUnitExamPapers("sujiao"), 0);
   const ids = listExamIds();
-  assert.equal(ids.length, 630);
-  assert.equal(new Set(ids).size, 630, "630 套试卷 id 必须唯一");
+  assert.equal(ids.length, 742);
+  assert.equal(new Set(ids).size, 742, "742 套试卷 id 必须唯一");
 });
 
-test("630 套试卷结构统一：期中/期末六大题 32 小题、单元测试卷四大题 20 小题，均为 100 分、题号连续、题干唯一、答案与解析齐全", () => {
+test("742 套试卷结构统一：期中/期末六大题 32 小题、单元测试卷四大题 20 小题，均为 100 分、题号连续、题干唯一、答案与解析齐全", () => {
   let totalQuestions = 0;
   let midFinalPapers = 0;
   let unitPapers = 0;
@@ -193,9 +194,9 @@ test("630 套试卷结构统一：期中/期末六大题 32 小题、单元测�
     assert.equal(expectedNumber - 1, isUnit ? 20 : 32, `${id} 题目总数异常`);
     assert.equal(points, 100, `${id} 各题分值之和应为 100`);
   }
-  assert.equal(midFinalPapers, 160);
-  assert.equal(unitPapers, 470);
-  assert.equal(totalQuestions, 160 * 32 + 470 * 20);
+  assert.equal(midFinalPapers, 184);
+  assert.equal(unitPapers, 558);
+  assert.equal(totalQuestions, 184 * 32 + 558 * 20);
 });
 
 test("getExamPaper 按册次与期中/期末取卷一致、单元测试卷按册与单元取卷一致，重复生成结果确定", () => {

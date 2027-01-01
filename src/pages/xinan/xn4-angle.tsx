@@ -1,0 +1,8 @@
+/**
+ * 西南大学版 · 繁忙的工地 · 线与角
+ * 学习内容：角的度量（四年级上册）——线段有两个端点，射线有一个端点，直线没有端点；过一点可以画无数条直线。量角器的中心与角的顶点重合、0 刻度线与一条边重合，就能量出角的度数；按度数角分为锐角、直角、钝角、平角和周角。
+ * 组件职责：由 createPilotLessonPage 生成互动课程页外壳，渲染互动实验、三关挑战与单元综合练习。
+ */
+import { createPilotLessonPage } from "../../components/lesson/PilotLessonPage";
+
+export default createPilotLessonPage("xinan/xn4-angle");

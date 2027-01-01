@@ -751,7 +751,7 @@ const cache = new Map<string, ExamPaper | null>();
 
 export function getExamPaperById(id: string): ExamPaper | null {
   if (cache.has(id)) return cache.get(id) ?? null;
-  const parts = id.match(/^(renjiao|sujiao|beijing|shanghai|beishida|qingdao|qingdao54)-g([1-6])-(shang|xia)-(mid|final|u([1-9]\d*))$/);
+  const parts = id.match(/^(renjiao|sujiao|beijing|shanghai|beishida|qingdao|qingdao54|xinan)-g([1-6])-(shang|xia)-(mid|final|u([1-9]\d*))$/);
   if (!parts) return null;
   const edition = parts[1] as ExamEdition;
   const gradeNum = Number(parts[2]);
