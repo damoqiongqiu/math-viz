@@ -21,7 +21,8 @@ const CATALOG_FILES = {
   beijing: "catalog-beijing.json",
   shanghai: "catalog-shanghai.json",
   beishida: "catalog-beishida.json",
-  qingdao: "catalog-qingdao.json"
+  qingdao: "catalog-qingdao.json",
+  qingdao54: "catalog-qingdao54.json"
 };
 const EXPECTED = {
   renjiao: { books: 12, leaves: 94, grades: 6 },
@@ -29,7 +30,8 @@ const EXPECTED = {
   beijing: { books: 12, leaves: 110, grades: 6 },
   shanghai: { books: 10, leaves: 72, grades: 5 },
   beishida: { books: 12, leaves: 110, grades: 6 },
-  qingdao: { books: 12, leaves: 111, grades: 6 }
+  qingdao: { books: 12, leaves: 111, grades: 6 },
+  qingdao54: { books: 10, leaves: 94, grades: 5 }
 };
 
 function loadCatalogs() {
@@ -40,7 +42,7 @@ function loadCatalogs() {
   return out;
 }
 
-test("知识点思维导图：6 个版本 70 册全部由课程目录生成，覆盖 625 个知识点且顺序、单元、链接完整", () => {
+test("知识点思维导图：7 个版本 80 册全部由课程目录生成，覆盖 719 个知识点且顺序、单元、链接完整", () => {
   const catalogs = loadCatalogs();
   const pagesByPath = new Map(manifest.pages.map(page => [page.outputPath, page]));
   let totalBooks = 0;
@@ -85,8 +87,8 @@ test("知识点思维导图：6 个版本 70 册全部由课程目录生成，�
       });
     }
   }
-  assert.equal(totalBooks, 70);
-  assert.equal(totalLeaves, 625);
+  assert.equal(totalBooks, 80);
+  assert.equal(totalLeaves, 719);
   assert.equal(parseMindMapBookKey("g9-xia"), null);
   assert.equal(parseMindMapBookKey(""), null);
   assert.equal(parseMindMapBookKey(null), null);
@@ -161,7 +163,7 @@ test("思维导图布局：左右分支不重叠、节点在画布内、折叠�
   }
 });
 
-test("思维导图标题换行：优先在词义边界分行，行数不超过两行，且 6 个版本页面已登记", () => {
+test("思维导图标题换行：优先在词义边界分行，行数不超过两行，且 7 个版本页面已登记", () => {
   assert.deepEqual(wrapMindMapText("认识钟表", 14), ["认识钟表"]);
   const lines = wrapMindMapText("乘法的初步认识与 2~5 的乘法口诀", 14);
   assert.equal(lines.length, 2);
@@ -172,7 +174,7 @@ test("思维导图标题换行：优先在词义边界分行，行数不超过�
   assert.ok(long.every(line => visualTextLength(line) <= 15.5), `长标题行宽异常：${long.join(" / ")}`);
 
   const mindmapPages = manifest.pages.filter(page => page.kind === "mindmap");
-  assert.equal(mindmapPages.length, 6);
+  assert.equal(mindmapPages.length, 7);
   for (const edition of MINDMAP_EDITIONS) {
     const page = mindmapPages.find(item => item.id === `mindmap/${edition.id}`);
     assert.ok(page, `缺少 mindmap/${edition.id} 页面清单`);
