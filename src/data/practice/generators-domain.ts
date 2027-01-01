@@ -527,7 +527,7 @@ export const shapes: Gen = (rng, params, count, level) => {
       ["把一张正方形纸对折一次，可能得到两个（ ）。", "三角形", undefined, ["三角形", "圆", "五边形"]],
       ["平行四边形有（ ）组对边分别平行。", "2", undefined, ["1", "2", "3"]],
       ["用两个完全一样的正方形可以拼成一个（ ）。", "长方形", undefined, ["三角形", "长方形", "圆"]],
-      ["圆有（ ）条对称轴。", "无数", undefined, ["1", "2", "无数"]],
+      ["下面图形中，对称轴最多的是（ ）。", "圆", undefined, ["长方形", "正方形", "圆"]],
       ["正方形有（ ）个直角。", "4", undefined, ["2", "4", "0"]],
       ["三角形按角分，可以分为锐角三角形、直角三角形和（ ）三角形。", "钝角", undefined, ["钝角", "等腰", "等边"]],
       ["用 3 根同样长的小棒可以围成一个（ ）。", "等边三角形", undefined, ["直角三角形", "等边三角形", "正方形"]],
@@ -568,7 +568,28 @@ export const shapes: Gen = (rng, params, count, level) => {
     ]
   };
   const pool = pools[mode] ?? pools["2d"];
+  // 图形认识类题目：在静态概念题之外，随机从生活实物中辨认图形，补足多屏练习所需的题量并增强迁移。
+  const objects3d: [string, string][] = [
+    ["魔方", "正方体"], ["骰子", "正方体"], ["方糖", "正方体"],
+    ["牙膏盒", "长方体"], ["药盒", "长方体"], ["文具盒", "长方体"], ["冰箱", "长方体"], ["字典", "长方体"],
+    ["易拉罐", "圆柱"], ["茶叶罐", "圆柱"], ["圆柱形水杯", "圆柱"], ["笔筒", "圆柱"],
+    ["足球", "球"], ["篮球", "球"], ["乒乓球", "球"], ["玻璃弹珠", "球"],
+    ["圆锥形帐篷", "圆锥"], ["冰淇淋蛋筒", "圆锥"], ["漏斗", "圆锥"]
+  ];
+  const objects2d: [string, string][] = [
+    ["国旗的面", "长方形"], ["数学书的封面", "长方形"], ["黑板的面", "长方形"], ["门的面", "长方形"], ["信封", "长方形"],
+    ["地砖的面", "正方形"], ["方桌的桌面", "正方形"], ["手帕", "正方形"], ["魔方的一个面", "正方形"],
+    ["红领巾", "三角形"], ["三角尺", "三角形"], ["衣架", "三角形"], ["三角形交通标志牌的面", "三角形"],
+    ["一元硬币的正面", "圆"], ["钟面", "圆"], ["井盖", "圆"], ["车轮", "圆"], ["光盘", "圆"],
+    ["伸缩衣帽架的侧面", "平行四边形"], ["水渠的横截面", "梯形"]
+  ];
+  const objectPool = mode === "3d" ? objects3d : mode === "2d" ? objects2d : [];
+  const objectOptions = mode === "3d" ? ["长方体", "正方体", "圆柱", "球", "圆锥"] : ["长方形", "正方形", "三角形", "圆", "平行四边形", "梯形"];
   return uniqueQuestions(rng, count, () => {
+    if (objectPool.length > 0 && rng.chance(0.55)) {
+      const [object, shape] = rng.pick(objectPool);
+      return choice(rng, `${object}的形状是（ ）。`, objectOptions, shape, `${object}的形状是${shape}。`);
+    }
     const item = rng.pick(pool);
     if (item[3]) {
       return choice(rng, item[0], item[3], item[1], item[2] ?? `正确答案是 ${item[1]}。`);
@@ -780,30 +801,42 @@ export const positionMath: Gen = (rng, params, count, level) => {
       return choice(rng, `${a}、${b}、${c}排成一队，${b}在${a}前面，${c}在${b}前面，排在最前面的是（ ）。`, [a, b, c], c, `由“${b}在${a}前面，${c}在${b}前面”可知顺序是 ${c}、${b}、${a}，最前面的是${c}。`);
     }
     if (mode === "relative") {
-      const pairs = [
-        ["前", "后", "小明站在小红的前面，那么小红在小明的（ ）面。", "后面", ["前面", "后面", "左面"]],
-        ["上", "下", "书本放在桌子的上面，那么桌子在书本的（ ）面。", "下面", ["上面", "下面", "右面"]],
-        ["左", "右", "小红坐在小刚的左边，那么小刚坐在小红的（ ）边。", "右边", ["左边", "右边", "前面"]],
-        ["东", "西", "小明面向东，他的后面是（ ）面。", "西面", ["东面", "西面", "南面"]],
-        ["南", "北", "小明面向南，他的后面是（ ）面。", "北面", ["南面", "北面", "东面"]]
-      ];
-      const kind = rng.int(0, 2);
+      const names = ["小明", "小红", "小华", "小刚", "小丽", "小军"];
+      const [a, b, c] = rng.shuffle(names);
+      const kind = rng.int(0, 4);
       if (kind === 0) {
-        const item = rng.pick(pairs);
-        return choice(rng, item[2], item[3] as string[], item[1], `前后、上下、左右、东西南北都是相对的：${item[0]}的相对方向是${item[1]}。`);
+        const sides = [
+          ["左", "右", "左边", "右边"], ["右", "左", "右边", "左边"],
+          ["前", "后", "前面", "后面"], ["后", "前", "后面", "前面"],
+          ["上", "下", "上面", "下面"], ["下", "上", "下面", "上面"]
+        ];
+        const side = rng.pick(sides);
+        return choice(rng, `${a}在${b}的${side[0]}边，那么${b}在${a}的（ ）边。`, ["左边", "右边", "前面", "后面", "上面", "下面"], side[2], `位置关系是相对的：${a}在${b}的${side[0]}边，反过来${b}就在${a}的${side[1]}边。`);
       }
       if (kind === 1) {
-        const turns = [
-          { q: "小红坐在小明的左边，小明坐在小红的哪边？请填“左”或“右”。", a: "右", e: "左右相对：小红在小明左边，反过来小明就在小红右边。" },
-          { q: "小华站在小丽的前面，小丽站在小华的哪面？请填“前”或“后”。", a: "后", e: "前后相对：小华在小丽前面，反过来小丽就在小华后面。" },
-          { q: "书本放在桌子的上面，桌子在书本的哪面？请填“上”或“下”。", a: "下", e: "上下相对：书本在桌子上面，桌子就在书本下面。" }
-        ];
-        const item = rng.pick(turns);
-        return fill(item.q, item.a, item.e, { inputMode: "text" });
+        const dirs = ["东", "南", "西", "北"];
+        const d = rng.pick(dirs);
+        const behind = dirs[(dirs.indexOf(d) + 2) % 4];
+        return choice(rng, `${a}面向${d}，他的后面是（ ）面。`, dirs.map(x => `${x}面`), `${behind}面`, `面向${d}时，后面与${d}相对，是${behind}面。`);
       }
-      const dirs = ["东", "南", "西", "北"];
-      const d = rng.pick(dirs);
-      return choice(rng, `小明面向${d}，向右转后面向（ ）。`, ["东", "南", "西", "北"], dirs[(dirs.indexOf(d) + 1) % 4], `面向${d}时，右面是${dirs[(dirs.indexOf(d) + 1) % 4]}，向右转后面向那边。`);
+      if (kind === 2) {
+        const dirs = ["东", "南", "西", "北"];
+        const d = rng.pick(dirs);
+        if (rng.chance(0.5)) {
+          const opposite = dirs[(dirs.indexOf(d) + 2) % 4];
+          return fill(`${a}在${b}的${d}面，那么${b}在${a}的（ ）面。请填“东、南、西、北”中的一个字。`, opposite, `${d}与${opposite}相对：${a}在${b}的${d}面，${b}就在${a}的${opposite}面。`, { inputMode: "text" });
+        }
+        const right = dirs[(dirs.indexOf(d) + 1) % 4];
+        return choice(rng, `${a}面向${d}，向右转后面向（ ）面。`, dirs.map(x => `${x}面`), `${right}面`, `面向${d}时，右面是${right}面，向右转后就面向${right}面。`);
+      }
+      if (kind === 3) {
+        const [s1, s2] = rng.pick([["左", "右"], ["前", "后"]]);
+        return choice(rng, `${a}坐在${b}的${s1}边，${c}坐在${a}的${s1}边，从${s2}边数起，排在最${s1}边的是（ ）。`, [a, b, c], c, `从${s2}边数到${s1}边依次是 ${b}、${a}、${c}，排在最${s1}边的是${c}。`);
+      }
+      const n = rng.int(2, 6);
+      return rng.chance(0.5)
+        ? fill(`排队时，从前往后数，${a}排第 ${n}，${a}的前面有（ ）人。`, String(n - 1), `从前往后数第 ${n} 个，前面正好有 ${n}－1＝${n - 1} 人。`)
+        : fill(`排队时，从后往前数，${a}排第 ${n}，${a}的后面有（ ）人。`, String(n - 1), `从后往前数第 ${n} 个，后面正好有 ${n}－1＝${n - 1} 人。`);
     }
     if (mode === "coords") {
       const col = rng.int(1, 8);
@@ -820,24 +853,32 @@ export const positionMath: Gen = (rng, params, count, level) => {
     }
     if (mode === "direction") {
       const dirs = ["东", "南", "西", "北"];
-      const kind = rng.int(0, 3);
+      const names = ["小明", "小红", "小华", "小刚", "小丽", "小军"];
+      const [a, b] = rng.shuffle(names);
+      const kind = rng.int(0, 4);
       if (kind === 0) {
         const d = rng.pick(dirs);
         const turn = rng.pick(["左", "右"]);
         const idx = dirs.indexOf(d);
         const next = turn === "右" ? dirs[(idx + 1) % 4] : dirs[(idx + 3) % 4];
-        return choice(rng, `小明面向${d}，向${turn}转后面向（ ）。`, dirs.map(x => `${x}方`), `${next}方`, `面向${d}${turn}转，面向${next}方。`);
+        return choice(rng, `${a}面向${d}，向${turn}转后面向（ ）。`, dirs.map(x => `${x}方`), `${next}方`, `面向${d}${turn}转，面向${next}方。`);
       }
       if (kind === 1) {
         const d = rng.pick([["东", "西"], ["南", "北"]]);
-        return fill(`小明在小红的${d[0]}面，那么小红在小明的（ ）面。请填“东、南、西、北”中的一个字。`, d[1], `东西相对、南北相对：${d[0]}的反方向是${d[1]}。`, { inputMode: "text" });
+        return fill(`${a}在${b}的${d[0]}面，那么${b}在${a}的（ ）面。请填“东、南、西、北”中的一个字。`, d[1], `东西相对、南北相对：${d[0]}的反方向是${d[1]}。`, { inputMode: "text" });
       }
       if (kind === 2) {
         return choice(rng, "在地图上，通常的方向是（ ）。", ["上北下南，左西右东", "上南下北，左东右西", "上东下西，左南右北"], "上北下南，左西右东", "地图通常按“上北下南，左西右东”绘制。");
       }
-      const a = rng.int(1, 4);
-      const b = rng.int(1, 4);
-      return fill(`小明从家出发，先向东走 ${a} 米，再向北走 ${b} 米，这时他在家的（ ）方向。请填“东北、东南、西北、西南”中的一个。`, "东北", `向东和向北同时发生，目的地在起点的东北方向。`, { inputMode: "text" });
+      if (kind === 3) {
+        const [d1, d2, answer] = rng.pick([["东", "北", "东北"], ["东", "南", "东南"], ["西", "北", "西北"], ["西", "南", "西南"]]);
+        const x = rng.int(1, 4);
+        const y = rng.int(1, 4);
+        return choice(rng, `${a}从家出发，先向${d1}走 ${x} 米，再向${d2}走 ${y} 米，这时他在家的（ ）方向。`, ["东北", "东南", "西北", "西南"], answer, `先向${d1}走，再向${d2}走，目的地在起点的${answer}方向。`);
+      }
+      const d = rng.pick(dirs);
+      const behind = dirs[(dirs.indexOf(d) + 2) % 4];
+      return choice(rng, `${a}面向${d}，他的后面是（ ）面。`, dirs.map(x => `${x}面`), `${behind}面`, `面向${d}时，后面与${d}相对，是${behind}面。`);
     }
     // angle / orientation
     const kind = rng.int(0, 4);
@@ -897,7 +938,10 @@ export const motionMath: Gen = (rng, params, count, level) => {
       if (kind === 3) {
         return choice(rng, "把一张长方形纸对折后剪出一个小洞，展开后得到的图案是（ ）。", ["轴对称图形", "不是轴对称图形", "圆"], "轴对称图形", "对折剪出的图案沿折痕左右对称，是轴对称图形。");
       }
-      const n = rng.pick([3, 4, 5, 6]);
+      const n = rng.int(3, 12);
+      if (rng.chance(0.3)) {
+        return choice(rng, "一个正六边形有（ ）条对称轴。", ["3", "6", "12"], "6", "正 n 边形有 n 条对称轴，正六边形有 6 条对称轴。");
+      }
       return fill(`一个正 ${n} 边形有（ ）条对称轴。`, String(n), `正 n 边形有 n 条对称轴，正 ${n} 边形有 ${n} 条。`);
     }
     if (sub === "translate") {
@@ -923,11 +967,11 @@ export const motionMath: Gen = (rng, params, count, level) => {
     // rotate
     const kind = rng.int(0, 4);
     if (kind === 0) {
-      const h1 = rng.int(1, 5);
-      const h2 = h1 + rng.int(1, 3);
-      const deg = Math.min(12, h2) * 30 - h1 * 30;
-      if (deg <= 0) return null;
-      return fill(`钟面上时针从 ${h1} 时走到 ${h2} 时，时针绕中心顺时针旋转了多少度？`, String(deg), `钟面 12 个大格，每格 30°，走了 ${deg / 30} 大格，旋转 ${deg}°。`);
+      const h1 = rng.int(1, 11);
+      const delta = rng.int(1, 12 - h1);
+      const h2 = h1 + delta;
+      const deg = delta * 30;
+      return fill(`钟面上时针从 ${h1} 时走到 ${h2} 时，时针绕中心顺时针旋转了多少度？`, String(deg), `钟面 12 个大格，每格 30°，走了 ${delta} 大格，旋转 ${deg}°。`);
     }
     if (kind === 1) {
       return choice(rng, "拉开抽屉属于（ ）现象。", ["平移", "旋转", "轴对称"], "平移", "抽屉沿直线移动，属于平移现象。");
@@ -1153,8 +1197,8 @@ export const combinations: Gen = (rng, params, count, level) => {
   const mode = p.mode ?? "pairs";
   return uniqueQuestions(rng, count, () => {
     if (mode === "pairs") {
-      const a = rng.int(2, 5);
-      const b = rng.int(2, 5);
+      const a = rng.int(2, 9);
+      const b = rng.int(2, 9);
       return fill(`有 ${a} 件上衣和 ${b} 条裤子，一件上衣搭配一条裤子，一共有多少种不同的搭配？`, String(a * b), `每件上衣都能配 ${b} 条裤子，共 ${a}×${b}＝${a * b} 种。`);
     }
     if (mode === "arrange") {
@@ -1172,7 +1216,7 @@ export const combinations: Gen = (rng, params, count, level) => {
       const d3 = digits.slice(0, 3);
       return fill(`用数字 ${d3.join("、")} 组成没有重复数字的三位数，一共能组成多少个？`, "6", `百位有 3 种选法，十位有 2 种，个位有 1 种，共 3×2×1＝6 个。`);
     }
-    const n = rng.int(3, 6);
+    const n = rng.int(3, 10);
     const kind = rng.int(0, 2);
     if (kind === 0) return fill(`${n} 个人每两人握一次手，一共要握多少次手？`, String((n * (n - 1)) / 2), `第一个人要和其他 ${n - 1} 人握手，但每次握手算了两次：${n}×${n - 1}÷2＝${(n * (n - 1)) / 2} 次。`);
     if (kind === 1) return fill(`从 ${n} 名同学中选出 2 名参加比赛，一共有多少种选法？`, String((n * (n - 1)) / 2), `组合数：${n}×${n - 1}÷2＝${(n * (n - 1)) / 2} 种。`);

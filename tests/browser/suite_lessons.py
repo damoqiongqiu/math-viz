@@ -1430,8 +1430,8 @@ def run(ctx: Any) -> None:
     reporter.check(not H.errors_of(errs_svg), "图形标签可读性检查过程无控制台错误", H.errors_of(errs_svg))
     ctx_svg.close()
 
-    # ---------------- 单元综合练习（每页 3 屏 × 6 题，位于数学小史之后） ----------------
-    reporter.section("单元综合练习：222 页每页 3 屏 × 6 题、排在数学小史之后、作答判定/计分/重做与手机端无横向溢出")
+    # ---------------- 单元综合练习（每页 6 屏 × 6 题，位于数学小史之后） ----------------
+    reporter.section("单元综合练习：222 页每页 6 屏 × 6 题（基础 3 / 变式 2 / 综合 1）、排在数学小史之后、作答判定/计分/重做与手机端无横向溢出")
     ctx_practice = H.new_context(browser, 1440, 900)
     page_p = ctx_practice.new_page()
     errs_p = H.attach_error_collectors(page_p)
@@ -1456,10 +1456,10 @@ def run(ctx: Any) -> None:
       };
     }""")
     reporter.check(
-        p_info["screens"] == 3 and p_info["cards"] == [6, 6, 6] and p_info["practiceAfterHistory"]
-        and "综合练习" in p_info["kicker"] and "第 1 / 3 屏" in p_info["part"]
+        p_info["screens"] == 6 and p_info["cards"] == [6, 6, 6, 6, 6, 6] and p_info["practiceAfterHistory"]
+        and "综合练习" in p_info["kicker"] and "第 1 / 6 屏" in p_info["part"]
         and any(k == "fill" for k in p_info["allKinds"]) and any(k == "choice" for k in p_info["allKinds"]),
-        "综合练习位于数学小史之后：3 屏、每屏 6 题、第 1/3 屏标签与标题齐全，含填空与选择两种题型",
+        "综合练习位于数学小史之后：6 屏、每屏 6 题、第 1/6 屏标签与标题齐全，含填空与选择两种题型",
         str(p_info),
     )
     # 填空：先答错 → 再想想；再答对 → 答对并计分
@@ -1533,8 +1533,8 @@ def run(ctx: Any) -> None:
       };
     }""")
     reporter.check(
-        tail_info["screens"] == 3 and tail_info["cards"] == [6, 6, 6] and tail_info["lastPractice"],
-        "手写页（人教版 100 以内加减法一）同样在页尾追加 3 屏 × 6 题综合练习",
+        tail_info["screens"] == 6 and tail_info["cards"] == [6, 6, 6, 6, 6, 6] and tail_info["lastPractice"],
+        "手写页（人教版 100 以内加减法一）同样在页尾追加 6 屏 × 6 题综合练习",
         str(tail_info),
     )
     ctx_practice.close()
@@ -1557,9 +1557,9 @@ def run(ctx: Any) -> None:
       };
     }""")
     reporter.check(
-        pm_info["screens"] == 3 and pm_info["cards"] == [6, 6, 6] and pm_info["ox"] <= 0
+        pm_info["screens"] == 6 and pm_info["cards"] == [6, 6, 6, 6, 6, 6] and pm_info["ox"] <= 0
         and pm_info["promptFs"] >= 14 and pm_info["inputFs"] >= 15 and pm_info["gridCols"] == 1 and not H.errors_of(errs_pm),
-        "手机 390：综合练习 3 屏结构完整、单列排布、题干与输入框字号清晰、无横向溢出",
+        "手机 390：综合练习 6 屏结构完整、单列排布、题干与输入框字号清晰、无横向溢出",
         str(pm_info),
     )
     ctx_practice_m.close()
