@@ -93,7 +93,7 @@ export const qingdao54Catalog = rawQingdao54Catalog as CatalogItem[];
 /** 西南大学版（2024 新教材）1–6 年级 12 册 90 个知识点。 */
 export const xinanCatalog = rawXinanCatalog as CatalogItem[];
 
-/** 冀教版（2024 新教材）1–6 年级 12 册 81 个知识点。 */
+/** 冀教版（2024 新教材）1–6 年级 12 册 82 个知识点。 */
 export const jijiaoCatalog = rawJijiaoCatalog as CatalogItem[];
 
 export function editionFromRoute(route: string): Edition {
