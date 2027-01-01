@@ -9,6 +9,7 @@
   --cd-line: #ddd8cb;
   --cd-line-strong: #b3c1c5;
   --cd-blue: #2e63c4;
+  --cd-blue-soft: #e6ecff;
   --cd-accent: #b34823;
   --cd-accent-soft: #fbe4da;
   --cd-accent-ink: #a33d20;
@@ -26,6 +27,7 @@ html[data-theme="dark"] {
   --cd-line: #2b3545;
   --cd-line-strong: #3f4d62;
   --cd-blue: #8aabf5;
+  --cd-blue-soft: #16223d;
   --cd-accent: #f69176;
   --cd-accent-soft: #31201b;
   --cd-accent-ink: #ffb29b;
@@ -242,14 +244,40 @@ body {
 
 .cd-other {
   justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 7px 14px;
+  border: 1.5px solid var(--cd-line-strong);
+  border-radius: 999px;
+  background: var(--cd-surface);
   color: var(--cd-blue);
-  font-size: 0.875rem;
+  font-size: 0.84rem;
   font-weight: 800;
   text-decoration: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.16s ease;
 }
 
 .cd-other:hover {
-  text-decoration: underline;
+  border-color: var(--cd-blue);
+  background: var(--cd-blue-soft);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.cd-other:active {
+  transform: translateY(0);
+}
+
+.cd-other:focus-visible {
+  outline: 3px solid var(--cd-blue);
+  outline-offset: 2px;
+}
+
+.cd-map-shortcut {
+  border-color: var(--cd-blue);
+  background: var(--cd-blue-soft);
 }
 
 .cd-toolbar {
@@ -390,7 +418,8 @@ html[data-theme="dark"] .cd-grade-chips button.active {
 .cd-volume h3 {
   display: flex;
   align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
   margin: 0 0 10px;
   color: var(--cd-ink);
   font-size: 0.9375rem;
@@ -430,9 +459,17 @@ html[data-theme="dark"] .cd-grade-chips button.active {
   box-shadow: var(--cd-shadow);
 }
 
+.cd-card:active {
+  transform: translateY(-1px);
+}
+
 .cd-card:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--cd-blue) 35%, transparent);
+  outline: 3px solid var(--cd-blue);
   outline-offset: 2px;
+}
+
+.cd-card:hover strong {
+  color: var(--cd-blue);
 }
 
 .cd-card.is-resume {
@@ -442,10 +479,10 @@ html[data-theme="dark"] .cd-grade-chips button.active {
 .cd-card-unit {
   align-self: flex-start;
   max-width: 100%;
-  padding: 2px 8px;
+  padding: 2px 9px;
   border-radius: 999px;
-  background: var(--cd-surface-2);
-  color: var(--cd-soft);
+  background: var(--cd-blue-soft);
+  color: var(--cd-blue);
   font-size: 0.875rem;
   font-weight: 800;
   overflow: hidden;
@@ -457,6 +494,7 @@ html[data-theme="dark"] .cd-grade-chips button.active {
   font-size: 1rem;
   font-weight: 800;
   line-height: 1.35;
+  transition: color 0.18s ease;
 }
 
 .cd-card p {
@@ -764,4 +802,35 @@ html[data-theme="dark"] .cd-exams-more {
 .cd-unit-link:focus-visible {
   border-color: var(--cd-blue);
   transform: translateY(-1px);
+}
+
+/* 本册思维导图入口（目录页每册标题右侧） */
+.cd-volume-map {
+  margin-left: auto;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1.5px solid var(--cd-line-strong);
+  border-radius: 999px;
+  background: var(--cd-surface);
+  color: var(--cd-blue);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.cd-volume-map:hover {
+  border-color: var(--cd-blue);
+  background: var(--cd-blue-soft);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 760px) {
+  .cd-volume-map {
+    min-height: 44px;
+    padding: 6px 12px;
+  }
 }

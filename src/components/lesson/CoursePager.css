@@ -45,6 +45,8 @@
 }
 
 .lesson-pager-link strong {
+  max-width: 100%;
+  min-width: 0;
   font-size: 0.9375rem;
   font-weight: 800;
   line-height: 1.3;

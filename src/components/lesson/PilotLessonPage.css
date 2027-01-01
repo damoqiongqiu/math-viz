@@ -293,8 +293,14 @@ html[data-theme="dark"] .pilot-lab {
 .pilot-bin:focus-visible,
 .pilot-item-chip:focus-visible,
 .pilot-back:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--pl-blue) 55%, transparent);
+  outline: 3px solid var(--pl-blue);
   outline-offset: 2px;
+}
+
+.pilot-btn:active:not(:disabled),
+.pilot-btn-option:active:not(:disabled),
+.pilot-back:active {
+  transform: translateY(1px);
 }
 
 .pilot-btn:disabled {

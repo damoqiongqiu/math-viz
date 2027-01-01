@@ -13,10 +13,10 @@ const failures = [];
 const requiredFiles = ["index.html", "catalog.html", ".nojekyll", "favicon.svg"];
 const requiredDirectories = ["assets", "renjiao", "sujiao", "beijing", "shanghai", "boost", "games"];
 const expectedHtmlCounts = new Map([
-  ["renjiao", 96],
-  ["sujiao", 130],
-  ["beijing", 112],
-  ["shanghai", 74],
+  ["renjiao", 97],
+  ["sujiao", 131],
+  ["beijing", 113],
+  ["shanghai", 75],
   ["boost", 77],
   ["games", 11]
 ]);
@@ -204,6 +204,6 @@ if (failures.length) {
 
 console.log(
   `GitHub Pages artifact verified: ${requiredDirectories.length} directories, ` +
-    `96 Renjiao + 130 Sujiao + 112 Beijing + 74 Shanghai + 77 boost + 11 games source-built React pages, ${rootReferenceCount} relative root assets, ` +
+    `97 Renjiao + 131 Sujiao + 113 Beijing + 75 Shanghai + 77 boost + 11 games source-built React pages, ${rootReferenceCount} relative root assets, ` +
     `${manifest.pages.length} page chunks, .nojekyll present`
 );

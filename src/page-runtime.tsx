@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { usePageSnap } from "./components/content/page-snap";
 import { initThemeSync } from "./theme";
 import { initTvRemote } from "./tv-remote";
+import "./styles/design-base.css";
 import "./styles/course-dark.generated.css";
 import "./styles/course-dark.css";
 
