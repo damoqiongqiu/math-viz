@@ -11,7 +11,7 @@ import { createRng, fmtDecimal } from "./rng.ts";
 import { GENERATORS } from "./generators.ts";
 import { PRACTICE_SPECS } from "./specs.ts";
 import { EXAM_VOLUMES } from "./exam-scopes.ts";
-import type { ExamVolume } from "./exam-scopes.ts";
+import type { ExamEdition, ExamVolume } from "./exam-scopes.ts";
 
 export type ExamTerm = "mid" | "final";
 
@@ -31,7 +31,7 @@ export interface ExamSection {
 
 export interface ExamPaper {
   readonly id: string;
-  readonly edition: "renjiao" | "sujiao";
+  readonly edition: ExamEdition;
   readonly editionLabel: string;
   readonly grade: string;
   readonly volume: string;
@@ -56,7 +56,7 @@ interface Candidate {
 }
 
 interface ExamSpec {
-  readonly edition: "renjiao" | "sujiao";
+  readonly edition: ExamEdition;
   readonly term: ExamTerm;
   readonly v: ExamVolume;
 }
@@ -576,9 +576,9 @@ const cache = new Map<string, ExamPaper | null>();
 
 export function getExamPaperById(id: string): ExamPaper | null {
   if (cache.has(id)) return cache.get(id) ?? null;
-  const parts = id.match(/^(renjiao|sujiao)-g([1-6])-(shang|xia)-(mid|final)$/);
+  const parts = id.match(/^(renjiao|sujiao|beijing|shanghai)-g([1-6])-(shang|xia)-(mid|final)$/);
   if (!parts) return null;
-  const edition = parts[1] as "renjiao" | "sujiao";
+  const edition = parts[1] as ExamEdition;
   const gradeNum = Number(parts[2]);
   const volume = parts[3] === "shang" ? "上册" : "下册";
   const term = parts[4] as ExamTerm;
@@ -595,22 +595,22 @@ export function getExamPaperById(id: string): ExamPaper | null {
   return paper;
 }
 
-export function getExamPaperId(edition: "renjiao" | "sujiao", book: string, term: ExamTerm): string | null {
+export function getExamPaperId(edition: ExamEdition, book: string, term: ExamTerm): string | null {
   const v = EXAM_VOLUMES.find(item => item.edition === edition && item.book === book);
   if (!v) return null;
   return `${edition}-g${GRADE_NUMBER[v.grade] ?? 3}-${VOLUME_KEY[v.volume] ?? "shang"}-${term}`;
 }
 
-export function getExamPaper(edition: "renjiao" | "sujiao", book: string, term: ExamTerm): ExamPaper | null {
+export function getExamPaper(edition: ExamEdition, book: string, term: ExamTerm): ExamPaper | null {
   const id = getExamPaperId(edition, book, term);
   return id ? getExamPaperById(id) : null;
 }
 
-export function listExamVolumes(edition: "renjiao" | "sujiao"): readonly ExamVolume[] {
+export function listExamVolumes(edition: ExamEdition): readonly ExamVolume[] {
   return EXAM_VOLUMES.filter(v => v.edition === edition);
 }
 
-export function listExamPapers(edition: "renjiao" | "sujiao"): ExamPaper[] {
+export function listExamPapers(edition: ExamEdition): ExamPaper[] {
   const out: ExamPaper[] = [];
   for (const v of listExamVolumes(edition)) {
     for (const term of ["mid", "final"] as const) {

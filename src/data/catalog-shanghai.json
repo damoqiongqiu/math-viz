@@ -1,0 +1,145 @@
+[
+  {
+    "id": "sh-prep",
+    "title": "我是小学生 · 数学游戏",
+    "grade": "一年级",
+    "volume": "上册",
+    "unit": "我是小学生",
+    "action": "玩一玩",
+    "href": "shanghai/sh-prep.html",
+    "desc": "说一说、玩一玩、认一认：在校园里数一数、比一比，感受数学就在身边。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "sh-shapes",
+    "title": "认识立体图形和平面图形",
+    "grade": "一年级",
+    "volume": "上册",
+    "unit": "认识图形",
+    "action": "认图形",
+    "href": "shanghai/sh-shapes.html",
+    "desc": "先认正方体、长方体、圆柱和球，再从这些立体图形上找到长方形、正方形、三角形和圆。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "sh-num-10",
+    "title": "10以内的数与比一比",
+    "grade": "一年级",
+    "volume": "上册",
+    "unit": "10以内的数",
+    "action": "认数",
+    "href": "shanghai/sh-num-10.html",
+    "desc": "认识 0~10 各数，知道分与合，会用大于、小于、等于比较 10 以内数的大小与第几。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "sh-addsub-10",
+    "title": "10以内数的加减法",
+    "grade": "一年级",
+    "volume": "上册",
+    "unit": "10以内数的加减法",
+    "action": "加减",
+    "href": "shanghai/sh-addsub-10.html",
+    "desc": "用分与合来算 10 以内加减法，还会连加、连减和加减混合，一起玩“10 的游戏”。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "sh-num-20",
+    "title": "11~20的认识",
+    "grade": "一年级",
+    "volume": "上册",
+    "unit": "20以内的数",
+    "action": "认识20",
+    "href": "shanghai/sh-num-20.html",
+    "desc": "十几就是十和几：1 捆小棒加几根单根，认识 11~20 各数，并按顺序排列。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "sh-add-carry",
+    "title": "20以内的进位加法",
+    "grade": "一年级",
+    "volume": "上册",
+    "unit": "20以内数的加减法（一）",
+    "action": "凑十",
+    "href": "shanghai/sh-add-carry.html",
+    "desc": "9 加几、8 加几，用“凑十法”把 9 凑成 10，再加剩下的数；还会用交换加数的方法计算。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "sh-sub-borrow",
+    "title": "20以内数的加减法（二）",
+    "grade": "一年级",
+    "volume": "下册",
+    "unit": "20以内数的加减法（二）",
+    "action": "退位减",
+    "href": "shanghai/sh-sub-borrow.html",
+    "desc": "十几减 9、8、7……用破十法或想加算减，还会看一幅图写出两道加法和两道减法算式。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "sh-num-100",
+    "title": "100以内的数",
+    "grade": "一年级",
+    "volume": "下册",
+    "unit": "100以内的数",
+    "action": "数的组成",
+    "href": "shanghai/sh-num-100.html",
+    "desc": "数数、读写、数的组成与大小比较：10 个十是一百，相邻的数和相邻的整十数可以帮我们数得快。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "sh-time",
+    "title": "整时与半时",
+    "grade": "一年级",
+    "volume": "下册",
+    "unit": "时间的初步认识",
+    "action": "拨钟",
+    "href": "shanghai/sh-time.html",
+    "desc": "分针指着 12、时针指着几就是几时；分针指着 6、时针走过几就是几时半。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "sh-addsub-100",
+    "title": "100以内数的加减法（一）",
+    "grade": "一年级",
+    "volume": "下册",
+    "unit": "100以内数的加减法（一）",
+    "action": "进位加法",
+    "href": "shanghai/sh-addsub-100.html",
+    "desc": "100 以内的不进位加法、进位加法和连加：个位相加满十向十位进一，连加按顺序算。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "sh-measure",
+    "title": "长度比较与测量",
+    "grade": "一年级",
+    "volume": "下册",
+    "unit": "长度的比较与测量",
+    "action": "量一量",
+    "href": "shanghai/sh-measure.html",
+    "desc": "用同样长的小棒一根一根地量，比出两条彩带哪条长、长多少；认识线段并学会测量。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "sh-body-ruler",
+    "title": "身体上的尺子",
+    "grade": "一年级",
+    "volume": "下册",
+    "unit": "身体上的尺子",
+    "action": "用身体量",
+    "href": "shanghai/sh-body-ruler.html",
+    "desc": "一拃、一步、一脚……身体上的“尺子”可以帮我们估计和测量长度，布置教室时也能用到。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "sh-pattern",
+    "title": "找规律与数墙的秘密",
+    "grade": "一年级",
+    "volume": "下册",
+    "unit": "数学广场",
+    "action": "找规律",
+    "href": "shanghai/sh-pattern.html",
+    "desc": "观察图形和数字的排列规律，补出下一个；再看看数墙，下面两个数的和等于上面的数。",
+    "done": "2027-01-01"
+  }
+]

@@ -1,0 +1,178 @@
+[
+  {
+    "id": "bj-prep-count",
+    "title": "数一数 · 比多少",
+    "grade": "一年级",
+    "volume": "上册",
+    "unit": "我是小学生",
+    "action": "数一数",
+    "href": "beijing/bj-prep-count.html",
+    "desc": "校园里的气球、小旗和苹果：一个一个数清楚，再用一一对应比出谁多谁少。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "bj-num-1to5",
+    "title": "1~5的认识与比大小",
+    "grade": "一年级",
+    "volume": "上册",
+    "unit": "5以内数的认识和加、减法",
+    "action": "认数",
+    "href": "beijing/bj-num-1to5.html",
+    "desc": "认一认 1~5，数出物体个数，再用大于、小于和等于比较两个数。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "bj-addsub-5",
+    "title": "5以内的加法和减法",
+    "grade": "一年级",
+    "volume": "上册",
+    "unit": "5以内数的认识和加、减法",
+    "action": "加减",
+    "href": "beijing/bj-addsub-5.html",
+    "desc": "把两堆合起来用加法，从一堆里拿走用减法，在 5 以内摆一摆、算一算。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "bj-shapes-solid",
+    "title": "认识立体图形",
+    "grade": "一年级",
+    "volume": "上册",
+    "unit": "认识立体图形",
+    "action": "分类",
+    "href": "beijing/bj-shapes-solid.html",
+    "desc": "正方体、长方体、圆柱和球：认一认它们的名字，从一堆物品中把它们找出来。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "bj-num-6to10",
+    "title": "6~10的认识与分与合",
+    "grade": "一年级",
+    "volume": "上册",
+    "unit": "10以内数的认识和加、减法",
+    "action": "分与合",
+    "href": "beijing/bj-num-6to10.html",
+    "desc": "数出 6~10 个物体，知道 10 可以分成 3 和 7 这样的两部分，为加减法打基础。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "bj-addsub-10",
+    "title": "10以内的加减法与连加连减",
+    "grade": "一年级",
+    "volume": "上册",
+    "unit": "10以内数的认识和加、减法",
+    "action": "连算",
+    "href": "beijing/bj-addsub-10.html",
+    "desc": "在 10 以内算加法和减法，还能接着加、接着减，把两步算式一次算完。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "bj-carry-add",
+    "title": "20以内数的认识和进位加法",
+    "grade": "一年级",
+    "volume": "上册",
+    "unit": "20以内数的认识和进位加法",
+    "action": "进位加",
+    "href": "beijing/bj-carry-add.html",
+    "desc": "认识 11~20 各数，用凑十法计算 9 加几、8 加几，体会个位满十向十位进一。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "bj-clock",
+    "title": "时间在哪里 · 认识钟表",
+    "grade": "一年级",
+    "volume": "上册",
+    "unit": "时间在哪里",
+    "action": "拨钟",
+    "href": "beijing/bj-clock.html",
+    "desc": "钟面上有 12 个数字，短短的是时针，长长的是分针；拨一拨，认识整时。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "bj-sub-borrow",
+    "title": "20以内的退位减法",
+    "grade": "一年级",
+    "volume": "下册",
+    "unit": "20以内的退位减法",
+    "action": "退位减",
+    "href": "beijing/bj-sub-borrow.html",
+    "desc": "十几减 9、8、7……个位不够减，就从十位借 1 个十，拆开再减。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "bj-num-100",
+    "title": "100以内数的认识",
+    "grade": "一年级",
+    "volume": "下册",
+    "unit": "100以内数的认识",
+    "action": "数到100",
+    "href": "beijing/bj-num-100.html",
+    "desc": "十个十是一百：通过捆小棒认识整十数，数出 100 以内的数，比较大小。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "bj-classify",
+    "title": "数据分类",
+    "grade": "一年级",
+    "volume": "下册",
+    "unit": "数据分类",
+    "action": "分类",
+    "href": "beijing/bj-classify.html",
+    "desc": "把物品按一定标准分到两个框里，再数一数每一类有几个，学会用数据说话。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "bj-addsub-100a",
+    "title": "100以内的加法和减法（一）",
+    "grade": "一年级",
+    "volume": "下册",
+    "unit": "100以内的加法和减法（一）",
+    "action": "整十数",
+    "href": "beijing/bj-addsub-100a.html",
+    "desc": "两位数加、减一位数或整十数：先把十位和十位相加，再把个位和个位相加。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "bj-money",
+    "title": "欢乐购物街 · 认识人民币",
+    "grade": "一年级",
+    "volume": "下册",
+    "unit": "欢乐购物街",
+    "action": "购物",
+    "href": "beijing/bj-money.html",
+    "desc": "1 元＝10 角；用 1 元、5 角和 1 角的硬币凑出商品的价钱，学会付钱和找钱。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "bj-addsub-100b",
+    "title": "两位数加、减两位数",
+    "grade": "一年级",
+    "volume": "下册",
+    "unit": "100以内的加法和减法（二）",
+    "action": "竖式",
+    "href": "beijing/bj-addsub-100b.html",
+    "desc": "个位满十要向十位进一，个位不够减要从十位退一；用竖式把两位数加减算清楚。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "bj-shapes-flat",
+    "title": "认识平面图形",
+    "grade": "一年级",
+    "volume": "下册",
+    "unit": "认识平面图形",
+    "action": "认图形",
+    "href": "beijing/bj-shapes-flat.html",
+    "desc": "长方形、正方形、三角形和圆：认一认平面图形的边和角，在图形堆里找出来。",
+    "done": "2027-01-01"
+  },
+  {
+    "id": "bj-pattern",
+    "title": "七巧板与探索规律",
+    "grade": "一年级",
+    "volume": "下册",
+    "unit": "数学百花园",
+    "action": "找规律",
+    "href": "beijing/bj-pattern.html",
+    "desc": "用七巧板拼图形，再观察颜色、形状或数字的排列，找出重复的规律，补出下一个。",
+    "done": "2027-01-01"
+  }
+]

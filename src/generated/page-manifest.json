@@ -3110,6 +3110,303 @@
       "title": "苏教版期中期末试卷｜看得见的数学",
       "description": "苏教版小学数学 1–6 年级 12 册期中、期末在线检测卷（24 套，每套 32 题 100 分）：按教材单元范围出题，在线作答自动阅卷并给出逐题解析。",
       "componentModule": "src/pages/exam/sujiao.tsx"
+    },
+    {
+      "id": "beijing/bj-prep-count",
+      "kind": "beijing",
+      "sourcePath": "beijing/bj-prep-count.html",
+      "outputPath": "beijing/bj-prep-count.html",
+      "title": "数一数 · 比多少｜北京版 · 看得见的数学",
+      "description": "校园里的气球、小旗和苹果：一个一个数清楚，再用一一对应比出谁多谁少。",
+      "componentModule": "src/pages/beijing/bj-prep-count.tsx"
+    },
+    {
+      "id": "beijing/bj-num-1to5",
+      "kind": "beijing",
+      "sourcePath": "beijing/bj-num-1to5.html",
+      "outputPath": "beijing/bj-num-1to5.html",
+      "title": "1~5的认识与比大小｜北京版 · 看得见的数学",
+      "description": "认一认 1~5，数出物体个数，再用大于、小于和等于比较两个数。",
+      "componentModule": "src/pages/beijing/bj-num-1to5.tsx"
+    },
+    {
+      "id": "beijing/bj-addsub-5",
+      "kind": "beijing",
+      "sourcePath": "beijing/bj-addsub-5.html",
+      "outputPath": "beijing/bj-addsub-5.html",
+      "title": "5以内的加法和减法｜北京版 · 看得见的数学",
+      "description": "把两堆合起来用加法，从一堆里拿走用减法，在 5 以内摆一摆、算一算。",
+      "componentModule": "src/pages/beijing/bj-addsub-5.tsx"
+    },
+    {
+      "id": "beijing/bj-shapes-solid",
+      "kind": "beijing",
+      "sourcePath": "beijing/bj-shapes-solid.html",
+      "outputPath": "beijing/bj-shapes-solid.html",
+      "title": "认识立体图形｜北京版 · 看得见的数学",
+      "description": "正方体、长方体、圆柱和球：认一认它们的名字，从一堆物品中把它们找出来。",
+      "componentModule": "src/pages/beijing/bj-shapes-solid.tsx"
+    },
+    {
+      "id": "beijing/bj-num-6to10",
+      "kind": "beijing",
+      "sourcePath": "beijing/bj-num-6to10.html",
+      "outputPath": "beijing/bj-num-6to10.html",
+      "title": "6~10的认识与分与合｜北京版 · 看得见的数学",
+      "description": "数出 6~10 个物体，知道 10 可以分成 3 和 7 这样的两部分，为加减法打基础。",
+      "componentModule": "src/pages/beijing/bj-num-6to10.tsx"
+    },
+    {
+      "id": "beijing/bj-addsub-10",
+      "kind": "beijing",
+      "sourcePath": "beijing/bj-addsub-10.html",
+      "outputPath": "beijing/bj-addsub-10.html",
+      "title": "10以内的加减法与连加连减｜北京版 · 看得见的数学",
+      "description": "在 10 以内算加法和减法，还能接着加、接着减，把两步算式一次算完。",
+      "componentModule": "src/pages/beijing/bj-addsub-10.tsx"
+    },
+    {
+      "id": "beijing/bj-carry-add",
+      "kind": "beijing",
+      "sourcePath": "beijing/bj-carry-add.html",
+      "outputPath": "beijing/bj-carry-add.html",
+      "title": "20以内数的认识和进位加法｜北京版 · 看得见的数学",
+      "description": "认识 11~20 各数，用凑十法计算 9 加几、8 加几，体会个位满十向十位进一。",
+      "componentModule": "src/pages/beijing/bj-carry-add.tsx"
+    },
+    {
+      "id": "beijing/bj-clock",
+      "kind": "beijing",
+      "sourcePath": "beijing/bj-clock.html",
+      "outputPath": "beijing/bj-clock.html",
+      "title": "时间在哪里 · 认识钟表｜北京版 · 看得见的数学",
+      "description": "钟面上有 12 个数字，短短的是时针，长长的是分针；拨一拨，认识整时。",
+      "componentModule": "src/pages/beijing/bj-clock.tsx"
+    },
+    {
+      "id": "beijing/bj-sub-borrow",
+      "kind": "beijing",
+      "sourcePath": "beijing/bj-sub-borrow.html",
+      "outputPath": "beijing/bj-sub-borrow.html",
+      "title": "20以内的退位减法｜北京版 · 看得见的数学",
+      "description": "十几减 9、8、7……个位不够减，就从十位借 1 个十，拆开再减。",
+      "componentModule": "src/pages/beijing/bj-sub-borrow.tsx"
+    },
+    {
+      "id": "beijing/bj-num-100",
+      "kind": "beijing",
+      "sourcePath": "beijing/bj-num-100.html",
+      "outputPath": "beijing/bj-num-100.html",
+      "title": "100以内数的认识｜北京版 · 看得见的数学",
+      "description": "十个十是一百：通过捆小棒认识整十数，数出 100 以内的数，比较大小。",
+      "componentModule": "src/pages/beijing/bj-num-100.tsx"
+    },
+    {
+      "id": "beijing/bj-classify",
+      "kind": "beijing",
+      "sourcePath": "beijing/bj-classify.html",
+      "outputPath": "beijing/bj-classify.html",
+      "title": "数据分类｜北京版 · 看得见的数学",
+      "description": "把物品按一定标准分到两个框里，再数一数每一类有几个，学会用数据说话。",
+      "componentModule": "src/pages/beijing/bj-classify.tsx"
+    },
+    {
+      "id": "beijing/bj-addsub-100a",
+      "kind": "beijing",
+      "sourcePath": "beijing/bj-addsub-100a.html",
+      "outputPath": "beijing/bj-addsub-100a.html",
+      "title": "100以内的加法和减法（一）｜北京版 · 看得见的数学",
+      "description": "两位数加、减一位数或整十数：先把十位和十位相加，再把个位和个位相加。",
+      "componentModule": "src/pages/beijing/bj-addsub-100a.tsx"
+    },
+    {
+      "id": "beijing/bj-money",
+      "kind": "beijing",
+      "sourcePath": "beijing/bj-money.html",
+      "outputPath": "beijing/bj-money.html",
+      "title": "欢乐购物街 · 认识人民币｜北京版 · 看得见的数学",
+      "description": "1 元＝10 角；用 1 元、5 角和 1 角的硬币凑出商品的价钱，学会付钱和找钱。",
+      "componentModule": "src/pages/beijing/bj-money.tsx"
+    },
+    {
+      "id": "beijing/bj-addsub-100b",
+      "kind": "beijing",
+      "sourcePath": "beijing/bj-addsub-100b.html",
+      "outputPath": "beijing/bj-addsub-100b.html",
+      "title": "两位数加、减两位数｜北京版 · 看得见的数学",
+      "description": "个位满十要向十位进一，个位不够减要从十位退一；用竖式把两位数加减算清楚。",
+      "componentModule": "src/pages/beijing/bj-addsub-100b.tsx"
+    },
+    {
+      "id": "beijing/bj-shapes-flat",
+      "kind": "beijing",
+      "sourcePath": "beijing/bj-shapes-flat.html",
+      "outputPath": "beijing/bj-shapes-flat.html",
+      "title": "认识平面图形｜北京版 · 看得见的数学",
+      "description": "长方形、正方形、三角形和圆：认一认平面图形的边和角，在图形堆里找出来。",
+      "componentModule": "src/pages/beijing/bj-shapes-flat.tsx"
+    },
+    {
+      "id": "beijing/bj-pattern",
+      "kind": "beijing",
+      "sourcePath": "beijing/bj-pattern.html",
+      "outputPath": "beijing/bj-pattern.html",
+      "title": "七巧板与探索规律｜北京版 · 看得见的数学",
+      "description": "用七巧板拼图形，再观察颜色、形状或数字的排列，找出重复的规律，补出下一个。",
+      "componentModule": "src/pages/beijing/bj-pattern.tsx"
+    },
+    {
+      "id": "shanghai/sh-prep",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh-prep.html",
+      "outputPath": "shanghai/sh-prep.html",
+      "title": "我是小学生 · 数学游戏｜沪教版 · 看得见的数学",
+      "description": "说一说、玩一玩、认一认：在校园里数一数、比一比，感受数学就在身边。",
+      "componentModule": "src/pages/shanghai/sh-prep.tsx"
+    },
+    {
+      "id": "shanghai/sh-shapes",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh-shapes.html",
+      "outputPath": "shanghai/sh-shapes.html",
+      "title": "认识立体图形和平面图形｜沪教版 · 看得见的数学",
+      "description": "先认正方体、长方体、圆柱和球，再从这些立体图形上找到长方形、正方形、三角形和圆。",
+      "componentModule": "src/pages/shanghai/sh-shapes.tsx"
+    },
+    {
+      "id": "shanghai/sh-num-10",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh-num-10.html",
+      "outputPath": "shanghai/sh-num-10.html",
+      "title": "10以内的数与比一比｜沪教版 · 看得见的数学",
+      "description": "认识 0~10 各数，知道分与合，会用大于、小于、等于比较 10 以内数的大小与第几。",
+      "componentModule": "src/pages/shanghai/sh-num-10.tsx"
+    },
+    {
+      "id": "shanghai/sh-addsub-10",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh-addsub-10.html",
+      "outputPath": "shanghai/sh-addsub-10.html",
+      "title": "10以内数的加减法｜沪教版 · 看得见的数学",
+      "description": "用分与合来算 10 以内加减法，还会连加、连减和加减混合，一起玩“10 的游戏”。",
+      "componentModule": "src/pages/shanghai/sh-addsub-10.tsx"
+    },
+    {
+      "id": "shanghai/sh-num-20",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh-num-20.html",
+      "outputPath": "shanghai/sh-num-20.html",
+      "title": "11~20的认识｜沪教版 · 看得见的数学",
+      "description": "十几就是十和几：1 捆小棒加几根单根，认识 11~20 各数，并按顺序排列。",
+      "componentModule": "src/pages/shanghai/sh-num-20.tsx"
+    },
+    {
+      "id": "shanghai/sh-add-carry",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh-add-carry.html",
+      "outputPath": "shanghai/sh-add-carry.html",
+      "title": "20以内的进位加法｜沪教版 · 看得见的数学",
+      "description": "9 加几、8 加几，用“凑十法”把 9 凑成 10，再加剩下的数；还会用交换加数的方法计算。",
+      "componentModule": "src/pages/shanghai/sh-add-carry.tsx"
+    },
+    {
+      "id": "shanghai/sh-sub-borrow",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh-sub-borrow.html",
+      "outputPath": "shanghai/sh-sub-borrow.html",
+      "title": "20以内数的加减法（二）｜沪教版 · 看得见的数学",
+      "description": "十几减 9、8、7……用破十法或想加算减，还会看一幅图写出两道加法和两道减法算式。",
+      "componentModule": "src/pages/shanghai/sh-sub-borrow.tsx"
+    },
+    {
+      "id": "shanghai/sh-num-100",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh-num-100.html",
+      "outputPath": "shanghai/sh-num-100.html",
+      "title": "100以内的数｜沪教版 · 看得见的数学",
+      "description": "数数、读写、数的组成与大小比较：10 个十是一百，相邻的数和相邻的整十数可以帮我们数得快。",
+      "componentModule": "src/pages/shanghai/sh-num-100.tsx"
+    },
+    {
+      "id": "shanghai/sh-time",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh-time.html",
+      "outputPath": "shanghai/sh-time.html",
+      "title": "整时与半时｜沪教版 · 看得见的数学",
+      "description": "分针指着 12、时针指着几就是几时；分针指着 6、时针走过几就是几时半。",
+      "componentModule": "src/pages/shanghai/sh-time.tsx"
+    },
+    {
+      "id": "shanghai/sh-addsub-100",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh-addsub-100.html",
+      "outputPath": "shanghai/sh-addsub-100.html",
+      "title": "100以内数的加减法（一）｜沪教版 · 看得见的数学",
+      "description": "100 以内的不进位加法、进位加法和连加：个位相加满十向十位进一，连加按顺序算。",
+      "componentModule": "src/pages/shanghai/sh-addsub-100.tsx"
+    },
+    {
+      "id": "shanghai/sh-measure",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh-measure.html",
+      "outputPath": "shanghai/sh-measure.html",
+      "title": "长度比较与测量｜沪教版 · 看得见的数学",
+      "description": "用同样长的小棒一根一根地量，比出两条彩带哪条长、长多少；认识线段并学会测量。",
+      "componentModule": "src/pages/shanghai/sh-measure.tsx"
+    },
+    {
+      "id": "shanghai/sh-body-ruler",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh-body-ruler.html",
+      "outputPath": "shanghai/sh-body-ruler.html",
+      "title": "身体上的尺子｜沪教版 · 看得见的数学",
+      "description": "一拃、一步、一脚……身体上的“尺子”可以帮我们估计和测量长度，布置教室时也能用到。",
+      "componentModule": "src/pages/shanghai/sh-body-ruler.tsx"
+    },
+    {
+      "id": "shanghai/sh-pattern",
+      "kind": "shanghai",
+      "sourcePath": "shanghai/sh-pattern.html",
+      "outputPath": "shanghai/sh-pattern.html",
+      "title": "找规律与数墙的秘密｜沪教版 · 看得见的数学",
+      "description": "观察图形和数字的排列规律，补出下一个；再看看数墙，下面两个数的和等于上面的数。",
+      "componentModule": "src/pages/shanghai/sh-pattern.tsx"
+    },
+    {
+      "id": "catalog/beijing",
+      "kind": "catalog",
+      "sourcePath": "beijing/catalog.html",
+      "outputPath": "beijing/catalog.html",
+      "title": "北京版课程目录｜看得见的数学",
+      "description": "北京版小学数学一年级上下册（试点）互动课程目录：按单元选择知识点，支持搜索与版本切换。",
+      "componentModule": "src/pages/catalog/beijing.tsx"
+    },
+    {
+      "id": "exam/beijing",
+      "kind": "exam",
+      "sourcePath": "beijing/exam.html",
+      "outputPath": "beijing/exam.html",
+      "title": "北京版期中期末试卷｜看得见的数学",
+      "description": "北京版小学数学一年级上下册期中、期末在线检测卷：按教材单元范围出题，在线作答自动阅卷并给出逐题解析。",
+      "componentModule": "src/pages/exam/beijing.tsx"
+    },
+    {
+      "id": "catalog/shanghai",
+      "kind": "catalog",
+      "sourcePath": "shanghai/catalog.html",
+      "outputPath": "shanghai/catalog.html",
+      "title": "沪教版课程目录｜看得见的数学",
+      "description": "沪教版（五四制）小学数学一年级上下册（试点）互动课程目录：按单元选择知识点，支持搜索与版本切换。",
+      "componentModule": "src/pages/catalog/shanghai.tsx"
+    },
+    {
+      "id": "exam/shanghai",
+      "kind": "exam",
+      "sourcePath": "shanghai/exam.html",
+      "outputPath": "shanghai/exam.html",
+      "title": "沪教版期中期末试卷｜看得见的数学",
+      "description": "沪教版（五四制）小学数学一年级上下册期中、期末在线检测卷：按教材单元范围出题，在线作答自动阅卷并给出逐题解析。",
+      "componentModule": "src/pages/exam/shanghai.tsx"
     }
   ]
 }

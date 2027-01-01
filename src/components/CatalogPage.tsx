@@ -31,7 +31,7 @@ function initialLastLesson(items: readonly CatalogItem[]): LastLesson | null {
 
 /** 当前教材版本的独立目录页；带关键词时拼成 `?q=`，由目录页读取并预填搜索框。 */
 function catalogHrefFor(edition: Edition, query: string): string {
-  const base = edition === "sujiao" ? "sujiao/catalog.html" : "renjiao/catalog.html";
+  const base = `${edition}/catalog.html`;
   const keyword = query.trim();
   return keyword ? `${base}?q=${encodeURIComponent(keyword)}` : base;
 }
@@ -71,7 +71,7 @@ export function CatalogPage({ edition }: CatalogPageProps) {
             <span aria-hidden="true">
               <ReadOutlined />
             </span>
-            小学数学 · 1–6 年级 · {editionMeta.label}
+            小学数学 · {editionMeta.stageLabel} · {editionMeta.label}
           </p>
           <h1 id="home-title">
             看得见的<span>数学</span>

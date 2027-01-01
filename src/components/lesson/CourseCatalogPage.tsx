@@ -5,7 +5,7 @@
  */
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { ArrowLeftOutlined, SearchOutlined } from "@ant-design/icons";
-import { EDITIONS, GRADES, getCatalog, getEditionMeta } from "../../data/catalog";
+import { EDITIONS, GRADES, editionHomeHref, getCatalog, getEditionMeta } from "../../data/catalog";
 import type { CatalogItem, Edition, Grade } from "../../data/catalog";
 import { displayLessonTitle, readLastLesson } from "../../data/learning-progress";
 import { getExamPaperId, listExamVolumes } from "../../data/practice/exams";
@@ -57,8 +57,7 @@ function matchesQuery(item: CatalogItem, query: string): boolean {
 export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
   const meta = getEditionMeta(edition);
   const items = getCatalog(edition);
-  const isSujiao = edition === "sujiao";
-  const homeHref = isSujiao ? "../index.html#/sujiao" : "../index.html";
+  const homeHref = editionHomeHref(edition);
   const [query, setQuery] = useState(initialQuery);
   const [selectedGrade, setSelectedGrade] = useState<"全部" | Grade>("全部");
   const [lastLesson] = useState(() => readLastLesson());
@@ -124,10 +123,21 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
     for (const item of searched) counts.set(item.grade, (counts.get(item.grade) ?? 0) + 1);
     return counts;
   }, [searched]);
-  const visibleGrades = selectedGrade === "全部" ? GRADES : [selectedGrade];
+  const gradeOptions = useMemo(() => GRADES.filter(grade => items.some(item => item.grade === grade)), [items]);
+  const bookCount = useMemo(() => new Set(items.map(item => `${item.grade}${item.volume}`)).size, [items]);
+  const visibleGrades = selectedGrade === "全部" ? gradeOptions : [selectedGrade];
   const lastMine = lastLesson && lastLesson.kind === edition ? lastLesson : null;
   const otherEdition = EDITIONS.find(item => item.id !== edition);
   const examVolumes = useMemo(() => listExamVolumes(edition), [edition]);
+  const examPaperCount = examVolumes.length * 2;
+  const leadText =
+    edition === "sujiao"
+      ? "按 2024 年审定教材整理：从年级、册次到单元，选一课就可以直接进入互动课堂。"
+      : edition === "beijing"
+        ? "按北京版 2024 新教材整理（一年级上册、下册试点）：从年级、册次到单元，选一课直接进入互动课堂，其他年级陆续开放。"
+        : edition === "shanghai"
+          ? "按沪教版（五四制）2024 新教材整理（一年级上册、下册试点）：从年级、册次到单元，选一课直接进入互动课堂，其他年级陆续开放。"
+          : "按教材册次与单元整理：从年级、册次到单元，选一课就可以直接进入互动课堂。";
 
   const clearFilters = () => {
     setQuery("");
@@ -158,20 +168,16 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
       <main className="cd-main">
         <section className="cd-hero" aria-labelledby="catalog-detail-title">
           <div className="cd-hero-copy">
-            <p className="cd-kicker">小学数学 · 1–6 年级 · {meta.label}</p>
+            <p className="cd-kicker">小学数学 · {meta.stageLabel} · {meta.label}</p>
             <h1 id="catalog-detail-title">{meta.label}课程目录</h1>
-            <p className="cd-lead">
-              {isSujiao
-                ? "按 2024 年审定教材整理：从年级、册次到单元，选一课就可以直接进入互动课堂。"
-                : "按教材册次与单元整理：从年级、册次到单元，选一课就可以直接进入互动课堂。"}
-            </p>
+            <p className="cd-lead">{leadText}</p>
             <ul className="cd-stats" aria-label="目录概况">
               <li>
-                <b>12</b>
+                <b>{bookCount}</b>
                 <span>册教材</span>
               </li>
               <li>
-                <b>6</b>
+                <b>{gradeOptions.length}</b>
                 <span>个年级</span>
               </li>
               <li>
@@ -195,7 +201,7 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
               </a>
             )}
             <a className="cd-other cd-exam-shortcut" href="exam.html">
-              期中 / 期末检测卷（24 套）→
+              期中 / 期末检测卷（{examPaperCount} 套）→
             </a>
             {otherEdition ? (
               <a className="cd-other" href={`../${otherEdition.id}/catalog.html`}>
@@ -260,7 +266,7 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
             >
               全部 <small>{searched.length}</small>
             </button>
-            {GRADES.map(grade => (
+            {gradeOptions.map(grade => (
               <button
                 key={grade}
                 type="button"

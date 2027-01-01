@@ -1,4 +1,4 @@
-"""用例集 1：311 个页面全量冒烟 + 站内链接/资源引用检查（并行）。"""
+"""用例集 1：全部页面（含北京版/沪教版一年级试点）全量冒烟 + 站内链接/资源引用检查（并行）。"""
 from __future__ import annotations
 
 import json
@@ -28,6 +28,8 @@ SMOKE_JS = r"""() => {
     topics: document.querySelectorAll('.topic').length,
     gameCards: document.querySelectorAll('.game-card').length,
     pageRoot: document.querySelectorAll('.page-root').length,
+    pilotLabs: document.querySelectorAll('.pilot-lab').length,
+    pilotChallenges: document.querySelectorAll('.challenge-card.pilot-challenge').length,
     hubLevels: document.querySelectorAll('main#levels').length,
     backHub: [...document.querySelectorAll('a[href]')].some(a => /(^|\/)hub\.html$/.test(a.getAttribute('href') || '')),
     backCatalog: [...document.querySelectorAll('a[href]')].some(a => a.getAttribute('href') === 'catalog.html'),
@@ -148,7 +150,7 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
     passed = 0
     loaded = 0
     link_problems: list[str] = []
-    stats = {"lesson": 0, "boost": 0, "game": 0, "catalog": 0, "exam": 0}
+    stats = {"lesson": 0, "boost": 0, "game": 0, "catalog": 0, "exam": 0, "pilot": 0}
     box_problems: list[str] = []
     history_problems: list[str] = []
     history_entries: list[tuple[str, str]] = []
@@ -240,6 +242,17 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
                 check(info["title"] == item["title"], uid, f"标题不一致：{info['title']}")
                 check(info["snap"] in (None, ""), uid, f"试卷页不应启用整屏吸附，实际 {info['snap']}")
                 check(info["pager"] == 0, uid, "试卷页不应带详情页底部导航")
+            elif kind in ("beijing", "shanghai"):
+                stats["pilot"] += 1
+                check(info["pageId"] == item["id"], uid, f"data-page-id={info['pageId']}")
+                check(info["title"] == item["title"], uid, f"标题不一致：{info['title']}")
+                check(info["lessonShell"] == 1, uid, f"试点课程页 .lesson-shell 数量 {info['lessonShell']}")
+                check(info["backCatalog"], uid, "试点课程页缺少返回 catalog.html 链接")
+                check(info["pager"] == 1, uid, f"试点课程页底部导航数量应为 1，实际 {info['pager']}")
+                check(info["pilotLabs"] >= 1, uid, f"试点课程页互动实验数量 {info['pilotLabs']}")
+                check(info["pilotChallenges"] == 3, uid, f"三关挑战卡片应为 3，实际 {info['pilotChallenges']}")
+                check(info["practiceScreens"] == 3, uid, f"综合练习应为 3 屏，实际 {info['practiceScreens']} 屏")
+                check(not info["practiceViolations"], uid, f"综合练习结构异常：{info['practiceViolations'][:4]}")
             elif kind == "games":
                 stats["game"] += 1
                 check(info["pageId"] == item["id"], uid, f"data-page-id={info['pageId']}")
@@ -323,15 +336,16 @@ def run(ctx: Any) -> None:
         "同排/等宽控件尺寸一致（运算符按钮、百数表、乘法表、数位按钮、统计条、图形工具栏、竖式按钮）",
         "; ".join(box_problems[:8]),
     )
-    stats = {"lesson": 0, "boost": 0, "game": 0, "catalog": 0, "exam": 0}
+    stats = {"lesson": 0, "boost": 0, "game": 0, "catalog": 0, "exam": 0, "pilot": 0}
     for result in results:
         for key, value in result["stats"].items():
             stats[key] += value
     reporter.check(stats["lesson"] == 222, "人教+苏教课程页 222 个全部覆盖", str(stats))
     reporter.check(stats["boost"] == 77, "拔高页 77 个全部覆盖", str(stats))
     reporter.check(stats["game"] == 11, "游戏页 11 个全部覆盖", str(stats))
-    reporter.check(stats["catalog"] == 2, "独立课程目录页 2 个全部覆盖", str(stats))
-    reporter.check(stats["exam"] == 2, "期中期末试卷页 2 个全部覆盖", str(stats))
+    reporter.check(stats["catalog"] == 4, "独立课程目录页 4 个全部覆盖", str(stats))
+    reporter.check(stats["exam"] == 4, "期中期末试卷页 4 个全部覆盖", str(stats))
+    reporter.check(stats["pilot"] == 29, "北京版 / 沪教版一年级试点课程页 29 个全部覆盖", str(stats))
     reporter.check(
         sum(len(r["links"]) for r in results) == 0,
         "全部站内链接与静态资源引用均可解析（无死链）",

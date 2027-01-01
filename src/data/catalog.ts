@@ -1,5 +1,7 @@
 import rawCatalog from "./catalog.json";
 import rawSujiaoCatalog from "./catalog-sujiao.json";
+import rawBeijingCatalog from "./catalog-beijing.json";
+import rawShanghaiCatalog from "./catalog-shanghai.json";
 
 export interface CatalogItem {
   readonly id: string;
@@ -14,7 +16,7 @@ export interface CatalogItem {
 }
 
 export type Grade = "一年级" | "二年级" | "三年级" | "四年级" | "五年级" | "六年级";
-export type Edition = "renjiao" | "sujiao";
+export type Edition = "renjiao" | "sujiao" | "beijing" | "shanghai";
 
 export interface GradeTheme {
   number: string;
@@ -35,6 +37,8 @@ export interface EditionMeta {
   readonly hash: string;
   /** 首页「学习入口」推荐的课程 id。 */
   readonly featuredId: string;
+  /** 页面上展示的年级范围（试点版本只上线一年级时写作「一年级（试点）」）。 */
+  readonly stageLabel: string;
 }
 
 export const GRADES: Grade[] = ["一年级", "二年级", "三年级", "四年级", "五年级", "六年级"];
@@ -49,8 +53,10 @@ export const GRADE_THEMES: Record<Grade, GradeTheme> = {
 };
 
 export const EDITIONS: readonly EditionMeta[] = [
-  { id: "renjiao", label: "人教版", hash: "#/", featuredId: "frac-intro" },
-  { id: "sujiao", label: "苏教版", hash: "#/sujiao", featuredId: "sj-frac-intro" }
+  { id: "renjiao", label: "人教版", hash: "#/", featuredId: "frac-intro", stageLabel: "1–6 年级" },
+  { id: "sujiao", label: "苏教版", hash: "#/sujiao", featuredId: "sj-frac-intro", stageLabel: "1–6 年级" },
+  { id: "beijing", label: "北京版", hash: "#/beijing", featuredId: "bj-prep-count", stageLabel: "一年级（试点）" },
+  { id: "shanghai", label: "沪教版", hash: "#/shanghai", featuredId: "sh-prep", stageLabel: "一年级（试点 · 五四制）" }
 ];
 
 /** 人教版 94 个知识点（默认教材版本，目录 renjiao/）。 */
@@ -59,8 +65,17 @@ export const catalog = rawCatalog as CatalogItem[];
 /** 苏教版（2024 年审定，依据 2022 版课标修订）1–6 年级 12 册知识点。 */
 export const sujiaoCatalog = rawSujiaoCatalog as CatalogItem[];
 
+/** 北京版（2024 新教材）一年级上下册试点知识点。 */
+export const beijingCatalog = rawBeijingCatalog as CatalogItem[];
+
+/** 沪教版（五四制，2024 新教材）一年级上下册试点知识点（上海小学为 1–5 年级）。 */
+export const shanghaiCatalog = rawShanghaiCatalog as CatalogItem[];
+
 export function editionFromRoute(route: string): Edition {
-  return route === "/sujiao" ? "sujiao" : "renjiao";
+  if (route === "/sujiao") return "sujiao";
+  if (route === "/beijing") return "beijing";
+  if (route === "/shanghai") return "shanghai";
+  return "renjiao";
 }
 
 export function getEditionMeta(edition: Edition): EditionMeta {
@@ -68,7 +83,16 @@ export function getEditionMeta(edition: Edition): EditionMeta {
 }
 
 export function getCatalog(edition: Edition): readonly CatalogItem[] {
-  return edition === "sujiao" ? sujiaoCatalog : catalog;
+  if (edition === "sujiao") return sujiaoCatalog;
+  if (edition === "beijing") return beijingCatalog;
+  if (edition === "shanghai") return shanghaiCatalog;
+  return catalog;
+}
+
+/** 课程页/目录页/试卷页顶部「返回首页」的相对地址（首页使用 hash 路由区分教材版本）。 */
+export function editionHomeHref(edition: Edition): string {
+  const meta = getEditionMeta(edition);
+  return meta.hash === "#/" ? "../index.html" : `../index.html${meta.hash}`;
 }
 
 export const gradeCounts = GRADES.map(grade => ({

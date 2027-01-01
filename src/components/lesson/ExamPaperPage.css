@@ -931,13 +931,21 @@ body {
   }
 
   .exam-home {
-    padding: 6px 10px;
-    font-size: 0.8rem;
+    min-height: 34px;
+    padding: 4px 9px;
+    gap: 4px;
+    font-size: 0.78rem;
+  }
+
+  .exam-edition-switch {
+    gap: 2px;
+    padding: 3px;
+    border-width: 1.5px;
   }
 
   .exam-edition-switch a {
-    padding: 4px 10px;
-    font-size: 0.8rem;
+    padding: 4px 7px;
+    font-size: 0.74rem;
   }
 
   .exam-main {

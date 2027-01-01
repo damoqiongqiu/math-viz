@@ -1,0 +1,116 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import { PILOT_LESSONS, getPilotLesson } from "../../src/data/pilot-lessons.ts";
+import { PRACTICE_SPECS } from "../../src/data/practice/specs.ts";
+import { GENERATORS } from "../../src/data/practice/generators.ts";
+import { createRng } from "../../src/data/practice/rng.ts";
+import { getUnitPractice } from "../../src/data/practice/index.ts";
+import { getExamPaper, listExamVolumes } from "../../src/data/practice/exams.ts";
+
+const root = path.resolve(import.meta.dirname, "..", "..");
+const manifest = JSON.parse(fs.readFileSync(path.join(root, "src/generated/page-manifest.json"), "utf8"));
+const beijingCatalog = JSON.parse(fs.readFileSync(path.join(root, "src/data/catalog-beijing.json"), "utf8"));
+const shanghaiCatalog = JSON.parse(fs.readFileSync(path.join(root, "src/data/catalog-shanghai.json"), "utf8"));
+const catalogSource = fs.readFileSync(path.join(root, "src/data/catalog.ts"), "utf8");
+
+test("北京版 / 沪教版（一年级试点）版本元数据、首页路由与目录页齐全", () => {
+  for (const [id, label, hash, featured] of [
+    ["beijing", "北京版", "#/beijing", "bj-prep-count"],
+    ["shanghai", "沪教版", "#/shanghai", "sh-prep"]
+  ]) {
+    assert.match(catalogSource, new RegExp(`id: "${id}", label: "${label}", hash: "${hash}", featuredId: "${featured}"`));
+    assert.ok(catalogSource.includes(`route === "/${id}"`), `缺少 ${id} 首页路由分支`);
+  }
+  assert.ok(catalogSource.includes("editionHomeHref"));
+  assert.ok(catalogSource.includes('return meta.hash === "#/" ? "../index.html" : `../index.html${meta.hash}`'));
+  const appHeader = fs.readFileSync(path.join(root, "src/components/AppHeader.tsx"), "utf8");
+  assert.ok(appHeader.includes("北京出版社") && appHeader.includes("上海教育出版社"));
+  assert.ok(appHeader.includes('route === "/beijing"') && appHeader.includes('route === "/shanghai"'));
+
+  // 北京版一年级上下册 16 页；沪教版五四制一年级上下册 13 页（仅一至五年级，不凑六年级）
+  assert.equal(beijingCatalog.length, 16);
+  assert.equal(shanghaiCatalog.length, 13);
+  for (const [edition, items, expectedVolumes] of [
+    ["beijing", beijingCatalog, ["一年级上册", "一年级下册"]],
+    ["shanghai", shanghaiCatalog, ["一年级上册", "一年级下册"]]
+  ]) {
+    assert.deepEqual([...new Set(items.map(item => `${item.grade}${item.volume}`))], expectedVolumes);
+    assert.ok(items.every(item => item.grade === "一年级"));
+    assert.ok(items.every(item => item.href === `${edition}/${item.id}.html`));
+    assert.ok(items.every(item => item.title && item.unit && item.desc && item.action && item.done));
+
+    const catalogPage = manifest.pages.find(page => page.id === `catalog/${edition}`);
+    assert.ok(catalogPage, `缺少 ${edition} 目录页`);
+    assert.equal(catalogPage.kind, "catalog");
+    assert.equal(catalogPage.outputPath, `${edition}/catalog.html`);
+    assert.equal(catalogPage.componentModule, `src/pages/catalog/${edition}.tsx`);
+    const examPage = manifest.pages.find(page => page.id === `exam/${edition}`);
+    assert.ok(examPage, `缺少 ${edition} 试卷页`);
+    assert.equal(examPage.kind, "exam");
+    assert.equal(examPage.outputPath, `${edition}/exam.html`);
+    assert.equal(examPage.componentModule, `src/pages/exam/${edition}.tsx`);
+  }
+  assert.equal(listExamVolumes("beijing").length, 2);
+  assert.equal(listExamVolumes("shanghai").length, 2);
+  assert.ok(getExamPaper("beijing", "一年级上册", "mid"));
+  assert.ok(getExamPaper("shanghai", "一年级下册", "final"));
+});
+
+test("29 个试点课程页数据完整：课头、实验小节、三关与练习配方一一对应", () => {
+  assert.equal(PILOT_LESSONS.length, 29);
+  assert.equal(new Set(PILOT_LESSONS.map(lesson => lesson.key)).size, 29, "试点课程 key 必须唯一");
+  const pagesById = new Map(manifest.pages.map(page => [page.id, page]));
+  for (const lesson of PILOT_LESSONS) {
+    assert.equal(lesson.key, `${lesson.edition}/${lesson.id}`);
+    assert.equal(getPilotLesson(lesson.key), lesson);
+    const page = pagesById.get(lesson.key);
+    assert.ok(page, `${lesson.key} 缺少页面清单条目`);
+    assert.equal(page.kind, lesson.edition);
+    assert.equal(page.outputPath, `${lesson.edition}/${lesson.id}.html`);
+    assert.equal(page.componentModule, `src/pages/${lesson.edition}/${lesson.id}.tsx`);
+    const source = fs.readFileSync(path.join(root, page.componentModule), "utf8");
+    assert.ok(source.startsWith("/**"), `${lesson.key} 组件缺少头部中文注释`);
+    assert.ok(source.includes(`createPilotLessonPage("${lesson.key}")`), `${lesson.key} 未指向自身数据 key`);
+    assert.ok(lesson.title && lesson.kicker && lesson.lead && lesson.stamp && lesson.memory && lesson.footerMeta);
+    assert.ok(lesson.desc.length >= 10);
+    assert.ok(lesson.sections.length >= 1 && lesson.sections.length <= 3, `${lesson.key} 实验小节数量异常`);
+    for (const section of lesson.sections) {
+      assert.ok(section.title.trim().length > 0 && section.body.trim().length > 0, `${lesson.key} 小节缺少标题或说明`);
+      assert.ok(section.lab && typeof section.lab.kind === "string", `${lesson.key} 缺少互动实验配置`);
+    }
+    assert.ok(PRACTICE_SPECS[lesson.key]?.length > 0, `${lesson.key} 缺少综合练习配方`);
+    const practice = getUnitPractice(lesson.key);
+    assert.ok(practice && practice.screens.length === 3, `${lesson.key} 综合练习生成失败`);
+    for (const screen of practice.screens) assert.equal(screen.questions.length, 6, `${lesson.key} 每屏应为 6 题`);
+  }
+});
+
+test("试点课程三关挑战题源：每课同一生成器确定性产出至少 3 道合法题目", () => {
+  for (const lesson of PILOT_LESSONS) {
+    const generator = GENERATORS[lesson.challenge.g];
+    assert.ok(generator, `${lesson.key} 三关题目生成器不存在：${lesson.challenge.g}`);
+    const rng = createRng(`pilot-challenge:${lesson.key}`);
+    const out = [];
+    const seen = new Set();
+    const levels = [lesson.challenge.level ?? 0, 0, 1, 2];
+    for (const level of levels) {
+      const batch = generator(rng, lesson.challenge.p ?? {}, 10, level);
+      for (const q of batch) {
+        if (out.length >= 3) break;
+        const text = [q.prompt, q.visual ?? "", ...(q.choices ?? []), ...(q.answers ?? []), q.answer ?? "", q.explain, q.hint ?? ""].join(" ");
+        if (!q.prompt?.trim() || !q.explain?.trim()) continue;
+        if (/undefined|NaN|\[object|"略"/.test(text)) continue;
+        if (q.kind === "choice" && !(Array.isArray(q.choices) && q.choices.length >= 2 && q.choices.includes(q.answer))) continue;
+        if (q.kind === "fill" && !(Array.isArray(q.answers) && q.answers.length > 0)) continue;
+        const key = `${q.kind}|${q.prompt}|${q.visual ?? ""}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push(q);
+      }
+      if (out.length >= 3) break;
+    }
+    assert.ok(out.length >= 3, `${lesson.key} 三关题目不足 3 道（生成器 ${lesson.challenge.g}）`);
+  }
+});

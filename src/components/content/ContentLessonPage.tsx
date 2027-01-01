@@ -54,7 +54,7 @@ function withEndMatter(nodes: readonly ContentNode[], sourcePath: string): reado
 
 
 /** 内容页所属教材版本：页面 id 形如 renjiao/<id> 或 sujiao/<id>。 */
-function editionOf(page: ContentPageDefinition): Edition | null {
+function editionOf(page: ContentPageDefinition): "renjiao" | "sujiao" | null {
   if (page.id.startsWith("renjiao/")) return "renjiao";
   if (page.id.startsWith("sujiao/")) return "sujiao";
   return null;

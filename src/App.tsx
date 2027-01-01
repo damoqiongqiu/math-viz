@@ -6,7 +6,7 @@ import { CatalogPage } from "./components/CatalogPage";
 import { LabPage } from "./components/LabPage";
 import { useHashRoute } from "./hooks/useHashRoute";
 import { usePageSnap } from "./components/content/page-snap";
-import { editionFromRoute, getCatalog, getEditionMeta } from "./data/catalog";
+import { EDITIONS, editionFromRoute, getCatalog, getEditionMeta } from "./data/catalog";
 
 export default function App() {
   const route = useHashRoute();
@@ -29,8 +29,8 @@ export default function App() {
         </div>
         <span>
           {isLab
-            ? `小学数学 · 多版本教材（人教版、苏教版）· 1–6 年级 · ${getCatalog("renjiao").length + getCatalog("sujiao").length} 个课内知识点 · 76 个拔高专题`
-            : `小学数学 · ${editionMeta.label} · 1–6 年级 · ${getCatalog(edition).length} 个课内知识点 · 76 个拔高专题`}
+            ? `小学数学 · 多版本教材（人教版、苏教版、北京版、沪教版）· ${EDITIONS.reduce((sum, item) => sum + getCatalog(item.id).length, 0)} 个课内知识点 · 76 个拔高专题`
+            : `小学数学 · ${editionMeta.label} · ${editionMeta.stageLabel} · ${getCatalog(edition).length} 个课内知识点 · 76 个拔高专题`}
         </span>
       </footer>
     </div>
