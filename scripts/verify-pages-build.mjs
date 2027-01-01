@@ -11,7 +11,7 @@ const manifest = JSON.parse(
 const failures = [];
 
 const requiredFiles = ["index.html", "catalog.html", ".nojekyll", "favicon.svg"];
-const requiredDirectories = ["assets", "renjiao", "sujiao", "beijing", "shanghai", "beishida", "qingdao", "boost", "games"];
+const requiredDirectories = ["assets", "renjiao", "sujiao", "beijing", "shanghai", "beishida", "qingdao", "qingdao54", "boost", "games"];
 const expectedHtmlCounts = new Map([
   ["renjiao", 97],
   ["sujiao", 131],
@@ -19,6 +19,7 @@ const expectedHtmlCounts = new Map([
   ["shanghai", 75],
   ["beishida", 113],
   ["qingdao", 114],
+  ["qingdao54", 97],
   ["boost", 77],
   ["games", 11]
 ]);
@@ -154,7 +155,7 @@ try {
   failures.push("无法遍历 dist/ 检查英文路径");
 }
 for (const page of manifest.pages) {
-  if (!/^(renjiao|sujiao|beijing|shanghai|beishida|qingdao|boost|games)\/[a-z0-9-]+\.html$/.test(page.outputPath)) {
+  if (!/^(renjiao|sujiao|beijing|shanghai|beishida|qingdao|qingdao54|boost|games)\/[a-z0-9-]+\.html$/.test(page.outputPath)) {
     failures.push(`页面 URL 不是规范英文 slug：${page.outputPath}`);
   }
 }
@@ -206,6 +207,6 @@ if (failures.length) {
 
 console.log(
   `GitHub Pages artifact verified: ${requiredDirectories.length} directories, ` +
-    `97 Renjiao + 131 Sujiao + 113 Beijing + 75 Shanghai + 113 Beishida + 114 Qingdao + 77 boost + 11 games source-built React pages, ${rootReferenceCount} relative root assets, ` +
+    `97 Renjiao + 131 Sujiao + 113 Beijing + 75 Shanghai + 113 Beishida + 114 Qingdao + 97 Qingdao54 + 77 boost + 11 games source-built React pages, ${rootReferenceCount} relative root assets, ` +
     `${manifest.pages.length} page chunks, .nojekyll present`
 );

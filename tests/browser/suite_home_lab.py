@@ -215,7 +215,7 @@ def run(ctx: Any) -> None:
     reporter.check(open_menu.count() == 1 and edition_btn.get_attribute("aria-expanded") == "true", "鼠标悬停展开版本菜单")
     menu_text = open_menu.inner_text() if open_menu.count() else ""
     reporter.check("人民教育出版社" in menu_text and "江苏凤凰教育出版社" in menu_text and "当前" in menu_text, "菜单项含出版社说明与当前版本标记", menu_text.replace("\n", " / ")[:80])
-    page.mouse.move(720, 500)
+    page.mouse.move(180, 500)
     page.wait_for_timeout(450)
     reporter.check(open_menu.count() == 0, "鼠标移出后菜单自动收起")
 

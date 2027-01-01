@@ -6863,6 +6863,879 @@
       "title": "青岛版知识点思维导图｜看得见的数学",
       "description": "青岛版小学数学 1–6 年级 12 册知识点思维导图：按年级、册次、单元梳理知识脉络，支持单元折叠、目录大纲与打印，点击知识点直达互动课堂。",
       "componentModule": "src/pages/mindmap/qingdao.tsx"
+    },
+    {
+      "id": "catalog/qingdao54",
+      "kind": "catalog",
+      "sourcePath": "qingdao54/catalog.html",
+      "outputPath": "qingdao54/catalog.html",
+      "title": "青岛版（五四制）课程目录｜看得见的数学",
+      "description": "青岛版（五四制）小学数学 1–5 年级 10 册（94 个知识点）互动课程目录：按年级、册次、单元选择知识点，支持搜索与版本切换。",
+      "componentModule": "src/pages/catalog/qingdao54.tsx"
+    },
+    {
+      "id": "exam/qingdao54",
+      "kind": "exam",
+      "sourcePath": "qingdao54/exam.html",
+      "outputPath": "qingdao54/exam.html",
+      "title": "青岛版（五四制）期中期末试卷｜看得见的数学",
+      "description": "青岛版（五四制）小学数学 1–5 年级 10 册单元测试卷（90 套，每套 20 题 100 分）与期中、期末在线检测卷（20 套，每套 32 题 100 分）：按教材单元范围出题，在线作答自动阅卷并给出逐题解析。",
+      "componentModule": "src/pages/exam/qingdao54.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-1-kindergarten",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-1-kindergarten.html",
+      "outputPath": "qingdao54/qd54-1-kindergarten.html",
+      "title": "我的幼儿园 · 数一数比多少｜青岛版（五四制） · 看得见的数学",
+      "description": "幼儿园里的滑梯、皮球和小朋友都可以一个一个数清楚，再用一一对应比出谁多谁少。数东西按顺序点，不重复不遗漏；比多少时一个对一个配起来，有剩余的一边多。",
+      "componentModule": "src/pages/qingdao54/qd54-1-kindergarten.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-1-num-5",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-1-num-5.html",
+      "outputPath": "qingdao54/qd54-1-num-5.html",
+      "title": "快乐的课堂 · 1~5的认识和加减法｜青岛版（五四制） · 看得见的数学",
+      "description": "1~5 各数可以表示物体的个数，也能表示第几；比大小时开口朝向大的数。5 以内的加法和减法可以看图数一数，也可以想数的分与合。",
+      "componentModule": "src/pages/qingdao54/qd54-1-num-5.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-1-num-10",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-1-num-10.html",
+      "outputPath": "qingdao54/qd54-1-num-10.html",
+      "title": "走进花果山 · 6~10的认识和加减法｜青岛版（五四制） · 看得见的数学",
+      "description": "6~10 各数可以分成两部分，两部分合起来还是这个数；0 表示一个也没有。10 以内的加减法可以看图数一数，用分与合算得更快。",
+      "componentModule": "src/pages/qingdao54/qd54-1-num-10.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-1-solid",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-1-solid.html",
+      "outputPath": "qingdao54/qd54-1-solid.html",
+      "title": "创意拼搭 · 认识立体图形｜青岛版（五四制） · 看得见的数学",
+      "description": "正方体、长方体、圆柱和球都是立体图形，它们都有平平的或弯弯的面。搭一搭、滚一滚，能发现不同立体图形的特点。",
+      "componentModule": "src/pages/qingdao54/qd54-1-solid.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-1-repeat",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-1-repeat.html",
+      "outputPath": "qingdao54/qd54-1-repeat.html",
+      "title": "智慧广场 · 简单的重复问题｜青岛版（五四制） · 看得见的数学",
+      "description": "生活中彩旗、花朵和图形常常按一定规律重复排列，找到重复的一组就能接着往下画。先看一组里有几个、按什么顺序排，再推断下一个。",
+      "componentModule": "src/pages/qingdao54/qd54-1-repeat.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-1-num-20",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-1-num-20.html",
+      "outputPath": "qingdao54/qd54-1-num-20.html",
+      "title": "漂亮的粘贴画 · 11~20各数的认识｜青岛版（五四制） · 看得见的数学",
+      "description": "1 个十和几个一合起来就是十几，十几由 1 个十和几个一组成。10 加几得十几，十几减几得 10，十几减 10 得几。",
+      "componentModule": "src/pages/qingdao54/qd54-1-num-20.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-1-add-carry",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-1-add-carry.html",
+      "outputPath": "qingdao54/qd54-1-add-carry.html",
+      "title": "我爱读书 · 20以内的进位加法｜青岛版（五四制） · 看得见的数学",
+      "description": "计算 9 加几、8 加几时，可以用凑十法：把大数凑成 10，再加剩下的数。也可以把两个加数交换位置，用“想大数加小数”的方法算得快。",
+      "componentModule": "src/pages/qingdao54/qd54-1-add-carry.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-1-more-less",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-1-more-less.html",
+      "outputPath": "qingdao54/qd54-1-more-less.html",
+      "title": "智慧广场 · 移多补少｜青岛版（五四制） · 看得见的数学",
+      "description": "两组物体相比，把多的一组的物品移一些给少的一组，使两组同样多，这是移多补少。先算出相差多少，再把相差数的一半移过去，两组就同样多。",
+      "componentModule": "src/pages/qingdao54/qd54-1-more-less.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-1x-num100",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-1x-num100.html",
+      "outputPath": "qingdao54/qd54-1x-num100.html",
+      "title": "丰收了 · 100以内数的认识｜青岛版（五四制） · 看得见的数学",
+      "description": "数小棒时把 10 根捆成 1 捆，10 个十就是 100。一个两位数由几个十和几个一组成，读数和写数都从高位起，比较大小先比十位再比个位。",
+      "componentModule": "src/pages/qingdao54/qd54-1x-num100.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-1x-flat",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-1x-flat.html",
+      "outputPath": "qingdao54/qd54-1x-flat.html",
+      "title": "玩转图形 · 认识平面图形｜青岛版（五四制） · 看得见的数学",
+      "description": "长方形、正方形、三角形和圆都是平面图形，它们各有几条边、几个角。用立体图形的面描一描，或用七巧板拼一拼，能发现图形之间的联系。",
+      "componentModule": "src/pages/qingdao54/qd54-1x-flat.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-1x-addsub100a",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-1x-addsub100a.html",
+      "outputPath": "qingdao54/qd54-1x-addsub100a.html",
+      "title": "护绿行动 · 100以内的加减法（一）｜青岛版（五四制） · 看得见的数学",
+      "description": "两位数加减整十数或一位数，可以先把十位和十位相加减，再把个位合起来。也可以用数一数、拨一拨的方法算一算。",
+      "componentModule": "src/pages/qingdao54/qd54-1x-addsub100a.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-1x-money",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-1x-money.html",
+      "outputPath": "qingdao54/qd54-1x-money.html",
+      "title": "小小存钱罐 · 认识人民币｜青岛版（五四制） · 看得见的数学",
+      "description": "人民币的单位有元、角、分，1 元＝10 角，1 角＝10 分。义卖购物时看清商品价格，算出应付的钱和找回的钱，学会合理付钱。",
+      "componentModule": "src/pages/qingdao54/qd54-1x-money.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-1x-addsub100b",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-1x-addsub100b.html",
+      "outputPath": "qingdao54/qd54-1x-addsub100b.html",
+      "title": "海趣 · 100以内的加减法（二）｜青岛版（五四制） · 看得见的数学",
+      "description": "计算两位数加减两位数时，要相同数位对齐，从个位算起。个位相加满十向十位进一，个位不够减从十位退一当十。",
+      "componentModule": "src/pages/qingdao54/qd54-1x-addsub100b.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-1x-pattern",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-1x-pattern.html",
+      "outputPath": "qingdao54/qd54-1x-pattern.html",
+      "title": "智慧广场 · 找规律｜青岛版（五四制） · 看得见的数学",
+      "description": "图形或数字按一定规律重复出现时，先找出重复的一组，再看后面的排列。用规律可以推断下一个图形或数，也能解决周期问题。",
+      "componentModule": "src/pages/qingdao54/qd54-1x-pattern.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-1x-classify",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-1x-classify.html",
+      "outputPath": "qingdao54/qd54-1x-classify.html",
+      "title": "妈妈的小帮手 · 分类（一）｜青岛版（五四制） · 看得见的数学",
+      "description": "整理物品时先想好按什么标准分类，再按标准把物品一类一类放好。分类的标准不同，分出的结果也不同；分完还要数出每类各有几个。",
+      "componentModule": "src/pages/qingdao54/qd54-1x-classify.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-1x-measure",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-1x-measure.html",
+      "outputPath": "qingdao54/qd54-1x-measure.html",
+      "title": "教室里的测量 · 厘米、米的认识｜青岛版（五四制） · 看得见的数学",
+      "description": "量比较短的物体用厘米作单位，量比较长的物体用米作单位。用直尺量物体时，要把物体的一端对准刻度 0，再看另一端对着几；1 米＝100 厘米。",
+      "componentModule": "src/pages/qingdao54/qd54-1x-measure.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-1x-mult",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-1x-mult.html",
+      "outputPath": "qingdao54/qd54-1x-mult.html",
+      "title": "看魔术 · 乘法的初步认识｜青岛版（五四制） · 看得见的数学",
+      "description": "求几个相同加数的和，用乘法计算更简便；每行有几个、有几行，就能列出乘法算式。乘法算式中的两个数叫乘数，乘得的结果叫积。",
+      "componentModule": "src/pages/qingdao54/qd54-1x-mult.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-1x-clock",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-1x-clock.html",
+      "outputPath": "qingdao54/qd54-1x-clock.html",
+      "title": "下雨了 · 认识钟表｜青岛版（五四制） · 看得见的数学",
+      "description": "钟面上分针指着 12、时针指着几就是几时；分针指着 6、时针走过几就是几时半。1 时＝60 分，合理安排时间能让一天更充实。",
+      "componentModule": "src/pages/qingdao54/qd54-1x-clock.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-2-classify",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-2-classify.html",
+      "outputPath": "qingdao54/qd54-2-classify.html",
+      "title": "妈妈的小帮手 · 分类（一）｜青岛版（五四制） · 看得见的数学",
+      "description": "整理物品时先想好按什么标准分类，再按标准把物品一类一类放好。分类的标准不同，分出的结果也不同；分完还要数出每类各有几个。",
+      "componentModule": "src/pages/qingdao54/qd54-2-classify.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-2-mult-intro",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-2-mult-intro.html",
+      "outputPath": "qingdao54/qd54-2-mult-intro.html",
+      "title": "中国戏法和杂技 · 乘法的初步认识｜青岛版（五四制） · 看得见的数学",
+      "description": "求几个相同加数的和，用乘法计算更简便；每行有几个、有几行，就能列出乘法算式。乘法算式中的两个数叫乘数，乘得的结果叫积。",
+      "componentModule": "src/pages/qingdao54/qd54-2-mult-intro.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-2-mult-table-1",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-2-mult-table-1.html",
+      "outputPath": "qingdao54/qd54-2-mult-table-1.html",
+      "title": "中国戏法和杂技 · 2~6的乘法口诀｜青岛版（五四制） · 看得见的数学",
+      "description": "2~6 的乘法口诀按乘数从小到大的顺序编，一句口诀能算两道乘法算式。记住口诀，就能又快又准地算乘法。",
+      "componentModule": "src/pages/qingdao54/qd54-2-mult-table-1.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-2-mult-table-2",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-2-mult-table-2.html",
+      "outputPath": "qingdao54/qd54-2-mult-table-2.html",
+      "title": "多彩的社团 · 7~9的乘法口诀｜青岛版（五四制） · 看得见的数学",
+      "description": "7~9 的乘法口诀句数多、得数大，可以借助相邻口诀推算，比如 7×8 比 7×7 多 7。熟记口诀后，乘法和除法都能快速计算。",
+      "componentModule": "src/pages/qingdao54/qd54-2-mult-table-2.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-2-enum",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-2-enum.html",
+      "outputPath": "qingdao54/qd54-2-enum.html",
+      "title": "智慧广场 · 列举｜青岛版（五四制） · 看得见的数学",
+      "description": "解决搭配、选择路线等问题时，可以按一定顺序一一列举，做到不重复、不遗漏。也可以借助画图或列表，也可以用乘法计算搭配总数。",
+      "componentModule": "src/pages/qingdao54/qd54-2-enum.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-2-campus",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-2-campus.html",
+      "outputPath": "qingdao54/qd54-2-campus.html",
+      "title": "我们的校园 · 认识方向｜青岛版（五四制） · 看得见的数学",
+      "description": "在平面图上通常按上北、下南、左西、右东确定方向，东北、东南、西北、西南在每两个方向之间。说清从哪儿出发、向哪个方向走，就能介绍校园里的位置和路线。",
+      "componentModule": "src/pages/qingdao54/qd54-2-campus.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-2-div-intro",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-2-div-intro.html",
+      "outputPath": "qingdao54/qd54-2-div-intro.html",
+      "title": "传统节日 · 除法的初步认识｜青岛版（五四制） · 看得见的数学",
+      "description": "把一些物体平均分成几份，求每份是多少，可以用除法计算。除法和乘法是好朋友，想乘法口诀就能求出除法算式的商。",
+      "componentModule": "src/pages/qingdao54/qd54-2-div-intro.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-2-measure",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-2-measure.html",
+      "outputPath": "qingdao54/qd54-2-measure.html",
+      "title": "教室里的测量 · 厘米、米的认识｜青岛版（五四制） · 看得见的数学",
+      "description": "量比较短的物体用厘米作单位，量比较长的物体用米作单位。用直尺量物体时，要把物体的一端对准刻度 0，再看另一端对着几；1 米＝100 厘米。",
+      "componentModule": "src/pages/qingdao54/qd54-2-measure.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-2-div-table",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-2-div-table.html",
+      "outputPath": "qingdao54/qd54-2-div-table.html",
+      "title": "变废为宝 · 表内除法｜青岛版（五四制） · 看得见的数学",
+      "description": "用 2~9 的乘法口诀求商，想“除数×几＝被除数”，几就是商。连乘、连除和乘除混合运算按从左往右的顺序依次计算。",
+      "componentModule": "src/pages/qingdao54/qd54-2-div-table.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-2x-num10000",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-2x-num10000.html",
+      "outputPath": "qingdao54/qd54-2x-num10000.html",
+      "title": "游览北京 · 万以内数的认识｜青岛版（五四制） · 看得见的数学",
+      "description": "数一数、估一估，10 个一百是一千，10 个一千是一万。读、写千以内和万以内的数时，要看清每个数字所在的数位，理解各数位上数字表示的意思。",
+      "componentModule": "src/pages/qingdao54/qd54-2x-num10000.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-2x-addsub-big",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-2x-addsub-big.html",
+      "outputPath": "qingdao54/qd54-2x-addsub-big.html",
+      "title": "红色教育进校园 · 多位数的加减法｜青岛版（五四制） · 看得见的数学",
+      "description": "计算三位数加减三位数时，要相同数位对齐，从个位算起，哪一位满十向前一位进一，不够减向前一位退一当十。估算时把数看成接近的整百数，能判断结果是否合理。",
+      "componentModule": "src/pages/qingdao54/qd54-2x-addsub-big.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-2x-num-puzzle",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-2x-num-puzzle.html",
+      "outputPath": "qingdao54/qd54-2x-num-puzzle.html",
+      "title": "智慧广场 · 数字谜｜青岛版（五四制） · 看得见的数学",
+      "description": "解决数字谜时，先观察算式中已知的数字和运算符号，从个位或特殊数位入手推理。每一步都要检验，看算式是否成立、数字是否符合要求。",
+      "componentModule": "src/pages/qingdao54/qd54-2x-num-puzzle.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-2x-time",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-2x-time.html",
+      "outputPath": "qingdao54/qd54-2x-time.html",
+      "title": "时间与生活｜青岛版（五四制） · 看得见的数学",
+      "description": "钟面上分针指着 12、时针指着几就是几时；分针指着 6、时针走过几就是几时半。1 时＝60 分，合理安排时间能让一天更充实。",
+      "componentModule": "src/pages/qingdao54/qd54-2x-time.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-2x-measure",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-2x-measure.html",
+      "outputPath": "qingdao54/qd54-2x-measure.html",
+      "title": "校园中的测量 · 毫米、分米、千米｜青岛版（五四制） · 看得见的数学",
+      "description": "认识毫米、分米和千米：1 厘米＝10 毫米，1 分米＝10 厘米，1 千米＝1000 米。测量不同物体要选合适的长度单位，长距离用千米。",
+      "componentModule": "src/pages/qingdao54/qd54-2x-measure.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-2x-problem",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-2x-problem.html",
+      "outputPath": "qingdao54/qd54-2x-problem.html",
+      "title": "传承中医药文化 · 解决问题｜青岛版（五四制） · 看得见的数学",
+      "description": "解决两步计算的问题时，先找总量和分量的关系：总量等于各部分量的和。可以先用总量减去已知分量求另一个分量，再解决后面的问题。",
+      "componentModule": "src/pages/qingdao54/qd54-2x-problem.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-2x-caochong",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-2x-caochong.html",
+      "outputPath": "qingdao54/qd54-2x-caochong.html",
+      "title": "曹冲称象的奥秘｜青岛版（五四制） · 看得见的数学",
+      "description": "曹冲用石头的重量代替大象的重量，因为石头和大象使船下沉到同一水位，它们的重量相等。这种用相等的量互相替换的方法叫等量代换。",
+      "componentModule": "src/pages/qingdao54/qd54-2x-caochong.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-2x-mult-one",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-2x-mult-one.html",
+      "outputPath": "qingdao54/qd54-2x-mult-one.html",
+      "title": "富饶的大海 · 多位数乘一位数｜青岛版（五四制） · 看得见的数学",
+      "description": "计算两位数、三位数乘一位数，要用一位数依次去乘多位数的每一位，哪一位乘得的积满几十就向前一位进几。整十、整百数乘一位数可以先算 0 前面的数，再在积的末尾添 0。",
+      "componentModule": "src/pages/qingdao54/qd54-2x-mult-one.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-2x-classify",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-2x-classify.html",
+      "outputPath": "qingdao54/qd54-2x-classify.html",
+      "title": "漂亮的花朵 · 分类（二）｜青岛版（五四制） · 看得见的数学",
+      "description": "按不同的标准给花朵分类，可以先按颜色分，再按形状分，也可以同时按两个标准分。分类后把数据整理成表格，能更清楚地看出每类有多少。",
+      "componentModule": "src/pages/qingdao54/qd54-2x-classify.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-3-motion",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-3-motion.html",
+      "outputPath": "qingdao54/qd54-3-motion.html",
+      "title": "美丽乡村 · 轴对称、平移和旋转｜青岛版（五四制） · 看得见的数学",
+      "description": "把一张图形沿直线对折，两边能完全重合的图形是轴对称图形；沿着直线移动是平移，绕一个点转动是旋转。平移和旋转都不改变图形的形状和大小。",
+      "componentModule": "src/pages/qingdao54/qd54-3-motion.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-3-problem",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-3-problem.html",
+      "outputPath": "qingdao54/qd54-3-problem.html",
+      "title": "传承中医药文化 · 解决问题｜青岛版（五四制） · 看得见的数学",
+      "description": "解决两步计算的问题时，先找总量和分量的关系：总量等于各部分量的和。可以先用总量减去已知分量求另一个分量，再解决后面的问题。",
+      "componentModule": "src/pages/qingdao54/qd54-3-problem.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-3-div-one",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-3-div-one.html",
+      "outputPath": "qingdao54/qd54-3-div-one.html",
+      "title": "探访果蔬博览会 · 多位数除以一位数｜青岛版（五四制） · 看得见的数学",
+      "description": "计算除数是一位数的除法，从被除数的最高位除起，除到哪一位就把商写在那一位上面。每次除后余下的数必须比除数小，不够商 1 时要商 0。",
+      "componentModule": "src/pages/qingdao54/qd54-3-div-one.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-3-combos",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-3-combos.html",
+      "outputPath": "qingdao54/qd54-3-combos.html",
+      "title": "智慧广场 · 搭配问题｜青岛版（五四制） · 看得见的数学",
+      "description": "搭配衣服、选择路线时可以按顺序一一列举，做到不重复、不遗漏。也可以用乘法计算：每件上装配几件下装，搭配方法就是几个几。",
+      "componentModule": "src/pages/qingdao54/qd54-3-combos.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-3-mult-2",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-3-mult-2.html",
+      "outputPath": "qingdao54/qd54-3-mult-2.html",
+      "title": "乡村新面貌 · 两位数乘两位数｜青岛版（五四制） · 看得见的数学",
+      "description": "计算两位数乘整十数，可以先算两位数乘几再在积末尾添 0；两位数乘两位数的笔算，先用第二个乘数个位上的数去乘，再用十位上的数去乘，最后把两次乘得的积相加。",
+      "componentModule": "src/pages/qingdao54/qd54-3-mult-2.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-3-treasure",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-3-treasure.html",
+      "outputPath": "qingdao54/qd54-3-treasure.html",
+      "title": "寻找“宝藏”｜青岛版（五四制） · 看得见的数学",
+      "description": "寻找宝藏需要根据方向和距离确定位置，再按路线一步一步找到目标。在方格图上可以用数对表示位置，先写列再写行；说路线时要说清方向和距离。",
+      "componentModule": "src/pages/qingdao54/qd54-3-treasure.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-3-mixed",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-3-mixed.html",
+      "outputPath": "qingdao54/qd54-3-mixed.html",
+      "title": "劳动最美丽 · 混合运算｜青岛版（五四制） · 看得见的数学",
+      "description": "算式里既有加减法又有乘除法时，先算乘除、后算加减；有小括号的先算小括号里面的。脱式计算要一步一步写，每步把没算的部分照写下来。",
+      "componentModule": "src/pages/qingdao54/qd54-3-mixed.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-3-frac",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-3-frac.html",
+      "outputPath": "qingdao54/qd54-3-frac.html",
+      "title": "今天我分餐 · 分数的初步认识｜青岛版（五四制） · 看得见的数学",
+      "description": "把单位“1”平均分成若干份，表示这样一份或几份的数叫分数，分母表示平均分的份数，分子表示取的份数。分子相同看分母，分母越小每份越大；分母相同看分子，分子大的分数大。",
+      "componentModule": "src/pages/qingdao54/qd54-3-frac.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-3-data",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-3-data.html",
+      "outputPath": "qingdao54/qd54-3-data.html",
+      "title": "体育与健康 · 数据的收集与整理｜青岛版（五四制） · 看得见的数学",
+      "description": "整理数据时可以画“正”字记录，也可以画条形统计图：直条越长表示数量越多，直条越短表示数量越少。看统计图时先读清横轴、纵轴和每格表示的数量。",
+      "componentModule": "src/pages/qingdao54/qd54-3-data.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-3-decimal",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-3-decimal.html",
+      "outputPath": "qingdao54/qd54-3-decimal.html",
+      "title": "乘车中的学问 · 小数的初步认识｜青岛版（五四制） · 看得见的数学",
+      "description": "像 0.5、1.2 这样的数叫小数，小数点左边是整数部分，右边是十分位、百分位。1 角＝0.1 元，1 分米＝0.1 米；小数加减法要把小数点对齐，也就是相同数位对齐。",
+      "componentModule": "src/pages/qingdao54/qd54-3-decimal.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-3x-lines",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-3x-lines.html",
+      "outputPath": "qingdao54/qd54-3x-lines.html",
+      "title": "繁忙的工地 · 线与角｜青岛版（五四制） · 看得见的数学",
+      "description": "线段有两个端点，射线有一个端点，直线没有端点；过一点可以画无数条直线。量角器的中心与角的顶点重合、0 刻度线与一条边重合，就能量出角的度数；按度数角分为锐角、直角、钝角、平角和周角。",
+      "componentModule": "src/pages/qingdao54/qd54-3x-lines.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-3x-calendar",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-3x-calendar.html",
+      "outputPath": "qingdao54/qd54-3x-calendar.html",
+      "title": "年、月、日的秘密｜青岛版（五四制） · 看得见的数学",
+      "description": "一年有 12 个月，大月 31 天，小月 30 天，2 月平年 28 天、闰年 29 天。判断平年闰年看公历年份，一般 4 年一闰，整百年必须是 400 的倍数。",
+      "componentModule": "src/pages/qingdao54/qd54-3x-calendar.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-3x-perimeter",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-3x-perimeter.html",
+      "outputPath": "qingdao54/qd54-3x-perimeter.html",
+      "title": "美丽的公园 · 图形与周长｜青岛版（五四制） · 看得见的数学",
+      "description": "围成图形一周的长度就是它的周长。计算长方形周长可以用（长＋宽）×2，正方形周长＝边长×4；不规则图形可以数一数每条边的长度再相加。",
+      "componentModule": "src/pages/qingdao54/qd54-3x-perimeter.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-3x-problem",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-3x-problem.html",
+      "outputPath": "qingdao54/qd54-3x-problem.html",
+      "title": "绿色生态园 · 解决问题｜青岛版（五四制） · 看得见的数学",
+      "description": "用连乘、连除解决两步计算问题时，先想清楚每一步求的是什么。连乘可以先求一份后再求总数，也可以先求总份数；连除可以依次除，也可以先求总除数。",
+      "componentModule": "src/pages/qingdao54/qd54-3x-problem.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-3x-area",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-3x-area.html",
+      "outputPath": "qingdao54/qd54-3x-area.html",
+      "title": "我家圆了安居梦 · 长方形、正方形的面积｜青岛版（五四制） · 看得见的数学",
+      "description": "物体的表面或封闭图形的大小叫面积，常用的面积单位有平方厘米、平方分米、平方米。长方形面积＝长×宽，正方形面积＝边长×边长；面积单位之间进率是 100。",
+      "componentModule": "src/pages/qingdao54/qd54-3x-area.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-3x-big-number",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-3x-big-number.html",
+      "outputPath": "qingdao54/qd54-3x-big-number.html",
+      "title": "大数知多少 · 万以上数的认识｜青岛版（五四制） · 看得见的数学",
+      "description": "数位从右往左依次是个位、十位、百位、千位、万位……每相邻两个计数单位之间的进率是 10。读大数时先分级，从高位读起；求近似数可以用四舍五入法。",
+      "componentModule": "src/pages/qingdao54/qd54-3x-big-number.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-3x-units",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-3x-units.html",
+      "outputPath": "qingdao54/qd54-3x-units.html",
+      "title": "度量衡的故事｜青岛版（五四制） · 看得见的数学",
+      "description": "古代人们用步、拃等身体尺测量，后来统一了长度、质量和时间单位。1 千米＝1000 米，1 米＝10 分米＝100 厘米，1 千克＝1000 克；统一单位便于交流和比较。",
+      "componentModule": "src/pages/qingdao54/qd54-3x-units.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-3x-bar",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-3x-bar.html",
+      "outputPath": "qingdao54/qd54-3x-bar.html",
+      "title": "订校服 · 条形统计图｜青岛版（五四制） · 看得见的数学",
+      "description": "条形统计图用直条的长短表示数量的多少，能一眼看出哪类最多、哪类最少。制作时先分级确定每格表示的数量，再按数据画出直条并标数。",
+      "componentModule": "src/pages/qingdao54/qd54-3x-bar.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-3x-plant",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-3x-plant.html",
+      "outputPath": "qingdao54/qd54-3x-plant.html",
+      "title": "智慧广场 · 植树问题｜青岛版（五四制） · 看得见的数学",
+      "description": "在一条路上植树，如果两端都栽，棵数＝间隔数＋1；两端都不栽，棵数＝间隔数－1；只栽一端，棵数＝间隔数。封闭图形（如圆形）中，棵数等于间隔数。",
+      "componentModule": "src/pages/qingdao54/qd54-3x-plant.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-3x-div-2",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-3x-div-2.html",
+      "outputPath": "qingdao54/qd54-3x-div-2.html",
+      "title": "农业大丰收 · 多位数除以两位数｜青岛版（五四制） · 看得见的数学",
+      "description": "计算除数是两位数的除法，先看被除数的前两位，不够除再看前三位，把商写在对应的数位上。试商时可以把除数看作整十数，余数必须比除数小。",
+      "componentModule": "src/pages/qingdao54/qd54-3x-div-2.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-4-mixed",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-4-mixed.html",
+      "outputPath": "qingdao54/qd54-4-mixed.html",
+      "title": "志愿者在行动 · 混合运算｜青岛版（五四制） · 看得见的数学",
+      "description": "算式里既有加减法又有乘除法时，先算乘除、后算加减；有小括号的先算小括号里面的。脱式计算要一步一步写，每步把没算的部分照写下来。",
+      "componentModule": "src/pages/qingdao54/qd54-4-mixed.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-4-lines",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-4-lines.html",
+      "outputPath": "qingdao54/qd54-4-lines.html",
+      "title": "交通中的线 · 相交与平行｜青岛版（五四制） · 看得见的数学",
+      "description": "在同一平面内，两条直线要么相交，要么互相平行。两条直线相交成直角时，它们互相垂直，其中一条是另一条的垂线；从直线外一点到直线的垂直线段最短。",
+      "componentModule": "src/pages/qingdao54/qd54-4-lines.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-4-transport",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-4-transport.html",
+      "outputPath": "qingdao54/qd54-4-transport.html",
+      "title": "快捷的物流运输 · 解决问题｜青岛版（五四制） · 看得见的数学",
+      "description": "解决速度、时间、路程的问题，先弄清速度×时间＝路程，路程÷速度＝时间，路程÷时间＝速度。两步计算时可以先求总路程，再求时间或速度。",
+      "componentModule": "src/pages/qingdao54/qd54-4-transport.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-4-laws",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-4-laws.html",
+      "outputPath": "qingdao54/qd54-4-laws.html",
+      "title": "苗木基地 · 运算律｜青岛版（五四制） · 看得见的数学",
+      "description": "加法交换律、加法结合律、乘法交换律、乘法结合律和乘法分配律可以让计算更简便。运用运算律前先观察数的特点，把能凑成整十、整百的数结合在一起。",
+      "componentModule": "src/pages/qingdao54/qd54-4-laws.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-4-tri-quad",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-4-tri-quad.html",
+      "outputPath": "qingdao54/qd54-4-tri-quad.html",
+      "title": "无处不在的图形 · 认识三角形和四边形｜青岛版（五四制） · 看得见的数学",
+      "description": "三角形按角分有锐角三角形、直角三角形和钝角三角形，按边分有等腰三角形和等边三角形。三角形内角和是 180°，三角形任意两边之和大于第三边；四边形可以按对边是否平行分类。",
+      "componentModule": "src/pages/qingdao54/qd54-4-tri-quad.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-4-decimal-meaning",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-4-decimal-meaning.html",
+      "outputPath": "qingdao54/qd54-4-decimal-meaning.html",
+      "title": "校园小农场 · 小数的意义与性质｜青岛版（五四制） · 看得见的数学",
+      "description": "把单位“1”平均分成 10 份、100 份、1000 份……表示其中的一份或几份可以用小数表示。小数的末尾添上 0 或去掉 0，小数的大小不变；小数点向右移动一位，小数就扩大到原来的 10 倍。",
+      "componentModule": "src/pages/qingdao54/qd54-4-decimal-meaning.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-4-decimal-addsub",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-4-decimal-addsub.html",
+      "outputPath": "qingdao54/qd54-4-decimal-addsub.html",
+      "title": "校园体育节 · 小数加减法｜青岛版（五四制） · 看得见的数学",
+      "description": "小数加减法与整数加减法一样要相同数位对齐，也就是小数点对齐，从最低位算起。计算时要注意进位和退位，结果末尾有 0 通常要去掉；整数加法运算律对小数同样适用。",
+      "componentModule": "src/pages/qingdao54/qd54-4-decimal-addsub.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-4-symmetry",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-4-symmetry.html",
+      "outputPath": "qingdao54/qd54-4-symmetry.html",
+      "title": "图案美 · 图形的对称、平移与旋转｜青岛版（五四制） · 看得见的数学",
+      "description": "把一个图形沿着一条直线对折，两边能完全重合，这个图形就是轴对称图形。平移、旋转和轴对称都不改变图形的形状和大小，只改变位置或方向，利用它们可以设计美丽的图案。",
+      "componentModule": "src/pages/qingdao54/qd54-4-symmetry.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-4-pingpong",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-4-pingpong.html",
+      "outputPath": "qingdao54/qd54-4-pingpong.html",
+      "title": "设计乒乓球比赛活动方案｜青岛版（五四制） · 看得见的数学",
+      "description": "设计乒乓球比赛方案要确定参赛人数、比赛规则和场次。单循环赛场次＝n×(n－1)÷2，淘汰赛场次＝n－1；比较不同方案能选出更合适的比赛办法。",
+      "componentModule": "src/pages/qingdao54/qd54-4-pingpong.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-4-average",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-4-average.html",
+      "outputPath": "qingdao54/qd54-4-average.html",
+      "title": "健体魄 强素质 · 平均数｜青岛版（五四制） · 看得见的数学",
+      "description": "把一组数据的和平均分给每一个数据，得到的数叫平均数；平均数＝总数量÷总份数。平均数容易受极大或极小数据影响，表示一组数据的整体水平。",
+      "componentModule": "src/pages/qingdao54/qd54-4-average.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-4x-letters",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-4x-letters.html",
+      "outputPath": "qingdao54/qd54-4x-letters.html",
+      "title": "节能减排 · 用字母表示｜青岛版（五四制） · 看得见的数学",
+      "description": "用字母可以表示数、数量关系和运算定律，例如路程 s＝vt，正方形周长 C＝4a。含有字母的式子既能表示结果，也能表示数量之间的关系；字母表示的数要根据实际情况确定范围。",
+      "componentModule": "src/pages/qingdao54/qd54-4x-letters.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-4x-permutation",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-4x-permutation.html",
+      "outputPath": "qingdao54/qd54-4x-permutation.html",
+      "title": "智慧广场 · 排列问题｜青岛版（五四制） · 看得见的数学",
+      "description": "用几个数字组成没有重复数字的两位数或三位数，可以按一定顺序排列，做到不重复、不遗漏。组数时先确定最高位，再依次确定后面的数位，也可以用乘法计算排列数。",
+      "componentModule": "src/pages/qingdao54/qd54-4x-permutation.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-4x-decimal-mul",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-4x-decimal-mul.html",
+      "outputPath": "qingdao54/qd54-4x-decimal-mul.html",
+      "title": "今天我当家 · 小数乘法｜青岛版（五四制） · 看得见的数学",
+      "description": "计算小数乘法，先按整数乘法算出积，再看两个因数一共有几位小数，就从积的右边起数出几位点上小数点。积的小数位数不够时，要在前面用 0 补足。",
+      "componentModule": "src/pages/qingdao54/qd54-4x-decimal-mul.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-4x-negative",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-4x-negative.html",
+      "outputPath": "qingdao54/qd54-4x-negative.html",
+      "title": "生活中的负数｜青岛版（五四制） · 看得见的数学",
+      "description": "生活中零上温度与零下温度、收入与支出、向东走与向西走是意义相反的量。可以用正数和负数分别表示相反意义的量，0 既不是正数也不是负数。",
+      "componentModule": "src/pages/qingdao54/qd54-4x-negative.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-4x-area",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-4x-area.html",
+      "outputPath": "qingdao54/qd54-4x-area.html",
+      "title": "生活中的多边形 · 多边形的面积｜青岛版（五四制） · 看得见的数学",
+      "description": "平行四边形面积＝底×高，三角形面积＝底×高÷2，梯形面积＝（上底＋下底）×高÷2。推导这些公式时，可以用割补、拼摆的方法把新图形转化成学过的图形。",
+      "componentModule": "src/pages/qingdao54/qd54-4x-area.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-4x-decimal-div",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-4x-decimal-div.html",
+      "outputPath": "qingdao54/qd54-4x-decimal-div.html",
+      "title": "点亮低碳生活 · 小数除法｜青岛版（五四制） · 看得见的数学",
+      "description": "除数是整数的小数除法，商的小数点要和被除数的小数点对齐；除数是小数时，先把除数变成整数，被除数小数点也向右移动相同的位数。商的小数部分可能除不尽，可以按要求取近似数。",
+      "componentModule": "src/pages/qingdao54/qd54-4x-decimal-div.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-4x-factors",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-4x-factors.html",
+      "outputPath": "qingdao54/qd54-4x-factors.html",
+      "title": "趣味运动会 · 因数与倍数｜青岛版（五四制） · 看得见的数学",
+      "description": "如果 a×b＝c（a、b、c 都是非零自然数），那么 a、b 是 c 的因数，c 是 a、b 的倍数。2 的倍数个位是 0、2、4、6、8；5 的倍数个位是 0 或 5；3 的倍数各位数字之和是 3 的倍数。",
+      "componentModule": "src/pages/qingdao54/qd54-4x-factors.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-4x-fraction-meaning",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-4x-fraction-meaning.html",
+      "outputPath": "qingdao54/qd54-4x-fraction-meaning.html",
+      "title": "创意小美工 · 分数的意义和性质｜青岛版（五四制） · 看得见的数学",
+      "description": "把单位“1”平均分成若干份，表示这样一份或几份的数叫分数；分数也可以表示部分与整体的关系。分数与除法有联系：被除数÷除数＝被除数/除数；分子分母同时乘或除以相同的数（0 除外），分数大小不变。",
+      "componentModule": "src/pages/qingdao54/qd54-4x-fraction-meaning.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-4x-line-chart",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-4x-line-chart.html",
+      "outputPath": "qingdao54/qd54-4x-line-chart.html",
+      "title": "绿色家园 · 折线统计图｜青岛版（五四制） · 看得见的数学",
+      "description": "折线统计图既能表示数量的多少，又能清楚显示数量增减变化的趋势。看统计图时先读清横轴的年份或月份、纵轴每格表示的数量，再分析变化趋势。",
+      "componentModule": "src/pages/qingdao54/qd54-4x-line-chart.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-5-frac-addsub",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-5-frac-addsub.html",
+      "outputPath": "qingdao54/qd54-5-frac-addsub.html",
+      "title": "关注环境 · 分数加减法｜青岛版（五四制） · 看得见的数学",
+      "description": "同分母分数相加减，分母不变，只把分子相加减，结果能约分的要约成最简分数。异分母分数加减要先通分，变成同分母分数后再把分子相加减。",
+      "componentModule": "src/pages/qingdao54/qd54-5-frac-addsub.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-5-cuboid",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-5-cuboid.html",
+      "outputPath": "qingdao54/qd54-5-cuboid.html",
+      "title": "包装盒 · 长方体和正方体｜青岛版（五四制） · 看得见的数学",
+      "description": "长方体有 6 个面，相对的面完全相同；有 12 条棱，相对的棱长度相等。长方体表面积＝（长×宽＋长×高＋宽×高）×2，体积＝长×宽×高；正方体表面积＝棱长×棱长×6，体积＝棱长×棱长×棱长。",
+      "componentModule": "src/pages/qingdao54/qd54-5-cuboid.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-5-fraction-mul",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-5-fraction-mul.html",
+      "outputPath": "qingdao54/qd54-5-fraction-mul.html",
+      "title": "小手艺展示 · 分数乘法｜青岛版（五四制） · 看得见的数学",
+      "description": "分数乘整数，用分子与整数相乘的积作分子，分母不变；分数乘分数，分子乘分子作分子，分母乘分母作分母。能约分的要先约分，再计算，结果要化成最简分数。",
+      "componentModule": "src/pages/qingdao54/qd54-5-fraction-mul.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-5-fraction-div",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-5-fraction-div.html",
+      "outputPath": "qingdao54/qd54-5-fraction-div.html",
+      "title": "走进乡村看小康 · 分数除法｜青岛版（五四制） · 看得见的数学",
+      "description": "分数除以整数（0 除外），等于分数乘这个整数的倒数；一个数除以分数，等于乘这个分数的倒数。计算时先变除为乘，能约分的先约分，结果化成最简分数。",
+      "componentModule": "src/pages/qingdao54/qd54-5-fraction-div.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-5-ratio",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-5-ratio.html",
+      "outputPath": "qingdao54/qd54-5-ratio.html",
+      "title": "劳动实践长学问 · 比｜青岛版（五四制） · 看得见的数学",
+      "description": "两个数相除又叫做两个数的比，比的前项除以后项所得的商叫比值。比的基本性质是前项和后项同时乘或除以相同的数（0 除外），比值不变；化简比要化成最简整数比。",
+      "componentModule": "src/pages/qingdao54/qd54-5-ratio.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-5-golden",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-5-golden.html",
+      "outputPath": "qingdao54/qd54-5-golden.html",
+      "title": "“黄金比”之美｜青岛版（五四制） · 看得见的数学",
+      "description": "把一条线段分成两部分，较长部分与整体、较短部分与较长部分的比相等时，这个比大约是 0.618∶1，叫黄金比。生活中许多建筑、绘画和植物叶序中都藏着黄金比，它让人感到和谐美观。",
+      "componentModule": "src/pages/qingdao54/qd54-5-golden.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-5-position",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-5-position.html",
+      "outputPath": "qingdao54/qd54-5-position.html",
+      "title": "走进军营 · 方向与位置｜青岛版（五四制） · 看得见的数学",
+      "description": "确定位置时，先看方向，再看距离：从观测点出发，沿着某个方向量出距离就能确定物体位置。在平面图上可以用方向和距离描述路线，也可以用数对表示点的位置。",
+      "componentModule": "src/pages/qingdao54/qd54-5-position.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-5-fraction-app",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-5-fraction-app.html",
+      "outputPath": "qingdao54/qd54-5-fraction-app.html",
+      "title": "中国的世界遗产 · 解决问题｜青岛版（五四制） · 看得见的数学",
+      "description": "解决分数应用题时，先找准单位“1”，再判断单位“1”已知还是未知：已知用乘法，未知用除法或列方程。画线段图可以帮助理清数量关系，找到对应分率；求比单位“1”多或少几分之几的数，用单位“1”的量乘（1±分率）。",
+      "componentModule": "src/pages/qingdao54/qd54-5-fraction-app.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-5-double-stats",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-5-double-stats.html",
+      "outputPath": "qingdao54/qd54-5-double-stats.html",
+      "title": "体质监测中的数学 · 复式统计图｜青岛版（五四制） · 看得见的数学",
+      "description": "复式条形统计图和复式折线统计图可以同时表示两组或多组数据。看复式统计图时先看清图例，分清每种颜色或线型代表哪组数据，再比较数量、分析变化趋势。",
+      "componentModule": "src/pages/qingdao54/qd54-5-double-stats.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-5-probability",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-5-probability.html",
+      "outputPath": "qingdao54/qd54-5-probability.html",
+      "title": "抽奖转盘 · 可能性｜青岛版（五四制） · 看得见的数学",
+      "description": "有些事情一定发生，有些事情不可能发生，还有些事情可能发生。用“一定”“可能”“不可能”描述事件发生的可能性；数量多的球摸到的可能性更大，转盘上面积大的区域指针停在可能性更大。",
+      "componentModule": "src/pages/qingdao54/qd54-5-probability.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-5x-circle",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-5x-circle.html",
+      "outputPath": "qingdao54/qd54-5x-circle.html",
+      "title": "完美的图形 · 圆｜青岛版（五四制） · 看得见的数学",
+      "description": "圆心决定圆的位置，半径决定圆的大小；在同一个圆里，直径是半径的 2 倍。圆的周长 C＝πd＝2πr，圆的面积 S＝πr²，π 通常取 3.14。",
+      "componentModule": "src/pages/qingdao54/qd54-5x-circle.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-5x-percent",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-5x-percent.html",
+      "outputPath": "qingdao54/qd54-5x-percent.html",
+      "title": "体育中的百分数 · 百分数｜青岛版（五四制） · 看得见的数学",
+      "description": "表示一个数是另一个数的百分之几的数叫百分数，百分数也叫做百分率或百分比。把分数、小数化成百分数要乘 100%；求一个数的百分之几是多少用乘法，已知一个数的百分之几是多少求这个数用除法。",
+      "componentModule": "src/pages/qingdao54/qd54-5x-percent.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-5x-cylinder",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-5x-cylinder.html",
+      "outputPath": "qingdao54/qd54-5x-cylinder.html",
+      "title": "冰激凌盒有多大 · 圆柱与圆锥｜青岛版（五四制） · 看得见的数学",
+      "description": "圆柱有上下两个完全相同的圆形底面和一个曲面侧面，表面积＝2πr²＋2πrh，体积＝πr²h。圆锥有一个圆形底面和一个顶点，等底等高的圆锥体积是圆柱体积的 1/3，圆锥体积＝1/3×πr²×h。",
+      "componentModule": "src/pages/qingdao54/qd54-5x-cylinder.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-5x-proportion",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-5x-proportion.html",
+      "outputPath": "qingdao54/qd54-5x-proportion.html",
+      "title": "从田间到餐桌 · 比例｜青岛版（五四制） · 看得见的数学",
+      "description": "表示两个比相等的式子叫比例，比例的基本性质是两个外项的积等于两个内项的积。解比例时根据比例的基本性质把比例转化成方程，再求出未知项；正比例图像是一条从原点出发的直线。",
+      "componentModule": "src/pages/qingdao54/qd54-5x-proportion.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-5x-scale",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-5x-scale.html",
+      "outputPath": "qingdao54/qd54-5x-scale.html",
+      "title": "快乐足球 · 比例尺｜青岛版（五四制） · 看得见的数学",
+      "description": "图上距离∶实际距离＝比例尺，比例尺一般写成前项是 1 的比。已知比例尺和图上距离可以求实际距离，已知比例尺和实际距离可以求图上距离；求比例尺时先统一单位再化简。",
+      "componentModule": "src/pages/qingdao54/qd54-5x-scale.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-5x-campus-plan",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-5x-campus-plan.html",
+      "outputPath": "qingdao54/qd54-5x-campus-plan.html",
+      "title": "绘制校园平面图｜青岛版（五四制） · 看得见的数学",
+      "description": "绘制校园平面图要先确定比例尺和方向，画出主要建筑的位置和大小。走一走、量一量、记一记，把实际距离按比例尺画在图上，就能画出清楚的校园平面图。",
+      "componentModule": "src/pages/qingdao54/qd54-5x-campus-plan.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-5x-review-num",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-5x-review-num.html",
+      "outputPath": "qingdao54/qd54-5x-review-num.html",
+      "title": "总复习 · 数与代数｜青岛版（五四制） · 看得见的数学",
+      "description": "数的认识、数的运算、式与方程、比和比例是小学数与代数的核心内容。复习时把零散知识连成网络，理解整数、小数、分数之间的联系，掌握常见数量关系。",
+      "componentModule": "src/pages/qingdao54/qd54-5x-review-num.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-5x-review-shape",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-5x-review-shape.html",
+      "outputPath": "qingdao54/qd54-5x-review-shape.html",
+      "title": "总复习 · 图形与几何｜青岛版（五四制） · 看得见的数学",
+      "description": "图形与几何包括图形的认识、测量、运动和位置。复习时区分周长与面积、长方体和圆柱圆锥的表面积与体积，并会用数对和方向描述位置。",
+      "componentModule": "src/pages/qingdao54/qd54-5x-review-shape.tsx"
+    },
+    {
+      "id": "qingdao54/qd54-5x-review-stats",
+      "kind": "qingdao54",
+      "sourcePath": "qingdao54/qd54-5x-review-stats.html",
+      "outputPath": "qingdao54/qd54-5x-review-stats.html",
+      "title": "总复习 · 统计与概率｜青岛版（五四制） · 看得见的数学",
+      "description": "统计与概率包括数据的收集整理、统计图表、平均数和可能性。读统计图要先看清标题、图例和单位，再比较数量、分析趋势并作出合理判断。",
+      "componentModule": "src/pages/qingdao54/qd54-5x-review-stats.tsx"
+    },
+    {
+      "id": "mindmap/qingdao54",
+      "kind": "mindmap",
+      "sourcePath": "qingdao54/mindmap.html",
+      "outputPath": "qingdao54/mindmap.html",
+      "title": "青岛版（五四制）知识点思维导图｜看得见的数学",
+      "description": "青岛版（五四制）小学数学 1–5 年级 10 册知识点思维导图：按年级、册次、单元梳理知识脉络，支持单元折叠、目录大纲与打印，点击知识点直达互动课堂。",
+      "componentModule": "src/pages/mindmap/qingdao54.tsx"
     }
   ]
 }

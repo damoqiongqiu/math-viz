@@ -2,7 +2,7 @@
  * 知识点思维导图数据与布局工具：按教材版本、年级、册次把课程目录整理成「册 → 单元 → 知识点」三级树，
  * 并计算双向思维导图的节点坐标与连线路径（纯函数，确定性输出，供页面与测试共用）。
  */
-export type MindMapEdition = "renjiao" | "sujiao" | "beijing" | "shanghai" | "beishida" | "qingdao";
+export type MindMapEdition = "renjiao" | "sujiao" | "beijing" | "shanghai" | "beishida" | "qingdao" | "qingdao54";
 export type MindMapVolume = "上册" | "下册";
 
 export interface MindMapCatalogItem {
@@ -49,7 +49,8 @@ export const MINDMAP_EDITIONS = [
   { id: "beijing", label: "北京版", grades: 6 },
   { id: "shanghai", label: "沪教版", grades: 5 },
   { id: "beishida", label: "北师大版", grades: 6 },
-  { id: "qingdao", label: "青岛版", grades: 6 }
+  { id: "qingdao", label: "青岛版", grades: 6 },
+  { id: "qingdao54", label: "青岛版（五四制）", grades: 5 }
 ] as const;
 
 export const MINDMAP_GRADES = ["一年级", "二年级", "三年级", "四年级", "五年级", "六年级"] as const;
