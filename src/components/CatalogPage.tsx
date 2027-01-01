@@ -15,6 +15,8 @@ import {
   rememberLesson
 } from "../data/learning-progress";
 import type { LastLesson } from "../data/learning-progress";
+import { UNIT_TEST_EDITIONS } from "../data/practice/exam-scopes";
+import { countUnitExamPapers, listExamVolumes } from "../data/practice/exams";
 
 export interface CatalogPageProps {
   readonly edition: Edition;
@@ -39,6 +41,8 @@ function catalogHrefFor(edition: Edition, query: string): string {
 export function CatalogPage({ edition }: CatalogPageProps) {
   const items = getCatalog(edition);
   const editionMeta = getEditionMeta(edition);
+  const hasUnitPapers = UNIT_TEST_EDITIONS.includes(edition);
+  const examPaperTotal = listExamVolumes(edition).length * 2 + countUnitExamPapers(edition);
   const fractionLesson = items.find(item => item.id === editionMeta.featuredId) ?? items[0]!;
   const [lastLesson, setLastLesson] = useState<LastLesson | null>(() => initialLastLesson(items));
   const [query, setQuery] = useState("");
@@ -137,10 +141,10 @@ export function CatalogPage({ edition }: CatalogPageProps) {
             </a>
             <a href={`${edition}/exam.html`} className="desk-exam-link">
               <span>
-                <strong>期中期末试卷</strong>
-                <small>按册在线检测，自动阅卷解析</small>
+                <strong>{hasUnitPapers ? "单元测试 · 期中期末试卷" : "期中期末试卷"}</strong>
+                <small>{hasUnitPapers ? "按单元和册次检测，自动阅卷解析" : "按册在线检测，自动阅卷解析"}</small>
               </span>
-              <b>24</b>
+              <b>{examPaperTotal}</b>
             </a>
           </div>
         </aside>

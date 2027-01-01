@@ -2,6 +2,8 @@
 /** 由两版教材目录生成的期中/期末试卷范围数据：按教材顺序保留单元与页面 key，midUnits 为期中覆盖的单元数。 */
 export interface ExamUnit { readonly name: string; readonly keys: readonly string[] }
 export type ExamEdition = "renjiao" | "sujiao" | "beijing" | "shanghai";
+/** 提供「单元测试卷」的版本：北京版、沪教版（人教/苏教保持期中+期末不变）。 */
+export const UNIT_TEST_EDITIONS: readonly ExamEdition[] = ["beijing", "shanghai"];
 export interface ExamVolume { readonly edition: ExamEdition; readonly editionLabel: string; readonly grade: string; readonly volume: string; readonly book: string; readonly midUnits: number; readonly units: readonly ExamUnit[] }
 export const EXAM_VOLUMES: readonly ExamVolume[] = [
   {"edition":"renjiao","editionLabel":"人教版","grade":"一年级","volume":"上册","book":"一年级上册","midUnits":5,"units":[{"name":"准备课","keys":["renjiao/prep-count"]}, {"name":"位置","keys":["renjiao/position"]}, {"name":"1~5的认识和加减法","keys":["renjiao/num-1to5"]}, {"name":"认识图形（一）","keys":["renjiao/shapes-1"]}, {"name":"6~10的认识和加减法","keys":["renjiao/num-6to10"]}, {"name":"11~20各数的认识","keys":["renjiao/num-11to20"]}, {"name":"认识钟表","keys":["renjiao/clock"]}, {"name":"20以内的进位加法","keys":["renjiao/carry-add"]}]},

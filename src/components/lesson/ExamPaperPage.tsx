@@ -1,15 +1,15 @@
 /**
- * 期中 / 期末在线试卷页（renjiao/exam.html、sujiao/exam.html）：
- * 按本版教材 12 册列出期中（前 midUnits 单元）与期末（全册）共 24 套试卷，每套 32 题 / 100 分；
+ * 在线试卷页（renjiao/sujiao/beijing/shanghai 的 exam.html）：
+ * 人教/苏教按 12 册列出期中、期末卷（每套 32 题 / 100 分）；北京版、沪教版另按教材单元提供单元测试卷（每单元 1 套、20 题 / 100 分）；
  * 支持在线作答（填空、判断、选择）、计时、交卷自动阅卷、逐题解析与各题型得分、重做本卷和本机最好成绩记录。
  */
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { ArrowLeftOutlined, ClockCircleOutlined, FileTextOutlined } from "@ant-design/icons";
 import { EDITIONS, editionHomeHref, getEditionMeta } from "../../data/catalog";
 import type { Edition } from "../../data/catalog";
-import { EXAM_VOLUMES } from "../../data/practice/exam-scopes";
+import { EXAM_VOLUMES, UNIT_TEST_EDITIONS } from "../../data/practice/exam-scopes";
 import type { ExamVolume } from "../../data/practice/exam-scopes";
-import { getExamPaperById, getExamPaperId } from "../../data/practice/exams";
+import { countUnitExamPapers, examDuration, getExamPaperById, getExamPaperId, getUnitExamPaperId } from "../../data/practice/exams";
 import type { ExamPaper, ExamQuestion, ExamTerm } from "../../data/practice/exams";
 import { gradeExam } from "../../data/practice/exam-grade";
 import type { ExamGrade } from "../../data/practice/exam-grade";
@@ -58,7 +58,7 @@ function writeBestMap(map: BestMap): void {
 function initialPaperId(): string | null {
   if (typeof window === "undefined") return null;
   const raw = new URLSearchParams(window.location.search).get("paper");
-  return raw && /^(renjiao|sujiao|beijing|shanghai)-g[1-6]-(shang|xia)-(mid|final)$/.test(raw) ? raw : null;
+  return raw && /^(renjiao|sujiao|beijing|shanghai)-g[1-6]-(shang|xia)-(mid|final|u[1-9]\d*)$/.test(raw) ? raw : null;
 }
 
 function formatClock(totalSeconds: number): string {
@@ -83,8 +83,6 @@ function answerTextOf(question: ExamQuestion): string {
 function isJudge(question: ExamQuestion): boolean {
   return question.kind === "choice" && (question.choices?.length ?? 0) === 2 && (question.choices ?? []).every(c => c === "对" || c === "错");
 }
-
-const DURATION_BY_GRADE: Record<string, number> = { 一年级: 60, 二年级: 60, 三年级: 80, 四年级: 80, 五年级: 90, 六年级: 90 };
 
 function gradeGroup(volumes: readonly ExamVolume[]): Array<{ grade: string; volumes: ExamVolume[] }> {
   const groups: Array<{ grade: string; volumes: ExamVolume[] }> = [];
@@ -237,27 +235,46 @@ function PickerView({
   const meta = getEditionMeta(edition);
   const volumes = useMemo(() => EXAM_VOLUMES.filter(item => item.edition === edition), [edition]);
   const groups = useMemo(() => gradeGroup(volumes), [volumes]);
+  const hasUnits = UNIT_TEST_EDITIONS.includes(edition);
+  const unitPaperCount = countUnitExamPapers(edition);
   return (
     <div className="exam-picker">
       <header className="exam-picker-head">
         <p className="exam-kicker">在线检测 · {meta.label} · {meta.stageLabel}</p>
-        <h1 id="exam-page-title">{meta.label}期中 · 期末检测卷</h1>
+        <h1 id="exam-page-title">{hasUnits ? `${meta.label}单元测试 · 期中期末检测卷` : `${meta.label}期中 · 期末检测卷`}</h1>
         <p className="exam-lead">
-          按本册教材单元范围出题，每套 100 分：填空、判断、选择、计算、操作与探究、解决问题六大题，共 32 小题。在线作答后交卷自动阅卷，逐题给出正确答案与解析，帮助你了解自己的掌握情况。
+          {hasUnits
+            ? "按教材单元和册次出题：每个单元 1 套单元测试卷（填空、判断、选择、解答与探究四大题，共 20 小题，每题 5 分，满分 100 分），每册另有期中（前半册）与期末（全册）检测卷（六大题 32 小题，满分 100 分）。在线作答后交卷自动阅卷，逐题给出正确答案与解析，帮助你了解自己的掌握情况。"
+            : "按本册教材单元范围出题，每套 100 分：填空、判断、选择、计算、操作与探究、解决问题六大题，共 32 小题。在线作答后交卷自动阅卷，逐题给出正确答案与解析，帮助你了解自己的掌握情况。"}
         </p>
         <ul className="exam-stats" aria-label="试卷概况">
           <li>
             <b>{volumes.length}</b>
             <span>册教材</span>
           </li>
-          <li>
-            <b>{volumes.length * 2}</b>
-            <span>套试卷</span>
-          </li>
-          <li>
-            <b>32</b>
-            <span>题 / 套</span>
-          </li>
+          {hasUnits ? (
+            <>
+              <li>
+                <b>{unitPaperCount}</b>
+                <span>套单元卷</span>
+              </li>
+              <li>
+                <b>{volumes.length * 2}</b>
+                <span>套期中期末</span>
+              </li>
+            </>
+          ) : (
+            <>
+              <li>
+                <b>{volumes.length * 2}</b>
+                <span>套试卷</span>
+              </li>
+              <li>
+                <b>32</b>
+                <span>题 / 套</span>
+              </li>
+            </>
+          )}
           <li>
             <b>100</b>
             <span>满分</span>
@@ -275,7 +292,11 @@ function PickerView({
               <div className="exam-volume" key={volume.book}>
                 <h3>
                   {volume.book}
-                  <small>期中前 {volume.midUnits} 个单元 · 期末全册 {volume.units.length} 个单元</small>
+                  <small>
+                    {hasUnits
+                      ? `单元测试 ${volume.units.length} 套 · 期中前 ${volume.midUnits} 单元 · 期末全册 ${volume.units.length} 单元`
+                      : `期中前 ${volume.midUnits} 个单元 · 期末全册 ${volume.units.length} 个单元`}
+                  </small>
                 </h3>
                 <div className="exam-volume-cards">
                   {TERM_ORDER.map(term => {
@@ -302,13 +323,53 @@ function PickerView({
                           考查第 1–{unitCount} 单元 · 共 {unitCount} 个单元
                         </span>
                         <span className="exam-paper-meta">
-                          32 题 · 100 分 · {DURATION_BY_GRADE[volume.grade] ?? 80} 分钟
+                          32 题 · 100 分 · {examDuration(term, volume.grade)} 分钟
                         </span>
                         <span className="exam-paper-best">{bestScore !== undefined ? `最好成绩 ${bestScore} 分` : "尚未作答 · 点击开始检测 →"}</span>
                       </a>
                     );
                   })}
                 </div>
+                {hasUnits ? (
+                  <div className="exam-unit-block">
+                    <p className="exam-unit-title">
+                      单元测试卷
+                      <small>每个单元 1 套 · 四大题 20 小题 · 每题 5 分 · 满分 100 分</small>
+                    </p>
+                    <div className="exam-unit-cards">
+                      {volume.units.map((unitItem, unitIndex) => {
+                        const paperId = getUnitExamPaperId(edition, volume.book, unitIndex + 1);
+                        if (!paperId) return null;
+                        const bestScore = best[paperId]?.score;
+                        return (
+                          <a
+                            key={paperId}
+                            className="exam-paper-card exam-unit-card"
+                            data-paper-id={paperId}
+                            data-term="unit"
+                            data-unit={unitIndex + 1}
+                            href={`exam.html?paper=${paperId}`}
+                            onClick={event => {
+                              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                              event.preventDefault();
+                              onOpen(paperId);
+                            }}
+                          >
+                            <span className="exam-term-tag exam-term-unit">第 {unitIndex + 1} 单元</span>
+                            <strong>{unitItem.name}</strong>
+                            <span className="exam-paper-scope">
+                              本单元 {unitItem.keys.length} 个知识点 · {unitItem.keys.length} 页
+                            </span>
+                            <span className="exam-paper-meta">
+                              20 题 · 100 分 · {examDuration("unit", volume.grade)} 分钟
+                            </span>
+                            <span className="exam-paper-best">{bestScore !== undefined ? `最好成绩 ${bestScore} 分` : "尚未作答 · 点击开始测试 →"}</span>
+                          </a>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : null}
               </div>
             ))}
           </section>
