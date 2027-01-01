@@ -141,9 +141,15 @@ def run(ctx: Any) -> None:
     snap = page.evaluate("document.documentElement.getAttribute('data-page-snap')")
     reporter.check(snap in (None, ""), "试卷页不启用整屏吸附", str(snap))
 
-    # 版本切换
-    reporter.check_equal(page.locator('.exam-edition-switch a[href="../sujiao/exam.html"]').count(), 1, "人教版试卷页顶部提供苏教版切换")
-    page.locator('.exam-edition-switch a[href="../sujiao/exam.html"]').click()
+    # 版本切换（下拉选择）
+    reporter.check_equal(page.locator(".exam-edition-button .exam-edition-current").inner_text().strip(), "人教版", "试卷页版本下拉按钮显示当前人教版")
+    reporter.check_equal(page.locator(".exam-edition-menu").count(), 0, "试卷页版本下拉默认收起")
+    page.locator(".exam-edition-button").click()
+    page.wait_for_timeout(250)
+    reporter.check_equal(page.locator(".exam-edition-menu a").count(), 9, "试卷页版本下拉提供 9 个版本")
+    reporter.check_equal(page.locator(".exam-edition-menu a.is-current .exam-edition-name").inner_text().strip(), "人教版", "试卷页版本下拉高亮当前人教版")
+    reporter.check_equal(page.locator('.exam-edition-menu a[href="../sujiao/exam.html"]').count(), 1, "人教版试卷页顶部提供苏教版切换")
+    page.locator('.exam-edition-menu a[href="../sujiao/exam.html"]').click()
     page.wait_for_timeout(600)
     reporter.check(page.url.endswith("/sujiao/exam.html"), "点击版本切换进入苏教版试卷页", page.url)
     reporter.check("苏教版" in page.locator("h1").inner_text(), "苏教版试卷页标题含『苏教版』", page.locator("h1").inner_text())

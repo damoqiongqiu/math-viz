@@ -134,7 +134,7 @@ dist/                     生产构建结果，不提交到 Git
   - `≥1400px` 桌面：实验台保持“左控制 + 右舞台”双列；`≤1080px` 折叠为单列；
   - `≤1080px`（iPad 竖屏与 1024 横屏）：人教版 `.lab-grid` 实验台改为单列，模型舞台获得完整可用宽度；
   - `≤900px` 或视口高度 `≤520px`（手机横屏）：人教版课头、三关卡片折为单列，顶部导航收进抽屉；`page-snap.ts` 的 `fitScreen` 在该条件进入窄屏模式，整屏缩放与 `.stage-canvas`/`.lab-grid` 内层 zoom 全部关闭（课程/实验台/首页/拔高与拔高/游戏大厅均按自然高度做 `page-snap-soft` 软吸附），避免把手机页面缩成看不清的一小块；
-  - 独立目录页顶栏右侧 `.cd-edition-switch` 为版本下拉：高对比黄色触发按钮 `.cd-edition-button`（显示当前版本，浅/深主题同一套固定色，不依赖 `--cd-blue`）+ 展开菜单 `.cd-edition-menu`（9 个版本、当前项高亮，点击外部 / Esc 收起）；
+  - 目录页（`.cd-edition-switch`）、试卷页（`.exam-edition-switch`）、思维导图页（`.mm-edition-switch`）顶栏右侧均为版本下拉，共享 `EditionDropdown.tsx` + `EditionDropdown.css`：触发按钮显示当前版本，展开菜单 9 个版本、当前项高亮，点击外部 / Esc 收起；目录页与试卷页为高对比黄色触发按钮，导图页用中性 `--mm-surface` 按钮，菜单颜色由各页 `--edition-menu-*` 变量注入；
   - 独立目录页 `renjiao/catalog.html` / `sujiao/catalog.html` 的 `.cd-cards` 在 `>760px` 为两列网格 `repeat(2, minmax(0, 1fr))`（1440 宽屏单卡约 584px，页面自然纵向滚动），`≤760px` 折为单列；
   - `≤780px`：手机布局（标题、页脚、分数/数位等模型进一步压缩）；`≤520px` 游戏页 kicker/星级字号细化；
   - `pointer: coarse`：课程页与拔高页主要按钮、返回链接、`range` 统一 44px 触控热区，非 range 输入框字号 16px；
@@ -228,7 +228,7 @@ dist/                     生产构建结果，不提交到 Git
 
 - `scripts/lib/page-source.mjs` 的 `readPageSource()`、`renderPageHtml()` 会从内容树还原 HTML、从行为模块还原原始内联脚本，因此 `verify_renjiao_refactor.mjs` 仍对全部 94 个人教版页面校验 279 道题的答案顺序与 `requiredTopics`，`verify_direct_manipulation.mjs` 仍对 94 个人教版页面校验操作标记与交互契约，`tests/games/` 的 16 组断言仍读取页面真实脚本源码。
 - `tests/lessons/content-pages.test.mjs` 守卫工程完整性：1006 页全部登记在 `page-manifest.json` 且无迁移期字段（`headHtml`、`contentModule`、`migration`）、285 个结构化数据模块（含苏教版 114 个）、345 个行为模块（含苏教版 148 个）、721 个非内容树页面（25 个手写课程页 + 669 个北师大版/北京版/沪教版试点页 + 5 个目录页 + 5 个试卷页 + 5 个思维导图页）、不再存在 `LegacyPage`、`dangerouslySetInnerHTML`、`bodyHtml` 字段，并校验图标与样式无外部网络引用；另有专项测试断言苏教版内容、行为、样式、特性库与共享脚本不引用任何人教版资源。
-- 全部 1055 个 `.tsx` 组件文件头部都必须有中文注释块（说明主要功能或学习内容），内容树页面的注释由 `scripts/build-content-pages.mjs` 按“区域 · 课名 / 学习内容 / 页面章节 / 组件职责”生成，并由同一测试守卫。
+- 全部 1056 个 `.tsx` 组件文件头部都必须有中文注释块（说明主要功能或学习内容），内容树页面的注释由 `scripts/build-content-pages.mjs` 按“区域 · 课名 / 学习内容 / 页面章节 / 组件职责”生成，并由同一测试守卫。
 - 页面清单 `src/generated/page-manifest.json` 只包含 `id`、`kind`、`sourcePath`、`outputPath`、`title`、`description`、`componentModule` 与可选的 `dataModule`；`npm run verify:pages` 同时核对组件、数据模块与 1006 个按页代码块。
 - 文档只保留 `README.md`、`AGENTS.md`、`src/content/AGENTS.md` 与本架构文档；旧版 HTML 迁移脚本、历史审计与旧设计文档已清理。
 

@@ -6,7 +6,7 @@
 import { useMemo, useState } from "react";
 import type { CSSProperties } from "react";
 import { ArrowLeftOutlined, PrinterOutlined } from "@ant-design/icons";
-import { EDITIONS, editionHomeHref, getCatalog, getEditionMeta } from "../../data/catalog";
+import { editionHomeHref, getCatalog, getEditionMeta } from "../../data/catalog";
 import type { Edition } from "../../data/catalog";
 import {
   MINDMAP_EDITIONS,
@@ -15,6 +15,7 @@ import {
   listMindMapBooks,
   parseMindMapBookKey
 } from "../../data/mindmap";
+import { EditionDropdown } from "./EditionDropdown";
 import "./MindMapPage.css";
 
 function requestedBookKey(): string | null {
@@ -79,18 +80,7 @@ export function MindMapPage({ edition }: { readonly edition: Edition }) {
               返回首页
             </a>
           </div>
-          <nav className="mm-edition-switch" aria-label="切换教材版本">
-            {EDITIONS.map(item => (
-              <a
-                key={item.id}
-                href={`../${item.id}/mindmap.html`}
-                className={item.id === edition ? "is-current" : undefined}
-                aria-current={item.id === edition ? "page" : undefined}
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
+          <EditionDropdown edition={edition} prefix="mm-edition" hrefFor={id => `../${id}/mindmap.html`} ariaLabel="选择教材版本" />
         </div>
       </header>
 

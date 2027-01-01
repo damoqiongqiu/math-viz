@@ -1,0 +1,175 @@
+/**
+ * 教材版本下拉（目录页 / 试卷页 / 思维导图页共用）：
+ * 默认高对比黄色触发按钮（防误选），菜单使用各页面通过 --edition-* 变量注入的深浅主题色。
+ */
+
+.edition-dropdown {
+  --edition-trigger-bg: #ffc93c;
+  --edition-trigger-image: linear-gradient(180deg, #ffdf6b 0%, #ffc93c 100%);
+  --edition-trigger-border: #c18500;
+  --edition-trigger-hover-border: #8f6100;
+  --edition-trigger-color: #1c2434;
+  --edition-trigger-label: #4a3600;
+  --edition-trigger-caret: #4a3600;
+  --edition-trigger-shadow:
+    0 6px 18px rgba(193, 133, 0, 0.4),
+    0 0 0 3px rgba(255, 205, 64, 0.2);
+  --edition-focus: #1c2434;
+  --edition-menu-bg: #fffdf8;
+  --edition-menu-border: #b3c1c5;
+  --edition-menu-ink: #1d3245;
+  --edition-menu-hover: #f1ede3;
+  --edition-menu-current-bg: #e6ecff;
+  --edition-menu-accent: #a33d20;
+  --edition-menu-check: #2e63c4;
+  --edition-menu-shadow: 0 16px 34px rgba(29, 50, 69, 0.16);
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.edition-dropdown-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 2px solid var(--edition-trigger-border);
+  border-radius: 999px;
+  background-color: var(--edition-trigger-bg);
+  background-image: var(--edition-trigger-image);
+  box-shadow: var(--edition-trigger-shadow);
+  color: var(--edition-trigger-color);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.edition-dropdown-button:hover {
+  border-color: var(--edition-trigger-hover-border);
+}
+
+.edition-dropdown-button:focus-visible {
+  outline: 3px solid var(--edition-focus);
+  outline-offset: 2px;
+}
+
+.edition-dropdown-label {
+  color: var(--edition-trigger-label);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.edition-dropdown-current {
+  color: var(--edition-trigger-color);
+  font-size: 0.92rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.edition-dropdown-caret {
+  color: var(--edition-trigger-caret);
+  font-size: 0.7rem;
+  transition: transform 0.2s ease;
+}
+
+.edition-dropdown-button.is-open .edition-dropdown-caret {
+  transform: rotate(180deg);
+}
+
+.edition-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 232px;
+  max-height: min(70vh, 440px);
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--edition-menu-border);
+  border-radius: 14px;
+  background: var(--edition-menu-bg);
+  box-shadow: var(--edition-menu-shadow);
+  color: var(--edition-menu-ink);
+}
+
+.edition-dropdown-menu a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--edition-menu-ink);
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.edition-dropdown-menu a:hover {
+  background: var(--edition-menu-hover);
+}
+
+.edition-dropdown-menu a.is-current {
+  border-color: color-mix(in srgb, var(--edition-menu-border) 55%, transparent);
+  background: var(--edition-menu-current-bg);
+}
+
+.edition-dropdown-menu a:focus-visible {
+  outline: 3px solid var(--edition-menu-check);
+  outline-offset: 1px;
+}
+
+.edition-dropdown-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  flex: 0 0 16px;
+  color: var(--edition-menu-check);
+  font-size: 0.78rem;
+}
+
+.edition-dropdown-name {
+  flex: 1 1 auto;
+}
+
+.edition-dropdown-current-tag {
+  flex: 0 0 auto;
+  color: var(--edition-menu-accent);
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 900;
+}
+
+@media (max-width: 620px) {
+  .edition-dropdown-button {
+    min-height: 34px;
+    gap: 5px;
+    padding: 4px 10px;
+    border-width: 1.5px;
+  }
+
+  .edition-dropdown-label {
+    font-size: 0.7rem;
+  }
+
+  .edition-dropdown-current {
+    font-size: 0.8rem;
+  }
+
+  .edition-dropdown-menu {
+    min-width: 196px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edition-dropdown-button,
+  .edition-dropdown-caret {
+    transition: none;
+  }
+}
