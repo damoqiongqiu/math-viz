@@ -27,10 +27,10 @@ function questionText(question) {
   ].join(" ");
 }
 
-test("310 个课程详情页全部有综合练习：3 屏 × 6 题、题干不重复、答案与解析齐全", () => {
+test("404 个课程详情页全部有综合练习：3 屏 × 6 题、题干不重复、答案与解析齐全", () => {
   const keys = listPracticeKeys();
-  assert.equal(expectedKeys.length, 310);
-  assert.deepEqual([...keys].sort(), [...expectedKeys].sort(), "练习配方必须恰好覆盖人教 94 + 苏教 128 + 北京版 16 + 沪教版 72 全部单元");
+  assert.equal(expectedKeys.length, 404);
+  assert.deepEqual([...keys].sort(), [...expectedKeys].sort(), "练习配方必须恰好覆盖人教 94 + 苏教 128 + 北京版 110 + 沪教版 72 全部单元");
   let totalQuestions = 0;
   for (const key of expectedKeys) {
     assert.ok(PRACTICE_SPECS[key]?.length > 0, `${key} 缺少练习配方`);
@@ -65,7 +65,7 @@ test("310 个课程详情页全部有综合练习：3 屏 × 6 题、题干不�
     assert.equal(count, 18, `${key} 应共 18 题`);
     totalQuestions += count;
   }
-  assert.equal(totalQuestions, 310 * 18);
+  assert.equal(totalQuestions, 404 * 18);
 });
 
 test("综合练习答案判定：数值、分数、小数、负数与选择题", () => {
@@ -107,7 +107,13 @@ test("练习内容与单元主题对齐（抽样检查关键词与数量结构�
     ["shanghai/sh4-line-chart", text => /[趋势营业额平均气温统计图直条]/.test(text)],
     ["shanghai/sh5-area", text => /[面积周长]/.test(text)],
     ["shanghai/sh5-factor", text => /[因数倍数质数合数]/.test(text)],
-    ["shanghai/sh5-cuboid-volume", text => /[体积表面积包装纸]/.test(text)]
+    ["shanghai/sh5-cuboid-volume", text => /[体积表面积包装纸]/.test(text)],
+    ["beijing/bj2-mult-1", text => /[×倍口诀]/.test(text)],
+    ["beijing/bj2-remainder", text => /[×÷余]/.test(text)],
+    ["beijing/bj3-frac", text => text.includes("/") && /(平均分成|分子|分母|里面有|比较大小)/.test(text)],
+    ["beijing/bj4-dec-addsub", text => /\d\.\d/.test(text)],
+    ["beijing/bj5-area", text => /[面积周长]/.test(text)],
+    ["beijing/bj6-circle", text => /[圆周长面积半径直径]/.test(text)]
   ];
   for (const [key, predicate] of checks) {
     const practice = getUnitPractice(key);

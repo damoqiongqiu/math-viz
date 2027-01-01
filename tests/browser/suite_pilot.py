@@ -1,4 +1,4 @@
-"""用例集 8：北京版（一年级试点）/ 沪教版（1–5 年级 10 册）—— 首页路由与版本切换、目录页、互动课程页实验与三关、期中期末试卷、移动端与主题。"""
+"""用例集 8：北京版（1–6 年级 12 册）/ 沪教版（1–5 年级 10 册）—— 首页路由与版本切换、目录页、互动课程页实验与三关、期中期末试卷、移动端与主题。"""
 from __future__ import annotations
 
 from typing import Any
@@ -81,7 +81,7 @@ def run(ctx: Any) -> None:
     errors = H.attach_error_collectors(page)
 
     for edition, label, count, featured, title, stage in (
-        ("beijing", "北京版", 16, "beijing/bj-prep-count.html", "数一数 · 比多少", "一年级"),
+        ("beijing", "北京版", 110, "beijing/bj-prep-count.html", "数一数 · 比多少", "1–6 年级"),
         ("shanghai", "沪教版", 72, "shanghai/sh-prep.html", "我是小学生 · 数学游戏", "1–5 年级"),
     ):
         page.goto(base + f"index.html#/{edition}", wait_until="networkidle")
@@ -119,9 +119,9 @@ def run(ctx: Any) -> None:
     page.wait_for_timeout(500)
     reporter.check("#/shanghai" in page.url and "沪教版" in page.locator(".edition-nav-button").inner_text(), "版本下拉切到沪教版后路由与按钮同步", page.url)
 
-    # 目录页：北京版一年级 16 页 2 册 / 沪教版 1–5 年级 72 页 10 册，统计与试卷入口随版本变化
+    # 目录页：北京版 1–6 年级 110 页 12 册 / 沪教版 1–5 年级 72 页 10 册，统计与试卷入口随版本变化
     for edition, label, count, first_href, book_count, grade_count, volume_count, exam_count in (
-        ("beijing", "北京版", 16, "beijing/bj-prep-count.html", "2 册教材 1 个年级 16 个知识点", 1, 2, 4),
+        ("beijing", "北京版", 110, "beijing/bj-prep-count.html", "12 册教材 6 个年级 110 个知识点", 6, 12, 24),
         ("shanghai", "沪教版", 72, "shanghai/sh-prep.html", "10 册教材 5 个年级 72 个知识点", 5, 10, 20),
     ):
         page.goto(base + f"{edition}/catalog.html", wait_until="networkidle")
@@ -465,20 +465,159 @@ def run(ctx: Any) -> None:
     solid = page.locator('[data-lab="solid"][data-mode="volume"]').first
     reporter.check_equal(solid.locator(".pilot-equation").get_attribute("data-result"), "24", "长 4 宽 3 高 2 的长方体体积 24")
 
+    # ---------------- 北京版二至六年级：高级互动实验抽样 ----------------
+    reporter.section("北京版二至六年级：乘法口诀、有余数除法、大数加减、钟面、分数、小数、运算律、面积、长方体、圆与比例抽样")
+
+    page.goto(base + "beijing/bj2-mult-1.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    bj_table = page.locator('[data-lab="multdiv"][data-mode="table"]').first
+    reporter.check_equal(bj_table.locator(".pilot-equation").get_attribute("data-result"), "12", "北京版二上 3×4 点阵得 12")
+    bj_table.locator('[aria-label="第一个乘数 增加 1"]').click()
+    page.wait_for_timeout(100)
+    reporter.check_equal(bj_table.locator(".pilot-equation").get_attribute("data-result"), "16", "北京版二上第一个乘数 +1 后 4×4 得 16")
+
+    page.goto(base + "beijing/bj2-remainder.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    bj_rem = page.locator('[data-lab="multdiv"][data-mode="remainder"]').first
+    reporter.check_equal(bj_rem.locator(".pilot-equation").get_attribute("data-result"), "3-2", "北京版二下 14÷4＝3……2")
+
+    page.goto(base + "beijing/bj2-addsub-10000.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    reporter.check_equal(page.locator('[data-lab="addsub"][data-mode="big"]').first.locator(".pilot-equation").get_attribute("data-result"), "734", "北京版二下 456＋278 得 734")
+
+    page.goto(base + "beijing/bj2-time.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    bj_clock = page.locator('[data-lab="clock"][data-mode="minute"]').first
+    reporter.check_equal(bj_clock.locator(".pilot-equation").get_attribute("data-clock"), "3:20", "北京版二下分钟钟面初始 3:20")
+    bj_clock.locator('[aria-label="拨快 5 分钟"]').click()
+    page.wait_for_timeout(100)
+    reporter.check_equal(bj_clock.locator(".pilot-equation").get_attribute("data-clock"), "3:25", "北京版二下拨快 5 分钟后 3:25")
+
+    page.goto(base + "beijing/bj2-garden.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    bj_pattern = page.locator('[data-lab="pattern"]')
+    bj_pattern.locator(".pilot-btn-option", has_text="●").first.click()
+    page.wait_for_timeout(100)
+    reporter.check("good" in (bj_pattern.locator(".pilot-feedback").get_attribute("class") or ""), "北京版二上找规律第 1 组选 ● 正确")
+
+    page.goto(base + "beijing/bj3-calendar.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    bj_cal = page.locator('[data-lab="calendar"]').first
+    reporter.check_equal(bj_cal.locator("[data-days]").get_attribute("data-days"), "28", "北京版三下 2026 年 2 月有 28 天")
+    bj_cal.locator('[aria-label="下一个月"]').click()
+    page.wait_for_timeout(100)
+    reporter.check_equal(bj_cal.locator("[data-days]").get_attribute("data-days"), "31", "北京版三下 3 月有 31 天")
+
+    page.goto(base + "beijing/bj3-frac.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    reporter.check_equal(page.locator('[data-lab="fractions"][data-mode="concept"]').locator(".pilot-equation").get_attribute("data-result"), "1/4", "北京版三下四份取一份是 1/4")
+    reporter.check_equal(page.locator('[data-lab="fractions"][data-mode="compare"]').locator(".pilot-equation").get_attribute("data-result"), "＞", "北京版三下 1/2 大于 1/4")
+
+    page.goto(base + "beijing/bj3-motion.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    bj_motion = page.locator('[data-lab="motion"]')
+    reporter.check_equal(bj_motion.locator(".pilot-equation").get_attribute("data-result"), "0,0,0,normal", "北京版三上图形运动初始状态")
+    bj_motion.locator('[aria-label="顺时针旋转 90 度"]').click()
+    page.wait_for_timeout(100)
+    reporter.check_equal(bj_motion.locator(".pilot-equation").get_attribute("data-result"), "0,0,90,normal", "北京版三上旋转 90° 后状态更新")
+
+    page.goto(base + "beijing/bj4-dec-compare.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    bj_dec_cmp = page.locator('[data-lab="decimals"][data-mode="compare"]')
+    reporter.check_equal(bj_dec_cmp.locator(".pilot-equation").get_attribute("data-result"), "3.4＜3.45", "北京版四下小数比较 3.4＜3.45")
+    bj_dec_cmp.locator('[aria-label="第二个数（百分位） 减少 1"]').click()
+    page.wait_for_timeout(100)
+    reporter.check_equal(bj_dec_cmp.locator(".pilot-equation").get_attribute("data-result"), "3.4＜3.44", "北京版四下小数比较调整后 3.4＜3.44")
+
+    page.goto(base + "beijing/bj4-laws.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    reporter.check_equal(page.locator('[data-lab="algebra"][data-mode="commute"]').locator(".pilot-equation").get_attribute("data-result"), "8", "北京版四上加法交换律 3＋5＝8")
+    reporter.check_equal(page.locator('[data-lab="algebra"][data-mode="distribute"]').locator(".pilot-equation").get_attribute("data-result"), "18", "北京版四上乘法分配律 3×（4＋2）＝18")
+
+    page.goto(base + "beijing/bj4-pattern-calc.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    bj_calc = page.locator('[data-lab="calculator"]')
+    for key in ("1", "2", "加", "3", "等于"):
+        bj_calc.locator(f'[aria-label="{key}"]').click()
+        page.wait_for_timeout(40)
+    reporter.check_equal(bj_calc.locator("[data-display]").get_attribute("data-display"), "15", "北京版四上计算器 12＋3 得 15")
+
+    page.goto(base + "beijing/bj4-bar.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    bj_bar = page.locator('[data-lab="stats"][data-mode="bar"]').first
+    reporter.check_equal(bj_bar.locator(".pilot-equation").get_attribute("data-result"), "12", "北京版四上条形统计图最高直条是 12")
+    bj_bar.locator('[aria-label="1月 增加 1"]').click()
+    page.wait_for_timeout(100)
+    reporter.check("9" in bj_bar.locator(".adv-stat-ctl").first.inner_text(), "北京版四上 1 月数据 +1 后显示 9", bj_bar.locator(".adv-stat-ctl").first.inner_text())
+
+    page.goto(base + "beijing/bj4-direction.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    bj_coords = page.locator('[data-lab="direction"][data-mode="coords"]')
+    reporter.check_equal(bj_coords.locator(".pilot-equation").get_attribute("data-result"), "3,4", "北京版四上数对初始 (3,4)")
+    bj_coords.locator('[aria-label="向右移动一列"]').click()
+    page.wait_for_timeout(100)
+    reporter.check_equal(bj_coords.locator(".pilot-equation").get_attribute("data-result"), "4,4", "北京版四上数对右移一列后 (4,4)")
+
+    page.goto(base + "beijing/bj5-area.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    reporter.check_equal(page.locator('[data-lab="geometry"][data-mode="parallelogram"]').locator(".pilot-equation").get_attribute("data-result"), "24", "北京版五上平行四边形 6×4 面积 24")
+    reporter.check_equal(page.locator('[data-lab="geometry"][data-mode="triangle"]').locator(".pilot-equation").get_attribute("data-result"), "20", "北京版五上三角形 8×5÷2 面积 20")
+    reporter.check_equal(page.locator('[data-lab="geometry"][data-mode="trapezoid"]').locator(".pilot-equation").get_attribute("data-result"), "20", "北京版五上梯形（3＋7）×4÷2 面积 20")
+
+    page.goto(base + "beijing/bj5-cuboid.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    bj_solid = page.locator('[data-lab="solid"][data-mode="area"]').first
+    reporter.check_equal(bj_solid.locator(".pilot-equation").get_attribute("data-result"), "52", "北京版五下长 4 宽 3 高 2 的长方体表面积 52")
+    bj_solid.locator('[aria-label="长 增加 1"]').click()
+    page.wait_for_timeout(100)
+    reporter.check_equal(bj_solid.locator(".pilot-equation").get_attribute("data-result"), "62", "北京版五下长 +1 后表面积变为 62")
+
+    page.goto(base + "beijing/bj5-dec-mul.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    reporter.check_equal(page.locator('[data-lab="decimals"][data-mode="muldiv"]').first.locator(".pilot-equation").get_attribute("data-result"), "7.2", "北京版五上 2.4×3 得 7.2")
+
+    page.goto(base + "beijing/bj5-factors.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    bj_fac = page.locator('[data-lab="factors"]').first
+    reporter.check_equal(bj_fac.locator(".pilot-tip").first.get_attribute("data-factors"), "1,2,3,4,6,12", "北京版五下 12 的因数是 1、2、3、4、6、12")
+    bj_fac.locator('[aria-label="研究的数 增加 1"]').click()
+    page.wait_for_timeout(100)
+    reporter.check_equal(bj_fac.locator(".pilot-tip").first.get_attribute("data-factors"), "1,13", "北京版五下 13 是素数，因数只有 1 和 13")
+
+    page.goto(base + "beijing/bj5-fraction.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    reporter.check_equal(page.locator('[data-lab="fractions"][data-mode="concept"]').locator(".pilot-equation").get_attribute("data-result"), "3/4", "北京版五下分数条 4 份取 3 份是 3/4")
+    reporter.check_equal(page.locator('[data-lab="fractions"][data-mode="addsub"]').locator(".pilot-equation").get_attribute("data-result"), "5/6", "北京版五下 1/2＋1/3＝5/6")
+
+    page.goto(base + "beijing/bj6-circle.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    reporter.check_equal(page.locator('[data-lab="geometry"][data-mode="circle"]').first.locator(".pilot-equation").get_attribute("data-result"), "28.26", "北京版六上半径 3 的圆面积 28.26")
+    reporter.check("18.84" in page.locator('[data-lab="geometry"][data-mode="circle"]').first.locator(".pilot-equation").inner_text(), "北京版六上半径 3 的圆周长 18.84")
+
+    page.goto(base + "beijing/bj6-percent.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    reporter.check_equal(page.locator('[data-lab="decimals"][data-mode="place"]').locator(".pilot-equation").get_attribute("data-result"), "3.45", "北京版六上百分数页小数数位表 3.45")
+
+    page.goto(base + "beijing/bj6-golden.html", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    bj_gold = page.locator('[data-lab="geometry"][data-mode="rect"]').first
+    reporter.check_equal(bj_gold.locator(".pilot-equation").get_attribute("data-area"), "40", "北京版六下黄金矩形 8×5 面积 40")
+    reporter.check_equal(bj_gold.locator(".pilot-equation").get_attribute("data-perimeter"), "26", "北京版六下黄金矩形 8×5 周长 26")
+
     reporter.check(not H.errors_of(errors), "试点互动课程页流程无控制台错误", H.errors_of(errors))
     context.close()
 
     # ---------------- 试点试卷与主题/移动端 ----------------
-    reporter.section("试点期中/期末试卷：北京版 4 套 / 沪教版 20 套选择、直链打开与全对 100 分")
+    reporter.section("试点期中/期末试卷：北京版 24 套 / 沪教版 20 套选择、直链打开与全对 100 分")
     context = H.new_context(browser, 1440, 900)
     page = context.new_page()
     errors = H.attach_error_collectors(page)
     page.goto(base + "beijing/exam.html", wait_until="networkidle")
     page.wait_for_timeout(500)
     reporter.check_equal(page.locator("h1").inner_text().strip(), "北京版期中 · 期末检测卷", "北京版试卷页标题")
-    reporter.check_equal(page.locator(".exam-paper-card").count(), 4, "北京版试卷页列出 4 套试卷（2 册 × 期中/期末）")
+    reporter.check_equal(page.locator(".exam-paper-card").count(), 24, "北京版试卷页列出 24 套试卷（12 册 × 期中/期末）")
     reporter.check_equal(page.locator(".exam-edition-switch a").count(), 4, "试卷页版本切换含 4 个版本")
-    reporter.check_equal(page.locator(".exam-stats b").first.inner_text().strip(), "2", "北京版试卷页概况显示 2 册教材")
+    reporter.check_equal(page.locator(".exam-stats b").first.inner_text().strip(), "12", "北京版试卷页概况显示 12 册教材")
     page.locator('.exam-paper-card[data-paper-id="beijing-g1-shang-mid"]').click()
     page.wait_for_timeout(500)
     reporter.check_equal(page.locator("h1").inner_text().strip(), "北京版 一年级上册 数学期中检测卷", "打开北京版一年级上册期中卷")
@@ -488,6 +627,14 @@ def run(ctx: Any) -> None:
     page.locator(".exam-toolbar .exam-btn-primary").click()
     page.wait_for_timeout(450)
     reporter.check_equal(page.locator(".exam-result").get_attribute("data-total"), "100", "北京版期中卷全部答对得 100 分")
+    page.goto(base + "beijing/exam.html?paper=beijing-g6-xia-final", wait_until="networkidle")
+    page.wait_for_timeout(500)
+    reporter.check_equal(page.locator("h1").inner_text().strip(), "北京版 六年级下册 数学期末检测卷", "北京版试卷页直链打开六年级下册期末卷")
+    reporter.check("第 1–5 单元" in page.locator(".exam-scope").inner_text(), "北京版六下期末范围覆盖全册 5 个单元", page.locator(".exam-scope").inner_text()[:60])
+    page.goto(base + "beijing/exam.html?paper=beijing-g4-shang-mid", wait_until="networkidle")
+    page.wait_for_timeout(500)
+    reporter.check_equal(page.locator("h1").inner_text().strip(), "北京版 四年级上册 数学期中检测卷", "北京版试卷页直链打开四年级上册期中卷")
+    reporter.check("第 1–5 单元" in page.locator(".exam-scope").inner_text(), "北京版四上期中范围覆盖前 5 个单元", page.locator(".exam-scope").inner_text()[:60])
     page.goto(base + "shanghai/exam.html", wait_until="networkidle")
     page.wait_for_timeout(500)
     reporter.check_equal(page.locator("h1").inner_text().strip(), "沪教版期中 · 期末检测卷", "沪教版试卷页标题")
@@ -528,7 +675,7 @@ def run(ctx: Any) -> None:
     page.goto(base + "beijing/exam.html", wait_until="networkidle")
     page.wait_for_timeout(450)
     reporter.check(page.evaluate("document.documentElement.scrollWidth - window.innerWidth") <= 1, "手机 390 试点试卷页无横向溢出")
-    reporter.check_equal(page.locator(".exam-paper-card").count(), 4, "手机端北京版试卷页展示 4 套试卷")
+    reporter.check_equal(page.locator(".exam-paper-card").count(), 24, "手机端北京版试卷页展示 24 套试卷")
     page.goto(base + "shanghai/exam.html", wait_until="networkidle")
     page.wait_for_timeout(450)
     reporter.check(page.evaluate("document.documentElement.scrollWidth - window.innerWidth") <= 1, "手机 390 沪教版试卷页无横向溢出")
