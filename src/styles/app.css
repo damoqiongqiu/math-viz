@@ -592,6 +592,46 @@ input:focus-visible,
   font-weight: 650;
 }
 
+.hero-bank-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 15px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.16s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.hero-bank-link .anticon {
+  color: var(--blue);
+  font-size: 0.95rem;
+}
+
+.hero-bank-link b {
+  color: var(--blue-deep);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-bank-link:hover {
+  border-color: var(--blue);
+  background: var(--paper-blue);
+  color: var(--ink);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.hero-bank-link:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 .study-desk {
   position: relative;
   min-width: 0;

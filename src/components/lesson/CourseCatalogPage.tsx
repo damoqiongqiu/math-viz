@@ -195,6 +195,9 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
             <a className="cd-other cd-exam-shortcut" href="exam.html">
               {hasUnitPapers ? `单元测试 ${unitPaperCount} 套 · 期中期末 ${examPaperCount} 套 →` : `期中 / 期末检测卷（${examPaperCount} 套）→`}
             </a>
+            <a className="cd-other cd-regional-shortcut" href="../papers/regional.html">
+              各地真题库（100 套地区卷）→
+            </a>
             {otherEdition ? (
               <a className="cd-other" href={`../${otherEdition.id}/catalog.html`}>
                 查看{otherEdition.label}目录 →
@@ -368,6 +371,7 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
         <span>
           <a href="mindmap.html">知识点思维导图</a>
           <a href="exam.html">期中期末试卷</a>
+          <a href="../papers/regional.html">各地真题库</a>
           <a href={homeHref}>返回首页</a>
           {otherEdition ? <a href={`../${otherEdition.id}/catalog.html`}>切换到{otherEdition.label}</a> : null}
         </span>

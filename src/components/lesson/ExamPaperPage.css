@@ -1108,6 +1108,42 @@ body {
   text-decoration: underline;
 }
 
+.exam-regional-entry {
+  margin: 16px 0 0;
+}
+
+.exam-regional-entry-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--ex-blue);
+  border-radius: 999px;
+  background: var(--ex-surface);
+  color: var(--ex-ink);
+  font-size: 0.875rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background-color 0.18s ease, transform 0.16s ease;
+}
+
+.exam-regional-entry-link .anticon {
+  color: var(--ex-blue);
+}
+
+.exam-regional-entry-link:hover {
+  background: var(--ex-blue-soft);
+  color: var(--ex-ink);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.exam-regional-entry-link:focus-visible {
+  outline: 3px solid var(--ex-blue);
+  outline-offset: 2px;
+}
+
 .exam-regional {
   margin-top: 34px;
   padding: clamp(16px, 2.4vw, 26px);
@@ -1234,6 +1270,25 @@ body {
 .exam-regional-tags .exam-term-tag {
   display: inline-flex;
   justify-self: auto;
+}
+
+.exam-regional-edition-tag {
+  display: inline-flex;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--ex-blue-soft);
+  color: var(--ex-blue);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.exam-origin-more {
+  margin-left: 4px;
+}
+
+.exam-regional-page .exam-regional {
+  margin-top: 22px;
 }
 
 .exam-regional-card strong {

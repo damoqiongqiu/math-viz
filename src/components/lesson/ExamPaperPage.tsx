@@ -4,7 +4,7 @@
  * 支持在线作答（填空、判断、选择）、计时、交卷自动阅卷、逐题解析与各题型得分、重做本卷和本机最好成绩记录。
  */
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { ArrowLeftOutlined, ClockCircleOutlined, FileTextOutlined } from "@ant-design/icons";
+import { ArrowLeftOutlined, ClockCircleOutlined, FileTextOutlined, ReadOutlined } from "@ant-design/icons";
 import { EditionDropdown } from "./EditionDropdown";
 import { editionHomeHref, getEditionMeta } from "../../data/catalog";
 import type { Edition } from "../../data/catalog";
@@ -241,6 +241,7 @@ function PickerView({
   const hasUnits = UNIT_TEST_EDITIONS.includes(edition);
   const unitPaperCount = countUnitExamPapers(edition);
   const regionalCount = listRegionalPapers(edition).length;
+  const regionalTotal = listRegionalPapers().length;
   return (
     <div className="exam-picker">
       <header className="exam-picker-head">
@@ -291,6 +292,12 @@ function PickerView({
             <span>满分</span>
           </li>
         </ul>
+        <p className="exam-regional-entry">
+          <a className="exam-regional-entry-link" href="../papers/regional.html">
+            <ReadOutlined aria-hidden="true" />
+            进入各地真题库 · 浏览全部 {regionalTotal} 套地区真题 →
+          </a>
+        </p>
       </header>
       <div className="exam-picker-groups">
         {groups.map((group, groupIndex) => (
@@ -494,6 +501,7 @@ function PaperView({
           {paper.origin.sourcePath ? (
             <a href={`https:${"//"}${paper.origin.sourcePath}`} target="_blank" rel="noopener noreferrer">查看原卷出处 ↗</a>
           ) : null}
+          <a className="exam-origin-more" href="../papers/regional.html">浏览更多地区真题 →</a>
         </p>
       ) : null}
 
@@ -705,6 +713,10 @@ export function ExamPaperPage({ edition }: { readonly edition: Edition }) {
           <a className="exam-toplink" href={catalogHref}>
             <FileTextOutlined aria-hidden="true" />
             课程目录
+          </a>
+          <a className="exam-toplink exam-regional-toplink" href="../papers/regional.html">
+            <ReadOutlined aria-hidden="true" />
+            各地真题库
           </a>
           <EditionDropdown edition={edition} prefix="exam-edition" hrefFor={id => `../${id}/exam.html`} ariaLabel="选择教材版本" />
         </nav>
