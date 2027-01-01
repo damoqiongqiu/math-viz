@@ -17,6 +17,8 @@ SMOKE_JS = r"""() => {
   return {
     rendered: !!root && (root.innerText || '').trim().length > 20,
     rootChildren: root ? root.children.length : 0,
+    bootRemoved: !document.getElementById('page-boot'),
+    criticalStyle: !!document.getElementById('page-critical-style'),
     theme: html.dataset.theme || null,
     pageId: html.dataset.pageId || null,
     snap: html.dataset.pageSnap || null,
@@ -195,6 +197,9 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
             check(info["theme"] == "dark", uid, f"默认主题应为 dark，实际 {info['theme']}")
             check(info["ox"] <= 0, uid, f"1440 宽出现横向溢出 {info['ox']}px")
             check(info["h1"] >= 1, uid, "缺少 h1 标题")
+            if not uid.startswith(("home", "lab")):
+                check(info["criticalStyle"], uid, "缺少内联首屏关键样式（page-critical-style）")
+                check(info["bootRemoved"], uid, "首屏骨架屏未在页面挂载后移除")
             kind = item["kind"]
             if kind in ("renjiao", "sujiao"):
                 stats["lesson"] += 1

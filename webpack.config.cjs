@@ -11,6 +11,33 @@ const root = __dirname;
 // 所有页面（首页 + 308 个课程页）首屏绘制前共用的主题引导脚本：默认 dark，读取首页开关写入的偏好。
 const themeBootScript = fs.readFileSync(path.resolve(root, "src/theme-boot.js"), "utf8").trim();
 
+// 详情页首屏防闪：内联主题背景 + 轻量骨架屏，CSS/JS 块加载期间不再出现白屏或无样式内容
+const pageCriticalCss = [
+  "html{background:#121821;color-scheme:dark}",
+  'html[data-theme="light"]{background:#f6f2e9;color-scheme:light}',
+  'body{margin:0;background:#121821;color:#e9eef6;font-family:"Avenir Next","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}',
+  'html[data-theme="light"] body{background:#f6f2e9;color:#1d3245}',
+  "#page-boot{box-sizing:border-box;max-width:1120px;margin:0 auto;padding:26px clamp(16px,4vw,40px) 40px}",
+  "#page-boot .pb-top{display:flex;align-items:center;margin-bottom:32px}",
+  "#page-boot .pb-pill{display:block;width:112px;height:38px;border-radius:999px;background:rgba(255,255,255,.09)}",
+  "#page-boot .pb-dot{display:block;width:38px;height:38px;margin-left:auto;border-radius:50%;background:rgba(255,255,255,.06)}",
+  "#page-boot .pb-kicker{width:124px;height:14px;margin-bottom:16px;border-radius:6px;background:rgba(255,255,255,.09)}",
+  "#page-boot .pb-title{width:min(64%,430px);height:42px;margin-bottom:18px;border-radius:12px;background:rgba(255,255,255,.12)}",
+  "#page-boot .pb-line{width:min(80%,580px);height:14px;margin-bottom:10px;border-radius:6px;background:rgba(255,255,255,.07)}",
+  "#page-boot .pb-short{width:min(46%,320px)}",
+  "#page-boot .pb-card{height:210px;margin-top:34px;border:1px solid rgba(255,255,255,.08);border-radius:22px;background:rgba(255,255,255,.035)}",
+  "#page-boot .pb-tip{margin:16px 0 0;color:#a9b5c5;font-size:.82rem;font-weight:700}",
+  'html[data-theme="light"] #page-boot .pb-pill,html[data-theme="light"] #page-boot .pb-kicker{background:rgba(29,50,69,.09)}',
+  'html[data-theme="light"] #page-boot .pb-dot,html[data-theme="light"] #page-boot .pb-line{background:rgba(29,50,69,.06)}',
+  'html[data-theme="light"] #page-boot .pb-title{background:rgba(29,50,69,.11)}',
+  'html[data-theme="light"] #page-boot .pb-card{border-color:rgba(29,50,69,.1);background:rgba(29,50,69,.035)}',
+  'html[data-theme="light"] #page-boot .pb-tip{color:#536574}',
+  "#page-boot .pb-pill,#page-boot .pb-dot,#page-boot .pb-kicker,#page-boot .pb-title,#page-boot .pb-line,#page-boot .pb-card{animation:pb-pulse 1.5s ease-in-out infinite alternate}",
+  "@keyframes pb-pulse{from{opacity:.55}to{opacity:1}}",
+  "@media (prefers-reduced-motion:reduce){#page-boot *{animation:none!important}}"
+].join("");
+const pageBootMarkup = '<div id="page-boot" aria-hidden="true"><div class="pb-top"><span class="pb-pill"></span><span class="pb-dot"></span></div><div class="pb-kicker"></div><div class="pb-title"></div><div class="pb-line"></div><div class="pb-line pb-short"></div><div class="pb-card"></div><p class="pb-tip">正在加载…</p></div>';
+
 function escapeHtml(value) {
   return String(value)
     .replaceAll("&", "&amp;")
@@ -61,11 +88,13 @@ class PageManifestPlugin {
               '<style id="react-page-root-style">#root,.page-root{display:contents}</style>',
               '<meta name="theme-color" content="#121821">',
               `<script>${this.themeBoot.replaceAll("</script", "<\\/script")}</script>`,
+              `<style id="page-critical-style">${pageCriticalCss}</style>`,
               cssLinks,
               `<script defer src="${escapeHtml(scriptPath)}"></script>`,
               "</head>",
               "<body>",
               `<div id="root" data-page-id="${escapeHtml(page.id)}"></div>`,
+              pageBootMarkup,
               "</body>",
               "</html>"
             ].join("");

@@ -2,6 +2,7 @@
  * 页面运行时入口：根据 #root 上的 data-page-id 懒加载对应的按页 React 页面组件并挂载渲染。
  */
 import { createRoot } from "react-dom/client";
+import { useLayoutEffect } from "react";
 import type { ReactNode } from "react";
 import { usePageSnap } from "./components/content/page-snap";
 import { initThemeSync } from "./theme";
@@ -42,6 +43,10 @@ async function boot() {
 /** 在页面挂载完成后接入整屏滚动，所有内容页与手写 React 页面共用同一套逻辑。 */
 function PageHost({ Page, pageId }: { Page: () => ReactNode; pageId: string }) {
   usePageSnap(pageId);
+  // 首屏骨架屏在 React 完成首帧提交前保持显示，内容挂载后立即移除，避免白屏与布局跳动
+  useLayoutEffect(() => {
+    document.getElementById("page-boot")?.remove();
+  }, []);
   return <Page />;
 }
 

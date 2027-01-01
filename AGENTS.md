@@ -35,7 +35,7 @@
 | 配色系统 | 「晨光纸墨」浅色（纸底 `#f6f2e9` / 墨蓝 `#1d3245` / 海蓝 `#2e63c4` / 陶土橙 `#b34823`）+「夜墨」深色（画布 `#121821` / 表面 `#1a222e` / 墨白 `#e9eef6` / 低饱和强调 `#8aabf5`·`#f69176`·`#5fd0aa`）；令牌集中在 `app.css`、`course-dark.css`、`CourseCatalogPage.css`、`ExamPaperPage.css`、`renjiao/sujiao-lesson.css`、`LessonLayout.css` / `SujiaoLessonLayout.css`，`theme.ts` / `theme-boot.js` / `webpack.config.cjs` 同步 `theme-color`；守卫 `tests/lessons/palette.test.mjs`（令牌一致 + WCAG AA/AAA），浏览器 `suite_audits.py` 深/浅双主题对比度门禁 |
 | 知识点思维导图 | 9 页（`<edition>/mindmap.html`）：`src/data/mindmap.ts` 按九版目录生成 104 册 / 891 个知识点（每叶 `{id,title,action,desc,href}`），`layoutMindMap()` 确定性布局（奇右偶左、贝塞尔连线、折叠重排）、`wrapMindMapText()` 两行均衡折行；页面 `MindMapPage.tsx/.css` 支持 `?book=g<1-6>-<shang\|xia>`、单元折叠（点击 / Enter / Space）、折叠/展开全部、导图视图与目录大纲视图（≤1023px 默认大纲）、打印；入口在首页学习入口卡片（`.desk-map-link`）、目录页每个年级标题栏的 `.cd-grade-map` 胶囊（「X年级思维导图 →」，指向该年级上册导图，页内可切换上/下册）与每册标题行的 `.cd-volume-map` 胶囊（「本册思维导图」，指向该册；旧全站快捷入口 `.cd-map-shortcut` 已移除）；守卫 `tests/lessons/mindmap.test.mjs` + `suite_mindmap.py` |
 | 全站设计基础层 | `src/styles/design-base.css`（`main.tsx` / `page-runtime.tsx` 入口引入）：`--focus-ring` 焦点环变量、`:focus-visible` 3px 实色轮廓、`overflow-x: clip` 兜底、标题折行平衡、数字等宽与 `prefers-reduced-motion` 全局兜底；样式改动须保持深浅主题对比度与 360 视口 0 越界 |
-| 校验入口 | `npm run check`（57 条 React 测试 + 93 页/279 题 + 93 页直接操作契约 + 16 组游戏断言 + 构建 + 产物校验）；浏览器全量回归 9 组 29,408 条断言 |
+| 校验入口 | `npm run check`（57 条 React 测试 + 93 页/279 题 + 93 页直接操作契约 + 16 组游戏断言 + 构建 + 产物校验）；浏览器全量回归 9 组 31,420 条断言 |
 
 ## 2. 工具链与命令
 
@@ -292,7 +292,7 @@ src/
 ### 7.3 浏览器与 iPad 验收
 
 - 推荐在 `npm run build` 后用无头 Chromium（Playwright）加载 `dist/` 静态服务；至少覆盖视口：`768×1024`、`820×1180`、`1024×768`、`1024×1366`、`1180×820`、`1366×1024`、`1440×900`，外加 `390×844` 手机回归。
-- **端到端浏览器回归套件**：`tests/browser/`（Python Playwright，零新增 npm 依赖；说明见 `tests/browser/README.md`）。运行：`/Users/felix/.workbuddy/binaries/python/envs/default/bin/python3 tests/browser/run_regression.py`（支持 `--list` / `--only pages,home_lab,lessons,games,theme,audits,exams,mindmap,pilot` / `--base-url`）。用例集：`pages`（1009 URL 冒烟+死链+标题/主题/三关卡片/试卷页/思维导图页/试点页）、`home_lab`、`lessons`、`games`、`theme`、`audits`（1009 页深色对比度 + 浅色主题对比度 + 11 视口×1009 页布局矩阵 + 电视遥控器与目录页版本下拉）、`exams`（期中/期末入口、24 套试卷选择、在线作答与自动阅卷、重做与最好成绩、主题与手机端）、`mindmap`（9 版导图入口、书册切换、折叠/大纲、键盘、移动端与主题）、`pilot`（北师大版/北京版/沪教版试点首页与目录、互动实验、三关、综合练习、试卷与移动端）。改动样式/主题/交互后至少跑 `pages,theme,audits`，发布前跑全量；最近一次全绿：9 组全绿、29,408 条断言通过。
+- **端到端浏览器回归套件**：`tests/browser/`（Python Playwright，零新增 npm 依赖；说明见 `tests/browser/README.md`）。运行：`/Users/felix/.workbuddy/binaries/python/envs/default/bin/python3 tests/browser/run_regression.py`（支持 `--list` / `--only pages,home_lab,lessons,games,theme,audits,exams,mindmap,pilot` / `--base-url`）。用例集：`pages`（1009 URL 冒烟+死链+标题/主题/三关卡片/试卷页/思维导图页/试点页）、`home_lab`、`lessons`、`games`、`theme`、`audits`（1009 页深色对比度 + 浅色主题对比度 + 11 视口×1009 页布局矩阵 + 电视遥控器与目录页版本下拉）、`exams`（期中/期末入口、24 套试卷选择、在线作答与自动阅卷、重做与最好成绩、主题与手机端）、`mindmap`（9 版导图入口、书册切换、折叠/大纲、键盘、移动端与主题）、`pilot`（北师大版/北京版/沪教版试点首页与目录、互动实验、三关、综合练习、试卷与移动端）。改动样式/主题/交互后至少跑 `pages,theme,audits`，发布前跑全量；最近一次全绿：9 组全绿、31,420 条断言通过。
 - 每页检查：HTTP 200、无 console error / pageerror、页面横向溢出 `documentElement.scrollWidth - innerWidth ≤ 1`、无侧栏按钮遮挡课头/返回链接、无非预期内部滚动容器。
 - 重点页人工截图复核：`index.html`（目录卡片）、`index.html#/lab`、人教版手写页与内容树页各一、拔高大厅与专题、游戏大厅与代表游戏；参考 2026-12-30 的 iPad 审计结论（0 溢出、0 遮挡）。
 
