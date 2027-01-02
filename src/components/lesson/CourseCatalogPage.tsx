@@ -4,7 +4,7 @@
  * 年级标题栏提供「X年级思维导图 →」，每册标题行依次提供「本册思维导图」与本册试卷入口（期中/期末/单元测试）；
  * 课程详情页不再挂载侧栏，顶部【返回目录】与底部导航均跳转到本页。
  */
-import { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeftOutlined, SearchOutlined } from "@ant-design/icons";
 import { EDITIONS, GRADES, editionHomeHref, getCatalog, getEditionMeta } from "../../data/catalog";
 import type { CatalogItem, Edition, Grade } from "../../data/catalog";
@@ -66,6 +66,8 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
   const [query, setQuery] = useState(initialQuery);
   const [selectedGrade, setSelectedGrade] = useState<"全部" | Grade>("全部");
   const [lastLesson] = useState(() => readLastLesson());
+  const [toolbarStuck, setToolbarStuck] = useState(false);
+  const toolbarSentinelRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     rememberLastEdition(edition);
   }, [edition]);
@@ -89,6 +91,29 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
       cancelAnimationFrame(raf2);
     };
   }, [edition]);
+
+  // 工具栏静止时透明融入页面背景；只有吸顶后才出现毛玻璃卡片底，避免顶部出现突兀的深色横条。
+  useEffect(() => {
+    const sentinel = toolbarSentinelRef.current;
+    if (!sentinel) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const offset = window.matchMedia("(max-width: 760px)").matches ? 57 : 60;
+      setToolbarStuck(sentinel.getBoundingClientRect().top <= offset + 0.5);
+    };
+    const onScrollOrResize = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize);
+    return () => {
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
 
   useEffect(() => {
     let raf = 0;
@@ -203,7 +228,8 @@ export function CourseCatalogPage({ edition }: CourseCatalogPageProps) {
           </div>
         </section>
 
-        <section className="cd-toolbar" aria-label="搜索与筛选">
+        <div className="cd-toolbar-sentinel" ref={toolbarSentinelRef} aria-hidden="true" />
+        <section className={`cd-toolbar${toolbarStuck ? " is-stuck" : ""}`} aria-label="搜索与筛选">
           <label className="cd-search">
             <SearchOutlined aria-hidden="true" />
             <input

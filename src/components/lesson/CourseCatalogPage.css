@@ -246,16 +246,31 @@ body {
   outline-offset: 2px;
 }
 
+.cd-toolbar-sentinel {
+  height: 1px;
+  margin-bottom: -1px;
+  pointer-events: none;
+}
+
 .cd-toolbar {
   position: sticky;
   top: 60px;
   z-index: 20;
   display: grid;
   gap: 10px;
-  margin: 0 -4px 8px;
-  padding: 12px 4px;
-  background: color-mix(in srgb, var(--cd-bg) 91%, transparent);
-  backdrop-filter: blur(12px);
+  margin: 0 -14px 8px;
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background: transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cd-toolbar.is-stuck {
+  border-color: var(--cd-line);
+  background: color-mix(in srgb, var(--cd-bg) 92%, transparent);
+  box-shadow: var(--cd-shadow);
+  backdrop-filter: blur(14px);
 }
 
 .cd-search {

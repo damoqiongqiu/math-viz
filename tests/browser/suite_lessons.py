@@ -283,6 +283,34 @@ def run(ctx: Any) -> None:
       return Math.max(0, ...tops.values());
     }""")
     reporter.check_equal(max_per_row, 2, "目录页所有册次的卡片行最多并排 2 张")
+    toolbar_top = page.evaluate("""() => {
+      const el = document.querySelector('.cd-toolbar');
+      const cs = getComputedStyle(el);
+      return { stuck: el.classList.contains('is-stuck'), bg: cs.backgroundColor, border: cs.borderTopColor };
+    }""")
+    reporter.check(
+      not toolbar_top["stuck"] and toolbar_top["bg"] in ("rgba(0, 0, 0, 0)", "transparent"),
+      "目录页工具栏在页面顶部透明融入背景，不出现突兀深色横条",
+      str(toolbar_top),
+    )
+    page.evaluate("() => window.scrollTo(0, 900)")
+    page.wait_for_timeout(350)
+    toolbar_stuck = page.evaluate("""() => {
+      const el = document.querySelector('.cd-toolbar');
+      const cs = getComputedStyle(el);
+      return { stuck: el.classList.contains('is-stuck'), bg: cs.backgroundColor, border: cs.borderTopColor };
+    }""")
+    reporter.check(
+      toolbar_stuck["stuck"] and toolbar_stuck["bg"] not in ("rgba(0, 0, 0, 0)", "transparent"),
+      "目录页滚动吸顶后工具栏显示毛玻璃卡片底",
+      str(toolbar_stuck),
+    )
+    page.evaluate("() => window.scrollTo(0, 0)")
+    page.wait_for_timeout(300)
+    reporter.check(
+      not page.locator(".cd-toolbar.is-stuck").count(),
+      "目录页回到顶部后工具栏恢复透明背景",
+    )
     page.locator(".cd-search input").fill("百分数")
     page.wait_for_timeout(350)
     reporter.check_equal(page.locator(".cd-card").count(), 2, "目录页搜索『百分数』命中 2 个知识点")
