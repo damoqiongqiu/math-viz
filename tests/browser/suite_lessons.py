@@ -1009,6 +1009,121 @@ def run(ctx: Any) -> None:
     page.wait_for_timeout(200)
     reporter.check_equal(page.locator(".month-card.placed").count(), 2, "点击流程保留：点2月再点二月盒同样归类")
 
+    # ---------- 互动反馈增强：三态提示 / 就近气泡 / 完成庆祝 / 音效开关（sj-date-calendar 为样板页） ----------
+    page.locator("#resetLab").click()
+    page.wait_for_timeout(200)
+    fb_initial = page.evaluate("""() => {
+      const el = document.getElementById('stageMessage');
+      const before = getComputedStyle(el, '::before');
+      const toggle = document.querySelector('.lesson-sound-toggle');
+      return { role: el.getAttribute('role'), live: el.getAttribute('aria-live'), atomic: el.getAttribute('aria-atomic'),
+        kind: el.dataset.feedbackKind, cls: el.className, icon: before.content, text: el.textContent.trim(),
+        toggle: !!toggle, togglePressed: toggle ? toggle.getAttribute('aria-pressed') : null };
+    }""")
+    reporter.check(fb_initial["role"] == "status" and fb_initial["live"] == "polite" and fb_initial["atomic"] == "true",
+                   "互动反馈无障碍：stage-message 带 role=status / aria-live=polite / aria-atomic", str(fb_initial))
+    reporter.check(fb_initial["kind"] == "info" and "is-info" in fb_initial["cls"] and "?" in fb_initial["icon"],
+                   "互动反馈三态：重置后为引导态 is-info 并显示 ? 徽标", str(fb_initial))
+    reporter.check(fb_initial["toggle"] and fb_initial["togglePressed"] == "false", "互动音效：右下角出现开启状态的静音开关", str(fb_initial))
+
+    page.locator('[data-month="1"]').click()
+    page.wait_for_timeout(280)
+    fb_select = page.evaluate("""() => {
+      const el = document.getElementById('stageMessage');
+      const b = document.querySelector('.stage-bubble');
+      const card = document.querySelector('[data-month="1"]');
+      const br = b ? b.getBoundingClientRect() : null, cr = card ? card.getBoundingClientRect() : null;
+      return { kind: el.dataset.feedbackKind, text: el.textContent.trim(),
+        bubble: b ? { cls: b.className, text: b.textContent.trim(), pe: getComputedStyle(b).pointerEvents,
+          bottom: br.bottom, cx: br.left + br.width / 2, top: br.top } : null,
+        card: cr ? { top: cr.top, cx: cr.left + cr.width / 2 } : null };
+    }""")
+    reporter.check(fb_select["kind"] == "info" and fb_select["text"] == "请选择1月对应的天数盒。", "选中月份卡：提示为引导态并更新文案", str(fb_select))
+    fb_sel_bubble, fb_sel_card = fb_select["bubble"], fb_select["card"]
+    reporter.check(fb_sel_bubble is not None and "is-info" in fb_sel_bubble["cls"] and "is-in" in fb_sel_bubble["cls"]
+                   and fb_sel_bubble["text"] == fb_select["text"] and fb_sel_bubble["pe"] == "none",
+                   "就近气泡：选中月份卡后弹出引导气泡且不拦截点击", str(fb_sel_bubble))
+    reporter.check(fb_sel_bubble is not None and fb_sel_card is not None
+                   and abs(fb_sel_bubble["cx"] - fb_sel_card["cx"]) <= 30 and fb_sel_bubble["bottom"] <= fb_sel_card["top"] + 2,
+                   "就近气泡锚定月份卡：水平居中对齐、位于卡片上方", f"{fb_sel_bubble} {fb_sel_card}")
+
+    page.locator('[data-month-bin="feb"]').click()
+    page.wait_for_timeout(140)
+    fb_bad = page.evaluate("""() => {
+      const el = document.getElementById('stageMessage');
+      const bin = document.querySelector('[data-month-bin="feb"]');
+      const b = document.querySelector('.stage-bubble');
+      const before = getComputedStyle(el, '::before');
+      const br = b ? b.getBoundingClientRect() : null;
+      return { kind: el.dataset.feedbackKind, cls: el.className, text: el.textContent.trim(), icon: before.content,
+        binCls: bin.className, binAnim: getComputedStyle(bin).animationName, binTop: bin.getBoundingClientRect().top,
+        bubble: br ? { cls: b.className, text: b.textContent.trim(), bottom: br.bottom } : null,
+        placed: document.querySelectorAll('.month-card.placed').length };
+    }""")
+    reporter.check(fb_bad["kind"] == "bad" and "is-bad" in fb_bad["cls"] and "不属于该天数盒" in fb_bad["text"] and "✕" in fb_bad["icon"],
+                   "错误反馈：stage-message 切到错误态 is-bad 并显示 ✕ 徽标", str({k: fb_bad[k] for k in ("kind", "cls", "text", "icon")}))
+    reporter.check("stage-shake" in fb_bad["binCls"] and fb_bad["binAnim"] == "stageShake" and fb_bad["placed"] == 0,
+                   "错误反馈：被点错的天数盒抖动（stageShake）且不误归类", str({k: fb_bad[k] for k in ("binCls", "binAnim", "placed")}))
+    reporter.check(fb_bad["bubble"] is not None and "is-bad" in fb_bad["bubble"]["cls"] and fb_bad["bubble"]["bottom"] <= fb_bad["binTop"] + 2,
+                   "错误反馈：红色气泡紧贴错误天数盒上方弹出", str(fb_bad["bubble"]))
+
+    page.locator('[data-month-bin="big"]').click()
+    page.wait_for_timeout(240)
+    fb_after_ok = page.evaluate("""() => { const el = document.getElementById('stageMessage'); return { kind: el.dataset.feedbackKind, cls: el.className, text: el.textContent.trim(), placed: document.querySelectorAll('.month-card.placed').length }; }""")
+    reporter.check(fb_after_ok["placed"] == 1 and fb_after_ok["kind"] == "info" and "is-bad" not in fb_after_ok["cls"],
+                   "放对月份：回到引导态且错误样式清除", str(fb_after_ok))
+
+    rest = {2: "feb", 3: "big", 4: "small", 5: "big", 6: "small", 7: "big", 8: "big", 9: "small", 10: "big", 11: "small", 12: "big"}
+    for month, key in rest.items():
+        page.locator('[data-month="%d"]' % month).click()
+        page.wait_for_timeout(40)
+        page.locator('[data-month-bin="%s"]' % key).click()
+        page.wait_for_timeout(60)
+    page.wait_for_timeout(280)
+    fb_done = page.evaluate("""() => {
+      const el = document.getElementById('stageMessage');
+      const stage = document.querySelector('.lab-stage');
+      const banner = document.querySelector('.stage-celebrate');
+      const stat = document.querySelector('.stat-strip > div');
+      return { kind: el.dataset.feedbackKind, cls: el.className, text: el.textContent.trim(),
+        stageCls: stage ? stage.className : '', banner: banner ? banner.textContent.trim() : null,
+        bannerAnim: banner ? getComputedStyle(banner).animationName : null,
+        statAnim: stat ? getComputedStyle(stat).animationName : null,
+        bubble: document.querySelectorAll('.stage-bubble').length,
+        stats: ['bigStat', 'smallStat', 'febStat'].map(id => document.getElementById(id).textContent.trim()) };
+    }""")
+    reporter.check(fb_done["kind"] == "ok" and "is-ok" in fb_done["cls"] and "全部归位" in fb_done["text"],
+                   "12 个月全部归位：stage-message 切到成功态 is-ok", str({k: fb_done[k] for k in ("kind", "cls", "text")}))
+    reporter.check("is-complete" in fb_done["stageCls"] and fb_done["banner"] == "全部归位！7 个大月 · 4 个小月 · 二月" and fb_done["bannerAnim"] == "stageCelebrate",
+                   "完成庆祝：舞台边缘亮起并弹出中央横幅（stageCelebrate）", str({k: fb_done[k] for k in ("stageCls", "banner", "bannerAnim")}))
+    reporter.check(fb_done["stats"] == ["7", "4", "1个月"] and fb_done["statAnim"] == "stagePop" and fb_done["bubble"] == 0,
+                   "完成庆祝：三块统计弹跳、不残留引导气泡", str(fb_done))
+
+    page.locator(".lesson-sound-toggle").click()
+    page.wait_for_timeout(90)
+    snd_off = page.evaluate("() => ({ pressed: document.querySelector('.lesson-sound-toggle').getAttribute('aria-pressed'), stored: localStorage.getItem('math-viz:lesson-sound'), label: document.querySelector('.lesson-sound-toggle').getAttribute('aria-label') })")
+    reporter.check(snd_off["pressed"] == "true" and snd_off["stored"] == "off" and "打开" in snd_off["label"],
+                   "静音开关：点击后 aria-pressed=true 并写入 localStorage", str(snd_off))
+    page.locator(".lesson-sound-toggle").click()
+    page.wait_for_timeout(90)
+    snd_on = page.evaluate("() => ({ pressed: document.querySelector('.lesson-sound-toggle').getAttribute('aria-pressed'), stored: localStorage.getItem('math-viz:lesson-sound') })")
+    reporter.check(snd_on["pressed"] == "false" and snd_on["stored"] == "on", "静音开关：再次点击恢复音效并写入 on", str(snd_on))
+
+    page.locator("#resetLab").click()
+    page.wait_for_timeout(260)
+    fb_reset = page.evaluate("""() => { const el = document.getElementById('stageMessage'); const stage = document.querySelector('.lab-stage'); return { kind: el.dataset.feedbackKind, text: el.textContent.trim(), stageCls: stage ? stage.className : '', banner: document.querySelectorAll('.stage-celebrate').length, placed: document.querySelectorAll('.month-card.placed').length }; }""")
+    reporter.check(fb_reset["kind"] == "info" and "is-complete" not in fb_reset["stageCls"] and fb_reset["banner"] == 0 and fb_reset["placed"] == 0,
+                   "重新整理：舞台完成态、庆祝横幅与统计全部复位", str(fb_reset))
+
+    page.goto(base + "sujiao/sj-date-calendar-2.html", wait_until="networkidle")
+    page.wait_for_timeout(500)
+    sib = page.evaluate("() => ({ role: document.getElementById('stageMessage')?.getAttribute('role'), live: document.getElementById('stageMessage')?.getAttribute('aria-live'), toggle: !!document.querySelector('.lesson-sound-toggle'), kind: document.getElementById('stageMessage')?.dataset.feedbackKind })")
+    page.locator('[data-month="1"]').click()
+    page.wait_for_timeout(260)
+    sib_bubble = page.locator(".stage-bubble.is-info.is-in").count()
+    reporter.check(sib["role"] == "status" and sib["live"] == "polite" and sib["toggle"] and sib["kind"] == "info" and sib_bubble == 1,
+                   "姊妹页《年、月、日的秘密》：同样的无障碍 / 音效开关 / 就近气泡生效", str(sib))
+
     page.goto(base + "sujiao/sj-gram-kg.html", wait_until="networkidle")
     page.wait_for_timeout(600)
     _mouse_drag(page, '[data-add-weight="0"]', "#weightPan")
