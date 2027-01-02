@@ -11,7 +11,7 @@ const manifest = JSON.parse(
 );
 const failures = [];
 
-const requiredFiles = ["index.html", "catalog.html", ".nojekyll", "favicon.svg", "search-index.json", "sitemap.xml", "robots.txt", "assets/og-cover.png"];
+const requiredFiles = ["index.html", "catalog.html", "404.html", ".nojekyll", "favicon.svg", "search-index.json", "sitemap.xml", "robots.txt", "assets/og-cover.png"];
 const requiredDirectories = ["assets", "renjiao", "sujiao", "beijing", "shanghai", "beishida", "qingdao", "qingdao54", "xinan", "jijiao", "boost", "games"];
 const expectedHtmlCounts = new Map([
   ["renjiao", 97],
@@ -319,6 +319,24 @@ try {
   const robotsTxt = await readFile(path.join(dist, "robots.txt"), "utf8");
   if (!robotsTxt.includes(`Sitemap: ${SITE_URL}sitemap.xml`)) failures.push("robots.txt 缺少 Sitemap 声明");
   if (!/Allow:\s*\//.test(robotsTxt)) failures.push("robots.txt 应允许抓取");
+} catch {
+  // 缺失文件已在上方记录。
+}
+try {
+  const notFoundHtml = await readFile(path.join(dist, "404.html"), "utf8");
+  if (!/<title>[^<]*404[^<]*<\/title>/.test(notFoundHtml)) failures.push("404.html 缺少含 404 的标题");
+  if (!/name=["']?robots["']?\s+content=["']?noindex/.test(notFoundHtml)) failures.push("404.html 应设置 noindex");
+  if (!/href=["']?https:\/\/damoqiongqiu\.github\.io\/math-viz\/["'\\s>]/.test(notFoundHtml)) failures.push("404.html 缺少回到首页的链接");
+  if (!/href=["']?https:\/\/damoqiongqiu\.github\.io\/math-viz\/sujiao\/catalog\.html["'\\s>]/.test(notFoundHtml)) failures.push("404.html 缺少课程目录链接");
+  const editionLinks = new Set(
+    [...notFoundHtml.matchAll(/href=["']?https:\/\/damoqiongqiu\.github\.io\/math-viz\/([a-z0-9]+)\/catalog\.html/g)].map(match => match[1])
+  );
+  if (editionLinks.size < 9) failures.push(`404.html 应包含九版教材目录入口，实际 ${editionLinks.size} 个`);
+  if (/<link[^>]+href=["']?\.\.?\//.test(notFoundHtml) || /<script[^>]+src=/.test(notFoundHtml)) {
+    failures.push("404.html 不应引用相对路径的样式 / 脚本（在任意 URL 下会失效）");
+  }
+  if (!notFoundHtml.includes("math-viz:theme")) failures.push("404.html 缺少主题引导脚本");
+  if (!notFoundHtml.includes("[data-theme")) failures.push("404.html 缺少深色 / 浅色主题样式");
 } catch {
   // 缺失文件已在上方记录。
 }

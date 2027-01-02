@@ -259,6 +259,66 @@ const homeSeoHead = renderSeoHead({
   }
 });
 
+// 404 页：GitHub Pages 对任意不存在的路径返回根目录 404.html。完全自包含（无相对资源引用），
+// 保证站点部署在任意子路径时样式与链接都可用；按主题引导脚本切换浅色 / 深色。
+function renderNotFoundPage(themeBoot) {
+  const editionLinks = EDITIONS.map(
+    edition => `<li><a href="${SITE_URL}${edition.id}/catalog.html">${escapeHtml(edition.label)}</a></li>`
+  ).join("\n");
+  return `<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>页面走丢了（404）｜${SITE_NAME}</title>
+<meta name="description" content="没有找到这个页面。回到${SITE_NAME}首页，继续小学 1–6 年级九版数学可视化互动课堂。">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#121821">
+<link rel="icon" href="${SITE_URL}assets/favicon.svg" type="image/svg+xml">
+<script>${themeBoot.replaceAll("</script", "<\\/script")}</script>
+<style>
+:root{--nf-bg:#121821;--nf-card:#1a222e;--nf-ink:#e9eef6;--nf-soft:#a9b5c5;--nf-line:#2b3545;--nf-accent:#8aabf5;--nf-on-accent:#121821}
+html[data-theme="light"]{--nf-bg:#f6f2e9;--nf-card:#fffdf8;--nf-ink:#1d3245;--nf-soft:#536574;--nf-line:#ddd8cb;--nf-accent:#2e63c4;--nf-on-accent:#ffffff}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{display:flex;align-items:center;justify-content:center;padding:clamp(20px,5vw,56px);background:var(--nf-bg);color:var(--nf-ink);font-family:"Avenir Next","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.nf{width:min(760px,100%);text-align:center}
+.nf-code{margin:0;font-size:clamp(64px,14vw,132px);font-weight:900;line-height:1;letter-spacing:.02em;color:var(--nf-accent)}
+.nf h1{margin:10px 0 8px;font-size:clamp(1.4rem,3vw,2rem);font-weight:900}
+.nf-lead{margin:0 auto 22px;max-width:34em;color:var(--nf-soft);font-size:clamp(.95rem,1.6vw,1.05rem);line-height:1.7}
+.nf-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0 0 30px}
+.nf-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;transition:transform .16s ease}
+.nf-actions a:active{transform:scale(.97)}
+.nf-primary{background:var(--nf-accent);color:var(--nf-on-accent)}
+.nf-ghost{border:1.5px solid var(--nf-line);color:var(--nf-ink)}
+.nf-editions{margin:0 auto 22px;padding:20px clamp(14px,3vw,26px);border:1px solid var(--nf-line);border-radius:20px;background:var(--nf-card)}
+.nf-editions h2{margin:0 0 12px;font-size:1rem;font-weight:800;color:var(--nf-soft)}
+.nf-editions ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.nf-editions a{display:flex;align-items:center;justify-content:center;min-height:42px;padding:6px 10px;border-radius:12px;border:1px solid var(--nf-line);color:var(--nf-ink);font-size:.92rem;font-weight:800;line-height:1.3;text-decoration:none}
+.nf-editions a:hover{border-color:var(--nf-accent);color:var(--nf-accent)}
+.nf-actions a:focus-visible,.nf-editions a:focus-visible{outline:3px solid var(--nf-accent);outline-offset:3px}
+.nf-foot{margin:0;color:var(--nf-soft);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.nf-actions a{transition:none}}
+</style>
+</head>
+<body>
+<main class="nf">
+<p class="nf-code" aria-hidden="true">404</p>
+<h1>这个页面走丢了</h1>
+<p class="nf-lead">链接可能已经调整，或者地址输入有误。可以回到首页，或从下面的教材入口继续找一找今天要学的内容。</p>
+<p class="nf-actions"><a class="nf-primary" href="${SITE_URL}">回到首页</a><a class="nf-ghost" href="${SITE_URL}sujiao/catalog.html">浏览课程目录</a></p>
+<nav class="nf-editions" aria-label="九版教材目录">
+<h2>按教材版本进入</h2>
+<ul>
+${editionLinks}
+</ul>
+</nav>
+<p class="nf-foot">${SITE_NAME} · 小学 1–6 年级数学可视化互动课堂</p>
+</main>
+</body>
+</html>`;
+}
+
 class PageManifestPlugin {
   constructor(manifest, themeBoot) {
     this.manifest = manifest;
@@ -329,6 +389,7 @@ class PageManifestPlugin {
             "robots.txt",
             new sources.RawSource(`User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`)
           );
+          compilation.emitAsset("404.html", new sources.RawSource(renderNotFoundPage(this.themeBoot)));
         }
       );
     });

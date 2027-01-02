@@ -1865,3 +1865,143 @@ def run(ctx: Any) -> None:
     )
     ctx_practice_m.close()
     reporter.check(not H.errors_of(errs_p), "综合练习交互过程无控制台错误", H.errors_of(errs_p))
+
+    # ---------------- 三关 / 试点 / 手写页反馈统一 + 404 页 ----------------
+    reporter.section("三关 / 试点 / 手写页反馈统一（徽标 / aria-live / 抖动 / 通关庆祝 / 静音开关）+ 自定义 404 页")
+    ctx_fb = H.new_context(browser, 1440, 900)
+    fb_page = ctx_fb.new_page()
+    fb_errs = H.attach_error_collectors(fb_page)
+
+    # 内容树三关
+    fb_page.goto(base + "renjiao/percent-2.html", wait_until="networkidle")
+    H.wait_page_ready(fb_page)
+    fb_page.wait_for_timeout(500)
+    q_init = fb_page.evaluate("""() => {
+      const fb = document.querySelector('.answer-feedback');
+      const t = document.querySelector('.lesson-sound-toggle');
+      return { role: fb ? fb.getAttribute('role') : null, live: fb ? fb.getAttribute('aria-live') : null,
+        toggle: t ? { w: Math.round(t.getBoundingClientRect().width), pressed: t.getAttribute('aria-pressed') } : null };
+    }""")
+    reporter.check(q_init["role"] == "status" and q_init["live"] == "polite",
+                   "内容树三关：判题反馈带 role=status / aria-live=polite", str(q_init))
+    reporter.check(q_init["toggle"] is not None and q_init["toggle"]["w"] >= 42 and q_init["toggle"]["pressed"] == "false",
+                   "内容树三关：挂载三关的页面出现互动音效开关", str(q_init))
+    q_answers = fb_page.evaluate("() => [...document.querySelectorAll('.challenge-card')].map(c => c.dataset.answer || '')")
+    q0 = fb_page.locator(".challenge-card").first
+    q0.locator("input").fill("999")
+    q0.locator(".check-answer").click()
+    fb_page.wait_for_timeout(160)
+    q_bad = fb_page.evaluate("""() => {
+      const c = document.querySelector('.challenge-card');
+      const fb = c.querySelector('.answer-feedback');
+      const input = c.querySelector('input');
+      return { fbCls: fb.className, icon: getComputedStyle(fb, '::before').content,
+        inputCls: input.className, inputAnim: getComputedStyle(input).animationName };
+    }""")
+    reporter.check("bad" in q_bad["fbCls"] and "is-flash" in q_bad["fbCls"] and "✕" in q_bad["icon"],
+                   "内容树三关：答错时反馈显示 ✕ 徽标并播放入场动效", str(q_bad))
+    reporter.check("stage-shake" in q_bad["inputCls"] and q_bad["inputAnim"] == "stageShake",
+                   "内容树三关：答错时输入框抖动提示", str(q_bad))
+    for i, raw in enumerate(q_answers):
+        card = fb_page.locator(".challenge-card").nth(i)
+        card.locator("input").fill(raw.split("|")[0])
+        card.locator(".check-answer").click()
+        fb_page.wait_for_timeout(150)
+    fb_page.wait_for_timeout(260)
+    q_done = fb_page.evaluate("""() => {
+      const banner = document.querySelector('.stage-celebrate.is-fixed');
+      const fb = document.querySelector('.challenge-card .answer-feedback');
+      return { banner: banner ? banner.textContent.trim() : null, pos: banner ? getComputedStyle(banner).position : null,
+        score: document.querySelector('.score-bar strong b') ? document.querySelector('.score-bar strong b').textContent : null,
+        icon: fb ? getComputedStyle(fb, '::before').content : null };
+    }""")
+    reporter.check(q_done["banner"] == "三关通过，已经会用了！" and q_done["pos"] == "fixed" and q_done["score"] == "3" and "✓" in (q_done["icon"] or ""),
+                   "内容树三关：三题全对弹出通关庆祝横幅并显示 ✓ 徽标", str(q_done))
+    fb_page.wait_for_timeout(2700)
+
+    # 手写页 QuizDeck（整屏拆分会把 .quiz-deck 子卡片移入 .quiz-screen，仍需正常反馈）
+    fb_page.goto(base + "renjiao/addsub-100.html", wait_until="networkidle")
+    H.wait_page_ready(fb_page)
+    fb_page.wait_for_timeout(500)
+    h_answers = fb_page.evaluate("() => [...document.querySelectorAll('.challenge-card')].map(c => c.dataset.answer || '')")
+    h0 = fb_page.locator(".challenge-card").first
+    h0.locator("input").fill("999")
+    h0.locator(".check-answer").click()
+    fb_page.wait_for_timeout(160)
+    h_bad = fb_page.evaluate("""() => {
+      const fb = document.querySelector('.challenge-card .answer-feedback');
+      return { cls: fb.className, icon: getComputedStyle(fb, '::before').content, live: fb.getAttribute('aria-live'),
+        toggle: !!document.querySelector('.lesson-sound-toggle') };
+    }""")
+    reporter.check("bad" in h_bad["cls"] and "✕" in (h_bad["icon"] or "") and h_bad["live"] == "polite" and h_bad["toggle"],
+                   "手写页三关（QuizDeck）：答错显示 ✕ 徽标、aria-live 与音效开关", str(h_bad))
+    for i, raw in enumerate(h_answers):
+        card = fb_page.locator(".challenge-card").nth(i)
+        card.locator("input").fill(raw.split("|")[0])
+        card.locator(".check-answer").click()
+        fb_page.wait_for_timeout(150)
+    fb_page.wait_for_timeout(260)
+    h_done = fb_page.evaluate("""() => {
+      const b = document.querySelector('.lesson-celebrate');
+      return { banner: b ? b.textContent.trim() : null, score: document.querySelector('.score-bar strong b') ? document.querySelector('.score-bar strong b').textContent : null };
+    }""")
+    reporter.check(h_done["banner"] == "三关通过，已经会用了！" and h_done["score"] == "3",
+                   "手写页三关（QuizDeck）：三题全对弹出通关庆祝横幅", str(h_done))
+    fb_page.wait_for_timeout(2700)
+
+    # 试点页
+    fb_page.goto(base + "beijing/bj-prep-count.html", wait_until="networkidle")
+    H.wait_page_ready(fb_page)
+    fb_page.wait_for_timeout(600)
+    p_cards = fb_page.evaluate("() => [...document.querySelectorAll('.pilot-challenge')].map(c => ({ kind: c.dataset.kind, answer: c.dataset.answer || '' }))")
+    reporter.check(len(p_cards) == 3 and fb_page.locator(".lesson-sound-toggle").count() == 1,
+                   "试点课程页：三关卡片与互动音效开关就绪", str(p_cards))
+    for i, c in enumerate(p_cards):
+        card = fb_page.locator(".pilot-challenge").nth(i)
+        if c["kind"] == "choice":
+            card.locator(".pilot-btn-option", has_text=c["answer"]).first.click()
+        else:
+            card.locator(".pilot-input").fill(c["answer"].split("|")[0])
+        card.locator(".pilot-btn-primary").click()
+        fb_page.wait_for_timeout(220)
+    fb_page.wait_for_timeout(260)
+    p_done = fb_page.evaluate("""() => {
+      const b = document.querySelector('.lesson-celebrate');
+      const fb = document.querySelector('.pilot-feedback.good');
+      return { states: [...document.querySelectorAll('.pilot-challenge')].map(c => c.dataset.state),
+        icon: fb ? getComputedStyle(fb, '::before').content : null,
+        banner: b ? b.textContent.trim() : null };
+    }""")
+    reporter.check(p_done["states"] == ["correct", "correct", "correct"] and "✓" in (p_done["icon"] or "") and p_done["banner"] == "三关通过，已经会用了！",
+                   "试点课程页：三关全对显示 ✓ 徽标并弹出通关庆祝横幅", str(p_done))
+    reporter.check(not H.errors_of(fb_errs), "三关 / 试点 / 手写页反馈增强无控制台错误", H.errors_of(fb_errs))
+    ctx_fb.close()
+
+    # 404 页
+    ctx_404 = H.new_context(browser, 1440, 900)
+    page_404 = ctx_404.new_page()
+    errs_404 = H.attach_error_collectors(page_404)
+    resp = page_404.goto(base + "404.html", wait_until="networkidle")
+    page_404.wait_for_timeout(300)
+    nf = page_404.evaluate("""() => ({
+      title: document.title, h1: document.querySelector('h1') ? document.querySelector('h1').textContent.trim() : '',
+      robots: document.querySelector('meta[name=robots]') ? document.querySelector('meta[name=robots]').getAttribute('content') : '',
+      home: [...document.querySelectorAll('a')].some(a => a.getAttribute('href') === 'https://damoqiongqiu.github.io/math-viz/'),
+      catalogs: new Set([...document.querySelectorAll('a[href*="/catalog.html"]')].map(a => a.getAttribute('href'))).size,
+      theme: document.documentElement.dataset.theme,
+      overflow: document.documentElement.scrollWidth - innerWidth,
+    })""")
+    reporter.check(resp is not None and resp.status == 200 and "404" in nf["title"] and "走丢" in nf["h1"] and "noindex" in nf["robots"],
+                   "404 页：可访问、含 404 标题与 noindex 元信息", str(nf))
+    reporter.check(nf["home"] and nf["catalogs"] >= 9 and nf["theme"] == "dark" and nf["overflow"] <= 0,
+                   "404 页：首页与九版教材目录入口齐全、默认深色、无横向溢出", str(nf))
+    reporter.check(not H.errors_of(errs_404), "404 页无控制台错误", H.errors_of(errs_404))
+    ctx_404.close()
+    ctx_404m = H.new_context(browser, 390, 844, mobile=True, touch=True, init_script="window.localStorage.setItem('math-viz:theme','light');")
+    page_404m = ctx_404m.new_page()
+    page_404m.goto(base + "404.html", wait_until="networkidle")
+    page_404m.wait_for_timeout(300)
+    nf_m = page_404m.evaluate("""() => ({ theme: document.documentElement.dataset.theme, bg: getComputedStyle(document.body).backgroundColor, overflow: document.documentElement.scrollWidth - innerWidth })""")
+    reporter.check(nf_m["theme"] == "light" and nf_m["bg"] == "rgb(246, 242, 233)" and nf_m["overflow"] <= 0,
+                   "404 页：浅色主题跟随与手机 390 布局正常", str(nf_m))
+    ctx_404m.close()

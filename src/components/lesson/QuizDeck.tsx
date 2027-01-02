@@ -1,10 +1,11 @@
 /**
  * 三关答题组件：课程页与拔高区共用的题目卡、答案判定、提示展开、得分与重置逻辑，并负责渲染题目模型小图。
  */
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { StarFilled, StarOutlined } from "@ant-design/icons";
 import { QuizVisualView } from "./QuizVisual";
 import type { QuizVisual } from "./QuizVisual";
+import { celebrateLessonBanner, enableLessonSoundToggle, observeLessonFeedback, playLessonSound } from "./lesson-feedback";
 
 export type QuizOutcome = "correct" | "wrong";
 
@@ -72,6 +73,26 @@ export function QuizDeck({
     () => questions.filter(question => outcomes[question.id] === "correct").length,
     [outcomes, questions]
   );
+  const deckRef = useRef<HTMLDivElement>(null);
+  const celebratedRef = useRef(false);
+
+  useEffect(() => {
+    enableLessonSoundToggle();
+    const root = deckRef.current;
+    if (!root) return;
+    return observeLessonFeedback(root);
+  }, []);
+
+  useEffect(() => {
+    if (!questions.length) return;
+    if (score === questions.length && !celebratedRef.current) {
+      celebratedRef.current = true;
+      celebrateLessonBanner("三关通过，已经会用了！");
+      playLessonSound("win");
+    } else if (score < questions.length) {
+      celebratedRef.current = false;
+    }
+  }, [score, questions]);
 
   const judge = (question: QuizQuestion) => {
     setOutcomes(current => ({
@@ -104,7 +125,7 @@ export function QuizDeck({
   const feedbackClassName = variant === "renjiao" ? "answer-feedback" : "feedback";
 
   return (
-    <div className={`quiz-deck quiz-deck-${variant}`}>
+    <div className={`quiz-deck quiz-deck-${variant}`} ref={deckRef}>
       <div className={gridClassName}>
         {questions.map(question => {
           const outcome = outcomes[question.id];

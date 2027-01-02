@@ -110,3 +110,12 @@
   align-items: center;
   gap: 3px;
 }
+
+/* 手写页 / 拔高专题三关反馈：✓ / ✕ 徽标与错答抖动（与课程页反馈体系统一） */
+.answer-feedback.good,.answer-feedback.bad,.quiz-deck-boost .feedback.ok,.quiz-deck-boost .feedback.bad{position:relative;padding-left:30px}
+.answer-feedback.good::before,.answer-feedback.bad::before,.quiz-deck-boost .feedback.ok::before,.quiz-deck-boost .feedback.bad::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid currentColor;font-size:.78rem;font-weight:900;line-height:1}
+.answer-feedback.good::before,.quiz-deck-boost .feedback.ok::before{content:"✓"}
+.answer-feedback.bad::before,.quiz-deck-boost .feedback.bad::before{content:"✕"}
+@keyframes quizFeedbackShake{0%,100%{transform:translateX(0)}15%{transform:translateX(-5px)}30%{transform:translateX(5px)}45%{transform:translateX(-4px)}60%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+.answer-feedback.bad,.quiz-deck-boost .feedback.bad{animation:quizFeedbackShake .42s ease}
+@media(prefers-reduced-motion:reduce){.answer-feedback.bad,.quiz-deck-boost .feedback.bad{animation:none}}
