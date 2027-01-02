@@ -203,3 +203,30 @@ html[data-tv-mode="1"] [tabindex] {
 .tv-key:active {
   transform: scale(0.97);
 }
+
+/* 互动反馈控件在电视端的放大：遥控器焦点可达、坐远也能看清 */
+html[data-tv-mode="1"] .lesson-sound-toggle {
+  width: 56px;
+  height: 56px;
+  right: 24px;
+  bottom: 24px;
+  border-width: 2px;
+}
+
+html[data-tv-mode="1"] .lesson-sound-toggle svg {
+  width: 26px;
+  height: 26px;
+}
+
+html[data-tv-mode="1"] .stage-bubble {
+  padding: 14px 20px;
+  border-width: 3px;
+  border-radius: 16px;
+  font-size: 1.15rem;
+}
+
+html[data-tv-mode="1"] .stage-celebrate {
+  top: 34%;
+  padding: 18px 36px;
+  font-size: 1.5rem;
+}

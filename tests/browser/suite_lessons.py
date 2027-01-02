@@ -1173,6 +1173,164 @@ def run(ctx: Any) -> None:
     page.wait_for_timeout(250)
     reporter.check_equal(page.locator("#stepOut").inner_text().strip(), "已完成2步", "点击运算符的原有操作保留并完成第2步")
     reporter.check(page.locator(".drag-ghost, .drop-ready, .drop-hover").count() == 0, "运算符拖拽后拖影与高亮清理干净")
+    # ---------- 其他重点互动页显式接入：天平 / 混合运算 / 数据收集 / 观察 ----------
+    page.goto(base + "sujiao/sj-gram-kg.html", wait_until="networkidle")
+    page.wait_for_timeout(500)
+    page.locator('[data-add-weight="0"]').click()
+    page.wait_for_timeout(260)
+    gram_mid = page.evaluate("""() => { const el = document.getElementById('stageMessage'); const b = document.querySelector('.stage-bubble'); return { kind: el.dataset.feedbackKind, text: el.textContent.trim(), bubble: b ? b.textContent.trim() : null }; }""")
+    reporter.check(gram_mid["kind"] == "info" and "右盘偏轻" in gram_mid["text"] and gram_mid["bubble"] == gram_mid["text"],
+                   "天平：加 1kg 未配平弹出就近气泡提示偏轻", str(gram_mid))
+    page.locator('[data-add-weight="0"]').click()
+    page.wait_for_timeout(280)
+    gram_done = page.evaluate("""() => { const el = document.getElementById('stageMessage'); const stage = document.querySelector('.lab-stage'); const banner = document.querySelector('.stage-celebrate'); return { kind: el.dataset.feedbackKind, cls: el.className, text: el.textContent.trim(), stageCls: stage ? stage.className : '', banner: banner ? banner.textContent.trim() : null }; }""")
+    reporter.check(gram_done["kind"] == "ok" and "is-ok" in gram_done["cls"] and "横梁平了" in gram_done["text"] and "is-complete" in gram_done["stageCls"] and gram_done["banner"] == "横梁平了！2000克＝2千克",
+                   "天平：配平后成功态 + 舞台庆祝横幅", str(gram_done))
+    page.wait_for_timeout(2700)
+
+    page.goto(base + "sujiao/sj-mixed-ops-2.html", wait_until="networkidle")
+    page.wait_for_timeout(500)
+    page.locator('[data-order-choice="1"]').click()
+    page.wait_for_timeout(160)
+    mix_bad = page.evaluate("""() => { const el = document.getElementById('stageMessage'); const btn = document.querySelector('[data-order-choice="1"]'); const b = document.querySelector('.stage-bubble'); return { kind: el.dataset.feedbackKind, btnCls: btn ? btn.className : '', bubbleCls: b ? b.className : '', text: el.textContent.trim() }; }""")
+    reporter.check(mix_bad["kind"] == "bad" and "stage-shake" in mix_bad["btnCls"] and "is-bad" in mix_bad["bubbleCls"] and "运算级别不对" in mix_bad["text"],
+                   "混合运算：点错运算符错误态 + 按钮抖动 + 错误气泡", str(mix_bad))
+    page.locator('[data-order-choice="3"]').click()
+    page.wait_for_timeout(180)
+    page.locator('[data-order-choice="1"]').click()
+    page.wait_for_timeout(220)
+    mix_done = page.evaluate("""() => { const el = document.getElementById('stageMessage'); return { kind: el.dataset.feedbackKind, cls: el.className, text: el.textContent.trim(), final: document.getElementById('finalResult').textContent.trim() }; }""")
+    reporter.check(mix_done["kind"] == "ok" and "is-ok" in mix_done["cls"] and "8＋4×3＝20" in mix_done["text"] and mix_done["final"] == "20",
+                   "混合运算：两步算对后成功态并显示结果 20", str(mix_done))
+
+    page.goto(base + "sujiao/sj-data-collect.html", wait_until="networkidle")
+    page.wait_for_timeout(500)
+    page.locator('[data-record="0"]').click()
+    page.wait_for_timeout(240)
+    col_sel = page.evaluate("""() => { const b = document.querySelector('.stage-bubble'); return b ? b.textContent.trim() : null; }""")
+    page.locator('[data-tally-bin="dog"]').click()
+    page.wait_for_timeout(160)
+    col_bad = page.evaluate("""() => { const el = document.getElementById('stageMessage'); const bin = document.querySelector('[data-tally-bin="dog"]'); const b = document.querySelector('.stage-bubble'); return { kind: el.dataset.feedbackKind, binCls: bin ? bin.className : '', bubbleCls: b ? b.className : '', text: el.textContent.trim(), placed: document.querySelectorAll('.data-card.placed').length }; }""")
+    reporter.check(col_sel == "点击与调查卡相同的动物栏目。", "数据收集：点选调查卡后弹出引导气泡", str(col_sel))
+    reporter.check(col_bad["kind"] == "bad" and "stage-shake" in col_bad["binCls"] and "is-bad" in col_bad["bubbleCls"] and "栏目不匹配" in col_bad["text"] and col_bad["placed"] == 0,
+                   "数据收集：点错栏目错误态 + 栏目抖动 + 错误气泡且不误记录", str(col_bad))
+    page.locator('[data-tally-bin="cat"]').click()
+    page.wait_for_timeout(200)
+    col_ok = page.evaluate("""() => { const el = document.getElementById('stageMessage'); return { kind: el.dataset.feedbackKind, placed: document.querySelectorAll('.data-card.placed').length, label: document.getElementById('stageLabel').textContent.trim() }; }""")
+    reporter.check(col_ok["placed"] == 1 and col_ok["label"] == "已记录 1 / 10" and col_ok["kind"] == "info",
+                   "数据收集：点对栏目后记录 1 / 10 并回到引导态", str(col_ok))
+
+    page.goto(base + "sujiao/sj-observe-2.html", wait_until="networkidle")
+    page.wait_for_timeout(600)
+    for view in ("front", "top", "side"):
+        page.locator('[data-view="%s"]' % view).click()
+        page.wait_for_timeout(230)
+    obs_done = page.evaluate("""() => { const el = document.getElementById('stageMessage'); const stage = document.querySelector('.lab-stage'); const banner = document.querySelector('.stage-celebrate'); return { kind: el.dataset.feedbackKind, cls: el.className, text: el.textContent.trim(), stageCls: stage ? stage.className : '', banner: banner ? banner.textContent.trim() : null }; }""")
+    reporter.check(obs_done["kind"] == "ok" and "is-ok" in obs_done["cls"] and "全部观察完成" in obs_done["text"] and "is-complete" in obs_done["stageCls"] and obs_done["banner"] == "三个方向全部观察完成！",
+                   "三视图观察：三个方向看完后成功态 + 舞台庆祝横幅", str(obs_done))
+    page.wait_for_timeout(2700)
+
+    # ---------- 互动反馈多端适配：平板 / 手机 / 横屏 / 电视 ----------
+    reporter.section("互动反馈多端适配：平板 768×1024 / 1024×768、手机 390 / 320、横屏 844×390、电视 1920×1080")
+    for label, vw, vh in (("平板 768×1024", 768, 1024), ("平板 1024×768", 1024, 768), ("手机 390×844", 390, 844), ("手机 320×568", 320, 568), ("手机横屏 844×390", 844, 390)):
+        mctx = H.new_context(browser, vw, vh, mobile=True, touch=True)
+        mpage = mctx.new_page()
+        merr = H.attach_error_collectors(mpage)
+        mpage.goto(base + "sujiao/sj-date-calendar.html", wait_until="networkidle")
+        mpage.wait_for_timeout(420)
+        mpage.locator('[data-month="1"]').click()
+        mpage.wait_for_timeout(260)
+        mpage.locator('[data-month-bin="feb"]').click()
+        mpage.wait_for_timeout(170)
+        mstate = mpage.evaluate("""() => {
+          const b = document.querySelector('.stage-bubble');
+          const t = document.querySelector('.lesson-sound-toggle');
+          const r = b ? b.getBoundingClientRect() : null;
+          const tr = t ? t.getBoundingClientRect() : null;
+          return { bubble: r ? { w: Math.round(r.width), left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top), bottom: Math.round(r.bottom) } : null,
+            toggle: tr ? { w: Math.round(tr.width), h: Math.round(tr.height) } : null,
+            coarse: matchMedia('(pointer: coarse)').matches, overflow: document.documentElement.scrollWidth - innerWidth };
+        }""")
+        bub = mstate["bubble"]
+        in_view = bool(bub) and bub["left"] >= 0 and bub["top"] >= 0 and bub["right"] <= vw + 1 and bub["bottom"] <= vh + 1 and bub["w"] <= vw - 24
+        reporter.check(in_view and mstate["overflow"] <= 0 and mstate["coarse"] and mstate["toggle"] is not None and mstate["toggle"]["w"] >= 44 and mstate["toggle"]["h"] >= 44,
+                       label + "：气泡不越界（宽 ≤ 视口 - 24）、无横向溢出、触摸热区 ≥44px", str(mstate))
+        reporter.check(not H.errors_of(merr), label + "：无控制台错误", H.errors_of(merr))
+        mctx.close()
+
+    tvctx = H.new_context(browser, 1920, 1080)
+    tvpage = tvctx.new_page()
+    tverr = H.attach_error_collectors(tvpage)
+    tvpage.goto(base + "sujiao/sj-date-calendar.html?tv=1", wait_until="networkidle")
+    tvpage.wait_for_timeout(520)
+    reporter.check(tvpage.evaluate("document.documentElement.dataset.tvMode") == "1", "电视 1920×1080 ?tv=1：进入 TV 模式")
+    tvpage.locator('[data-month="1"]').focus()
+    tvpage.wait_for_timeout(140)
+    tv_focus_before = tvpage.evaluate("() => document.activeElement ? document.activeElement.getAttribute('data-month') : null")
+    tvpage.keyboard.press("Enter")
+    tvpage.wait_for_timeout(280)
+    tv_state = tvpage.evaluate("""() => {
+      const el = document.getElementById('stageMessage'); const b = document.querySelector('.stage-bubble'); const t = document.querySelector('.lesson-sound-toggle');
+      const br = b ? b.getBoundingClientRect() : null; const tr = t ? t.getBoundingClientRect() : null;
+      return { kind: el.dataset.feedbackKind, text: el.textContent.trim(),
+        bubble: b ? { w: Math.round(br.width), left: Math.round(br.left), right: Math.round(br.right), top: Math.round(br.top), bottom: Math.round(br.bottom), font: parseFloat(getComputedStyle(b).fontSize) } : null,
+        toggle: tr ? { w: Math.round(tr.width), h: Math.round(tr.height) } : null,
+        active: document.activeElement ? document.activeElement.getAttribute('data-month') : null };
+    }""")
+    tvb = tv_state["bubble"]
+    reporter.check(tv_state["kind"] == "info" and tv_state["text"] == "请选择1月对应的天数盒。" and tv_focus_before == "1"
+                   and tvb is not None and tvb["left"] >= 0 and tvb["right"] <= 1920 and tvb["top"] >= 0 and tvb["bottom"] <= 1080 and tvb["font"] >= 18,
+                   "电视：遥控器聚焦月份卡按 OK 选中，气泡放大（字号 ≥18px）且不越界", str(tv_state))
+    reporter.check(tv_state["toggle"] is not None and tv_state["toggle"]["w"] >= 56 and tv_state["toggle"]["h"] >= 56,
+                   "电视：静音开关放大到 ≥56px 热区", str(tv_state["toggle"]))
+    tvpage.locator('[data-month-bin="feb"]').focus()
+    tvpage.wait_for_timeout(120)
+    tvpage.keyboard.press("Enter")
+    tvpage.wait_for_timeout(240)
+    tv_bad = tvpage.evaluate("""() => { const b = document.querySelector('.stage-bubble'); const bin = document.querySelector('[data-month-bin="feb"]'); const el = document.getElementById('stageMessage'); const r = b ? b.getBoundingClientRect() : null; return { kind: el.dataset.feedbackKind, w: r ? Math.round(r.width) : 0, right: r ? Math.round(r.right) : 0, font: b ? parseFloat(getComputedStyle(b).fontSize) : 0, binCls: bin ? bin.className : '' }; }""")
+    reporter.check(tv_bad["kind"] == "bad" and "stage-shake" in tv_bad["binCls"] and 0 < tv_bad["w"] <= 460 and tv_bad["right"] <= 1920 and tv_bad["font"] >= 18,
+                   "电视：按 OK 点错天数盒 → 错误态 + 盒子抖动 + 加宽气泡（≤460px）", str(tv_bad))
+    tvpage.locator(".lesson-sound-toggle").focus()
+    tvpage.wait_for_timeout(140)
+    tv_focus = tvpage.evaluate("""() => { const cs = getComputedStyle(document.activeElement); return { cls: document.activeElement.className, w: parseFloat(cs.outlineWidth), color: cs.outlineColor, pressed: document.querySelector('.lesson-sound-toggle').getAttribute('aria-pressed') }; }""")
+    tvpage.keyboard.press("Enter")
+    tvpage.wait_for_timeout(200)
+    tv_after = tvpage.evaluate("""() => ({ pressed: document.querySelector('.lesson-sound-toggle').getAttribute('aria-pressed'), stored: localStorage.getItem('math-viz:lesson-sound') })""")
+    reporter.check("lesson-sound-toggle" in str(tv_focus["cls"]) and tv_focus["w"] >= 4 and tv_focus["pressed"] == "false" and tv_after["pressed"] == "true" and tv_after["stored"] == "off",
+                   "电视：遥控器可聚焦静音开关（4px 焦点环）且按 OK 切换并写入 localStorage", str(tv_focus) + " " + str(tv_after))
+    tvpage.keyboard.press("Enter")
+    tvpage.wait_for_timeout(180)
+    tvpage.locator("#resetLab").click()
+    tvpage.wait_for_timeout(240)
+    tvpage.locator('[data-month="1"]').click()
+    tvpage.wait_for_timeout(60)
+    tvpage.locator('[data-month-bin="big"]').click()
+    tvpage.wait_for_timeout(80)
+    for month, key in rest.items():
+        tvpage.locator('[data-month="%d"]' % month).click()
+        tvpage.wait_for_timeout(40)
+        tvpage.locator('[data-month-bin="%s"]' % key).click()
+        tvpage.wait_for_timeout(60)
+    tvpage.wait_for_timeout(260)
+    tv_done = tvpage.evaluate("""() => { const banner = document.querySelector('.stage-celebrate'); const stage = document.querySelector('.lab-stage'); const el = document.getElementById('stageMessage'); return { banner: banner ? banner.textContent.trim() : null, font: banner ? parseFloat(getComputedStyle(banner).fontSize) : 0, stageCls: stage ? stage.className : '', kind: el.dataset.feedbackKind }; }""")
+    reporter.check(tv_done["banner"] == "全部归位！7 个大月 · 4 个小月 · 二月" and tv_done["font"] >= 24 and "is-complete" in tv_done["stageCls"] and tv_done["kind"] == "ok",
+                   "电视：完成庆祝横幅放大（字号 ≥24px）且舞台发光", str(tv_done))
+    tvpage.goto(base + "renjiao/date-calendar.html?tv=1", wait_until="networkidle")
+    tvpage.wait_for_timeout(520)
+    tvpage.locator('[data-month="1"]').focus()
+    tvpage.wait_for_timeout(120)
+    tvpage.keyboard.press("Enter")
+    tvpage.wait_for_timeout(280)
+    tv_legacy = tvpage.evaluate("""() => { const el = document.getElementById('stageMessage'); const b = document.querySelector('.stage-bubble'); return { kind: el.dataset.feedbackKind, bubble: b ? b.textContent.trim() : null }; }""")
+    tvpage.locator('[data-month-bin="feb"]').focus()
+    tvpage.wait_for_timeout(120)
+    tvpage.keyboard.press("Enter")
+    tvpage.wait_for_timeout(220)
+    tv_legacy2 = tvpage.evaluate("""() => { const bin = document.querySelector('[data-month-bin="feb"]'); const b = document.querySelector('.stage-bubble'); const el = document.getElementById('stageMessage'); return { kind: el.dataset.feedbackKind, bubbleCls: b ? b.className : '', binCls: bin ? bin.className : '' }; }""")
+    reporter.check(tv_legacy["kind"] == "info" and tv_legacy["bubble"] == "请选择1月对应的天数盒。", "电视：旧页面（未显式接入）遥控器按 OK 也能弹出就近气泡", str(tv_legacy))
+    reporter.check(tv_legacy2["kind"] == "bad" and "is-bad" in tv_legacy2["bubbleCls"] and "stage-shake" in tv_legacy2["binCls"], "电视：旧页面点错天数盒自动错误态 + 气泡 + 抖动", str(tv_legacy2))
+    reporter.check(not H.errors_of(tverr), "电视 1920×1080 反馈交互无控制台错误", H.errors_of(tverr))
+    tvctx.close()
     reporter.check(not H.errors_of(errs_g3), "苏教版三年级上册交互增强无控制台错误", H.errors_of(errs_g3))
     ctx_g3.close()
 
