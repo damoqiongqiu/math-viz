@@ -48,7 +48,7 @@ export function RegionalPaperBank({ edition, best, onOpen }: RegionalPaperBankPr
         <p className="exam-regional-kicker">各地真题库 · {meta.label}</p>
         <h2 id="exam-regional-title">各地期中 / 期末真题（2024 新教材）</h2>
         <p className="exam-regional-lead">
-          精选 {all.length} 套 2025—2026、2026—2027 学年各地期中 / 期末真题，覆盖 {cityTotal} 个地市（区县），
+          精选 {all.length} 套 2024—2025、2025—2026、2026—2027 学年各地期中 / 期末真题，覆盖 {cityTotal} 个地市（区县），
           已按 2024 新教材版本筛选；卡片保留原卷标题、地区与来源平台，点击即可按本册教材范围进入仿真训练卷。
         </p>
       </header>

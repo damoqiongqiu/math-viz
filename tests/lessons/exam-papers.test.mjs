@@ -295,10 +295,10 @@ test("自动阅卷：全对 100 分、全空 0 分、错一题按该题分值扣
 });
 
 
-test("各地区真题库：198 套 2025—2026 / 2026—2027 学年九版地区期中期末卷元数据、新教材筛选与仿真训练卷完整", () => {
-  assert.equal(REGIONAL_PAPERS.length, 198);
-  assert.equal(new Set(REGIONAL_PAPERS.map(item => item.id)).size, 198, "地区试卷 id 必须唯一");
-  assert.equal(new Set(REGIONAL_PAPERS.map(item => item.title)).size, 198, "地区试卷标题必须唯一");
+test("各地区真题库：251 套 2024—2025 / 2025—2026 / 2026—2027 学年九版地区期中期末卷元数据、新教材筛选与仿真训练卷完整", () => {
+  assert.equal(REGIONAL_PAPERS.length, 251);
+  assert.equal(new Set(REGIONAL_PAPERS.map(item => item.id)).size, 251, "地区试卷 id 必须唯一");
+  assert.equal(new Set(REGIONAL_PAPERS.map(item => item.title)).size, 251, "地区试卷标题必须唯一");
   for (const edition of EDITIONS) {
     assert.ok(listRegionalPapers(edition).length > 0, `${edition} 应至少收录 1 套地区真题`);
   }
@@ -310,7 +310,7 @@ test("各地区真题库：198 套 2025—2026 / 2026—2027 学年九版地区�
   for (const entry of REGIONAL_PAPERS) {
     assert.match(entry.id, /^reg-[a-z0-9-]+$/, `${entry.id} 地区卷 id 格式不正确`);
     assert.ok(EDITIONS.includes(entry.edition), `${entry.id} 版本非法`);
-    assert.ok(["2025-2026", "2026-2027"].includes(entry.year), `${entry.id} 年份不在近两学年`);
+    assert.ok(["2024-2025", "2025-2026", "2026-2027"].includes(entry.year), `${entry.id} 年份不在近三学年`);
     assert.ok(GRADES.includes(entry.grade), `${entry.id} 年级非法`);
     assert.ok(VOLUMES.includes(entry.volume), `${entry.id} 册次非法`);
     assert.ok(["mid", "final"].includes(entry.term), `${entry.id} 类型非法`);
@@ -319,7 +319,8 @@ test("各地区真题库：198 套 2025—2026 / 2026—2027 学年九版地区�
     assert.ok(entry.title.length >= 12, `${entry.id} 标题过短`);
     if (entry.sourcePath) assert.match(entry.sourcePath, /^[a-z0-9.-]+\/.+/, `${entry.id} 来源路径格式不正确`);
     if (entry.edition === "sujiao") {
-      if (entry.year === "2025-2026") assert.ok(["一年级", "二年级", "三年级"].includes(entry.grade), `${entry.id} 2025-2026 苏教新教材仅一至三年级`);
+      if (entry.year === "2024-2025") assert.equal(entry.grade, "一年级", `${entry.id} 2024-2025 苏教新教材仅一年级`);
+      else if (entry.year === "2025-2026") assert.ok(["一年级", "二年级", "三年级"].includes(entry.grade), `${entry.id} 2025-2026 苏教新教材仅一至三年级`);
       else assert.notEqual(entry.grade, "六年级", `${entry.id} 2026-2027 苏教六年级仍为旧教材`);
     }
     const paper = getRegionalExamPaper(entry.id);
@@ -340,7 +341,7 @@ test("各地区真题库：198 套 2025—2026 / 2026—2027 学年九版地区�
     assert.equal(questionCount, 32, `${entry.id} 仿真卷应为 32 小题`);
     totalQuestions += questionCount;
   }
-  assert.equal(totalQuestions, 198 * 32);
+  assert.equal(totalQuestions, 251 * 32);
   // 未收录/不存在的地区卷 id 返回 null
   assert.equal(getRegionalExamPaper("reg-not-exist"), null);
 });
