@@ -298,8 +298,6 @@ test("自动阅卷：全对 100 分、全空 0 分、错一题按该题分值扣
 test("各地区真题库：100 套 2025—2026 / 2026—2027 学年九版地区期中期末卷元数据、新教材筛选与仿真训练卷完整", () => {
   assert.equal(REGIONAL_PAPERS.length, 100);
   assert.equal(new Set(REGIONAL_PAPERS.map(item => item.id)).size, 100, "地区试卷 id 必须唯一");
-  assert.equal(listRegionalPapers().length, 100, "不传版本时返回九版全部 100 套地区卷");
-  assert.equal(listRegionalPapers("sujiao").length, 53, "苏教版地区卷 53 套");
   for (const edition of EDITIONS) {
     assert.ok(listRegionalPapers(edition).length > 0, `${edition} 应至少收录 1 套地区真题`);
   }

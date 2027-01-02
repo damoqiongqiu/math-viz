@@ -218,7 +218,8 @@ def _contrast_worker(task: tuple[int, list[tuple[str, str]], str]) -> dict[str, 
             try:
                 await_timeout = 30000
                 page.goto(H.page_url(port, path), wait_until="load", timeout=await_timeout)
-                page.wait_for_timeout(420)
+                H.wait_page_ready(page)
+                page.wait_for_timeout(300)
             except Exception as exc:  # noqa: BLE001
                 failures.append(f"{uid}: 打开失败 {str(exc)[:80]}")
                 continue
@@ -256,7 +257,8 @@ def _layout_worker(task: tuple[int, int, int, bool, bool, list[tuple[str, str]]]
         for uid, path in items:
             try:
                 page.goto(H.page_url(port, path), wait_until="load", timeout=30000)
-                page.wait_for_timeout(200)
+                H.wait_page_ready(page)
+                page.wait_for_timeout(160)
             except Exception as exc:  # noqa: BLE001
                 failures.append(f"{uid}: 打开失败 {str(exc)[:70]}")
                 continue

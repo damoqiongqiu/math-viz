@@ -9338,15 +9338,6 @@
       "title": "冀教版知识点思维导图｜看得见的数学",
       "description": "冀教版小学数学 1–6 年级 12 册知识点思维导图：按年级、册次、单元梳理知识脉络，支持单元折叠、目录大纲与打印，点击知识点直达互动课堂。",
       "componentModule": "src/pages/mindmap/jijiao.tsx"
-    },
-    {
-      "id": "papers/regional",
-      "kind": "regional",
-      "sourcePath": "papers/regional.html",
-      "outputPath": "papers/regional.html",
-      "title": "各地区期中 · 期末真题库｜看得见的数学",
-      "description": "各地区期中期末真题库：汇总九版 2024 新教材 100 套 2025—2026、2026—2027 学年地区真题，按版本、学年、地市、年级与期中期末筛选，进入同范围 32 题仿真训练卷。",
-      "componentModule": "src/pages/papers/regional.tsx"
     }
   ]
 }

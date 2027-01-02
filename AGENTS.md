@@ -18,21 +18,21 @@
 
 | 项目 | 现状 |
 | --- | --- |
-| 页面总数 | 1007：人教版课程 94、苏教版课程 128、北京版 1–6 年级 110、沪教版 1–5 年级 72、北师大版 1–6 年级 110、青岛版 1–6 年级 111、青岛版（五四制）1–5 年级 94、西南大学版 1–6 年级 90、冀教版 1–6 年级 82、独立目录页 9、在线试卷页 9、知识点思维导图页 9、各地区真题库页 1（`papers/regional.html`）、拔高区 77（大厅 + 76 专题）、游戏区 11（大厅 + 10 游戏） |
-| 教材覆盖 | 9 套小学数学教材，104 册，891 个课内知识点；全部页面为 `src/pages/**` 下 React 组件（1007 / 1007） |
-| 页面路线 | 结构化内容树页 285（人教 84、苏教 114、拔高 76、游戏 11）；手写原生 React 实验页 25（人教 10、苏教 14、拔高 1）；试点互动课程页 669（7 个版本）；共享功能页 28（目录/试卷/导图各 9 + 各地区真题库中间页 1）；`src/pages/**` 合计 1007 个页面组件、`.tsx` 文件 1059 个 |
+| 页面总数 | 1006：人教版课程 94、苏教版课程 128、北京版 1–6 年级 110、沪教版 1–5 年级 72、北师大版 1–6 年级 110、青岛版 1–6 年级 111、青岛版（五四制）1–5 年级 94、西南大学版 1–6 年级 90、冀教版 1–6 年级 82、独立目录页 9、在线试卷页 9、知识点思维导图页 9、拔高区 77（大厅 + 76 专题）、游戏区 11（大厅 + 10 游戏） |
+| 教材覆盖 | 9 套小学数学教材，104 册，891 个课内知识点；全部页面为 `src/pages/**` 下 React 组件（1006 / 1006） |
+| 页面路线 | 结构化内容树页 285（人教 84、苏教 114、拔高 76、游戏 11）；手写原生 React 实验页 25（人教 10、苏教 14、拔高 1）；试点互动课程页 669（7 个版本）；共享功能页 27（目录/试卷/导图各 9）；`src/pages/**` 合计 1006 个页面组件、`.tsx` 文件 1057 个 |
 | 内容 / 行为模块 | 285 个 `ContentPageDefinition` 数据模块（renjiao 84 / sujiao 114 / boost 76 / games 11）；345 个行为模块（`run()`：renjiao 110 / sujiao 148 / boost 77 / games 10） |
 | 教材版本 | 人教版（`catalog.json`，94）/ 苏教版 2024 审定版（`catalog-sujiao.json`，128）/ 北京版 2024 新教材（`catalog-beijing.json`，110）/ 沪教版五四制 2024 新教材（`catalog-shanghai.json`，72）/ 北师大版（`catalog-beishida.json`，110）/ 青岛版六三制（`catalog-qingdao.json`，111）/ 青岛版五四制（`catalog-qingdao54.json`，94）/ 西南大学版（`catalog-xinan.json`，90）/ 冀教版（`catalog-jijiao.json`，82）；首页路由 `#/`、`#/sujiao`、`#/beijing`、`#/shanghai`、`#/beishida`、`#/qingdao`、`#/qingdao54`、`#/xinan`、`#/jijiao`；元数据唯一来源 `src/data/edition-meta.ts` |
 | 题库 | 三关挑战 891 页 × 3 = 2,673 题；单元综合练习 891 页 × 6 屏 × 6 题 = 32,076 题（基础巩固 3 屏 / 变式提升 2 屏 / 综合应用 1 屏；40 类生成器 `generators-*.ts`，891 条 `specs.ts` 配方）；在线检测卷 840 套（期中/期末 208 套 × 32 题 + 单元测试卷 632 套 × 20 题 = 19,296 题）；各地区真题库 100 套（2025—2026 / 2026—2027 学年，点击生成 32 题仿真训练卷）；10 个游戏 5 档自动出题 |
-| 在线检测卷 | 9 页 `<edition>/exam.html`：104 册中/期末共 208 套（每册期中、期末各 1 套，六大题 32 小题 100 分，60/80/90 分钟）+ 7 个版本单元测试卷 632 套（北京 96、沪教 69、北师大 107、青岛 108、青岛五四 90、西南大学 88、冀教 74；四大题 20 小题每题 5 分 100 分，40/45/50 分钟；ID `<edition>-g<1-6>-<shang|xia>-u<单元序号>`）。组件 `ExamPaperPage`、`RegionalPaperBank`；数据 `exam-scopes.ts`（范围、轻量统计 helper）、`exams.ts`（出题/缓存/`getRegionalExamPaper`）、`exam-grade.ts`（阅卷）、`regional-papers.ts`；支持在线作答、计时、进度、自动阅卷、逐题解析、重做与 `localStorage` 最好成绩 `math-viz:exam-best` |
+| 在线检测卷 | 9 页 `<edition>/exam.html`：104 册中/期末共 208 套（每册期中、期末各 1 套，六大题 32 小题 100 分，60/80/90 分钟）+ 7 个版本单元测试卷 632 套（北京 96、沪教 69、北师大 107、青岛 108、青岛五四 90、西南大学 88、冀教 74；四大题 20 小题每题 5 分 100 分，40/45/50 分钟；ID `<edition>-g<1-6>-<shang|xia>-u<单元序号>`）。组件 `ExamPaperPage`、`RegionalPaperBank`；数据 `exam-scopes.ts`（范围、轻量统计 helper）、`exams.ts`（出题/缓存/`getRegionalExamPaper`）、`exam-grade.ts`（阅卷）、`regional-papers.ts`；支持在线作答、计时、进度、自动阅卷、逐题解析、重做与 `localStorage` 最好成绩 `math-viz:exam-best`；目录页每册「期中/期末检测卷」`.cd-exam-link` 指向 `exam.html?select=<期中/期末标准卷 id>` 选试卷页（标准检测卷 + 同册同阶段地区真题卷），选择具体试卷后再进入 `?paper=` 作答 |
 | 试点课程 | 669 页（冀教 82、西南大学 90、青岛 111、青岛五四 94、北师大 110、北京 110、沪教 72）：页面为 `createPilotLessonPage(key)` 薄壳 + 共享 `PilotLessonPage` / `PilotLabs`（9 类基础舞台）/ `PilotLabsAdvanced`（13 类高级舞台，含用字母表示、等量代换、按比分配、解比例、长方体/圆柱/圆锥等）；数据由 `pilot-lessons-factory.ts` 的 `S`、`createPilotLessonFactory` / `createPilotLessonFactoryWithKicker` 生成，分布在 `pilot-lessons.ts`（北京一年级 16 + 上海一年级 13）与 `pilot-lessons-{beijing,shanghai,beishida,qingdao,qingdao54,xinan,jijiao}.ts`；每页 3 张挑战卡 + 6 屏单元综合练习 + `CoursePager` |
 | 思维导图 | 9 页 `<edition>/mindmap.html`；`src/data/mindmap.ts` 从九版目录生成 104 册 / 891 个知识点；`layoutMindMap()` 确定性布局、`wrapMindMapText()` 两行折行；`MindMapPage.tsx/.css` 支持 `?book=g<1-6>-<shang|xia>`、单元折叠（点击 / Enter / Space）、折叠/展开全部、导图/大纲视图（≤1023px 默认大纲）、打印；入口在首页学习入口卡片、目录页年级标题栏 `.cd-grade-map`「X年级思维导图 →」、每册标题行 `.cd-volume-map`「本册思维导图」 |
 | 数学小史 | 32 个主题 / 48 屏，每个主题唯一挂在 1 个课程页（共 32 页）；数据 `src/data/math-history.ts`，图片位于 `src/static/site/assets/history/`，每屏含短段落、图片、图注、作者/许可与维基来源 |
-| 主题与电视遥控器 | dark / light 双主题，默认 dark；`src/theme.ts` + `ThemeProvider.tsx` 管理 `math-viz:theme`（localStorage）+ Cookie `math-viz-theme` 回退；首页提供开关，其他 1007 页通过 `storage` 事件与首屏引导脚本跟随；`src/tv-remote.ts` / `.css` 在 `main.tsx` 与 `page-runtime.tsx` 调用 `initTvRemote()`，TV 模式（`?tv=1` / TV UA / 遥控器键码）启用方向键空间导航、屏幕数字键盘与滑杆调节 |
+| 主题与电视遥控器 | dark / light 双主题，默认 dark；`src/theme.ts` + `ThemeProvider.tsx` 管理 `math-viz:theme`（localStorage）+ Cookie `math-viz-theme` 回退；首页提供开关，其他 1006 页通过 `storage` 事件与首屏引导脚本跟随；`src/tv-remote.ts` / `.css` 在 `main.tsx` 与 `page-runtime.tsx` 调用 `initTvRemote()`，TV 模式（`?tv=1` / TV UA / 遥控器键码）启用方向键空间导航、屏幕数字键盘与滑杆调节 |
 | 客户端状态与搜索 | `src/storage/client-store.ts`：IndexedDB `math-viz-client` v1（activity / searchHistory / searchEntries / searchPostings / meta）、localStorage 镜像、Cookie `math-viz-theme` 与 `math-viz-edition`；`src/data/search-engine.ts` 分词 + 倒排 + 加权排序；`scripts/build-search-index.mjs` 生成 979 条搜索语料（891 课程 + 77 拔高 + 11 游戏），首页 `CatalogPage` 搜索面板 + 最近搜索/最近看过 |
 | 三维渲染 | 运行时 `ice3@0.2.5`（WebGL2）；实验台 `SpatialCube`、苏教版 `cube-observer-ice3.ts` 等使用程序化几何；3D 模型资产使用自研 [ICE3 Studio](https://github.com/ice-3d/ice3-studio) 导出 Prepared GLB / Runtime Tileset 后放入 `src/static/site/assets/models/<name>/` |
-| 生产构建 | webpack 5.114 + TypeScript 7.1；`splitChunks` 仅拆分异步页面块（React / AntD / 图表引擎 / practice / pilot 数据 / lesson / content / features / app / styles），共享 chunk 与按页 chunk 都输出到 `assets/chunks/`（按页块 `page-*.js` 1007 个，共享块数字命名），异步样式输出到 `assets/css/`；`LabPage` 懒加载；`dist/` 约 25MB，首页 `app.js` 约 1.0MB（gzip 约 315KB）；每页 HTML 首屏内联关键样式 + `#page-boot` 骨架屏；GA4 测量 ID `G-JKXQ80HN01` 注入首页与全部生成页 |
-| 校验入口 | `npm run check`（依赖锁定 + 类型检查 + 14 文件 61 条 React 测试 + 93 页/279 题内容回归 + 93 页直接操作契约 + 16 组游戏断言 + 生产构建 + 产物校验）；浏览器全量回归 9 组 31,492 条断言 |
+| 生产构建 | webpack 5.114 + TypeScript 7.1；`splitChunks` 仅拆分异步页面块（React / AntD / 图表引擎 / practice / pilot 数据 / lesson / content / features / app / styles），共享 chunk 与按页 chunk 都输出到 `assets/chunks/`（按页块 `page-*.js` 1006 个，共享块数字命名），异步样式输出到 `assets/css/`；`LabPage` 懒加载；`dist/` 约 25MB，首页 `app.js` 约 1.0MB（gzip 约 315KB）；每页 HTML 首屏内联关键样式 + `#page-boot` 骨架屏；GA4 测量 ID `G-JKXQ80HN01` 注入首页与全部生成页 |
+| 校验入口 | `npm run check`（依赖锁定 + 类型检查 + 14 文件 61 条 React 测试 + 93 页/279 题内容回归 + 93 页直接操作契约 + 16 组游戏断言 + 生产构建 + 产物校验）；浏览器全量回归 9 组 31,469 条断言 |
 
 ## 2. 工具链与命令
 
@@ -89,7 +89,7 @@ node -v && npm -v   # v24.22.1 / 11.19.1
 ```text
 src/
   App.tsx / main.tsx            首页应用（CatalogPage + 懒加载 LabPage + #/lab 路由）
-  page-runtime.tsx              1007 页按 #root[data-page-id] 懒加载的 React 入口
+  page-runtime.tsx              1006 页按 #root[data-page-id] 懒加载的 React 入口
   components/
     content/                    内容树运行时（ContentNodes / ContentLessonPage / createContentPage / props / shared-scripts / content-page.css）
     lesson/                     共享课程组件（LessonLayout / SujiaoLessonLayout / CourseCatalogPage / CoursePager / ExamPaperPage / RegionalPaperBank / MindMapPage / PilotLessonPage / PilotLabs / PilotLabsAdvanced / EditionDropdown / LabWorkbench / QuizDeck / QuizVisual / RangeControl / UnitPracticeSection 等）
@@ -113,7 +113,6 @@ src/
   pages/
     {renjiao,sujiao,beijing,shanghai,beishida,qingdao,qingdao54,xinan,jijiao}/  891 课程页组件
     {catalog,exam,mindmap}/      每目录 9 个共享薄壳（共 27 页）
-    papers/regional.tsx         各地区真题库独立中间页（1 页）
     boost/ 77、games/ 11
   static/site/
     assets/                      人教版 renjiao-* / 苏教版 sujiao-* 独立样式与共享脚本、history/ 历史图片
@@ -133,9 +132,8 @@ src/
 | 九版课程页 | `dist/<edition>/<slug>.html` | 文件数：renjiao 94、sujiao 128、beijing 110、shanghai 72、beishida 110、qingdao 111、qingdao54 94、xinan 90、jijiao 82 |
 | 独立目录 / 试卷页 / 导图页 | `dist/<edition>/catalog.html`、`exam.html`、`mindmap.html` | 各 9 页；`exam.html` 支持 `?paper=<edition>-g<1-6>-<shang\|xia>-<mid\|final\|u<单元序号>>` 与 `?paper=reg-…`；`mindmap.html` 支持 `?book=g<1-6>-<shang\|xia>` |
 | 拔高 / 游戏 | `dist/boost/<slug>.html`、`dist/games/<slug>.html` | 大厅 `boost/hub.html`、`games/hub.html` |
-| 各地区真题库页 | `dist/papers/regional.html` | 独立中间页：九版 100 套地区期中/期末真题，版本/学年/地市/年级/期中期末筛选，卡片跳转 `<edition>/exam.html?paper=reg-…` |
 | 页面脚本 | `dist/assets/app.<hash>.js`、`page-runtime.<hash>.js` | 首页入口；`page-runtime` 被所有生成页以相对路径引入 |
-| 按页与共享块 | `dist/assets/chunks/page-*.js`（1007 个）+ 共享 chunk | 共享 chunk 由 `splitChunks` 按复用关系生成，数字命名；公共异步样式在 `assets/css/` |
+| 按页与共享块 | `dist/assets/chunks/page-*.js`（1006 个）+ 共享 chunk | 共享 chunk 由 `splitChunks` 按复用关系生成，数字命名；公共异步样式在 `assets/css/` |
 | 静态资源 | `dist/assets/`、`dist/boost/assets/`、`dist/games/`、`dist/search-index.json` | 英文路径，全部 ASCII，相对引用 |
 
 ## 4. 架构约束
@@ -145,7 +143,7 @@ src/
 1. **结构化内容树页（285）**：数据模块（`ContentPageDefinition`）+ 行为模块（`run()`）+ `createContentPage(page, [run...])` 薄壳；包含人教 84、苏教 114、拔高 76（大厅 + 75 专题）、游戏 11（大厅 + 10 游戏）。
 2. **手写原生 React 实验页（25）**：人教 10 页（`page-001`～`006`、`018`、`030`、`051`、`094`）、苏教 14 页、拔高 `boost/page-026`；按「纯函数模型 + Hook + 实验组件」组织，组合 `CourseLessonLayout` / `SujiaoCourseLessonLayout`、`LessonSection`、`QuizDeck`、`LabWorkbench` 等共享组件。
 3. **试点互动课程页（669）**：7 个版本统一以 `createPilotLessonPage(key)` 生成薄壳，共享 `PilotLessonPage` / `PilotLabs` / `PilotLabsAdvanced` 与 `PilotLessonPage.css`；数据文件使用 `pilot-lessons-factory.ts`，不要在单页硬编码课程数据。
-4. **共享功能页（28）**：目录页 `<edition>/catalog.html` → `CourseCatalogPage`；试卷页 `<edition>/exam.html` → `ExamPaperPage` + `RegionalPaperBank`；导图页 `<edition>/mindmap.html` → `MindMapPage`；各地区真题库中间页 `papers/regional.html` → `RegionalPaperPage`（`RegionalPaperBank` 不传 `edition` 时展示九版并带版本筛选）。
+4. **共享功能页（27）**：目录页 `<edition>/catalog.html` → `CourseCatalogPage`；试卷页 `<edition>/exam.html` → `ExamPaperPage` + `RegionalPaperBank`；导图页 `<edition>/mindmap.html` → `MindMapPage`。
 5. **版本独立**：苏教版 128 页全部独立编写（`pages/sujiao`、`content/pages/sujiao`、`content/behaviors/sujiao`、`features/sujiao`、`assets/sujiao-*`、`SujiaoLessonLayout`），不得引用 `renjiao` 的页面、内容、行为、特性或样式，也不得使用版本映射上下文；`content-pages.test.mjs` 会拦截跨版本引用。其余版本通过 `edition-meta.ts` 与共享组件派生，新增版本只扩展元数据与对应数据文件。
 
 ### 4.2 内容树运行时关键行为
@@ -159,10 +157,10 @@ src/
 
 ### 4.3 页面生成链路与生产分包
 
-1. `src/generated/page-manifest.json` 是 1007 页唯一清单，记录 `id`、`kind`（`renjiao`/`sujiao`/`beijing`/`shanghai`/`beishida`/`qingdao`/`qingdao54`/`xinan`/`jijiao`/`boost`/`games`/`catalog`/`exam`/`mindmap`）、`sourcePath`、`outputPath`、`title`、`description`、`componentModule`，内容树页另有 `dataModule`。
+1. `src/generated/page-manifest.json` 是 1006 页唯一清单，记录 `id`、`kind`（`renjiao`/`sujiao`/`beijing`/`shanghai`/`beishida`/`qingdao`/`qingdao54`/`xinan`/`jijiao`/`boost`/`games`/`catalog`/`exam`/`mindmap`）、`sourcePath`、`outputPath`、`title`、`description`、`componentModule`，内容树页另有 `dataModule`。
 2. `webpack.config.cjs` 的 `PageManifestPlugin` 为每页生成 HTML 外壳：`#root[data-page-id]`、内联主题引导脚本、`#page-critical-style`（首屏背景 + 骨架屏样式）、GA4 脚本、`page-runtime` 相对引用与 `#page-boot` 骨架屏；`src/page-runtime.tsx` 按页面 ID 懒加载 `src/pages/<kind>/...` 并在首帧移除骨架屏。
 3. 生产 `optimization.splitChunks`（`chunks: "async"`、`cacheGroups` 覆盖 react / antd / visual / pilotData / practice / lesson / content / features / app / styles、`default: false`）把跨页共享模块拆到 `assets/chunks/` 下的共享块；不要改成 `chunks: "all"`，否则入口会拆出多个初始 JS 文件，需要同步改写 `PageManifestPlugin` 的多脚本注入逻辑。
-4. 1007 个按页块必须保持 `page-*` 前缀；`verify-pages-build.mjs` 断言按页块数 = 1007、至少存在共享块、单个按页块 ≤ 300KB。
+4. 1006 个按页块必须保持 `page-*` 前缀；`verify-pages-build.mjs` 断言按页块数 = 1006、至少存在共享块、单个按页块 ≤ 300KB。
 5. `MiniCssExtractPlugin` 入口样式为 `assets/app.[contenthash:8].css`，异步样式为 `assets/css/[name].[contenthash:8].css`；首页 `LabPage` 通过 `React.lazy` 按 `#/lab` 懒加载（ECharts/ICE3 不进入首页首屏），`App.tsx` 必须把 `usePageSnap` 放在 `Suspense` 内的 `HomeRoute` / `LabRoute` 中，保证懒加载组件挂载后再初始化整屏吸附。
 6. `CopyWebpackPlugin` 复制 `src/static/site/` 到 `dist/`、`src/catalog-entry.html` 到 `dist/catalog.html`、`src/.nojekyll` 与 `src/generated/search-index.json`。
 
@@ -181,9 +179,9 @@ src/
 
 ### 5.2 React 组件与注释
 
-- 所有 `.tsx` 文件头部**必须**有中文注释块 `/** ... */`，写明主要功能或学习内容；当前共 1059 个 `.tsx` 文件由测试守卫，数量变化时同步 `content-pages.test.mjs` 断言。
+- 所有 `.tsx` 文件头部**必须**有中文注释块 `/** ... */`，写明主要功能或学习内容；当前共 1057 个 `.tsx` 文件由测试守卫，数量变化时同步 `content-pages.test.mjs` 断言。
 - **主题（dark / light）**：默认 `dark`，由 `src/theme.ts`（`DEFAULT_THEME`、`THEME_COLORS`、键 `math-viz:theme`、Cookie `math-viz-theme` 回退、`applyTheme`）与 `src/components/ThemeProvider.tsx` 管理；首页开关切换后其他页面通过 `storage` 事件实时跟随；`src/index.html` 与 `webpack.config.cjs` 注入的 `theme-boot.js` 在首屏绘制前写入 `<html data-theme>`、`color-scheme` 与 `theme-color`，不要在别处再建主题存储键。新增颜色必须走 CSS 变量或同时提供 `:root[data-theme="dark"]` 覆盖；画布组件（ECharts / ICE3）需读取 `useTheme()` 按模式取色。
-- **电视遥控器增强**：`src/tv-remote.ts`（随 `src/tv-remote.css`）在 1007 个页面与首页都通过 `initTvRemote()` 接入，样式只作用于 `html[data-tv-mode="1"]`。仅在 TV 模式（`?tv=1`、TV UA 或遥控器键码）接管方向键、OK 与返回键；桌面端未启用时不得改变原生输入行为。画布类自定义组件（如推箱子 `games/page-009`、立体观察）的方向键保留给组件自身；电视端暂不支持中文/字母文本答案、拖拽与坐标点选类交互。
+- **电视遥控器增强**：`src/tv-remote.ts`（随 `src/tv-remote.css`）在 1006 个页面与首页都通过 `initTvRemote()` 接入，样式只作用于 `html[data-tv-mode="1"]`。仅在 TV 模式（`?tv=1`、TV UA 或遥控器键码）接管方向键、OK 与返回键；桌面端未启用时不得改变原生输入行为。画布类自定义组件（如推箱子 `games/page-009`、立体观察）的方向键保留给组件自身；电视端暂不支持中文/字母文本答案、拖拽与坐标点选类交互。
 - 内容树页面的头部注释由 `scripts/build-content-pages.mjs` 的 `buildPageComment()` 生成；重跑脚本刷新薄壳时不要手动覆盖。
 - 组件遵循函数组件 + Hooks；实验台拆成 `model.ts`（纯函数）+ `use*.ts`（状态）+ `*Lab.tsx`（展示）+ 页面组合；公共组件放 `src/components/lesson/`。
 
@@ -206,13 +204,13 @@ src/
 - 数学小史 `.history-section`（32 主题 / 48 屏 / 32 页）：数据在 `src/data/math-history.ts`（`MathHistoryEntry.screens[]`，`PAGE_TOPICS` 每个主题唯一映射 1 个页面），组件 `MathHistorySection.tsx` + `.css`；图片本地化到 `src/static/site/assets/history/<key>.jpg`（页面用 `../assets/history/<key>.jpg`），每条保留作者/许可署名 `credit` 与 `source`；多屏时每屏独立 `<section>` 参与整屏吸附，标签旁显示「第 i / N 屏」；内容树页由 `ContentLessonPage` 的 `withEndMatter()` 注入 `["math-history", ...]` 与紧随其后的 `["unit-practice", ...]`，手写/试点页由布局挂载；无条目返回 null。
 - 单元综合练习：`UnitPracticeSection.tsx` + `UnitPracticeSection.css` 挂在数学小史之后，每页 6 个 `.practice-section` 整屏 × 6 题（基础巩固 3 屏 / 变式提升 2 屏 / 综合应用 1 屏，共 36 题）；数据由 `src/data/practice/index.ts` 的 `getUnitPractice(key)` 按 `specs.ts` 配方调用 `generators-*.ts` 确定性生成并缓存（覆盖 891 个课程/试点页）；每屏 1–3 个生成器均分 6 题、全页题干去重、任何题面/解析不得含占位符；支持填空（回车/核对）与选择（点选即时判定）、「答错了再想想」、解析、本屏计分与重做；不改页面内容树数据与教学顺序。`tests/lessons/unit-practice.test.mjs` 与 `suite_pages` / `suite_lessons` / `suite_pilot` 守卫 6 屏 × 6 题与 32,076 总数。
 - 全站版本切换统一为下拉：共享组件 `src/components/lesson/EditionDropdown.tsx` + `EditionDropdown.css`，目录页（`prefix=cd-edition`）、试卷页（`prefix=exam-edition`）、思维导图页（`prefix=mm-edition`）共用同一套结构、交互（按钮显示当前版本，展开 9 项、当前项勾选 + 当前标记，点击外部 / Esc 收起，ArrowDown 展开）与样式变量（`--edition-*`）；按钮与菜单项在深/浅主题下对比度均需 ≥4.5。
-- 独立目录页 `CourseCatalogPage.css` 的 `.cd-cards` 在 `>760px` 为两列 `repeat(2, minmax(0, 1fr))`（页面自然纵向滚动），`≤760px` 折为单列；目录页每册标题行 `.cd-volume-head` 内依次为「本册思维导图」`.cd-volume-map`、期中/期末 `.cd-exam-link` 与（提供单元卷的 7 个版本）`.cd-unit-links` 单元测试胶囊；详情页无侧栏，统一用 `<a class="back-link" href="catalog.html">` 返回目录，底部由 `CoursePager` 提供上一课/完整目录/下一课；目录滚动位置按版本存 `sessionStorage` 键 `math-viz:catalog-scroll:<edition>`，带 `?q=` 进入时不恢复。
+- 独立目录页 `CourseCatalogPage.css` 的 `.cd-cards` 在 `>760px` 为两列 `repeat(2, minmax(0, 1fr))`（页面自然纵向滚动），`≤760px` 折为单列；目录页每册标题行 `.cd-volume-head` 内依次为「本册思维导图」`.cd-volume-map`、期中/期末 `.cd-exam-link`（`href="exam.html?select=<标准卷 id>"`，进入该册该阶段的选试卷页，而不是直接打开试卷）与（提供单元卷的 7 个版本）`.cd-unit-links` 单元测试胶囊（单元卷仍直达 `exam.html?paper=<单元卷 id>`）；详情页无侧栏，统一用 `<a class="back-link" href="catalog.html">` 返回目录，底部由 `CoursePager` 提供上一课/完整目录/下一课；目录滚动位置按版本存 `sessionStorage` 键 `math-viz:catalog-scroll:<edition>`，带 `?q=` 进入时不恢复。
 - 课程详情页【返回目录】在整屏滚动下固定于视口左上角：`page-snap.css` 中 `html[data-page-snap="lesson"] .lesson-shell > .back-link` 为 `position: fixed; top: 8px; left: max(20px, calc((100% - 1120px) / 2))`（≤780px 14px；`pointer: coarse` 热区 44px、`top: 2px`），章节屏顶部预留 `clamp(50px, 5.8vh, 60px)`；该预留不要随意加大，1024×768 触屏页应保持 `scaled=0`。拔高大厅的 `.back-link` 保持随首屏滚走。
 - 响应式断点：`1023px`（顶栏桌面导航收起进抽屉，`1024px` 起保持完整导航）、`1080px`（`.lab-grid` 单列）、`900px` 或高度 `≤520px`（课头/三关单列，`page-snap.ts` 的 `fitScreen` 进入窄屏自然滚动 `page-snap-soft`，覆盖手机竖/横屏）、`760px`（目录页卡片 2 列 → 单列）、`780px` / `600px` / `520px` / `480px`（手机与游戏页细化）、`340px`（极小屏课头字号下限）。触屏增强写在 `page-snap.css` 的 `@media (pointer: coarse)`：课程/拔高主要按钮与返回链接 ≥44px、`range` 高度 44px、非 range 输入框 `font-size: 16px`，规则只作用于课程/拔高页。
 - 游戏页窄屏修正集中在 `page-snap.css` 文末（肯肯 `.board` 收进容器、推箱子关卡恢复可换行胶囊、≤600px `--cell` 按卡片内宽计算）；不要用 `overflow-x: hidden` 掩盖页面溢出，宽模型应在自身容器内自适应或滚动；内容树页面的平板补丁写进 `src/components/content/content-page.css`，不要逐页改 `inlineStyles`。
 - 响应式验收覆盖 11 个视口：`320×568`、`360×800`、`390×844`、`430×932`、`844×390`、`915×412`、`768×1024`、`820×1180`、`1024×768`、`1440×900`、`1920×1080`；改完任一断点必须三端（手机/平板/桌面/电视）全站回归。
 
-### 5.4.1 主题系统（首页 + 1007 页面）
+### 5.4.1 主题系统（首页 + 1006 页面）
 
 - 唯一偏好键 `math-viz:theme`（默认 `dark`），`src/theme.ts` 负责读写与 `applyTheme`，并同步 Cookie `math-viz-theme`（localStorage 失效时首屏回退）；首页开关在 `AppHeader`，`ThemeProvider` 与课程页的 `initThemeSync()` 监听 `storage` 事件实现多标签实时同步。
 - 每个页面 HTML 由 `webpack.config.cjs` 注入 `src/theme-boot.js`（与首页模板同一份，首屏绘制前设置 `data-theme`、`color-scheme` 与 `theme-color`），禁止手写第二份内联脚本。
@@ -229,7 +227,7 @@ src/
 - **拔高与游戏链接**：拔高大厅与游戏大厅链接映射在 `src/content/behaviors/boost/page-001-0.ts`、`games/page-003-0.ts`；`boost-practice-coach.js` 的 `clues` 以页面文件名为键（75 个专题页，改名必须同步）。
 - **学习进度与状态**：`src/data/learning-progress.ts` 统一负责最近学习（localStorage `math-viz:last-lesson`，旧键 `math-viz:last-react-lesson` 仅读取兼容），`rememberLesson()` 同时写入 IndexedDB 学习活动与最近版本 Cookie `math-viz-edition`；`src/storage/client-store.ts` 负责 IndexedDB `math-viz-client`（activity / searchHistory / searchEntries / searchPostings / meta）、localStorage 镜像与 Cookie 读写；`src/data/search-engine.ts` 负责分词与排序。新增页面必须接入同一套记录，不要另建存储键。
 - **搜索语料**：`scripts/build-search-index.mjs` 读取 `page-manifest.json` 与九版目录，生成 979 条（891 课程 + 77 拔高 + 11 游戏）`src/generated/search-index.json` 并在构建时复制到 `dist/search-index.json`；修改页面标题/目录/游戏列表后需重新执行 `npm run build:search-index`（pre 脚本会自动执行）。
-- **各地区真题库入口与查询**：`listRegionalPapers(edition)` 传入版本返回该版地区卷，不传参数返回九版全部 100 套；独立页 `papers/regional.html` 卡片链接 `../<edition>/exam.html?paper=<id>`，试卷页 `exam.html` 内部卡片维持 `exam.html?paper=<id>` 并由 `onOpen` 拦截跳转。统一入口类名：首页 `.hero-bank-link`、目录页 `.cd-regional-shortcut` 与页脚、试卷页 `.exam-regional-toplink` / `.exam-regional-entry-link`、仿真卷出处区 `.exam-origin-more`，改动链接时同步 6.6 与浏览器测试；独立页筛选切换版本时重置学年/地市/年级/类型，地市与年级选项随版本联动。
+- **选试卷流程（`ExamPaperPage`）**：`exam.html?select=<edition>-g<1-6>-<shang|xia>-<mid|final>` 进入 `ScopeView` 选试卷页（根类 `.exam-select`，标准卷卡 `.exam-select-standard`，地区卷卡 `.exam-select-regional-card`，空状态 `.exam-select-empty`，返回按钮 `.exam-select-back`）：列出 1 套标准检测卷与该册该阶段地区真题（`listRegionalPapers(edition)` 按 grade/volume/term 过滤），点击卡片才进入 `exam.html?paper=<id>` 作答（保留 `select` 历史状态，试卷页「返回试卷列表」回选试卷页；「换一套试卷」清空 select 回全部试卷页）。`?select=` 非法或跨版本时回落 `exam.html` 全部试卷页；不要改回让 `.cd-exam-link` 直接指向 `?paper=`。
 
 ### 5.6 图标与第三方资源
 
@@ -278,7 +276,7 @@ src/
 4. **新增教材版本**：以 `src/data/edition-meta.ts` 为入口新增 `EditionMeta`（id / label / hash / featuredId / stageLabel / notes / lead / grades），并同步：`catalog-<edition>.json`、`page-manifest.json`、对应 `src/pages/<edition>/` 页面与 `src/pages/{catalog,exam,mindmap}/<edition>.tsx` 薄壳、试点数据 `pilot-lessons-<edition>.ts` + `pilot-lessons.ts` 合并、`src/data/practice/specs.ts` 与 `exam-scopes.ts`（年级/册次/单元范围与 `UNIT_TEST_EDITIONS`）、`catalog.ts` 的 `CATALOGS` / `EDITION_BY_ROUTE`、`verify-pages-build.mjs` 的 `requiredDirectories` / `expectedHtmlCounts`、`content-pages.test.mjs` / `pilot-editions.test.mjs` / `unit-practice.test.mjs` / `exam-papers.test.mjs` / `mindmap.test.mjs` 的版本断言、搜索索引（自动重新生成）。
 5. **新增/调整试题**：单元练习改 `specs.ts` + `generators-*.ts`（保持 891 个 key 全覆盖与 6 屏 × 6 题，若页面数变化同步 `unit-practice.test.mjs`）；试卷范围改 `exam-scopes.ts`（含轻量 helper `listExamVolumesByEdition` / `countUnitExamPapersByEdition`，`CatalogPage` 只允许从这里读统计，避免把 `exams.ts` 的生成器带进首页包）；地区真题库改 `regional-papers.ts`，保持 `sourcePath`（不带 `https://`）以过外链守卫。
 6. **重命名/改 URL**：按 5.1 一次性更新清单、目录、链接、大厅脚本、陪练键、内容树链接、静态资源目录、校验脚本与测试；`verify:pages` 与 `content-pages.test.mjs` 会检查残留。
-7. **页面数量变化**：同步更新 `verify_*` 计数、测试断言（1007 页、1059 个 `.tsx`、285/345、891 配方、840 试卷、100 地区卷、979 搜索语料、104 册/891 知识点）与 README/docs。
+7. **页面数量变化**：同步更新 `verify_*` 计数、测试断言（1006 页、1057 个 `.tsx`、285/345、891 配方、840 试卷、100 地区卷、979 搜索语料、104 册/891 知识点）与 README/docs。
 
 ### 6.7 共享脚本与图片资源
 
@@ -297,16 +295,16 @@ src/
 | 内容回归 | 93 页、279 题答案顺序、`requiredTopics`、资源与脚本语法 | `scripts/verify_renjiao_refactor.mjs` |
 | 直接操作契约 | 93 页操作标记、交互契约、防答案泄露 | `scripts/verify_direct_manipulation.mjs` |
 | 游戏断言 | 16 组出题器/ported 逻辑/内容一致性 | `tests/games/verify_*.mjs` |
-| 构建与产物校验 | 1007 页 HTML、13 个目录、HTML 数（renjiao 97 / sujiao 131 / beijing 113 / shanghai 75 / beishida 113 / qingdao 114 / qingdao54 97 / xinan 93 / jijiao 85 / boost 77 / games 11 / papers 1）、1007 个 `assets/chunks/page-*.js`、共享 chunk 存在、单页 chunk ≤300KB、英文 URL、ASCII 路径、相对引用、`search-index.json`、`.nojekyll` | `scripts/verify-pages-build.mjs` |
+| 构建与产物校验 | 1006 页 HTML、12 个目录、HTML 数（renjiao 97 / sujiao 131 / beijing 113 / shanghai 75 / beishida 113 / qingdao 114 / qingdao54 97 / xinan 93 / jijiao 85 / boost 77 / games 11）、1006 个 `assets/chunks/page-*.js`、共享 chunk 存在、单页 chunk ≤300KB、英文 URL、ASCII 路径、相对引用、`search-index.json`、`.nojekyll` | `scripts/verify-pages-build.mjs` |
 
 ### 7.2 数量硬约束（改动时需同步）
 
-- **页面**：1007 页（kind：renjiao 94 / sujiao 128 / beijing 110 / shanghai 72 / beishida 110 / qingdao 111 / qingdao54 94 / xinan 90 / jijiao 82 / boost 77 / games 11 / catalog 9 / exam 9 / mindmap 9 / regional 1）；1059 个 `.tsx` 文件。
+- **页面**：1006 页（kind：renjiao 94 / sujiao 128 / beijing 110 / shanghai 72 / beishida 110 / qingdao 111 / qingdao54 94 / xinan 90 / jijiao 82 / boost 77 / games 11 / catalog 9 / exam 9 / mindmap 9）；1057 个 `.tsx` 文件。
 - **模块**：285 个内容树模块（renjiao 84 / sujiao 114 / boost 76 / games 11）；345 个行为模块（renjiao 110 / sujiao 148 / boost 77 / games 10）。
-- **页面路线**：25 个手写原生实验页（renjiao 10 / sujiao 14 / boost 1）+ 669 个试点课程页 + 28 个共享功能页（目录/试卷/导图各 9 + 各地区真题库 1）；891 个课程页 = 198 个内容树课内页 + 24 个手写课内页 + 669 个试点页。
+- **页面路线**：25 个手写原生实验页（renjiao 10 / sujiao 14 / boost 1）+ 669 个试点课程页 + 27 个共享功能页；891 个课程页 = 198 个内容树课内页 + 24 个手写课内页 + 669 个试点页。
 - **教材与目录**：9 版 104 册 891 知识点；目录 `catalog-*.json` 条数与页面一致；试点数据 669 页。
 - **题库**：三关 2,673 题；综合练习 891 × 6 屏 × 6 题 = 32,076 题（40 类生成器）；期中/期末 208 套（104 册 × 2，每套 32 题 100 分）+ 单元测试卷 632 套（北京 96 + 沪教 69 + 北师大 107 + 青岛 108 + 青岛五四 90 + 西南大学 88 + 冀教 74，每套 20 题 100 分）= 840 套 / 19,296 题；地区真题库 100 套（苏教 53 / 沪教 10 / 冀教 8 / 西南 6 / 人教 5 / 北师大 5 / 青岛 5 / 青岛五四 5 / 北京 3）；思维导图 9 页 / 104 册 / 891 知识点；数学小史 32 主题 / 48 屏 / 32 页；搜索语料 979 条（891 + 77 + 11）。
-- **校验断言**：React 测试 14 文件 61 条；内容回归 93 页 / 279 题；直接操作 93 页；游戏断言 16 组；浏览器全量回归 9 组 31,492 条断言（`pages` 17,483；`audits` 11 视口 × 1010 页 + 深/浅对比度 + TV；其余见 7.3）。
+- **校验断言**：React 测试 14 文件 61 条；内容回归 93 页 / 279 题；直接操作 93 页；游戏断言 16 组；浏览器全量回归 9 组 31,469 条断言（`pages` 17,468；`audits` 11 视口 × 1009 页 + 深/浅对比度 + TV；其余见 7.3）。
 
 ### 7.3 浏览器与响应式验收
 
@@ -316,17 +314,17 @@ src/
   /Users/felix/.workbuddy/binaries/python/envs/default/bin/python3 tests/browser/run_regression.py
   # 可选：--list / --only pages,home_lab,lessons,games,theme,audits,exams,mindmap,pilot / --base-url <url>
   ```
-  9 组用例：`pages`（1010 URL 冒烟、无控制台错误、无横向溢出、三关卡片、6 屏综合练习、历史小史、死链与资源、版本徽标）、`home_lab`（首页搜索/学习入口/主题/抽屉/全站搜索与 IndexedDB）、`lessons`（目录页、详情页交互、三关、数学小史、综合练习、拖拽/富媒体/天平、拔高）、`games`（大厅 + 10 游戏）、`theme`（默认 dark、实时同步、无 JS 首屏引导、1007 页引导脚本）、`audits`（1010 页深/浅对比度 + 11 视口 × 1010 页布局矩阵 + TV 遥控器）、`exams`（入口、选择、作答阅卷、地区真题库独立页、主题与响应式）、`mindmap`（9 版导图入口、切换、折叠/大纲、移动端与主题）、`pilot`（试点版本入口、互动实验、三关、综合练习、试卷与移动端）。
-- 测试静态服务在 `tests/browser/harness.py` 使用 `ConcurrentHTTPServer`（`request_queue_size = 256`）；页面拆分共享 chunk 后单页并发请求增多，不要退回默认 backlog=5 的 `ThreadingHTTPServer`。
+  9 组用例：`pages`（1009 URL 冒烟、无控制台错误、无横向溢出、三关卡片、6 屏综合练习、历史小史、死链与资源、版本徽标）、`home_lab`（首页搜索/学习入口/主题/抽屉/全站搜索与 IndexedDB）、`lessons`（目录页、详情页交互、三关、数学小史、综合练习、拖拽/富媒体/天平、拔高）、`games`（大厅 + 10 游戏）、`theme`（默认 dark、实时同步、无 JS 首屏引导、1006 页引导脚本）、`audits`（1009 页深/浅对比度 + 11 视口 × 1009 页布局矩阵 + TV 遥控器）、`exams`（入口、册次选试卷页与地区真题卷、作答阅卷、试卷页底部地区真题库、主题与响应式）、`mindmap`（9 版导图入口、切换、折叠/大纲、移动端与主题）、`pilot`（试点版本入口、互动实验、三关、综合练习、试卷与移动端）。
+- 测试静态服务在 `tests/browser/harness.py` 使用 `ConcurrentHTTPServer`（`request_queue_size = 256`）；页面拆分共享 chunk 后单页并发请求增多，不要退回默认 backlog=5 的 `ThreadingHTTPServer`。`H.new_context()` 将 GA4 脚本与收集请求路由为空响应，保证本地/离线回归不因外网波动产生 console error。
 - 每页检查：HTTP 200、无 console error / pageerror、页面横向溢出 `documentElement.scrollWidth - innerWidth ≤ 1`、无侧栏按钮遮挡课头/返回链接、无非预期内部滚动容器。
-- 改动样式/主题/交互后至少跑 `pages,theme,audits`；发布前跑全量 9 组；最近一次全量结果：9 组全绿、31,492 条断言通过、0 失败（1007 页 + 首页/路由/实验台共 1010 URL）。
+- 改动样式/主题/交互后至少跑 `pages,theme,audits`；发布前跑全量 9 组；最近一次全量结果：9 组全绿、31,469 条断言通过、0 失败。
 
 ### 7.4 常见失败与修复
 
 | 现象 | 原因 | 处理 |
 | --- | --- | --- |
 | `check:deps` 报 Node 版本不符 | shell 默认不是 24.22.1 | `export PATH="$HOME/.nvm/versions/node/v24.22.1/bin:$PATH"` |
-| `content-pages.test.mjs` 报注释缺失/数量不符 | 新 `.tsx` 未写头部中文注释或组件数变化 | 在文件首行加 `/** ... */` 中文说明；同步 1059 断言 |
+| `content-pages.test.mjs` 报注释缺失/数量不符 | 新 `.tsx` 未写头部中文注释或组件数变化 | 在文件首行加 `/** ... */` 中文说明；同步 1057 断言 |
 | 报非英文路径/URL | 新增文件或链接含中文/非 slug | 改英文 slug 并更新清单、目录、链接与测试 |
 | 人教版断言缺资源/缺主题 | 改文案删了 `requiredTopics` 或链接 | 对照 `verify_renjiao_refactor.mjs` 的页面表恢复内容/资源 |
 | 直接操作契约失败 | 行为/页面改动后未同步契约 | 手写页更新 `reactSources`；内容树页检查标记与脚本原文 |
@@ -335,6 +333,7 @@ src/
 | `verify:pages` 报按页源码块异常偏大/缺少共享 chunk | `splitChunks` 被关闭或配置退化 | 恢复 `webpack.config.cjs` 的生产 `splitChunks` 配置，按页块应 < 300KB |
 | 浏览器冒烟偶发 `ERR_CONNECTION_RESET` | 测试服务器并发 backlog 过小 | 确认 `tests/browser/harness.py` 使用 `request_queue_size=256` |
 | 实验台 `#/lab` 缺少 `data-page-snap` | `usePageSnap` 在懒加载组件挂载前运行 | 保持 `usePageSnap` 位于 `Suspense` 内的 `LabRoute` / `HomeRoute` |
+| 目录页期中/期末按钮直接进入试卷而非选试卷页 | `.cd-exam-link` 被改回 `exam.html?paper=…` | 改回 `exam.html?select=…`，由 `ScopeView` 列出标准卷与地区真题，点击后再 `?paper=` 作答 |
 | 首页 `app.js` 体积偏大 | 首页引入 `exams.ts` 或静态引入 `LabPage` | 统计用 `exam-scopes.ts` 轻量 helper；`LabPage` 保持 `React.lazy` |
 
 ## 8. 文档与沟通
@@ -358,6 +357,6 @@ src/
 - `games/page-008`（折叠游戏）只有共享脚本 `fold-game.bundle.js?v=7`，无页面行为模块。
 - 试点课程数据由 `pilot-lessons-factory.ts` 生成，新增版本只新增对应 `pilot-lessons-<edition>.ts` 并在 `pilot-lessons.ts` 合并；不要在多处维护 `kicker` / `footerMeta` 拼接逻辑。
 - `CatalogPage` 只能从 `exam-scopes.ts` 读取试卷数量统计，不能从 `exams.ts` 导入，否则会把 40 类生成器与练习数据打进首页首屏包。
+- 试卷页三种视图由 URL 决定：`?paper=` 作答视图、`?select=` 册次选试卷视图、无参数为全部试卷视图；`ScopeView` 只读 `scope` 与地区卷元数据，不提前生成试卷；返回/前进由 `popstate` 同步读取 URL 与 history state 的 `select` 字段。
 - `src/data/practice/exam-scopes.ts` 的 `EXAM_VOLUMES` 每项含 `units` 页 key 列表，新增/调整教材目录时必须同步；单元测试卷仅对 `UNIT_TEST_EDITIONS`（7 个版本）生成。
 - 首页使用 hash 路由与相对资源路径，部署子路径（如 `/math-viz/`）下禁止出现以 `/` 开头的站点内链接；`verify-pages-build.mjs` 会拦截。
-- 各地区真题库独立页位于 `papers/regional.html`，页面内所有相对链接为 `../index.html`、`../catalog.html`、`../<edition>/exam.html?paper=…`；`page-manifest.json` 的 `kind: "regional"` 由 `tests/lessons/content-pages.test.mjs` 与 `tests/browser/suite_pages.py` 按单独类型断言，新增/移动时同步 `scripts/verify-pages-build.mjs` 的 `requiredDirectories`、`expectedHtmlCounts` 与 slug 正则。
