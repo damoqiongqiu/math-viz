@@ -295,13 +295,16 @@ test("自动阅卷：全对 100 分、全空 0 分、错一题按该题分值扣
 });
 
 
-test("各地区真题库：100 套 2025—2026 / 2026—2027 学年九版地区期中期末卷元数据、新教材筛选与仿真训练卷完整", () => {
-  assert.equal(REGIONAL_PAPERS.length, 100);
-  assert.equal(new Set(REGIONAL_PAPERS.map(item => item.id)).size, 100, "地区试卷 id 必须唯一");
+test("各地区真题库：198 套 2025—2026 / 2026—2027 学年九版地区期中期末卷元数据、新教材筛选与仿真训练卷完整", () => {
+  assert.equal(REGIONAL_PAPERS.length, 198);
+  assert.equal(new Set(REGIONAL_PAPERS.map(item => item.id)).size, 198, "地区试卷 id 必须唯一");
+  assert.equal(new Set(REGIONAL_PAPERS.map(item => item.title)).size, 198, "地区试卷标题必须唯一");
   for (const edition of EDITIONS) {
     assert.ok(listRegionalPapers(edition).length > 0, `${edition} 应至少收录 1 套地区真题`);
   }
   assert.ok(listRegionalPapers("sujiao").length >= 40, "苏教版应覆盖江苏多地市多册次");
+  assert.ok(listRegionalPapers("renjiao").length >= 30, "人教版应补充各年级与地市地区卷");
+  assert.ok(listRegionalPapers("jijiao").length >= 50, "冀教版应覆盖河北各地市多册次");
   assert.ok(new Set(listRegionalPapers("sujiao").map(item => item.city)).size >= 10, "苏教版应覆盖至少 10 个江苏地市");
   let totalQuestions = 0;
   for (const entry of REGIONAL_PAPERS) {
@@ -337,7 +340,7 @@ test("各地区真题库：100 套 2025—2026 / 2026—2027 学年九版地区�
     assert.equal(questionCount, 32, `${entry.id} 仿真卷应为 32 小题`);
     totalQuestions += questionCount;
   }
-  assert.equal(totalQuestions, 100 * 32);
+  assert.equal(totalQuestions, 198 * 32);
   // 未收录/不存在的地区卷 id 返回 null
   assert.equal(getRegionalExamPaper("reg-not-exist"), null);
 });
