@@ -153,9 +153,15 @@
 
 - **数据模块**：`src/data/` 下维护九版目录、版本元数据、试点课程、思维导图、数学小史、练习配方与生成器、试卷范围/引擎/阅卷、地区真题库、搜索索引与学习进度；`src/data/practice/` 以纯函数方式确定性出题。
 - **自动化校验**：`npm run check` 串联依赖锁定、TypeScript 类型检查、14 个文件 61 条 React 测试、内容回归（93 页 / 279 道挑战题）、直接操作契约（93 页）、16 组游戏数学断言、生产构建与 Pages 产物校验。
-- **浏览器回归**：`tests/browser/` 使用 Playwright 对 1009 个 URL 做 9 组端到端回归（页面冒烟、首页与实验台、课程交互、游戏、主题、对比度与 11 视口响应式矩阵、试卷、思维导图、试点课程），共 31,472 条断言；脚本自带多线程静态服务，可直接服务 `dist/`。
+- **浏览器回归**：`tests/browser/` 使用 Playwright 对 1009 个 URL 做 9 组端到端回归（页面冒烟、首页与实验台、课程交互、游戏、主题、对比度与 11 视口响应式矩阵、试卷、思维导图、试点课程），共 31,475 条断言；脚本自带多线程静态服务，可直接服务 `dist/`。
 
-### 4.4 外部资源与隐私
+### 4.4 搜索引擎优化（TDK）与站点地图
+
+- 每个生成页与首页输出完整的 TDK：唯一且带年级/册次/单元上下文的 `title`、`description`、`keywords`，并附 `robots: index,follow`、`canonical`、Open Graph / Twitter Card 与 `LearningResource` / `CollectionPage` / `WebSite` JSON-LD 结构化数据。
+- 构建同时输出 `sitemap.xml`（首页 + 1006 个页面）与 `robots.txt`（声明 Sitemap），首页社交分享封面为 `assets/og-cover.png`。
+- 首页页脚提供项目 GitHub 仓库图标链接（`https://github.com/damoqiongqiu/math-viz`）。
+
+### 4.5 外部资源与隐私
 
 - 页面 UI 图标来自 npm 包，图片、样式、脚本全部本地化；除 Google Analytics 4（测量 ID `G-JKXQ80HN01`，注入首页与全部生成页）外，不加载任何远程字体、CDN 或在线资源。
 - 学习进度、搜索与主题偏好均保存在浏览器本地，不向服务端上传个人信息。

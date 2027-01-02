@@ -63,6 +63,10 @@ src/
 4. **分包**：生产环境启用 `optimization.splitChunks`（`chunks: "async"`），将 React/AntD/图表引擎、`src/data/practice`、试点课程数据、课程公共组件、公共样式等拆为共享 chunk；共享与按页 chunk 均位于 `assets/chunks/`（按页块以 `page-` 前缀命名，共 1006 个），共享 CSS 输出到 `assets/css/`。`LabPage` 通过 `React.lazy` 按 `#/lab` 延迟加载，`App.tsx` 把 `usePageSnap` 放在 `Suspense` 内的 `LabRoute` / `HomeRoute` 中。`verify-pages-build.mjs` 断言 1006 个按页块、共享块存在、单页块 ≤300KB。
 5. 构建前置脚本：`build:dark` 编译共享深色样式；`build:search-index` 生成 979 条搜索语料；`CopyWebpackPlugin` 复制 `src/static/site/`、根入口、`.nojekyll` 与 `search-index.json`。
 
+## 4.1 搜索引擎优化（TDK）
+
+`PageManifestPlugin` 为每个页面输出唯一 `title`、`description`（课程页由版本/年级册次/单元上下文 + 目录描述生成）、`keywords`、`robots`、`canonical`、Open Graph / Twitter Card 与 JSON-LD（课程页 `LearningResource`，目录/试卷页 `CollectionPage`，其余 `WebPage`）；首页模板通过 `seoHead` 注入同样结构与 `WebSite + SearchAction`。构建同时生成 `sitemap.xml`（首页 + 1006 页）与 `robots.txt`，`assets/og-cover.png` 作为分享封面；`verify-pages-build.mjs` 逐页校验 TDK/OG/JSON-LD 与 sitemap/robots。
+
 ## 5. 内容树运行时
 
 - `ContentLessonPage` 渲染 `styleLinks` 与 `inlineStyles`，在 `useLayoutEffect` 中按 `page.scripts` 顺序执行共享脚本与行为模块（每页只执行一次，`page-runtime` 不使用 `StrictMode`）。
@@ -87,5 +91,5 @@ src/
 ## 8. 质量保障
 
 - `npm run check`：依赖锁定 → 类型检查 → 14 文件 61 条 React 测试 → 内容回归（93 页 / 279 题）→ 直接操作契约（93 页）→ 16 组游戏断言 → 生产构建 → Pages 产物校验（12 个目录、1006 个 HTML、按页与共享 chunk、相对引用、ASCII 路径、`search-index.json`）。
-- 浏览器回归：`tests/browser/run_regression.py` 共 9 组、31,472 条断言，覆盖 1009 个 URL 冒烟、首页与实验台、目录与课程交互、游戏、主题、深/浅对比度与 11 视口响应式矩阵、电视遥控器、试卷与地区真题库、思维导图、试点课程。
+- 浏览器回归：`tests/browser/run_regression.py` 共 9 组、31,475 条断言，覆盖 1009 个 URL 冒烟、首页与实验台、目录与课程交互、游戏、主题、深/浅对比度与 11 视口响应式矩阵、电视遥控器、试卷与地区真题库、思维导图、试点课程。
 - 全量回归通过、`npm run check` 全绿且文档同步后才允许发布到 GitHub Pages。

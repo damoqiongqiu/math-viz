@@ -4,13 +4,14 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
-const githubBase = new URL("https://damoqiongqiu.github.io/math-viz/");
+const SITE_URL = "https://damoqiongqiu.github.io/math-viz/";
+const githubBase = new URL(SITE_URL);
 const manifest = JSON.parse(
   await readFile(path.join(root, "src/generated/page-manifest.json"), "utf8")
 );
 const failures = [];
 
-const requiredFiles = ["index.html", "catalog.html", ".nojekyll", "favicon.svg", "search-index.json"];
+const requiredFiles = ["index.html", "catalog.html", ".nojekyll", "favicon.svg", "search-index.json", "sitemap.xml", "robots.txt", "assets/og-cover.png"];
 const requiredDirectories = ["assets", "renjiao", "sujiao", "beijing", "shanghai", "beishida", "qingdao", "qingdao54", "xinan", "jijiao", "boost", "games"];
 const expectedHtmlCounts = new Map([
   ["renjiao", 97],
@@ -52,11 +53,77 @@ for (const directory of requiredDirectories) {
 }
 
 const attributePattern = /(?:src|href)\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s"'=<>`]+))/gi;
-// 全站允许引入的外部统计脚本（GA4 gtag.js，兼容旧 GTM 容器脚本）；其余绝对地址仍视为破坏 GitHub Pages 子路径。
+// 全站允许引入的外部统计脚本（GA4 gtag.js，兼容旧 GTM 容器脚本）与 canonical 使用的站点自身绝对地址；其余绝对地址仍视为破坏 GitHub Pages 子路径。
 const allowedExternalPattern = /^https:\/\/www\.googletagmanager\.com\/(?:gtm\.js\?id=GTM-|gtag\/js\?id=G-)[A-Z0-9]+$/;
+const siteAbsolutePattern = /^https:\/\/damoqiongqiu\.github\.io\/math-viz\/(?:[a-z0-9][a-z0-9/_-]*\.html)?$/i;
 
 function isAllowedExternal(reference) {
-  return allowedExternalPattern.test(reference);
+  return allowedExternalPattern.test(reference) || siteAbsolutePattern.test(reference);
+}
+
+function attrValue(tag, name) {
+  if (!tag) return "";
+  const match = tag.match(new RegExp(`(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i"));
+  return match ? match[1] ?? match[2] ?? match[3] ?? "" : "";
+}
+
+function parseSeoHead(html) {
+  const headEnd = html.indexOf("</head>");
+  const head = headEnd >= 0 ? html.slice(0, headEnd) : html;
+  const metaTags = [...head.matchAll(/<meta\b[^>]*>/gi)].map(match => match[0]);
+  const linkTags = [...head.matchAll(/<link\b[^>]*>/gi)].map(match => match[0]);
+  const findMeta = (attr, key) => metaTags.find(tag => attrValue(tag, attr) === key) || "";
+  const ldJsons = [...head.matchAll(/<script\b[^>]*type=["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1].trim());
+  return {
+    title: (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1]?.trim() || "",
+    description: attrValue(findMeta("name", "description"), "content"),
+    keywords: attrValue(findMeta("name", "keywords"), "content"),
+    robots: attrValue(findMeta("name", "robots"), "content"),
+    canonical: attrValue(linkTags.find(tag => attrValue(tag, "rel") === "canonical") || "", "href"),
+    ogTitle: attrValue(findMeta("property", "og:title"), "content"),
+    ogDescription: attrValue(findMeta("property", "og:description"), "content"),
+    ogUrl: attrValue(findMeta("property", "og:url"), "content"),
+    ogImage: attrValue(findMeta("property", "og:image"), "content"),
+    ogType: attrValue(findMeta("property", "og:type"), "content"),
+    twitterCard: attrValue(findMeta("name", "twitter:card"), "content"),
+    twitterTitle: attrValue(findMeta("name", "twitter:title"), "content"),
+    twitterDescription: attrValue(findMeta("name", "twitter:description"), "content"),
+    twitterImage: attrValue(findMeta("name", "twitter:image"), "content"),
+    ldJsons
+  };
+}
+
+function seoFailures(seo, expectedCanonical, label) {
+  const issues = [];
+  if (!seo.title) issues.push("缺少 title");
+  if (!seo.description || seo.description.trim().length < 16) issues.push("缺少或过短的 meta description");
+  if (!seo.keywords) issues.push("缺少 meta keywords");
+  if (seo.robots !== "index,follow") issues.push(`robots 应为 index,follow，实际「${seo.robots || "缺失"}」`);
+  if (seo.canonical !== expectedCanonical) issues.push(`canonical 应为 ${expectedCanonical}，实际「${seo.canonical || "缺失"}」`);
+  for (const [key, value] of [
+    ["og:title", seo.ogTitle],
+    ["og:description", seo.ogDescription],
+    ["og:url", seo.ogUrl],
+    ["og:image", seo.ogImage],
+    ["og:type", seo.ogType],
+    ["twitter:card", seo.twitterCard],
+    ["twitter:title", seo.twitterTitle],
+    ["twitter:description", seo.twitterDescription],
+    ["twitter:image", seo.twitterImage]
+  ]) {
+    if (!value) issues.push(`缺少 ${key}`);
+  }
+  if (seo.ogUrl && seo.ogUrl !== expectedCanonical) issues.push("og:url 与 canonical 不一致");
+  if (!seo.ldJsons.length) issues.push("缺少 JSON-LD 结构化数据");
+  for (const raw of seo.ldJsons) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (!parsed["@context"] || (!parsed["@type"] && !parsed["@graph"])) issues.push("JSON-LD 缺少 @context/@type");
+    } catch {
+      issues.push("JSON-LD 不是合法 JSON");
+    }
+  }
+  return issues;
 }
 
 async function verifyReferences(html, documentPath, { requireMinimum = 0, allowPageLinks = true } = {}) {
@@ -103,6 +170,13 @@ try {
   // 缺失文件已在上方记录。
 }
 const rootReferenceCount = await verifyReferences(indexHtml, "index.html", { requireMinimum: 3 });
+if (indexHtml) {
+  const indexSeo = parseSeoHead(indexHtml);
+  if (!indexSeo.title.includes("看得见的数学")) failures.push("index.html 的 title 应包含品牌名「看得见的数学」");
+  for (const issue of seoFailures(indexSeo, SITE_URL, "index.html")) failures.push(`index.html: ${issue}`);
+}
+const seoDescriptions = new Map();
+const seoKeywords = new Map();
 
 for (const page of manifest.pages) {
   const builtPath = path.join(dist, page.outputPath);
@@ -118,6 +192,20 @@ for (const page of manifest.pages) {
   }
   if (!html.includes("page-runtime.") || !html.includes("../assets/")) {
     failures.push(`dist/${page.outputPath} 没有引用相对路径的 page-runtime`);
+  }
+  const seo = parseSeoHead(html);
+  for (const issue of seoFailures(seo, `${SITE_URL}${page.outputPath}`, page.id)) {
+    failures.push(`${page.id}: ${issue}`);
+  }
+  const descriptionKey = seo.description.trim();
+  if (descriptionKey) {
+    if (seoDescriptions.has(descriptionKey)) failures.push(`meta description 重复：${page.id} 与 ${seoDescriptions.get(descriptionKey)}`);
+    else seoDescriptions.set(descriptionKey, page.id);
+  }
+  const keywordsKey = seo.keywords.trim();
+  if (keywordsKey) {
+    if (seoKeywords.has(keywordsKey)) failures.push(`meta keywords 重复：${page.id} 与 ${seoKeywords.get(keywordsKey)}`);
+    else seoKeywords.set(keywordsKey, page.id);
   }
   await verifyReferences(html, page.outputPath);
 
@@ -216,6 +304,25 @@ try {
   // 缺失文件已在上方记录。
 }
 
+try {
+  const sitemapXml = await readFile(path.join(dist, "sitemap.xml"), "utf8");
+  const locs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+  if (locs.length !== manifest.pages.length + 1) {
+    failures.push(`sitemap.xml 应包含 1 个首页 + ${manifest.pages.length} 个页面，实际 ${locs.length} 条`);
+  }
+  if (!locs.includes(SITE_URL)) failures.push("sitemap.xml 缺少首页地址");
+  if (!locs.includes(`${SITE_URL}${manifest.pages[0].outputPath}`)) failures.push("sitemap.xml 缺少页面地址示例");
+} catch {
+  // 缺失文件已在上方记录。
+}
+try {
+  const robotsTxt = await readFile(path.join(dist, "robots.txt"), "utf8");
+  if (!robotsTxt.includes(`Sitemap: ${SITE_URL}sitemap.xml`)) failures.push("robots.txt 缺少 Sitemap 声明");
+  if (!/Allow:\s*\//.test(robotsTxt)) failures.push("robots.txt 应允许抓取");
+} catch {
+  // 缺失文件已在上方记录。
+}
+
 if (failures.length) {
   console.error("GitHub Pages 产物检查失败：");
   for (const failure of failures) console.error(`- ${failure}`);
@@ -225,5 +332,5 @@ if (failures.length) {
 console.log(
   `GitHub Pages artifact verified: ${requiredDirectories.length} directories, ` +
     `97 Renjiao + 131 Sujiao + 113 Beijing + 75 Shanghai + 113 Beishida + 114 Qingdao + 97 Qingdao54 + 93 Xinan + 85 Jijiao + 77 boost + 11 games source-built React pages, ${rootReferenceCount} relative root assets, ` +
-    `${manifest.pages.length} page chunks, .nojekyll present`
+    `${manifest.pages.length} page chunks, SEO metadata verified, .nojekyll present`
 );

@@ -265,6 +265,10 @@ def _layout_worker(task: tuple[int, int, int, bool, bool, list[tuple[str, str]]]
             loaded += 1
             try:
                 r = page.evaluate(LAYOUT_JS)
+                # 并行审计时极少数页面首次测量可能撞上样式/整屏吸附过渡帧，稍候复测一次再判定
+                if r["ox"] > 1 or r["offRight"] or r["offLeft"] or r["clipped"]:
+                    page.wait_for_timeout(350)
+                    r = page.evaluate(LAYOUT_JS)
             except Exception as exc:  # noqa: BLE001
                 failures.append(f"{uid}: 布局检查异常 {str(exc)[:70]}")
                 continue

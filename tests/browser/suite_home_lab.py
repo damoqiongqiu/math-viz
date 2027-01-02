@@ -54,6 +54,17 @@ def run(ctx: Any) -> None:
     hero_kicker = page.locator(".hero-kicker").inner_text()
     reporter.check("小学数学" in hero_kicker and "人教版" in hero_kicker and "人教版小学数学" not in hero_kicker, "首页眉题不把整站写成『人教版小学数学』", hero_kicker)
     reporter.check_equal(page.locator(".site-footer").inner_text().count("人教版小学数学"), 0, "页脚不含『人教版小学数学』误导文案")
+    github = page.locator(".site-footer .footer-github")
+    reporter.check_equal(github.count(), 1, "首页页脚提供 GitHub 项目链接")
+    reporter.check_equal(github.get_attribute("href"), "https://github.com/damoqiongqiu/math-viz", "页脚 GitHub 链接指向项目仓库")
+    reporter.check(
+      github.get_attribute("target") == "_blank"
+      and "noopener" in (github.get_attribute("rel") or "")
+      and github.locator("svg").count() >= 1
+      and github.is_visible(),
+      "页脚 GitHub 链接以新窗口图标形式展示",
+      f"target={github.get_attribute('target')} rel={github.get_attribute('rel')}",
+    )
 
     # 旧首页课程浏览区已彻底删除：按年级找课侧栏、年级筛选、折叠分组与知识点卡片都不再存在
     removed = page.evaluate(

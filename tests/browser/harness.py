@@ -177,7 +177,10 @@ def new_context(browser, width: int = 1440, height: int = 900, *, touch: bool = 
 def wait_page_ready(page: Any, timeout: int = 5000) -> None:
     """等待页面完成挂载（生成页的 #page-boot 由 PageHost 在首帧渲染后移除；首页无骨架屏直接通过）。"""
     try:
-        page.wait_for_function("() => !document.getElementById('page-boot')", timeout=timeout)
+        page.wait_for_function(
+            "() => { const root = document.getElementById('root'); return !!root && root.children.length > 0 && !document.getElementById('page-boot') && [...document.querySelectorAll('link[rel=stylesheet]')].every(link => link.sheet); }",
+            timeout=timeout,
+        )
     except Exception:  # noqa: BLE001
         pass
 
