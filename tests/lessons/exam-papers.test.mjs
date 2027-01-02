@@ -298,10 +298,10 @@ test("自动阅卷：全对 100 分、全空 0 分、错一题按该题分值扣
 });
 
 
-test("各地区真题库：394 套 2024—2025 / 2025—2026 / 2026—2027 学年九版地区期中期末卷元数据、新教材筛选与仿真训练卷完整", () => {
-  assert.equal(REGIONAL_PAPERS.length, 394);
-  assert.equal(new Set(REGIONAL_PAPERS.map(item => item.id)).size, 394, "地区试卷 id 必须唯一");
-  assert.equal(new Set(REGIONAL_PAPERS.map(item => item.title)).size, 394, "地区试卷标题必须唯一");
+test("各地区真题库：447 套 2024—2025 / 2025—2026 / 2026—2027 学年九版地区期中期末卷元数据、新教材筛选与仿真训练卷完整", () => {
+  assert.equal(REGIONAL_PAPERS.length, 447);
+  assert.equal(new Set(REGIONAL_PAPERS.map(item => item.id)).size, 447, "地区试卷 id 必须唯一");
+  assert.equal(new Set(REGIONAL_PAPERS.map(item => item.title)).size, 447, "地区试卷标题必须唯一");
   for (const edition of EDITIONS) {
     assert.ok(listRegionalPapers(edition).length > 0, `${edition} 应至少收录 1 套地区真题`);
   }
@@ -344,7 +344,7 @@ test("各地区真题库：394 套 2024—2025 / 2025—2026 / 2026—2027 学�
     assert.equal(questionCount, 32, `${entry.id} 仿真卷应为 32 小题`);
     totalQuestions += questionCount;
   }
-  assert.equal(totalQuestions, 394 * 32);
+  assert.equal(totalQuestions, 447 * 32);
   // 未收录/不存在的地区卷 id 返回 null
   assert.equal(getRegionalExamPaper("reg-not-exist"), null);
 });
