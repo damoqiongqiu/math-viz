@@ -6,8 +6,20 @@ const CopyWebpackPlugin = require("copy-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const packageJson = require("./package.json");
 const pageManifest = require("./src/generated/page-manifest.json");
+const { EDITIONS } = require("./src/data/edition-meta.ts");
 
 const root = __dirname;
+const SITE_URL = "https://damoqiongqiu.github.io/math-viz/";
+const SITE_NAME = "看得见的数学";
+const GITHUB_URL = "https://github.com/damoqiongqiu/math-viz";
+const OG_IMAGE_URL = `${SITE_URL}assets/og-cover.png`;
+const catalogByHref = new Map();
+for (const edition of EDITIONS) {
+  const file = edition.id === "renjiao" ? "catalog.json" : `catalog-${edition.id}.json`;
+  const items = JSON.parse(fs.readFileSync(path.resolve(root, "src/data", file), "utf8"));
+  for (const item of items) catalogByHref.set(item.href, { item, edition });
+}
+const editionById = new Map(EDITIONS.map(edition => [edition.id, edition]));
 // 所有页面（首页 + 308 个课程页）首屏绘制前共用的主题引导脚本：默认 dark，读取首页开关写入的偏好。
 const themeBootScript = fs.readFileSync(path.resolve(root, "src/theme-boot.js"), "utf8").trim();
 
@@ -53,6 +65,200 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
+const HOME_TITLE = "看得见的数学｜小学 1–6 年级九版数学可视化互动课堂与在线题库";
+const HOME_DESCRIPTION = "看得见的数学是面向小学 1–6 年级的交互式数学可视化学习站：覆盖人教版、苏教版、北京版、沪教版、北师大版、青岛版、西南大学版、冀教版九套教材 104 册 891 个知识点，配 32,076 道单元综合练习、840 套在线检测卷与 251 套地区真题，支持互动实验、三关挑战、知识点思维导图与在线自动阅卷。";
+const HOME_KEYWORDS = ["看得见的数学", "小学数学", "数学可视化", "互动数学", "人教版", "苏教版", "北京版", "沪教版", "北师大版", "青岛版", "西南大学版", "冀教版", "在线练习", "期中试卷", "期末试卷", "思维导图"];
+
+function trimText(text, maxLength) {
+  const value = String(text || "").replace(/\s+/g, " ").trim();
+  if (value.length <= maxLength) return value;
+  return `${value.slice(0, Math.max(1, maxLength - 1)).replace(/[，、；：\s]+$/u, "")}…`;
+}
+
+function pageEditionLabel(page) {
+  const editionId = page.kind === "catalog" || page.kind === "exam" || page.kind === "mindmap" ? page.id.split("/")[1] : page.kind;
+  return editionById.get(editionId)?.label ?? "";
+}
+
+function seoForPage(page) {
+  const canonical = `${SITE_URL}${page.outputPath}`;
+  const rawDescription = (page.description || "").trim();
+  const itemInfo = catalogByHref.get(page.outputPath);
+  let description = rawDescription;
+  let keywords = [];
+  let jsonLd;
+  let pageType = "WebPage";
+
+  if (itemInfo) {
+    const { item, edition } = itemInfo;
+    const head = `${edition.label}小学数学${item.grade}${item.volume}「${item.title}」（${item.unit}）`;
+    const tail = "互动数学课含可视化实验、三关挑战与单元综合练习。";
+    const bodyLimit = Math.max(16, 158 - head.length - tail.length - 2);
+    const body = trimText(rawDescription || item.desc || `学习${item.title}，通过可操作模型理解${item.unit}的核心方法`, bodyLimit);
+    description = `${head}：${body}${tail}`;
+    keywords = [
+      item.title,
+      edition.label,
+      `${item.grade}${item.volume}`,
+      item.unit,
+      "小学数学",
+      "数学互动课件",
+      "可视化教学",
+      "在线练习",
+      "三关挑战",
+      "单元综合练习"
+    ];
+    jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "LearningResource",
+      name: page.title,
+      description,
+      url: canonical,
+      inLanguage: "zh-CN",
+      learningResourceType: "互动数学课程",
+      educationalLevel: `${item.grade}${item.volume}`,
+      teaches: `${item.unit} · ${item.title}`,
+      isAccessibleForFree: true,
+      isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
+      publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL }
+    };
+  } else if (page.kind === "catalog") {
+    const label = pageEditionLabel(page);
+    keywords = [`${label}小学数学`, "课程目录", "全部知识点", "教材同步", "年级册次", "在线学习"];
+    jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: page.title,
+      description,
+      url: canonical,
+      inLanguage: "zh-CN",
+      isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL }
+    };
+  } else if (page.kind === "exam") {
+    const label = pageEditionLabel(page);
+    keywords = [`${label}小学数学`, "期中试卷", "期末试卷", "单元测试卷", "在线考试", "自动阅卷", "逐题解析", "地区真题"];
+    jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: page.title,
+      description,
+      url: canonical,
+      inLanguage: "zh-CN",
+      isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL }
+    };
+  } else if (page.kind === "mindmap") {
+    const label = pageEditionLabel(page);
+    keywords = [`${label}小学数学`, "知识点思维导图", "知识脉络", "单元复习", "期末复习", "小学数学思维导图"];
+    jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: page.title,
+      description,
+      url: canonical,
+      inLanguage: "zh-CN",
+      isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL }
+    };
+  } else if (page.kind === "boost") {
+    const topic = page.title.replace(/\s*·\s*拔高区$/, "");
+    if (!description) {
+      description = page.outputPath === "boost/hub.html"
+        ? "小学数学拔高区：76 个图解思维训练专题，覆盖和差倍、行程、鸡兔同笼、盈亏、周期、浓度、比例与几何模型，配互动解析与闯关练习。"
+        : `小学数学思维拓展专题「${topic}」：图解思路、互动例题与闯关练习，帮助 1–6 年级学生建立数学模型与解题方法。`;
+    }
+    keywords = [topic, "小学数学", "拔高专题", "思维训练", "图解数学", "数学思维拓展"];
+    jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "LearningResource",
+      name: page.title,
+      description,
+      url: canonical,
+      inLanguage: "zh-CN",
+      learningResourceType: "小学数学思维训练专题",
+      isAccessibleForFree: true,
+      isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL }
+    };
+  } else if (page.kind === "games") {
+    const game = page.title.replace(/\s*·\s*思维训练营$/, "");
+    if (!description) {
+      description = page.outputPath === "games/hub.html"
+        ? "思维训练营：10 个小学数学思维游戏，涵盖逻辑推理、找规律、凑 24 点、数独、KenKen、方块计数、展开图、推箱子、一笔画与猜数字，5 档难度自动出题。"
+        : `「${game}」小学数学思维训练游戏：5 档难度自动出题、即时反馈与提示，可在玩乐中锻炼逻辑、数感、空间想象与策略思维。`;
+    }
+    keywords = [game, "小学数学", "思维训练", "数学游戏", "逻辑推理", "数感训练"];
+    jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: page.title,
+      description,
+      url: canonical,
+      inLanguage: "zh-CN",
+      isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL }
+    };
+  } else {
+    keywords = [page.title, "小学数学", "互动学习"];
+    jsonLd = {
+      "@context": "https://schema.org",
+      "@type": pageType,
+      name: page.title,
+      description,
+      url: canonical,
+      inLanguage: "zh-CN",
+      isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL }
+    };
+  }
+  description = trimText(description, 160);
+  keywords = [...new Set(keywords.filter(Boolean).map(item => String(item).trim()).filter(Boolean))];
+  return { canonical, description, keywords, jsonLd };
+}
+
+function renderSeoHead({ title, description, keywords, canonical, jsonLd, robots = "index,follow" }) {
+  return [
+    `<meta name="description" content="${escapeHtml(description)}">`,
+    `<meta name="keywords" content="${escapeHtml(keywords.join(","))}">`,
+    `<meta name="robots" content="${robots}">`,
+    `<link rel="canonical" href="${escapeHtml(canonical)}">`,
+    '<meta property="og:type" content="website">',
+    `<meta property="og:site_name" content="${SITE_NAME}">`,
+    '<meta property="og:locale" content="zh_CN">',
+    `<meta property="og:title" content="${escapeHtml(title)}">`,
+    `<meta property="og:description" content="${escapeHtml(description)}">`,
+    `<meta property="og:url" content="${escapeHtml(canonical)}">`,
+    `<meta property="og:image" content="${OG_IMAGE_URL}">`,
+    '<meta property="og:image:width" content="1440">',
+    '<meta property="og:image:height" content="900">',
+    '<meta name="twitter:card" content="summary_large_image">',
+    `<meta name="twitter:title" content="${escapeHtml(title)}">`,
+    `<meta name="twitter:description" content="${escapeHtml(description)}">`,
+    `<meta name="twitter:image" content="${OG_IMAGE_URL}">`,
+    `<script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}</script>`
+  ].join("");
+}
+
+const homeSeoHead = renderSeoHead({
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  keywords: HOME_KEYWORDS,
+  canonical: SITE_URL,
+  jsonLd: {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        name: SITE_NAME,
+        url: SITE_URL,
+        description: HOME_DESCRIPTION,
+        inLanguage: "zh-CN",
+        potentialAction: {
+          "@type": "SearchAction",
+          target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}sujiao/catalog.html?q={search_term_string}` },
+          "query-input": "required name=search_term_string"
+        }
+      },
+      { "@type": "Organization", name: SITE_NAME, url: SITE_URL, sameAs: [GITHUB_URL] }
+    ]
+  }
+});
+
 class PageManifestPlugin {
   constructor(manifest, themeBoot) {
     this.manifest = manifest;
@@ -90,8 +296,8 @@ class PageManifestPlugin {
               "<head>",
               '<meta charset="UTF-8">',
               '<meta name="viewport" content="width=device-width,initial-scale=1">',
-              `<meta name="description" content="${escapeHtml(page.description)}">`,
               `<title>${escapeHtml(page.title)}</title>`,
+              renderSeoHead({ title: page.title, ...seoForPage(page) }),
               '<style id="react-page-root-style">#root,.page-root{display:contents}</style>',
               '<meta name="theme-color" content="#121821">',
               `<script>${this.themeBoot.replaceAll("</script", "<\\/script")}</script>`,
@@ -109,6 +315,20 @@ class PageManifestPlugin {
 
             compilation.emitAsset(page.outputPath, new sources.RawSource(`${html}\n`));
           }
+
+          const sitemapUrls = [SITE_URL, ...this.manifest.pages.map(page => `${SITE_URL}${page.outputPath}`)];
+          const sitemapXml = [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+            ...sitemapUrls.map(url => `  <url><loc>${escapeHtml(url)}</loc></url>`),
+            "</urlset>",
+            ""
+          ].join("\n");
+          compilation.emitAsset("sitemap.xml", new sources.RawSource(sitemapXml));
+          compilation.emitAsset(
+            "robots.txt",
+            new sources.RawSource(`User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`)
+          );
         }
       );
     });
@@ -166,7 +386,8 @@ module.exports = (_env, argv) => {
     plugins: [
       // 版本号唯一来源是 package.json 的 version：构建时注入，页面不硬编码版本字符串。
       new webpack.DefinePlugin({
-        __APP_VERSION__: JSON.stringify(packageJson.version)
+        __APP_VERSION__: JSON.stringify(packageJson.version),
+        __GITHUB_URL__: JSON.stringify(GITHUB_URL)
       }),
       new HtmlWebpackPlugin({
         template: path.resolve(root, "src/index.html"),
@@ -174,6 +395,7 @@ module.exports = (_env, argv) => {
         chunks: ["app"],
         themeBoot: themeBootScript,
         gaMeasurementId: GA_MEASUREMENT_ID,
+        seoHead: homeSeoHead,
         minify: isProduction
       }),
       new PageManifestPlugin(pageManifest, themeBootScript),

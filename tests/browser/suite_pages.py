@@ -180,6 +180,7 @@ def _smoke_worker(task: tuple[int, list[dict[str, Any]], str]) -> dict[str, Any]
             H.clear_errors(errors)
             try:
                 resp = page.goto(url, wait_until="load", timeout=30000)
+                H.wait_page_ready(page)
                 page.wait_for_timeout(320)
                 status = resp.status if resp else 0
             except Exception as exc:  # noqa: BLE001

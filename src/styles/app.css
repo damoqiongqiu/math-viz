@@ -1104,7 +1104,7 @@ input:focus-visible,
 
 .site-footer {
   width: 100%;
-  padding: 26px max(20px, calc((100% - 1320px) / 2));
+  padding: 21px max(20px, calc((100% - 1320px) / 2));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1125,6 +1125,37 @@ input:focus-visible,
   color: var(--ink);
   font-family: var(--display);
   font-size: 1rem;
+}
+
+.footer-github {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-size: 1.05rem;
+  line-height: 1;
+  text-decoration: none;
+  transition: transform 0.16s ease, border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.footer-github:hover {
+  border-color: var(--blue);
+  background: var(--paper-blue);
+  color: var(--blue-deep);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.footer-github:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 @media (max-width: 1080px) {
@@ -1277,6 +1308,14 @@ input:focus-visible,
     align-items: flex-start;
     flex-direction: column;
     gap: 4px;
+  }
+}
+
+@media (pointer: coarse) {
+  .footer-github {
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
   }
 }
 
