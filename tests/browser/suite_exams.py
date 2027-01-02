@@ -168,7 +168,7 @@ def run(ctx: Any) -> None:
     reporter.check(page.url.endswith("/sujiao/exam.html"), "选试卷页【返回全部试卷】回到全部试卷选择页", page.url)
     reporter.check_equal(page.locator(".exam-paper-card:not(.exam-unit-card)").count(), 24, "返回全部试卷后列出 24 套标准卷")
     # 无地区卷的册次仍展示标准卷与空状态提示
-    page.goto(base + "renjiao/exam.html?select=renjiao-g3-shang-final", wait_until="networkidle")
+    page.goto(base + "renjiao/exam.html?select=renjiao-g4-xia-final", wait_until="networkidle")
     page.wait_for_timeout(450)
     reporter.check_equal(page.locator(".exam-select-standard").count(), 1, "无地区卷的册次仍提供标准检测卷")
     reporter.check_equal(page.locator(".exam-select-regional-card").count(), 0, "无地区卷的册次不渲染地区卷卡片")
@@ -243,11 +243,11 @@ def run(ctx: Any) -> None:
     page.wait_for_timeout(400)
     reporter.check_equal(page.locator(".exam-paper-card:not(.exam-unit-card)").count(), 24, "非法 paper 参数回退到试卷选择页")
 
-    # 各地区真题库（人教版：53 套，2024-2025 / 2025-2026 / 2026-2027 学年）
+    # 各地区真题库（人教版：56 套，2024-2025 / 2025-2026 / 2026-2027 学年）
     page.goto(base + "renjiao/exam.html", wait_until="networkidle")
     page.wait_for_timeout(500)
     regional = page.locator(".exam-regional-card")
-    reporter.check_equal(regional.count(), 53, "人教版试卷页底部地区真题库列出 53 套地区真题")
+    reporter.check_equal(regional.count(), 56, "人教版试卷页底部地区真题库列出 56 套地区真题")
     reporter.check("套地区真题" in page.locator(".exam-stats").inner_text(), "试卷概况展示地区真题套数")
     reporter.check("各地期中 / 期末真题" in page.locator(".exam-regional h2").inner_text(), "地区真题库标题完整")
     reporter.check_equal(page.locator(".exam-regional-filters select").count(), 4, "地区真题库提供年份/地市/年级/类型四个筛选")
@@ -282,16 +282,16 @@ def run(ctx: Any) -> None:
     reporter.check("真题出处" in origin_text and "来源" not in origin_text or "查看原卷出处" in origin_text, "地区仿真卷展示原卷出处与原文链接", origin_text[:80])
     page.locator(".exam-toolbar .exam-btn", has_text="返回试卷列表").click()
     page.wait_for_timeout(450)
-    reporter.check_equal(page.locator(".exam-regional-card").count(), 53, "从地区仿真卷返回试卷列表后地区真题库仍在")
+    reporter.check_equal(page.locator(".exam-regional-card").count(), 56, "从地区仿真卷返回试卷列表后地区真题库仍在")
 
-    # 苏教版地区卷直链与跨版本地区卷兜底（回退到人教列表，地区库 53 套）
+    # 苏教版地区卷直链与跨版本地区卷兜底（回退到人教列表，地区库 56 套）
     page.goto(base + "sujiao/exam.html?paper=reg-sujiao-20252026-g1-shang-mid-01", wait_until="networkidle")
     page.wait_for_timeout(500)
     reporter.check("一年级上册" in page.locator("h1").inner_text() and "仿真训练卷" in page.locator("h1").inner_text(), "苏教版地区卷直链打开仿真训练卷", page.locator("h1").inner_text())
     reporter.check_equal(page.locator(".exam-q").count(), 32, "苏教版地区仿真卷 32 小题")
     page.goto(base + "renjiao/exam.html?paper=reg-sujiao-20252026-g1-shang-mid-01", wait_until="networkidle")
     page.wait_for_timeout(450)
-    reporter.check_equal(page.locator(".exam-regional-card").count(), 53, "跨版本地区卷 paper 参数回退到本版本试卷列表")
+    reporter.check_equal(page.locator(".exam-regional-card").count(), 56, "跨版本地区卷 paper 参数回退到本版本试卷列表")
     reporter.check(not H.errors_of(errors), "试卷选择页交互无控制台错误", H.errors_of(errors))
     context.close()
 
