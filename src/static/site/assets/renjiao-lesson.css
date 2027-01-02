@@ -309,3 +309,13 @@ button:focus-visible,input:focus-visible{outline:3px solid rgba(57,125,166,.3);o
 @media(pointer:coarse){.lesson-sound-toggle{width:46px;height:46px;right:14px;bottom:14px}}
 @media(max-width:480px){.stage-celebrate{font-size:1rem;padding:12px 20px}}
 @media(prefers-reduced-motion:reduce){.stage-message.is-flash,.stage-shake,.stage-pop,.lab-stage.is-complete,.lab-stage.is-complete .stat-strip>div{animation:none}.stage-celebrate{animation:none}.stage-bubble{transition:none}}
+
+/* 三关 / 单元练习判题反馈：✓ / ✕ 徽标与入场动效（与 stage-message 三态一致） */
+.answer-feedback.good,.answer-feedback.bad{position:relative;padding-left:30px}
+.answer-feedback.good::before,.answer-feedback.bad::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid currentColor;font-size:.78rem;font-weight:900;line-height:1}
+.answer-feedback.good::before{content:"✓"}
+.answer-feedback.bad::before{content:"✕"}
+.answer-feedback.is-flash.good{animation:stageMsgIn .26s ease}
+.answer-feedback.is-flash.bad{animation:stageMsgShake .42s ease}
+.stage-celebrate.is-fixed{position:fixed;top:26%;z-index:1200}
+@media(prefers-reduced-motion:reduce){.answer-feedback.is-flash.good,.answer-feedback.is-flash.bad{animation:none}}

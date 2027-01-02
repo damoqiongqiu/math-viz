@@ -56,6 +56,17 @@
     });
   }
 
+  function celebrateFixedBanner(text) {
+    if (!text) return;
+    document.querySelectorAll(".stage-celebrate.is-fixed").forEach(node => node.remove());
+    const banner = document.createElement("div");
+    banner.className = "stage-celebrate is-fixed";
+    banner.setAttribute("aria-hidden", "true");
+    banner.textContent = text;
+    document.body.appendChild(banner);
+    window.setTimeout(() => banner.remove(), 2600);
+  }
+
   function accepted(card, value) {
     const answers = (card.dataset.answer || "").split("|").map(normalize);
     const given = normalize(value);
@@ -70,6 +81,7 @@
     const quiz = root.querySelector("[data-quiz]");
     if (!quiz || quiz.dataset.mounted) return;
     quiz.dataset.mounted = "true";
+    soundEffect.enable();
     const cards = [...quiz.querySelectorAll(".challenge-card")];
     const score = quiz.querySelector("[data-score]");
     const scoreText = quiz.querySelector("[data-score-text]");
@@ -86,6 +98,13 @@
       if (score) score.textContent = solved;
       if (stars) stars.textContent = "★".repeat(solved) + "☆".repeat(Math.max(0, cards.length - solved));
       if (scoreText) scoreText.textContent = solved === cards.length ? "三关通过，已经会用了。" : solved ? "继续，把方法用到下一关。" : "先观察，再动手作答。";
+      if (cards.length > 0 && solved === cards.length && quiz.dataset.celebrated !== "true") {
+        quiz.dataset.celebrated = "true";
+        celebrateFixedBanner("三关通过，已经会用了！");
+        soundEffect.play("win");
+      } else if (solved < cards.length) {
+        delete quiz.dataset.celebrated;
+      }
     };
 
     const ensureAccessibleNames = (card, index) => {
@@ -115,7 +134,20 @@
       if (feedback) {
         feedback.className = `answer-feedback ${ok ? "good" : "bad"}`;
         feedback.textContent = ok ? `答对了。${card.dataset.explain || ""}` : `再看一眼画面。${card.dataset.retry || "可以打开提示，只看下一步。"}`;
+        feedback.classList.remove("is-flash");
+        void feedback.offsetWidth;
+        feedback.classList.add("is-flash");
       }
+      if (!ok) {
+        const shakeTarget = card.querySelector("input") || (button && button.classList ? button : null);
+        if (shakeTarget) {
+          shakeTarget.classList.remove("stage-shake");
+          void shakeTarget.offsetWidth;
+          shakeTarget.classList.add("stage-shake");
+          window.setTimeout(() => shakeTarget.classList.remove("stage-shake"), 480);
+        }
+      }
+      soundEffect.play(ok ? "ok" : "bad");
       const wasSolved = card.dataset.solved === "true";
       card.dataset.solved = String(ok);
       if (ok && !wasSolved) celebrate(card);
@@ -124,6 +156,12 @@
 
     cards.forEach((card, index) => {
       ensureAccessibleNames(card, index);
+      const feedbackEl = card.querySelector(".answer-feedback");
+      if (feedbackEl && !feedbackEl.hasAttribute("aria-live")) {
+        feedbackEl.setAttribute("role", "status");
+        feedbackEl.setAttribute("aria-live", "polite");
+        feedbackEl.setAttribute("aria-atomic", "true");
+      }
       const input = card.querySelector("input");
       const check = card.querySelector(".check-answer");
       if (check && input) {

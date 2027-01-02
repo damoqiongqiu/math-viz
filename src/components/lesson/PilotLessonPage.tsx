@@ -2,7 +2,7 @@
  * 北京版 / 沪教版一年级试点互动课程页：课头 + 互动实验舞台 + 三关挑战 + 单元综合练习，
  * 数据来自 src/data/pilot-lessons.ts，学习进度复用 localStorage 的 math-viz:last-lesson。
  */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { BulbOutlined } from "@ant-design/icons";
 import { getCatalog } from "../../data/catalog";
 import { lessonFromCatalogItem, rememberLesson } from "../../data/learning-progress";
@@ -16,6 +16,7 @@ import type { PracticeQuestion } from "../../data/practice/types";
 import { CoursePager } from "./CoursePager";
 import { PilotLabView } from "./PilotLabs";
 import { UnitPracticeSection } from "./UnitPracticeSection";
+import { enableLessonSoundToggle, observeLessonCompletion, observeLessonFeedback } from "./lesson-feedback";
 import "./PilotLessonPage.css";
 
 const LEVEL_LABELS = ["第一关 · 基础", "第二关 · 变式", "第三关 · 应用"] as const;
@@ -158,13 +159,25 @@ function ChallengeCard({ question, index }: { readonly question: PracticeQuestio
 
 export function PilotLessonPage({ lesson }: { readonly lesson: PilotLesson }) {
   const challenges = useMemo(() => buildChallenges(lesson), [lesson]);
+  const pageRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const item = getCatalog(lesson.edition).find(entry => entry.id === lesson.id);
     if (item) rememberLesson(lessonFromCatalogItem(item));
   }, [lesson]);
+  useEffect(() => {
+    enableLessonSoundToggle();
+    const root = pageRef.current;
+    if (!root) return;
+    const stopFeedback = observeLessonFeedback(root);
+    const stopCompletion = observeLessonCompletion(root, ".pilot-challenge");
+    return () => {
+      stopFeedback();
+      stopCompletion();
+    };
+  }, []);
 
   return (
-    <div className={`pilot-page lesson-shell pilot-${lesson.edition}`} data-pilot-edition={lesson.edition} data-pilot-lesson={lesson.id}>
+    <div className={`pilot-page lesson-shell pilot-${lesson.edition}`} data-pilot-edition={lesson.edition} data-pilot-lesson={lesson.id} ref={pageRef}>
       <a className="pilot-back" href="catalog.html">
         ← 返回目录
       </a>

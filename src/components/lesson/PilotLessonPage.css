@@ -1722,3 +1722,14 @@ html[data-theme="dark"] .challenge-card {
 .adv-ratio-bar span + span {
   border-left: 2px solid var(--pl-surface);
 }
+
+/* 试点互动实验反馈：✓ / ✕ 徽标与错答抖动（与课程页反馈体系统一） */
+.pilot-feedback.good,.pilot-feedback.bad{position:relative;padding-left:38px}
+.pilot-feedback.good::before,.pilot-feedback.bad::before{content:"";position:absolute;left:11px;top:10px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid currentColor;font-size:.7rem;font-weight:900;line-height:1}
+.pilot-feedback.good::before{content:"✓"}
+.pilot-feedback.bad::before{content:"✕"}
+@keyframes pilotFeedbackIn{0%{opacity:.35;transform:translateY(4px)}100%{opacity:1;transform:none}}
+@keyframes pilotFeedbackShake{0%,100%{transform:translateX(0)}15%{transform:translateX(-5px)}30%{transform:translateX(5px)}45%{transform:translateX(-4px)}60%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+.pilot-feedback.good{animation:pilotFeedbackIn .26s ease}
+.pilot-feedback.bad{animation:pilotFeedbackShake .42s ease}
+@media(prefers-reduced-motion:reduce){.pilot-feedback.good,.pilot-feedback.bad{animation:none}}
