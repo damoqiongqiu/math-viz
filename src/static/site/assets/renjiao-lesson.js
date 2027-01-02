@@ -193,7 +193,7 @@
   // 所有 .stage-message 自动补 role=status + aria-live=polite，文本变化时自动分三态并重播动效，
   // 同时在最近一次操作的元素附近弹出气泡（旧页面零改动生效）。新页面可调用 feedback(el, text, kind, opts) 显式控制；
   // sound.enable() 后右下角出现静音开关，play("ok"|"bad"|"win") 使用 WebAudio 合成提示音（偏好写入 localStorage）。
-  const FEEDBACK_ERROR_PATTERN = /(不属于|不对|不正确|再想|再试|错误|不是|还差|不能|超出|少了|多了)/;
+  const FEEDBACK_ERROR_PATTERN = /(不属于|不匹配|不对|不正确|再想|再试|错误|不是|还差|不能|超出|少了|多了)/;
   let lastActivated = null;
   let bubbleEl = null;
   let bubbleHideTimer = 0;
@@ -247,6 +247,13 @@
     }
     if (options.bubble !== false) {
       const anchor = options.anchor !== undefined ? options.anchor : suggestFeedbackAnchor(el);
+      // 判错时让锚点元素（刚点的按钮 / 盒子）抖一下，把注意力拉回出错的位置
+      if (kind === "bad" && anchor && anchor.nodeType === 1 && anchor !== el) {
+        anchor.classList.remove("stage-shake");
+        void anchor.offsetWidth;
+        anchor.classList.add("stage-shake");
+        window.setTimeout(() => anchor.classList.remove("stage-shake"), 480);
+      }
       // 页面加载阶段自动兜底的文案变化不弹气泡；只有在用户操作过（或显式指定锚点）后才就近提示
       if (options.anchor !== undefined || lastActivated) showFeedbackBubble(text, kind, anchor || el);
     } else {
@@ -285,9 +292,11 @@
     bubbleEl.style.removeProperty("--arrow-x");
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    bubbleEl.style.maxWidth = Math.min(300, vw - 24) + "px";
+    // 电视端（1920 视口 + 遥控器）用更宽的气泡，手机 / 平板 / 桌面保持 300px
+    const bubbleLimit = document.documentElement.dataset.tvMode === "1" ? 460 : 300;
+    bubbleEl.style.maxWidth = Math.min(bubbleLimit, vw - 24) + "px";
     const rect = anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : null;
-    const bw = bubbleEl.offsetWidth || Math.min(300, vw - 24);
+    const bw = bubbleEl.offsetWidth || Math.min(bubbleLimit, vw - 24);
     const bh = bubbleEl.offsetHeight || 44;
     let cx = vw / 2;
     let top = vh * 0.34;
@@ -430,11 +439,14 @@
   })();
 
   function initFeedback() {
-    document.addEventListener("pointerdown", event => {
+    const rememberActivated = event => {
       const target = event.target instanceof Element ? event.target : null;
       if (!target) return;
-      lastActivated = target.closest("button, [role='button'], a, input, select, textarea, .month-card, .month-bin, .data-card, [data-month], [data-month-bin]") || target;
-    }, true);
+      lastActivated = target.closest("button, [role='button'], a, input, select, textarea, .month-card, .month-bin, .data-card, .tally-bin, [data-month], [data-month-bin]") || target;
+    };
+    document.addEventListener("pointerdown", rememberActivated, true);
+    // 电视遥控器 / 键盘以 click 激活控件（不产生 pointerdown），同样记录锚点
+    document.addEventListener("click", rememberActivated, true);
     enhanceFeedback(document);
     if (!window.MutationObserver || document.body.dataset.feedbackObserved === "1") return;
     document.body.dataset.feedbackObserved = "1";

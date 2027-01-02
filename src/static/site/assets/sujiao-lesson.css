@@ -337,4 +337,5 @@ html.is-drag-placing,html.is-drag-placing *{cursor:grabbing!important;user-selec
 .lesson-sound-toggle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .lesson-sound-toggle svg{width:20px;height:20px;display:block}
 @media(pointer:coarse){.lesson-sound-toggle{width:46px;height:46px;right:14px;bottom:14px}}
+@media(max-width:480px){.stage-celebrate{font-size:1rem;padding:12px 20px}}
 @media(prefers-reduced-motion:reduce){.stage-message.is-flash,.stage-shake,.stage-pop,.lab-stage.is-complete,.lab-stage.is-complete .stat-strip>div{animation:none}.stage-celebrate{animation:none}.stage-bubble{transition:none}}
