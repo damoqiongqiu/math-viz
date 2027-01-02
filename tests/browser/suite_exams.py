@@ -10,7 +10,7 @@ BEST_KEY = "math-viz:exam-best"
 
 
 def _card_ids(page) -> list[str]:
-    return page.evaluate("() => [...document.querySelectorAll('.exam-paper-card')].map(a => a.getAttribute('data-paper-id'))")
+    return page.evaluate("() => [...document.querySelectorAll('.exam-paper-card:not(.exam-unit-card)')].map(a => a.getAttribute('data-paper-id'))")
 
 
 def _best_map(page) -> dict[str, Any]:
@@ -85,7 +85,7 @@ def run(ctx: Any) -> None:
     reporter.check_equal(home_exam.count(), 1, "首页学习入口新增『期中期末试卷』卡片")
     reporter.check_equal(home_exam.get_attribute("href"), "renjiao/exam.html", "首页（人教版）试卷入口指向 renjiao/exam.html")
     home_text = home_exam.inner_text()
-    reporter.check("期中期末试卷" in home_text and "24" in home_text, "首页入口文案含『期中期末试卷』与 24 套", home_text.replace("\n", " / ")[:60])
+    reporter.check("期中期末试卷" in home_text and "118" in home_text, "首页入口文案含『期中期末试卷』与 118 套（24 期中期末 + 94 单元卷）", home_text.replace("\n", " / ")[:60])
     page.goto(base + "index.html#/sujiao", wait_until="networkidle")
     page.wait_for_timeout(400)
     reporter.check_equal(page.locator(".desk-exam-link").get_attribute("href"), "sujiao/exam.html", "首页（苏教版）试卷入口指向 sujiao/exam.html")
@@ -166,7 +166,7 @@ def run(ctx: Any) -> None:
     page.locator(".exam-select-back").click()
     page.wait_for_timeout(450)
     reporter.check(page.url.endswith("/sujiao/exam.html"), "选试卷页【返回全部试卷】回到全部试卷选择页", page.url)
-    reporter.check_equal(page.locator(".exam-paper-card").count(), 24, "返回全部试卷后列出 24 套标准卷")
+    reporter.check_equal(page.locator(".exam-paper-card:not(.exam-unit-card)").count(), 24, "返回全部试卷后列出 24 套标准卷")
     # 无地区卷的册次仍展示标准卷与空状态提示
     page.goto(base + "renjiao/exam.html?select=renjiao-g3-shang-final", wait_until="networkidle")
     page.wait_for_timeout(450)
@@ -176,10 +176,10 @@ def run(ctx: Any) -> None:
     # 非法/跨版本 select 参数回退到全部试卷页
     page.goto(base + "renjiao/exam.html?select=bad", wait_until="networkidle")
     page.wait_for_timeout(400)
-    reporter.check_equal(page.locator(".exam-paper-card").count(), 24, "非法 select 参数回退到人教版全部试卷页")
+    reporter.check_equal(page.locator(".exam-paper-card:not(.exam-unit-card)").count(), 24, "非法 select 参数回退到人教版全部试卷页")
     page.goto(base + "renjiao/exam.html?select=sujiao-g1-shang-mid", wait_until="networkidle")
     page.wait_for_timeout(400)
-    reporter.check_equal(page.locator(".exam-paper-card").count(), 24, "跨版本 select 参数回退到本版本全部试卷页")
+    reporter.check_equal(page.locator(".exam-paper-card:not(.exam-unit-card)").count(), 24, "跨版本 select 参数回退到本版本全部试卷页")
     reporter.check(not H.errors_of(errors), "选试卷页流程无控制台错误", H.errors_of(errors))
     context.close()
 
@@ -190,9 +190,9 @@ def run(ctx: Any) -> None:
     errors = H.attach_error_collectors(page)
     page.goto(base + "renjiao/exam.html", wait_until="networkidle")
     page.wait_for_timeout(450)
-    reporter.check_equal(page.locator("h1").inner_text().strip(), "人教版期中 · 期末检测卷", "试卷选择页主标题")
+    reporter.check_equal(page.locator("h1").inner_text().strip(), "人教版单元测试 · 期中期末检测卷", "试卷选择页主标题（九版均含单元测试卷）")
     reporter.check_equal(page.evaluate("document.documentElement.dataset.theme"), "dark", "试卷页默认深色主题")
-    reporter.check_equal(page.locator(".exam-paper-card").count(), 24, "人教版试卷选择页共 24 张试卷卡")
+    reporter.check_equal(page.locator(".exam-paper-card:not(.exam-unit-card)").count(), 24, "人教版试卷选择页共 24 张试卷卡")
     reporter.check_equal(page.locator(".exam-grade").count(), 6, "按 6 个年级分组")
     reporter.check_equal(page.locator(".exam-volume").count(), 12, "按 12 册分组")
     ids = _card_ids(page)
@@ -200,7 +200,7 @@ def run(ctx: Any) -> None:
     reporter.check(ids.count("renjiao-g6-xia-final") == 1, "包含六年级下册期末卷")
     reporter.check_equal(page.locator('.exam-paper-card[data-term="mid"]').count(), 12, "期中卷 12 套")
     reporter.check_equal(page.locator('.exam-paper-card[data-term="final"]').count(), 12, "期末卷 12 套")
-    first_card = page.locator(".exam-paper-card").first
+    first_card = page.locator(".exam-paper-card:not(.exam-unit-card)").first
     reporter.check("尚未作答" in first_card.inner_text(), "未作答试卷卡显示『尚未作答』提示")
     reporter.check("32 题" in first_card.inner_text() and "100 分" in first_card.inner_text(), "试卷卡标注 32 题 / 100 分", first_card.inner_text().replace("\n", " / "))
     snap = page.evaluate("document.documentElement.getAttribute('data-page-snap')")
@@ -238,22 +238,22 @@ def run(ctx: Any) -> None:
     # 非本版本 / 非法参数：回退到试卷选择页
     page.goto(base + "renjiao/exam.html?paper=sujiao-g3-shang-mid", wait_until="networkidle")
     page.wait_for_timeout(450)
-    reporter.check_equal(page.locator(".exam-paper-card").count(), 24, "跨版本 paper 参数回退到人教版试卷选择页")
+    reporter.check_equal(page.locator(".exam-paper-card:not(.exam-unit-card)").count(), 24, "跨版本 paper 参数回退到人教版试卷选择页")
     page.goto(base + "renjiao/exam.html?paper=bad", wait_until="networkidle")
     page.wait_for_timeout(400)
-    reporter.check_equal(page.locator(".exam-paper-card").count(), 24, "非法 paper 参数回退到试卷选择页")
+    reporter.check_equal(page.locator(".exam-paper-card:not(.exam-unit-card)").count(), 24, "非法 paper 参数回退到试卷选择页")
 
-    # 各地区真题库（人教版：5 套，2026-2027 学年）
+    # 各地区真题库（人教版：53 套，2024-2025 / 2025-2026 / 2026-2027 学年）
     page.goto(base + "renjiao/exam.html", wait_until="networkidle")
     page.wait_for_timeout(500)
     regional = page.locator(".exam-regional-card")
-    reporter.check_equal(regional.count(), 42, "人教版试卷页底部地区真题库列出 42 套地区真题")
+    reporter.check_equal(regional.count(), 53, "人教版试卷页底部地区真题库列出 53 套地区真题")
     reporter.check("套地区真题" in page.locator(".exam-stats").inner_text(), "试卷概况展示地区真题套数")
     reporter.check("各地期中 / 期末真题" in page.locator(".exam-regional h2").inner_text(), "地区真题库标题完整")
     reporter.check_equal(page.locator(".exam-regional-filters select").count(), 4, "地区真题库提供年份/地市/年级/类型四个筛选")
     page.locator('.exam-regional-filters select[aria-label="按年级筛选地区真题"]').select_option("四年级")
     page.wait_for_timeout(200)
-    reporter.check_equal(page.locator(".exam-regional-card").count(), 3, "按四年级筛选地区真题剩余 3 套")
+    reporter.check_equal(page.locator(".exam-regional-card").count(), 5, "按四年级筛选地区真题剩余 5 套")
     page.locator('.exam-regional-filters select[aria-label="按年级筛选地区真题"]').select_option("全部")
     page.wait_for_timeout(200)
     page.locator('.exam-regional-filters select[aria-label="按学年筛选地区真题"]').select_option("2026-2027")
@@ -282,16 +282,16 @@ def run(ctx: Any) -> None:
     reporter.check("真题出处" in origin_text and "来源" not in origin_text or "查看原卷出处" in origin_text, "地区仿真卷展示原卷出处与原文链接", origin_text[:80])
     page.locator(".exam-toolbar .exam-btn", has_text="返回试卷列表").click()
     page.wait_for_timeout(450)
-    reporter.check_equal(page.locator(".exam-regional-card").count(), 42, "从地区仿真卷返回试卷列表后地区真题库仍在")
+    reporter.check_equal(page.locator(".exam-regional-card").count(), 53, "从地区仿真卷返回试卷列表后地区真题库仍在")
 
-    # 苏教版地区库（53 套）与跨版本地区卷兜底
+    # 苏教版地区卷直链与跨版本地区卷兜底（回退到人教列表，地区库 53 套）
     page.goto(base + "sujiao/exam.html?paper=reg-sujiao-20252026-g1-shang-mid-01", wait_until="networkidle")
     page.wait_for_timeout(500)
     reporter.check("一年级上册" in page.locator("h1").inner_text() and "仿真训练卷" in page.locator("h1").inner_text(), "苏教版地区卷直链打开仿真训练卷", page.locator("h1").inner_text())
     reporter.check_equal(page.locator(".exam-q").count(), 32, "苏教版地区仿真卷 32 小题")
     page.goto(base + "renjiao/exam.html?paper=reg-sujiao-20252026-g1-shang-mid-01", wait_until="networkidle")
     page.wait_for_timeout(450)
-    reporter.check_equal(page.locator(".exam-regional-card").count(), 42, "跨版本地区卷 paper 参数回退到本版本试卷列表")
+    reporter.check_equal(page.locator(".exam-regional-card").count(), 53, "跨版本地区卷 paper 参数回退到本版本试卷列表")
     reporter.check(not H.errors_of(errors), "试卷选择页交互无控制台错误", H.errors_of(errors))
     context.close()
 
@@ -396,7 +396,7 @@ def run(ctx: Any) -> None:
     # 返回列表显示最好成绩
     page.locator(".exam-toolbar .exam-btn", has_text="返回试卷列表").click()
     page.wait_for_timeout(500)
-    reporter.check_equal(page.locator(".exam-paper-card").count(), 24, "返回试卷列表后重新显示 24 套试卷")
+    reporter.check_equal(page.locator(".exam-paper-card:not(.exam-unit-card)").count(), 24, "返回试卷列表后重新显示 24 套试卷")
     reporter.check("/renjiao/exam.html" in page.url and "paper=" not in page.url, "返回列表清除 ?paper= 参数", page.url)
     reporter.check("最好成绩 100 分" in page.locator(f'.exam-paper-card[data-paper-id="{paper_id}"]').inner_text(), "试卷列表卡片显示该卷最好成绩")
 
@@ -405,7 +405,7 @@ def run(ctx: Any) -> None:
     reporter.check_equal(page.locator("h1").inner_text().strip(), "人教版 四年级上册 数学期末检测卷", "切换到另一套试卷（四年级上册期末）")
     page.go_back()
     page.wait_for_timeout(500)
-    reporter.check_equal(page.locator(".exam-paper-card").count(), 24, "浏览器后退回到试卷选择页")
+    reporter.check_equal(page.locator(".exam-paper-card:not(.exam-unit-card)").count(), 24, "浏览器后退回到试卷选择页")
     page.go_forward()
     page.wait_for_timeout(550)
     reporter.check_equal(page.locator(".exam-q").count(), 32, "浏览器前进重新打开四年级上册期末卷")
@@ -427,7 +427,7 @@ def run(ctx: Any) -> None:
     reporter.check_equal(page.locator(".exam-result").get_attribute("data-total"), "98", "判断题未答扣 2 分得 98 分")
     page.locator(".exam-toolbar .exam-btn", has_text="换一套试卷").click()
     page.wait_for_timeout(600)
-    reporter.check_equal(page.locator(".exam-paper-card").count(), 24, "『换一套试卷』返回试卷选择页")
+    reporter.check_equal(page.locator(".exam-paper-card:not(.exam-unit-card)").count(), 24, "『换一套试卷』返回试卷选择页")
     reporter.check("paper=" not in page.url and page.url.endswith("/sujiao/exam.html"), "『换一套试卷』清除 ?paper= 参数", page.url)
     scroll_y = page.evaluate("window.scrollY")
     groups_top = page.evaluate("document.querySelector('.exam-picker-groups').getBoundingClientRect().top")
@@ -489,7 +489,7 @@ def run(ctx: Any) -> None:
     reporter.check(page.evaluate("document.documentElement.scrollWidth - window.innerWidth") <= 1, "手机 390 试卷选择页无横向溢出")
     mobile_cols = page.evaluate("getComputedStyle(document.querySelector('.exam-volume-cards')).gridTemplateColumns.split(' ').filter(Boolean).length")
     reporter.check_equal(mobile_cols, 1, "手机 390 每册试卷卡单列排列")
-    reporter.check(page.locator(".exam-paper-card").first.bounding_box()["width"] > 300, "手机端试卷卡占满可用宽度")
+    reporter.check(page.locator(".exam-paper-card:not(.exam-unit-card)").first.bounding_box()["width"] > 300, "手机端试卷卡占满可用宽度")
     page.locator('.exam-paper-card[data-paper-id="sujiao-g1-shang-mid"]').tap()
     page.wait_for_timeout(550)
     reporter.check_equal(page.locator(".exam-q").count(), 32, "手机端可点按打开试卷")

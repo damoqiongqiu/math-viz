@@ -1,6 +1,6 @@
 /**
  * 在线试卷页（renjiao/sujiao/beijing/shanghai 的 exam.html）：
- * 人教/苏教按 12 册列出期中、期末卷（每套 32 题 / 100 分）；北京版、沪教版另按教材单元提供单元测试卷（每单元 1 套、20 题 / 100 分）；
+ * 九版教材均按 12 册列出期中、期末卷（每套 32 题 / 100 分），并按教材单元提供单元测试卷（每单元 1 套、20 题 / 100 分）；
  * 支持在线作答（填空、判断、选择）、计时、交卷自动阅卷、逐题解析与各题型得分、重做本卷和本机最好成绩记录。
  */
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";

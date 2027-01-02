@@ -266,6 +266,35 @@ function toJudge(q: PracticeQuestion, rng: PracticeRng, wantTrue: boolean): Prac
   };
 }
 
+/** 选择题改造成判断题（题型单一的单元如「认识图形（二）」没有填空题源时用；陈述为正确结论或替换为错误选项）。 */
+function choiceToJudge(q: PracticeQuestion, rng: PracticeRng, wantTrue: boolean): PracticeQuestion | null {
+  if (q.kind !== "choice" || !q.answer || !q.choices?.length) return null;
+  if ((q.prompt.match(/（\s*）/g) ?? []).length !== 1) return null;
+  const answer = q.answer;
+  let shown = answer;
+  if (!wantTrue) {
+    const wrong = q.choices.filter(item => item !== answer);
+    if (!wrong.length) return null;
+    shown = rng.pick(wrong);
+    if (shown === answer) return null;
+  }
+  const statement = q.prompt
+    .replace(/（\s*）/g, shown)
+    .replace(/[。；;]\s*$/, "")
+    .trim();
+  if (!statement || statement.length > 72) return null;
+  const baseExplain = q.explain.replace(/[。；;]\s*$/, "").trim();
+  const explain = wantTrue ? `${baseExplain}。所以题中说法正确。` : `${baseExplain}。正确答案是 ${answer}，题中说法错误。`;
+  return {
+    kind: "choice",
+    prompt: `判断对错：${statement}。（对的选“对”，错的选“错”）`,
+    choices: ["对", "错"],
+    answer: wantTrue ? "对" : "错",
+    explain,
+    ...(q.hint ? { hint: q.hint } : {})
+  };
+}
+
 function supplementParams(gradeNum: number, volume: string, term: ExamTerm): Array<{ g: string; p: Record<string, any> }> {
   const isUpper = volume === "上册";
   if (gradeNum === 1) {
@@ -674,7 +703,7 @@ export function examDuration(term: ExamTerm, grade: string): number {
 const UNIT_SECTION_CN = ["一", "二", "三", "四", "五", "六"] as const;
 
 /**
- * 单元测试卷：仅北京版 / 沪教版，按教材单元 1 套，每套 4 大题 20 小题、每题 5 分、满分 100 分。
+ * 单元测试卷：九版教材全部提供，按教材单元 1 套，每套 4 大题 20 小题、每题 5 分、满分 100 分。
  * 题目优先取自本单元所含知识点的练习配方；不足时从本册前面已学单元（unit 1..k）补充，不出超纲内容。
  */
 function buildUnitExam(spec: ExamSpec): ExamPaper {
@@ -746,6 +775,22 @@ function buildUnitExam(spec: ExamSpec): ExamPaper {
   const priorJudgeBase = candidates.filter(c => c.q.kind === "fill" && !used.has(promptKey(c.q)));
   tryJudgeFrom(rng.shuffle(unitJudgeBase));
   if (judgeOut.length < 4) tryJudgeFrom(rng.shuffle(priorJudgeBase));
+  // 题型单一的单元（如只有图形辨认选择题的「认识图形（二）」）没有填空源：用选择题改造成判断题补足。
+  if (judgeOut.length < 4) {
+    const choiceJudge = (list: Candidate[]) => {
+      for (const base of list) {
+        if (judgeOut.length >= 4) break;
+        if (used.has(promptKey(base.q))) continue;
+        const j = choiceToJudge(base.q, rng, judgePattern[judgeOut.length]!);
+        if (!j || judgeSeen.has(j.prompt)) continue;
+        judgeSeen.add(j.prompt);
+        judgeOut.push(j);
+        used.add(promptKey(base.q));
+      }
+    };
+    choiceJudge(rng.shuffle(unitCands.filter(c => c.q.kind === "choice" && !used.has(promptKey(c.q)))));
+    if (judgeOut.length < 4) choiceJudge(rng.shuffle(candidates.filter(c => c.q.kind === "choice" && !used.has(promptKey(c.q)))));
+  }
 
   // 三、选择题 6 题：优先选择题，不足时把剩余填空题改造成选择题
   let choiceCands = pickFrom(6, c => c.q.kind === "choice", 2);
@@ -853,7 +898,7 @@ export function getExamPaperId(edition: ExamEdition, book: string, term: ExamTer
   return `${edition}-g${GRADE_NUMBER[v.grade] ?? 3}-${VOLUME_KEY[v.volume] ?? "shang"}-${term}`;
 }
 
-/** 单元测试卷 id：仅北京版、沪教版按教材单元提供（1 起始）。 */
+/** 单元测试卷 id：九版教材按教材单元提供（1 起始）。 */
 export function getUnitExamPaperId(edition: ExamEdition, book: string, unitIndex: number): string | null {
   if (!UNIT_TEST_EDITIONS.includes(edition)) return null;
   const v = EXAM_VOLUMES.find(item => item.edition === edition && item.book === book);
@@ -867,7 +912,7 @@ export function getUnitExamPaper(edition: ExamEdition, book: string, unitIndex: 
   return id ? getExamPaperById(id) : null;
 }
 
-/** 该版本单元测试卷总数（人教/苏教为 0）。 */
+/** 该版本单元测试卷总数（每册每单元 1 套）。 */
 export function countUnitExamPapers(edition: ExamEdition): number {
   return countUnitExamPapersByEdition(edition);
 }
