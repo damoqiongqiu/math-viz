@@ -92,7 +92,7 @@ test("104 册试卷范围覆盖九版教材（人教/苏教/北师大版/青岛�
       }
     }
   }
-  // 单元测试卷覆盖青岛版（108）+ 北师大版（107）+ 北京版（96）+ 沪教版（69）+ 青岛五四制（90）+ 西南大学版（88）+ 冀教版（74）共 632 套；加期中/期末 208 套共 840 套
+  // 单元测试卷覆盖九版：人教（94）+ 苏教（117）+ 青岛（108）+ 北师大（107）+ 北京（96）+ 沪教（69）+ 青岛五四（90）+ 西南大学（88）+ 冀教（74）共 843 套；加期中/期末 208 套共 1,051 套
   assert.equal(countUnitExamPapers("xinan"), 88);
   assert.equal(countUnitExamPapers("jijiao"), 74);
   assert.equal(countUnitExamPapers("qingdao54"), 90);
@@ -100,14 +100,14 @@ test("104 册试卷范围覆盖九版教材（人教/苏教/北师大版/青岛�
   assert.equal(countUnitExamPapers("beishida"), 107);
   assert.equal(countUnitExamPapers("beijing"), 96);
   assert.equal(countUnitExamPapers("shanghai"), 69);
-  assert.equal(countUnitExamPapers("renjiao"), 0);
-  assert.equal(countUnitExamPapers("sujiao"), 0);
+  assert.equal(countUnitExamPapers("renjiao"), 94);
+  assert.equal(countUnitExamPapers("sujiao"), 117);
   const ids = listExamIds();
-  assert.equal(ids.length, 840);
-  assert.equal(new Set(ids).size, 840, "840 套试卷 id 必须唯一");
+  assert.equal(ids.length, 1051);
+  assert.equal(new Set(ids).size, 1051, "1051 套试卷 id 必须唯一");
 });
 
-test("840 套试卷结构统一：期中/期末六大题 32 小题、单元测试卷四大题 20 小题，均为 100 分、题号连续、题干唯一、答案与解析齐全", () => {
+test("1,051 套试卷结构统一：期中/期末六大题 32 小题、单元测试卷四大题 20 小题，均为 100 分、题号连续、题干唯一、答案与解析齐全", () => {
   let totalQuestions = 0;
   let midFinalPapers = 0;
   let unitPapers = 0;
@@ -124,7 +124,7 @@ test("840 套试卷结构统一：期中/期末六大题 32 小题、单元测�
     const isUnit = paper.term === "unit";
     if (isUnit) {
       unitPapers += 1;
-      assert.ok(UNIT_TEST_EDITIONS.includes(paper.edition), `${id} 只有北京版/沪教版/北师大版提供单元测试卷`);
+      assert.ok(UNIT_TEST_EDITIONS.includes(paper.edition), `${id} 应由已开放单元测试卷的版本生成`);
       assert.ok(Number.isInteger(paper.unitIndex) && paper.unitIndex >= 1 && paper.unitIndex <= v.units.length, `${id} unitIndex 异常`);
       const unit = v.units[paper.unitIndex - 1];
       assert.equal(paper.unitName, unit.name, `${id} unitName 与教材单元不一致`);
@@ -141,7 +141,10 @@ test("840 套试卷结构统一：期中/期末六大题 32 小题、单元测�
       assert.deepEqual(paper.sections.map(s => s.id), sortedIds, `${id} 单元测试大题顺序异常`);
       assert.equal(paper.sections.reduce((sum, section) => sum + section.questions.length, 0), 20, `${id} 单元测试卷应为 20 小题`);
       assert.ok(paper.sections.every(section => section.pointsPerQuestion === 5), `${id} 单元测试每题应为 5 分`);
-      assert.equal(paper.sections[0].id, "fill", `${id} 单元测试第一道大题应为填空题`);
+      assert.ok(
+        paper.sections[0].id === "fill" || (paper.sections[0].id === "judge" && !paper.sections.some(section => section.id === "fill")),
+        `${id} 单元测试第一道大题应为填空题（无填空题源的单元由判断题开头）`
+      );
     } else {
       midFinalPapers += 1;
       assert.equal(paper.sections.length, 6, `${id} 应有六大题`);
@@ -198,8 +201,8 @@ test("840 套试卷结构统一：期中/期末六大题 32 小题、单元测�
     assert.equal(points, 100, `${id} 各题分值之和应为 100`);
   }
   assert.equal(midFinalPapers, 208);
-  assert.equal(unitPapers, 632);
-  assert.equal(totalQuestions, 208 * 32 + 632 * 20);
+  assert.equal(unitPapers, 843);
+  assert.equal(totalQuestions, 208 * 32 + 843 * 20);
 });
 
 test("getExamPaper 按册次与期中/期末取卷一致、单元测试卷按册与单元取卷一致，重复生成结果确定", () => {
@@ -228,12 +231,12 @@ test("getExamPaper 按册次与期中/期末取卷一致、单元测试卷按册
   assert.equal(getExamPaper("beijing", "一年级上册", "unit"), null);
   assert.equal(getExamPaperById("renjiao-g9-shang-mid"), null);
   assert.equal(getExamPaperById("sujiao-g3-shang-unknown"), null);
-  assert.equal(getExamPaperById("renjiao-g1-shang-u1"), null, "人教/苏教不提供单元测试卷");
-  assert.equal(getExamPaperById("sujiao-g1-shang-u1"), null, "人教/苏教不提供单元测试卷");
+  assert.ok(getExamPaperById("renjiao-g1-shang-u1"), "人教提供单元测试卷");
+  assert.ok(getExamPaperById("sujiao-g1-shang-u1"), "苏教提供单元测试卷");
   assert.equal(getExamPaperById("beijing-g1-shang-u99"), null, "越界单元 id 应返回 null");
   assert.equal(getExamPaperById("beijing-g1-shang-u0"), null, "非法单元 id 应返回 null");
   assert.equal(getExamPaperId("renjiao", "不存在的册次", "final"), null);
-  assert.equal(getUnitExamPaperId("renjiao", "一年级上册", 1), null);
+  assert.equal(getUnitExamPaperId("renjiao", "一年级上册", 1), "renjiao-g1-shang-u1");
   assert.equal(getUnitExamPaperId("beijing", "不存在的册次", 1), null);
 });
 
@@ -295,10 +298,10 @@ test("自动阅卷：全对 100 分、全空 0 分、错一题按该题分值扣
 });
 
 
-test("各地区真题库：251 套 2024—2025 / 2025—2026 / 2026—2027 学年九版地区期中期末卷元数据、新教材筛选与仿真训练卷完整", () => {
-  assert.equal(REGIONAL_PAPERS.length, 251);
-  assert.equal(new Set(REGIONAL_PAPERS.map(item => item.id)).size, 251, "地区试卷 id 必须唯一");
-  assert.equal(new Set(REGIONAL_PAPERS.map(item => item.title)).size, 251, "地区试卷标题必须唯一");
+test("各地区真题库：301 套 2024—2025 / 2025—2026 / 2026—2027 学年九版地区期中期末卷元数据、新教材筛选与仿真训练卷完整", () => {
+  assert.equal(REGIONAL_PAPERS.length, 301);
+  assert.equal(new Set(REGIONAL_PAPERS.map(item => item.id)).size, 301, "地区试卷 id 必须唯一");
+  assert.equal(new Set(REGIONAL_PAPERS.map(item => item.title)).size, 301, "地区试卷标题必须唯一");
   for (const edition of EDITIONS) {
     assert.ok(listRegionalPapers(edition).length > 0, `${edition} 应至少收录 1 套地区真题`);
   }
@@ -341,7 +344,7 @@ test("各地区真题库：251 套 2024—2025 / 2025—2026 / 2026—2027 学�
     assert.equal(questionCount, 32, `${entry.id} 仿真卷应为 32 小题`);
     totalQuestions += questionCount;
   }
-  assert.equal(totalQuestions, 251 * 32);
+  assert.equal(totalQuestions, 301 * 32);
   // 未收录/不存在的地区卷 id 返回 null
   assert.equal(getRegionalExamPaper("reg-not-exist"), null);
 });

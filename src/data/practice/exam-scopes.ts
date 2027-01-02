@@ -10,8 +10,8 @@ export interface ExamUnit { readonly name: string; readonly keys: readonly strin
 export type ExamEdition = Edition;
 /** 试卷 id 统一格式：`<edition>-g<1-6>-<shang|xia>-<mid|final|u<单元序号>>`（解析与前端校验共用同一正则）。 */
 export const EXAM_ID_PATTERN = new RegExp(`^(${EDITION_IDS_PATTERN})-g([1-6])-(shang|xia)-(mid|final|u([1-9]\\d*))$`);
-/** 提供「单元测试卷」的版本：北京版、沪教版、北师大版（人教/苏教保持期中+期末不变）。 */
-export const UNIT_TEST_EDITIONS: readonly ExamEdition[] = ["beijing", "shanghai", "beishida", "qingdao", "qingdao54", "xinan", "jijiao"];
+/** 提供「单元测试卷」的版本：九版教材全部提供（每册每单元 1 套）。 */
+export const UNIT_TEST_EDITIONS: readonly ExamEdition[] = ["renjiao", "sujiao", "beijing", "shanghai", "beishida", "qingdao", "qingdao54", "xinan", "jijiao"];
 export interface ExamVolume { readonly edition: ExamEdition; readonly editionLabel: string; readonly grade: string; readonly volume: string; readonly book: string; readonly midUnits: number; readonly units: readonly ExamUnit[] }
 type ExamVolumeSeed = Omit<ExamVolume, "editionLabel">;
 const EXAM_VOLUME_SEEDS: readonly ExamVolumeSeed[] = [
@@ -131,7 +131,7 @@ export function listExamVolumesByEdition(edition: ExamEdition): readonly ExamVol
   return EXAM_VOLUMES.filter(v => v.edition === edition);
 }
 
-/** 某版本单元测试卷总数（人教/苏教为 0）。 */
+/** 某版本单元测试卷总数（每册每单元 1 套）。 */
 export function countUnitExamPapersByEdition(edition: ExamEdition): number {
   if (!UNIT_TEST_EDITIONS.includes(edition)) return 0;
   return listExamVolumesByEdition(edition).reduce((sum, v) => sum + v.units.length, 0);
