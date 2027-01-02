@@ -11,6 +11,7 @@ import functools
 import http.server
 import json
 import os
+import re
 import sys
 import threading
 import time
@@ -165,9 +166,20 @@ def new_context(browser, width: int = 1440, height: int = 900, *, touch: bool = 
     elif touch:
         kwargs["has_touch"] = True
     ctx = browser.new_context(**kwargs)
+    # 本地回归不依赖外网：GA4 脚本与收集请求替换成空响应，避免离线/代理环境下 console error 干扰其他断言
+    ctx.route(re.compile(r"https://(?:www\.)?googletagmanager\.com/.*"), lambda route: route.fulfill(status=200, content_type="application/javascript", body=""))
+    ctx.route(re.compile(r"https://(?:www\.|region1\.)?google-analytics\.com/.*"), lambda route: route.fulfill(status=204, body=""))
     if init_script:
         ctx.add_init_script(init_script)
     return ctx
+
+
+def wait_page_ready(page: Any, timeout: int = 5000) -> None:
+    """等待页面完成挂载（生成页的 #page-boot 由 PageHost 在首帧渲染后移除；首页无骨架屏直接通过）。"""
+    try:
+        page.wait_for_function("() => !document.getElementById('page-boot')", timeout=timeout)
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def url_exists(port: int, relative_path: str) -> bool:

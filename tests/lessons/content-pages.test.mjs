@@ -56,9 +56,9 @@ function collectFiles(directory, pattern) {
   return files.sort();
 }
 
-test("1007 个页面全部为 React 组件，旧 HTML 字符串模块与 LegacyPage 已清零", () => {
-  assert.equal(manifest.pages.length, 1007);
-  const counts = { renjiao: 0, boost: 0, games: 0, sujiao: 0, catalog: 0, exam: 0, beijing: 0, shanghai: 0, beishida: 0, qingdao: 0, qingdao54: 0, xinan: 0, jijiao: 0, mindmap: 0, regional: 0 };
+test("1006 个页面全部为 React 组件，旧 HTML 字符串模块与 LegacyPage 已清零", () => {
+  assert.equal(manifest.pages.length, 1006);
+  const counts = { renjiao: 0, boost: 0, games: 0, sujiao: 0, catalog: 0, exam: 0, beijing: 0, shanghai: 0, beishida: 0, qingdao: 0, qingdao54: 0, xinan: 0, jijiao: 0, mindmap: 0 };
   const dataPages = [];
   const handwritten = [];
   for (const page of manifest.pages) {
@@ -80,10 +80,10 @@ test("1007 个页面全部为 React 组件，旧 HTML 字符串模块与 LegacyP
       assert.ok(!componentSource.includes("createContentPage"), `${page.id} 手写页面不应走内容树工厂`);
     }
   }
-  assert.deepEqual(counts, { renjiao: 94, boost: 77, games: 11, sujiao: 128, catalog: 9, exam: 9, beijing: 110, shanghai: 72, beishida: 110, qingdao: 111, qingdao54: 94, xinan: 90, jijiao: 82, mindmap: 9, regional: 1 });
+  assert.deepEqual(counts, { renjiao: 94, boost: 77, games: 11, sujiao: 128, catalog: 9, exam: 9, beijing: 110, shanghai: 72, beishida: 110, qingdao: 111, qingdao54: 94, xinan: 90, jijiao: 82, mindmap: 9 });
   assert.equal(dataPages.length, 285);
   assert.equal(dataPages.filter(page => page.kind === "sujiao").length, 114);
-  assert.equal(handwritten.length, 722);
+  assert.equal(handwritten.length, 721);
   assert.equal(handwritten.filter(page => page.kind === "sujiao").length, 14);
   assert.ok(!fs.existsSync(path.join(projectRoot, "src/components/LegacyPage.tsx")));
   assert.ok(!fs.existsSync(path.join(projectRoot, "src/types/legacy.ts")));
@@ -127,7 +127,7 @@ test("结构化内容页：内容树可还原完整页面，行为模块与样�
 
 test("每个 React 组件文件头部都有中文功能/学习内容注释", () => {
   const files = collectTsxFiles(path.join(projectRoot, "src"));
-  assert.equal(files.length, 1059, "组件数量变化时请检查注释覆盖");
+  assert.equal(files.length, 1057, "组件数量变化时请同步检查注释覆盖");
   for (const file of files) {
     const source = fs.readFileSync(file, "utf8");
     const relative = path.relative(projectRoot, file);
@@ -149,7 +149,7 @@ test("每个 React 组件文件头部都有中文功能/学习内容注释", () 
 test("目录、文件名与页面 URL 只使用英文 slug", () => {
   const asciiPath = /^[A-Za-z0-9/_.?=&%()-]+$/;
   for (const page of manifest.pages) {
-    assert.match(page.sourcePath, /^(renjiao|boost|games|sujiao|beijing|shanghai|beishida|qingdao|qingdao54|xinan|jijiao|papers)\/[a-z0-9-]+\.html$/, `${page.id} sourcePath 不是英文 slug`);
+    assert.match(page.sourcePath, /^(renjiao|boost|games|sujiao|beijing|shanghai|beishida|qingdao|qingdao54|xinan|jijiao)\/[a-z0-9-]+\.html$/, `${page.id} sourcePath 不是英文 slug`);
     assert.equal(page.outputPath, page.sourcePath, `${page.id} outputPath 应与 sourcePath 一致`);
     if (page.kind === "sujiao") {
       assert.match(page.componentModule, /^src\/pages\/sujiao\/[a-z0-9-]+\.tsx$/, `${page.id} 苏教版组件路径不是英文 slug`);
@@ -161,9 +161,6 @@ test("目录、文件名与页面 URL 只使用英文 slug", () => {
       assert.match(page.componentModule, /^src\/pages\/(beijing|shanghai|beishida|qingdao|qingdao54|xinan|jijiao)\/[a-z0-9-]+\.tsx$/, `${page.id} 试点课程页组件路径不正确`);
     } else if (page.kind === "mindmap") {
       assert.match(page.componentModule, /^src\/pages\/mindmap\/(renjiao|sujiao|beijing|shanghai|beishida|qingdao|qingdao54|xinan|jijiao)\.tsx$/, `${page.id} 思维导图页组件路径不正确`);
-    } else if (page.kind === "regional") {
-      assert.match(page.componentModule, /^src\/pages\/papers\/regional\.tsx$/, `${page.id} 各地区真题库页组件路径不正确`);
-      assert.equal(page.outputPath, "papers/regional.html", `${page.id} 输出路径应为 papers/regional.html`);
     } else {
       assert.match(page.componentModule, /^src\/pages\/(renjiao|boost|games)\/page-\d{3}\.tsx$/, `${page.id} 组件路径不是英文`);
     }

@@ -124,8 +124,8 @@ export const REGIONAL_PAPERS: readonly RegionalPaper[] = [
   {"id": "reg-jijiao-20252026-g4-shang-final-08", "edition": "jijiao", "year": "2025-2026", "grade": "四年级", "volume": "上册", "term": "final", "province": "河北省", "city": "唐山", "region": "路北区", "title": "河北省唐山市路北区2025-2026学年四年级上学期数学学业质量检测试卷", "source": "学科网·组卷网", "sourcePath": "www.zujuan.com/paper/view-5997048.shtml"},
 ];
 
-export function listRegionalPapers(edition?: Edition): readonly RegionalPaper[] {
-  return edition ? REGIONAL_PAPERS.filter(item => item.edition === edition) : REGIONAL_PAPERS;
+export function listRegionalPapers(edition: Edition): readonly RegionalPaper[] {
+  return REGIONAL_PAPERS.filter(item => item.edition === edition);
 }
 
 export function getRegionalPaper(id: string): RegionalPaper | undefined {

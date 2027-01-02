@@ -1108,40 +1108,70 @@ body {
   text-decoration: underline;
 }
 
-.exam-regional-entry {
+.exam-select {
+  display: grid;
+  gap: 18px;
+}
+
+.exam-select-groups {
+  display: grid;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.exam-select-group {
+  padding: clamp(16px, 2.4vw, 24px);
+  border: 1.5px solid var(--ex-line);
+  border-radius: 22px;
+  background: var(--ex-surface);
+  box-shadow: var(--ex-shadow);
+}
+
+.exam-select-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin-bottom: 14px;
+}
+
+.exam-select-head h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.exam-select-head small {
+  color: var(--ex-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.exam-select-actions {
   margin: 16px 0 0;
 }
 
-.exam-regional-entry-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 42px;
-  padding: 8px 16px;
-  border: 1.5px solid var(--ex-blue);
-  border-radius: 999px;
-  background: var(--ex-surface);
-  color: var(--ex-ink);
-  font-size: 0.875rem;
-  font-weight: 800;
-  text-decoration: none;
-  transition: background-color 0.18s ease, transform 0.16s ease;
+.exam-select-back {
+  min-height: 38px;
 }
 
-.exam-regional-entry-link .anticon {
-  color: var(--ex-blue);
+.exam-select-standard {
+  max-width: 460px;
 }
 
-.exam-regional-entry-link:hover {
-  background: var(--ex-blue-soft);
-  color: var(--ex-ink);
-  text-decoration: none;
-  transform: translateY(-1px);
+.exam-select-regional-list {
+  margin-top: 0;
 }
 
-.exam-regional-entry-link:focus-visible {
-  outline: 3px solid var(--ex-blue);
-  outline-offset: 2px;
+.exam-select-empty {
+  margin: 0;
+  padding: 18px;
+  border: 1px dashed var(--ex-line-strong);
+  border-radius: 14px;
+  color: var(--ex-soft);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  text-align: center;
 }
 
 .exam-regional {
@@ -1270,25 +1300,6 @@ body {
 .exam-regional-tags .exam-term-tag {
   display: inline-flex;
   justify-self: auto;
-}
-
-.exam-regional-edition-tag {
-  display: inline-flex;
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: var(--ex-blue-soft);
-  color: var(--ex-blue);
-  font-size: 0.75rem;
-  font-weight: 900;
-  letter-spacing: 0.02em;
-}
-
-.exam-origin-more {
-  margin-left: 4px;
-}
-
-.exam-regional-page .exam-regional {
-  margin-top: 22px;
 }
 
 .exam-regional-card strong {

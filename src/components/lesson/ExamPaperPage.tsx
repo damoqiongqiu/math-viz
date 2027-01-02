@@ -4,7 +4,7 @@
  * 支持在线作答（填空、判断、选择）、计时、交卷自动阅卷、逐题解析与各题型得分、重做本卷和本机最好成绩记录。
  */
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { ArrowLeftOutlined, ClockCircleOutlined, FileTextOutlined, ReadOutlined } from "@ant-design/icons";
+import { ArrowLeftOutlined, ClockCircleOutlined, FileTextOutlined } from "@ant-design/icons";
 import { EditionDropdown } from "./EditionDropdown";
 import { editionHomeHref, getEditionMeta } from "../../data/catalog";
 import type { Edition } from "../../data/catalog";
@@ -13,7 +13,7 @@ import type { ExamVolume } from "../../data/practice/exam-scopes";
 import { countUnitExamPapers, examDuration, getExamPaperById, getExamPaperId, getRegionalExamPaper, getUnitExamPaperId } from "../../data/practice/exams";
 import type { ExamPaper, ExamQuestion, ExamTerm } from "../../data/practice/exams";
 import { gradeExam } from "../../data/practice/exam-grade";
-import { getRegionalPaper, listRegionalPapers } from "../../data/practice/regional-papers";
+import { getRegionalPaper, listRegionalPapers, regionalAreaLabel } from "../../data/practice/regional-papers";
 import { RegionalPaperBank } from "./RegionalPaperBank";
 import type { ExamGrade } from "../../data/practice/exam-grade";
 import "./ExamPaperPage.css";
@@ -62,6 +62,31 @@ function initialPaperId(): string | null {
   if (typeof window === "undefined") return null;
   const raw = new URLSearchParams(window.location.search).get("paper");
   return raw && (EXAM_ID_PATTERN.test(raw) || /^reg-[a-z0-9-]+$/.test(raw)) ? raw : null;
+}
+
+interface SelectScope {
+  readonly volume: ExamVolume;
+  readonly term: "mid" | "final";
+}
+
+/** 读取 `?select=<edition>-g<1-6>-<shang|xia>-<mid|final>`：先进入该册该阶段的选试卷页。 */
+function initialSelectId(edition: Edition): string | null {
+  if (typeof window === "undefined") return null;
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("paper")) return null;
+  const raw = params.get("select");
+  if (!raw || !raw.startsWith(`${edition}-`)) return null;
+  return raw;
+}
+
+function resolveSelectScope(edition: Edition, selectId: string | null): SelectScope | null {
+  if (!selectId) return null;
+  const match = selectId.match(EXAM_ID_PATTERN);
+  if (!match || match[1] !== edition) return null;
+  const term = match[4];
+  if (term !== "mid" && term !== "final") return null;
+  const volume = EXAM_VOLUMES.find(item => item.edition === edition && getExamPaperId(edition, item.book, term) === selectId);
+  return volume ? { volume, term } : null;
 }
 
 function formatClock(totalSeconds: number): string {
@@ -241,7 +266,6 @@ function PickerView({
   const hasUnits = UNIT_TEST_EDITIONS.includes(edition);
   const unitPaperCount = countUnitExamPapers(edition);
   const regionalCount = listRegionalPapers(edition).length;
-  const regionalTotal = listRegionalPapers().length;
   return (
     <div className="exam-picker">
       <header className="exam-picker-head">
@@ -292,12 +316,6 @@ function PickerView({
             <span>满分</span>
           </li>
         </ul>
-        <p className="exam-regional-entry">
-          <a className="exam-regional-entry-link" href="../papers/regional.html">
-            <ReadOutlined aria-hidden="true" />
-            进入各地真题库 · 浏览全部 {regionalTotal} 套地区真题 →
-          </a>
-        </p>
       </header>
       <div className="exam-picker-groups">
         {groups.map((group, groupIndex) => (
@@ -394,6 +412,166 @@ function PickerView({
         ))}
       </div>
       <RegionalPaperBank edition={edition} best={best} onOpen={onOpen} />
+    </div>
+  );
+}
+
+function ScopeView({
+  edition,
+  scope,
+  best,
+  onOpen,
+  onBack
+}: {
+  readonly edition: Edition;
+  readonly scope: SelectScope;
+  readonly best: BestMap;
+  readonly onOpen: (paperId: string) => void;
+  readonly onBack: () => void;
+}) {
+  const meta = getEditionMeta(edition);
+  const { volume, term } = scope;
+  const termLabel = term === "mid" ? "期中检测卷" : "期末检测卷";
+  const baseId = getExamPaperId(edition, volume.book, term);
+  const baseScore = baseId ? best[baseId]?.score : undefined;
+  const unitCount = term === "mid" ? volume.midUnits : volume.units.length;
+  const regional = useMemo(
+    () => listRegionalPapers(edition).filter(item => item.grade === volume.grade && item.volume === volume.volume && item.term === term),
+    [edition, volume.grade, volume.volume, term]
+  );
+  const total = (baseId ? 1 : 0) + regional.length;
+
+  return (
+    <div className="exam-select">
+      <header className="exam-picker-head">
+        <p className="exam-kicker">
+          {meta.label} · {volume.book} · {termLabel}
+        </p>
+        <h1 id="exam-page-title">
+          {volume.book} · {termLabel}
+        </h1>
+        <p className="exam-lead">
+          先选一套具体试卷，再开始在线作答：标准检测卷按本册{term === "mid" ? `前 ${unitCount} 个单元` : `全册 ${unitCount} 个单元`}范围自动生成；
+          {regional.length > 0
+            ? `另收录 ${regional.length} 套同册同阶段的各地真题仿真训练卷，可按地区与学年挑选。`
+            : "本册本阶段暂未收录各地区真题，可直接使用标准检测卷。"}
+          每套均为 32 题、满分 100 分，交卷自动阅卷并给出逐题解析。
+        </p>
+        <ul className="exam-stats" aria-label="可选试卷概况">
+          <li>
+            <b>{total}</b>
+            <span>套可选试卷</span>
+          </li>
+          <li>
+            <b>{regional.length}</b>
+            <span>套地区真题</span>
+          </li>
+          <li>
+            <b>32</b>
+            <span>题 / 套</span>
+          </li>
+          <li>
+            <b>100</b>
+            <span>满分</span>
+          </li>
+        </ul>
+        <p className="exam-select-actions">
+          <button type="button" className="exam-btn exam-select-back" onClick={onBack}>
+            ← 返回全部试卷
+          </button>
+        </p>
+      </header>
+
+      <div className="exam-select-groups">
+        <section className="exam-select-group" aria-labelledby="exam-select-standard">
+          <header className="exam-select-head">
+            <h2 id="exam-select-standard">标准检测卷</h2>
+            <small>按本册教材范围生成 · 1 套</small>
+          </header>
+          <div className="exam-volume-cards">
+            {baseId ? (
+              <a
+                className="exam-paper-card exam-select-standard"
+                data-paper-id={baseId}
+                data-term={term}
+                href={`exam.html?paper=${baseId}`}
+                onClick={event => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                  event.preventDefault();
+                  onOpen(baseId);
+                }}
+              >
+                <span className={`exam-term-tag exam-term-${term}`}>{term === "mid" ? "期中" : "期末"}</span>
+                <strong>{termLabel}</strong>
+                <span className="exam-paper-scope">
+                  考查第 1–{unitCount} 单元 · 共 {unitCount} 个单元
+                </span>
+                <span className="exam-paper-meta">
+                  32 题 · 100 分 · {examDuration(term, volume.grade)} 分钟
+                </span>
+                <span className="exam-paper-best">
+                  {baseScore !== undefined ? `最好成绩 ${baseScore} 分` : "尚未作答 · 点击开始作答 →"}
+                </span>
+              </a>
+            ) : null}
+          </div>
+        </section>
+
+        <section className="exam-select-group" aria-labelledby="exam-select-regional">
+          <header className="exam-select-head">
+            <h2 id="exam-select-regional">各地区真题卷</h2>
+            <small>
+              {regional.length > 0
+                ? `${regional.length} 套同册同阶段地区真题 · 点击选择具体试卷`
+                : "本册本阶段暂无收录"}
+            </small>
+          </header>
+          {regional.length > 0 ? (
+            <div className="exam-regional-list exam-select-regional-list">
+              {regional.map(item => {
+                const score = best[item.id]?.score;
+                return (
+                  <a
+                    key={item.id}
+                    className="exam-regional-card exam-select-regional-card"
+                    data-regional-id={item.id}
+                    data-region={item.city}
+                    data-year={item.year}
+                    data-term={item.term}
+                    data-grade={item.grade}
+                    href={`exam.html?paper=${item.id}`}
+                    onClick={event => {
+                      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                      event.preventDefault();
+                      onOpen(item.id);
+                    }}
+                  >
+                    <span className="exam-regional-tags">
+                      <span className={`exam-term-tag exam-term-${item.term}`}>{item.term === "mid" ? "期中" : "期末"}</span>
+                      <span className="exam-regional-tag-year">{item.year} 学年</span>
+                      <span>
+                        {item.grade}
+                        {item.volume}
+                      </span>
+                    </span>
+                    <strong>{regionalAreaLabel(item)}</strong>
+                    <span className="exam-regional-title">{item.title}</span>
+                    <span className="exam-regional-source">
+                      来源：{item.source}
+                      {item.sourcePath ? " · 可查原文" : ""}
+                    </span>
+                    <span className="exam-regional-action">
+                      {score !== undefined ? `仿真训练最好成绩 ${score} 分` : "选择本卷在线仿真练 →"}
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="exam-select-empty">本册本阶段暂未收录地区真题，可先选择上方标准检测卷开始作答；其他册次或阶段可返回全部试卷查看。</p>
+          )}
+        </section>
+      </div>
     </div>
   );
 }
@@ -501,7 +679,6 @@ function PaperView({
           {paper.origin.sourcePath ? (
             <a href={`https:${"//"}${paper.origin.sourcePath}`} target="_blank" rel="noopener noreferrer">查看原卷出处 ↗</a>
           ) : null}
-          <a className="exam-origin-more" href="../papers/regional.html">浏览更多地区真题 →</a>
         </p>
       ) : null}
 
@@ -640,8 +817,12 @@ export function ExamPaperPage({ edition }: { readonly edition: Edition }) {
   const homeHref = editionHomeHref(edition);
   const catalogHref = "catalog.html";
   const [paperId, setPaperId] = useState<string | null>(initialPaperId);
+  const [selectId, setSelectId] = useState<string | null>(() => initialSelectId(edition));
   const [best, setBest] = useState<BestMap>(() => readBestMap());
   const baseTitleRef = useRef<string>(typeof document !== "undefined" ? document.title : "");
+
+  const scope = useMemo(() => resolveSelectScope(edition, selectId), [edition, selectId]);
+  const activeSelect = scope ? selectId : null;
 
   const paper = useMemo(() => {
     if (!paperId) return null;
@@ -664,37 +845,65 @@ export function ExamPaperPage({ edition }: { readonly edition: Edition }) {
   }, [paper]);
 
   useEffect(() => {
-    const onPopState = () => {
-      const next = initialPaperId();
-      setPaperId(next);
+    const onPopState = (event: PopStateEvent) => {
+      const nextPaper = initialPaperId();
+      const stateSelect = (event.state as { select?: unknown } | null)?.select;
+      const nextSelect = nextPaper
+        ? typeof stateSelect === "string"
+          ? stateSelect
+          : null
+        : initialSelectId(edition);
+      setPaperId(nextPaper);
+      setSelectId(nextSelect);
       window.scrollTo({ top: 0 });
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
-  }, []);
+  }, [edition]);
 
   const openPaper = useCallback(
     (id: string) => {
       const allowed = id.startsWith("reg-") ? getRegionalPaper(id)?.edition === edition : id.startsWith(`${edition}-`);
       const target = allowed ? id : null;
-      window.history.pushState({ paper: target }, "", target ? `exam.html?paper=${target}` : "exam.html");
+      const nextUrl = target
+        ? `exam.html?paper=${target}`
+        : activeSelect
+          ? `exam.html?select=${activeSelect}`
+          : "exam.html";
+      window.history.pushState({ paper: target, select: activeSelect }, "", nextUrl);
       setPaperId(target);
       setBest(readBestMap());
       window.scrollTo({ top: 0 });
     },
-    [edition]
+    [edition, activeSelect]
   );
 
   const backToList = useCallback(() => {
-    window.history.pushState({ paper: null }, "", "exam.html");
+    if (activeSelect) {
+      window.history.pushState({ paper: null, select: activeSelect }, "", `exam.html?select=${activeSelect}`);
+      setPaperId(null);
+      setBest(readBestMap());
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    window.history.pushState({ paper: null, select: null }, "", "exam.html");
     setPaperId(null);
+    setBest(readBestMap());
+    window.scrollTo({ top: 0 });
+  }, [activeSelect]);
+
+  const showAllPapers = useCallback(() => {
+    window.history.pushState({ paper: null, select: null }, "", "exam.html");
+    setPaperId(null);
+    setSelectId(null);
     setBest(readBestMap());
     window.scrollTo({ top: 0 });
   }, []);
 
   const editAgain = useCallback(() => {
-    window.history.pushState({ paper: null }, "", "exam.html");
+    window.history.pushState({ paper: null, select: null }, "", "exam.html");
     setPaperId(null);
+    setSelectId(null);
     setBest(readBestMap());
     window.scrollTo({ top: 0 });
     window.setTimeout(() => {
@@ -714,10 +923,6 @@ export function ExamPaperPage({ edition }: { readonly edition: Edition }) {
             <FileTextOutlined aria-hidden="true" />
             课程目录
           </a>
-          <a className="exam-toplink exam-regional-toplink" href="../papers/regional.html">
-            <ReadOutlined aria-hidden="true" />
-            各地真题库
-          </a>
           <EditionDropdown edition={edition} prefix="exam-edition" hrefFor={id => `../${id}/exam.html`} ariaLabel="选择教材版本" />
         </nav>
       </header>
@@ -725,6 +930,8 @@ export function ExamPaperPage({ edition }: { readonly edition: Edition }) {
       <main className="exam-main">
         {paper ? (
           <PaperView key={paper.id} paper={paper} best={best} onBackToList={backToList} onEditAgain={editAgain} />
+        ) : scope ? (
+          <ScopeView edition={edition} scope={scope} best={best} onOpen={openPaper} onBack={showAllPapers} />
         ) : (
           <PickerView edition={edition} best={best} onOpen={openPaper} />
         )}
