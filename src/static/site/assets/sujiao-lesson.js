@@ -170,6 +170,7 @@
     applyGradeTheme();
     mountQuiz();
     ensureInteractiveNames();
+    initFeedback();
     new MutationObserver(records => records.forEach(record => record.addedNodes.forEach(node => {
       if (node.nodeType === Node.ELEMENT_NODE) ensureInteractiveNames(node);
     }))).observe(document.body, { childList: true, subtree: true });
@@ -286,7 +287,290 @@
     return OBJECT_ART[kind] || "";
   }
 
-  window.SujiaoLesson = { mountQuiz, ensureInteractiveNames, enableDragPlace, objectIcon };
+  // ===== 互动反馈增强（2027-01-02）：三态提示 / 就近气泡 / 动作定位 / 音效 =====
+  // 所有 .stage-message 自动补 role=status + aria-live=polite，文本变化时自动分三态并重播动效，
+  // 同时在最近一次操作的元素附近弹出气泡（旧页面零改动生效）。新页面可调用 feedback(el, text, kind, opts) 显式控制；
+  // sound.enable() 后右下角出现静音开关，play("ok"|"bad"|"win") 使用 WebAudio 合成提示音（偏好写入 localStorage）。
+  const FEEDBACK_ERROR_PATTERN = /(不属于|不对|不正确|再想|再试|错误|不是|还差|不能|超出|少了|多了)/;
+  let lastActivated = null;
+  let bubbleEl = null;
+  let bubbleHideTimer = 0;
+  let bubbleRemoveTimer = 0;
+
+  function enhanceFeedback(root = document) {
+    if (!root) return;
+    const list = [];
+    if (root.querySelectorAll) list.push(...root.querySelectorAll(".stage-message"));
+    if (root instanceof Element && root.matches(".stage-message")) list.push(root);
+    list.forEach(el => {
+      if (!el.hasAttribute("role")) el.setAttribute("role", "status");
+      if (!el.hasAttribute("aria-live")) el.setAttribute("aria-live", "polite");
+      if (!el.hasAttribute("aria-atomic")) el.setAttribute("aria-atomic", "true");
+      if (el.dataset.feedbackText === undefined) syncFeedbackMessage(el, { silent: true });
+    });
+  }
+
+  function inferFeedbackKind(el, text) {
+    if (el.classList.contains("success") || el.classList.contains("is-ok")) return "ok";
+    if (el.classList.contains("is-bad")) return "bad";
+    return FEEDBACK_ERROR_PATTERN.test(text || "") ? "bad" : "info";
+  }
+
+  function syncFeedbackMessage(el, options = {}) {
+    if (!el || !el.isConnected) return;
+    const text = (el.textContent || "").trim();
+    const previous = el.dataset.feedbackText;
+    const initial = previous === undefined;
+    const forced = options.force === true;
+    const quiet = options.silent === true || (initial && !forced);
+    const kind = options.kind || (quiet ? (el.classList.contains("success") ? "ok" : "info") : inferFeedbackKind(el, text));
+    const kindClass = "is-" + kind;
+    const otherKinds = ["info", "ok", "bad"].filter(item => item !== kind && el.classList.contains("is-" + item));
+    const classesOk = el.classList.contains(kindClass) && otherKinds.length === 0;
+    const changed = text !== previous;
+    if (!forced && !changed && classesOk) return;
+    otherKinds.forEach(item => el.classList.remove("is-" + item));
+    el.classList.add(kindClass);
+    el.dataset.feedbackText = text;
+    el.dataset.feedbackKind = kind;
+    if (!el.hasAttribute("role")) el.setAttribute("role", "status");
+    if (!el.hasAttribute("aria-live")) el.setAttribute("aria-live", "polite");
+    if (!el.hasAttribute("aria-atomic")) el.setAttribute("aria-atomic", "true");
+    if (quiet || !text) return;
+    if (!changed && !forced) return;
+    if (options.animate !== false) {
+      el.classList.remove("is-flash");
+      void el.offsetWidth;
+      el.classList.add("is-flash");
+    }
+    if (options.bubble !== false) {
+      const anchor = options.anchor !== undefined ? options.anchor : suggestFeedbackAnchor(el);
+      // 页面加载阶段自动兜底的文案变化不弹气泡；只有在用户操作过（或显式指定锚点）后才就近提示
+      if (options.anchor !== undefined || lastActivated) showFeedbackBubble(text, kind, anchor || el);
+    } else {
+      hideFeedbackBubble();
+    }
+  }
+
+  function suggestFeedbackAnchor(el) {
+    if (!lastActivated || !lastActivated.isConnected) return null;
+    const scope = el.closest(".lesson-section") || document;
+    return scope.contains(lastActivated) ? lastActivated : null;
+  }
+
+  function hideFeedbackBubble() {
+    window.clearTimeout(bubbleHideTimer);
+    window.clearTimeout(bubbleRemoveTimer);
+    if (!bubbleEl) return;
+    const el = bubbleEl;
+    el.classList.remove("is-in");
+    window.setTimeout(() => {
+      if (bubbleEl === el && !el.classList.contains("is-in")) { el.remove(); bubbleEl = null; }
+    }, 180);
+  }
+
+  function showFeedbackBubble(text, kind, anchor) {
+    if (!text) return;
+    if (!bubbleEl) {
+      bubbleEl = document.createElement("div");
+      bubbleEl.setAttribute("aria-hidden", "true");
+      document.body.appendChild(bubbleEl);
+    }
+    window.clearTimeout(bubbleHideTimer);
+    window.clearTimeout(bubbleRemoveTimer);
+    bubbleEl.className = `stage-bubble is-${kind}`;
+    bubbleEl.textContent = text;
+    bubbleEl.style.removeProperty("--arrow-x");
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    bubbleEl.style.maxWidth = Math.min(300, vw - 24) + "px";
+    const rect = anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : null;
+    const bw = bubbleEl.offsetWidth || Math.min(300, vw - 24);
+    const bh = bubbleEl.offsetHeight || 44;
+    let cx = vw / 2;
+    let top = vh * 0.34;
+    let bottom = top;
+    if (rect && (rect.width > 0 || rect.height > 0)) {
+      cx = rect.left + rect.width / 2;
+      top = rect.top;
+      bottom = rect.bottom;
+    }
+    cx = Math.max(bw / 2 + 12, Math.min(vw - bw / 2 - 12, cx));
+    const left = Math.max(12, Math.min(vw - bw - 12, cx - bw / 2));
+    let y = top - bh - 16;
+    let below = false;
+    if (y < 12) { y = bottom + 16; below = true; }
+    y = Math.max(12, Math.min(vh - bh - 12, y));
+    bubbleEl.style.left = Math.round(left) + "px";
+    bubbleEl.style.top = Math.round(y) + "px";
+    if (below) bubbleEl.classList.add("is-below");
+    bubbleEl.style.setProperty("--arrow-x", Math.round(Math.max(18, Math.min(bw - 18, cx - left))) + "px");
+    void bubbleEl.offsetWidth;
+    requestAnimationFrame(() => { if (bubbleEl) bubbleEl.classList.add("is-in"); });
+    bubbleHideTimer = window.setTimeout(() => {
+      if (bubbleEl) bubbleEl.classList.remove("is-in");
+      bubbleRemoveTimer = window.setTimeout(() => {
+        if (bubbleEl && !bubbleEl.classList.contains("is-in")) { bubbleEl.remove(); bubbleEl = null; }
+      }, 260);
+    }, 2300);
+  }
+
+  function celebrateStage(el, text) {
+    const stage = el.closest(".lab-stage") || el.parentElement;
+    if (!stage || !text) return;
+    stage.classList.add("is-complete");
+    stage.querySelectorAll(".stage-celebrate").forEach(node => node.remove());
+    const banner = document.createElement("div");
+    banner.className = "stage-celebrate";
+    banner.setAttribute("aria-hidden", "true");
+    banner.textContent = text;
+    stage.appendChild(banner);
+    window.setTimeout(() => banner.remove(), 2700);
+  }
+
+  function feedback(target, text, kind, options = {}) {
+    const el = typeof target === "string" ? document.getElementById(target) : target;
+    if (!el) return null;
+    if (typeof text === "string" && el.textContent !== text) el.textContent = text;
+    const nextKind = kind === "ok" || kind === "bad" || kind === "info"
+      ? kind
+      : inferFeedbackKind(el, typeof text === "string" ? text : el.textContent || "");
+    syncFeedbackMessage(el, {
+      kind: nextKind,
+      anchor: options.anchor,
+      bubble: options.bubble,
+      animate: options.animate,
+      force: options.force !== false
+    });
+    const stage = el.closest(".lab-stage");
+    if (nextKind === "ok" && options.banner) celebrateStage(el, options.banner);
+    if (stage && nextKind !== "ok") {
+      stage.classList.remove("is-complete");
+      stage.querySelectorAll(".stage-celebrate").forEach(node => node.remove());
+    }
+    if (options.sound) soundEffect.play(options.sound);
+    return el;
+  }
+
+  const soundEffect = (() => {
+    const STORAGE_KEY = "math-viz:lesson-sound";
+    let audioCtx = null;
+    let mounted = false;
+    let toggleButton = null;
+    const isMuted = () => { try { return window.localStorage.getItem(STORAGE_KEY) === "off"; } catch { return false; } };
+    const getContext = () => {
+      if (isMuted()) return null;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") { const pending = audioCtx.resume(); if (pending && pending.catch) pending.catch(() => {}); }
+        return audioCtx;
+      } catch { return null; }
+    };
+    const tone = (ctx, frequency, delay, duration, type, volume) => {
+      const start = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(frequency, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(volume, start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + duration + 0.03);
+    };
+    const play = kind => {
+      if (!mounted || isMuted()) return;
+      const ctx = getContext();
+      if (!ctx) return;
+      try {
+        if (kind === "win") {
+          tone(ctx, 523.25, 0, 0.16, "sine", 0.06);
+          tone(ctx, 659.25, 0.12, 0.16, "sine", 0.06);
+          tone(ctx, 783.99, 0.24, 0.28, "sine", 0.07);
+        } else if (kind === "ok") {
+          tone(ctx, 783.99, 0, 0.12, "sine", 0.055);
+          tone(ctx, 1046.5, 0.08, 0.18, "sine", 0.05);
+        } else if (kind === "bad") {
+          tone(ctx, 246.94, 0, 0.16, "triangle", 0.07);
+          tone(ctx, 196, 0.1, 0.2, "triangle", 0.05);
+        }
+      } catch {}
+    };
+    const ICON_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+    const ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg>';
+    const syncToggle = () => {
+      if (!toggleButton) return;
+      const muted = isMuted();
+      toggleButton.setAttribute("aria-pressed", muted ? "true" : "false");
+      toggleButton.setAttribute("aria-label", muted ? "打开互动音效" : "关闭互动音效");
+      toggleButton.setAttribute("title", muted ? "互动音效已关闭" : "关闭互动音效");
+      toggleButton.innerHTML = muted ? ICON_OFF : ICON_ON;
+    };
+    const enable = () => {
+      if (mounted || !document.body) return soundEffect;
+      mounted = true;
+      toggleButton = document.createElement("button");
+      toggleButton.type = "button";
+      toggleButton.className = "lesson-sound-toggle";
+      toggleButton.addEventListener("click", () => {
+        try { window.localStorage.setItem(STORAGE_KEY, isMuted() ? "on" : "off"); } catch {}
+        syncToggle();
+      });
+      document.body.appendChild(toggleButton);
+      syncToggle();
+      return soundEffect;
+    };
+    return { enable, play, isMuted };
+  })();
+
+  function initFeedback() {
+    document.addEventListener("pointerdown", event => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      lastActivated = target.closest("button, [role='button'], a, input, select, textarea, .month-card, .month-bin, .data-card, [data-month], [data-month-bin]") || target;
+    }, true);
+    enhanceFeedback(document);
+    if (!window.MutationObserver || document.body.dataset.feedbackObserved === "1") return;
+    document.body.dataset.feedbackObserved = "1";
+    const pending = new Set();
+    let scheduled = false;
+    const collect = node => {
+      if (!node) return;
+      if (node.nodeType === Node.TEXT_NODE) node = node.parentElement;
+      if (!(node instanceof Element)) return;
+      const message = node.closest ? node.closest(".stage-message") : null;
+      if (message) pending.add(message);
+      if (node.querySelectorAll) node.querySelectorAll(".stage-message").forEach(item => pending.add(item));
+    };
+    const flush = () => {
+      scheduled = false;
+      const items = [...pending];
+      pending.clear();
+      items.forEach(item => {
+        if (item.dataset.feedbackText === undefined) enhanceFeedback(item);
+        else syncFeedbackMessage(item, {});
+      });
+    };
+    new MutationObserver(records => {
+      for (const record of records) {
+        if (record.type === "attributes") {
+          if (record.attributeName === "class") collect(record.target);
+        } else if (record.type === "characterData") {
+          collect(record.target);
+        } else if (record.type === "childList") {
+          collect(record.target);
+          record.addedNodes.forEach(node => { if (node.nodeType === Node.ELEMENT_NODE) collect(node); });
+        }
+      }
+      if (pending.size && !scheduled) { scheduled = true; window.setTimeout(flush, 30); }
+    }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
+  }
+
+  window.SujiaoLesson = { mountQuiz, ensureInteractiveNames, enableDragPlace, objectIcon, feedback, enhanceFeedback, sound: soundEffect };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();

@@ -253,6 +253,14 @@ html[data-theme="dark"] .single-source-table button.current{border-color:#efc766
 html[data-theme="dark"] .merged-table-preview{border:2px solid #65b99f}
 html[data-theme="dark"] .merged-table-preview>*{border:1px solid #2d3648}
 html[data-theme="dark"] .merged-table-preview span, html[data-theme="dark"] .merged-table-preview b{background:#255245}
+html[data-theme="dark"] .stage-message.success, html[data-theme="dark"] .stage-message.is-ok{border-color:#59c593;background:#202822;color:#d1e1da}
+html[data-theme="dark"] .stage-message.is-bad{border-color:#d95b44;background:#321f19;color:#f5c6bc}
+html[data-theme="dark"] .stage-bubble{--bubble-bg:#1b212d;--bubble-line:#7c90a1;color:#d4dce3}
+html[data-theme="dark"] .stage-bubble.is-ok{--bubble-bg:#202822;--bubble-line:#59c593;color:#d3e3dc}
+html[data-theme="dark"] .stage-bubble.is-bad{--bubble-bg:#321f19;--bubble-line:#d95b44;color:#f5c6bc}
+html[data-theme="dark"] .stage-celebrate{background:#1c5038;color:#fffdf8}
+html[data-theme="dark"] .lesson-sound-toggle{border:1.5px solid #2d3648;background:#1c222f;color:#d4dce3}
+html[data-theme="dark"] .lesson-sound-toggle:focus-visible{outline:3px solid #6191bd}
 html[data-theme="dark"] .control-note{border-left:4px solid #efc766;background:#181d27;color:#f1e1c1}
 html[data-theme="dark"] .model-equation{color:#d1e0db}
 html[data-theme="dark"] .model-equation strong{border-bottom:3px solid #db6943;color:#f1c5b6}
